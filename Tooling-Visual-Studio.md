@@ -4,11 +4,15 @@
 
 [工具链](Tooling)
 
+> [Tooling](Tooling)
+
 VSIX 当前支持 64 位 Visual Studio Community、Professional 和 Enterprise `17.14` 到 `<19.0`，要求 .NET Framework `4.7.2` 或更高版本。扩展包含 TextMate 语法、AuroraScript Language Server 和调试器相关组件。
 
 > The VSIX currently supports 64-bit Visual Studio Community, Professional, and Enterprise `17.14` through `<19.0`, and requires .NET Framework `4.7.2` or later. It packages TextMate syntax support, the AuroraScript language server, and debugger-related components.
 
 ## 安装
+
+> Installation
 
 取得发布的 `.vsix` 后双击安装，关闭正在运行的 Visual Studio 实例并按安装器提示完成。安装后重新打开 `.as` 文件。
 
@@ -22,6 +26,8 @@ dotnet build language-tools/AuroraScript.VisualStudio/AuroraScript.VisualStudio.
 > Build the VSIX from source.
 
 ## 功能
+
+> Features
 
 - 语法着色：打开 `.as` 文件。
 - 智能感知：输入 `Array.`、`Path.` 或已声明全局名。
@@ -40,6 +46,8 @@ dotnet build language-tools/AuroraScript.VisualStudio/AuroraScript.VisualStudio.
 > - Script debugging: use `Persistence` with Debug optimization for source-level debugging.
 
 ## 常见问题
+
+> Common Questions
 
 若只有着色没有补全，确认 VSIX 安装版本与 Visual Studio 版本匹配，并检查内置 Language Server 是否被安全软件隔离。脚本源码级调试需要 `CompilationMode.Persistence` 与 Debug 设置；`OnlyRun` 不提供同等调试符号。
 

@@ -9,7 +9,11 @@
 
 [返回 .NET Host API 参考](API-Host-Reference)
 
+> [Back to .NET Host API Reference](API-Host-Reference)
+
 ## 用途
+
+> Purpose
 
 ScriptType 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
 
@@ -22,6 +26,8 @@ ScriptType 是公开宿主类型。通过下方签名选择调用方式；对运
 
 ## 简单示例
 
+> Simple Example
+
 下面是 `ScriptType` 的最小使用方式。
 > A minimal use of `ScriptType`.
 
@@ -31,6 +37,8 @@ engine.RegisterType<DateTime>("HostDate", TypeAccess.Constructor);
 ```
 
 ## 成员
+
+> Members
 
 ### `string Name`
 

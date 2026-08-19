@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `CompilerOptions` 决定脚本从哪里读取、使用何种编译模式以及并行度。通过 `EngineOptions.WithCompiler` 设置。
 
@@ -38,6 +42,8 @@
   `builder.SourceResolver = ScriptSources.FileSystem("scripts");`
 
 ### `CompilerOptionsBuilder` 和 `With...` 方法
+
+> `CompilerOptionsBuilder` and `With...` Methods
 
 **Parameters:**
 

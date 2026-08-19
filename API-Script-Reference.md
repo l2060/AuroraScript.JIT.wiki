@@ -8,10 +8,14 @@
 
 [返回 API 参考](API-Reference)
 
+> [Back to API Reference](API-Reference)
+
 <details open>
-<summary>对象目录</summary>
+<summary>对象目录 · Object Directory</summary>
 
 ### 基础值与对象
+
+> Basic Values and Objects
 
 - [Object](API-Object)
 - [Array](API-Array)
@@ -27,6 +31,8 @@
 
 ### 集合、文本与路径
 
+> Collections, Text, and Paths
+
 - [HashMap](API-HashMap)
 - [Regex](API-Regex)
 - [StringBuffer](API-StringBuffer)
@@ -35,12 +41,15 @@
 
 ### 实用对象
 
+> Utility Objects
+
 - [Math](API-Math)
 - [console](API-console)
 - [Proxy](API-Proxy)
 - [HotPatch](API-HotPatch)
 - [global](API-global)
 - [$state 与 $args](API-Special-Values)
+  > [$state and $args](API-Special-Values)
 
 </details>
 

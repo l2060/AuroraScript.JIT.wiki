@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `ScriptObject` 是用户状态、全局、模块和很多运行时对象的基类。宿主若要把结构化状态注入 `$state`，应派生它并用 `Define` 建立成员。
 

@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `JSON` 用于在 AuroraScript 值与 JSON 文本之间转换。支持普通对象、一般数组、Packed Array、`HashMap` 与可序列化的基础值；循环引用不能序列化。
 

@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `ClrMarshaller` 提供显式边界转换。当 API 已经接收 `ScriptDatum` 时优先传递 Datum，避免不必要的对象包装与反转换。
 

@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `CompileBlockOptions` 定义 `CompileBlock` 的位置参数名和诊断中的虚拟源码名。CompileBlock 只接受语句体，不能包含 `@module`、`@global()`、`import`、`include`、`export` 或 `declare`。
 

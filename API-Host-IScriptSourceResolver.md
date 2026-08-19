@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 实现 `IScriptSourceResolver` 可以从数据库、对象存储、嵌入资源或虚拟目录加载脚本。必须使用稳定的规范化引用，并在解析相对 import/include 时保留 `importer` 上下文。
 

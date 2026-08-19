@@ -9,13 +9,19 @@
 
 [返回 .NET Host API 参考](API-Host-Reference)
 
+> [Back to .NET Host API Reference](API-Host-Reference)
+
 ## 用途
+
+> Purpose
 
 ScriptRegex 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
 
 > Script regular expression wrapper over System.Text.RegularExpressions.Regex.
 
 ## 简单示例
+
+> Simple Example
 
 下面是 `ScriptRegex` 的最小使用方式。
 > A minimal use of `ScriptRegex`.
@@ -30,6 +36,8 @@ Console.WriteLine(matched); // True
 ```
 
 ## 成员
+
+> Members
 
 ### `ScriptRegex(Regex regex, string flags)`
 

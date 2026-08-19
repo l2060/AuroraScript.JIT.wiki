@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Array` 保存异构元素并支持动态属性和增长。已知长度、仅做数值循环的工作负载应优先考虑 `Int32Array`、`Float64Array`、`Int8Array` 或 `BooleanArray`；`Array` 适合需要灵活元素类型和常见集合操作的场景。
 

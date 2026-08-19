@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `ScriptDomain` 绑定一个已编译的 `AuroraEngine`，但拥有独立的 `Global`、模块注册表和可选 `UserState`。它实现 `IDisposable`；不再使用时必须释放。
 

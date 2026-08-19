@@ -1,14 +1,18 @@
-# Language Server
+# 语言服务器
 
-> AuroraScript LSP service
+> Language Server
 
 [工具链](Tooling)
+
+> [Tooling](Tooling)
 
 Language Server 是基于 stdio 的 LSP 服务器。它为 `.as` 文件提供语法与语义诊断、补全、悬停说明、跳转定义、引用、重命名、格式化和语义着色；具体客户端是否显示某项能力取决于该客户端的 LSP 支持。
 
 > The language server is a stdio-based LSP server. It provides syntax and semantic diagnostics, completion, hover documentation, go-to-definition, references, rename, formatting, and semantic highlighting for `.as` files. Whether a client exposes a feature depends on that client's LSP support.
 
 ## 启动
+
+> Starting the Server
 
 项目当前将 Language Server 作为 Visual Studio 扩展的一部分发布。若自行集成，请使用已构建的可执行文件作为 stdio server，不要向它写入非 LSP 的日志文本。
 
@@ -19,6 +23,8 @@ dotnet run --project language-tools/AuroraScript.LanguageServer/AuroraScript.Lan
 ```
 
 ## 工作区行为
+
+> Workspace Behavior
 
 服务器将已打开文件和工作区内的 `.as` 文件建立索引。`@global();` 声明文件用于提供宿主全局符号的诊断、补全和跳转；它们不是可导入模块。
 
@@ -32,6 +38,8 @@ declare const HOST_NAME;
 ```
 
 ## 可见能力
+
+> Available Capabilities
 
 - 诊断：打开含错误的 `.as` 文件，让客户端显示诊断。
 - 补全：在 `Array.` 后请求补全。

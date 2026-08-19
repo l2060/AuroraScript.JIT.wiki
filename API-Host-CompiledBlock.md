@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `CompiledBlock` 是 `AuroraEngine.CompileBlock` 的结果。它不进入模块系统、不支持 import/include，也不参与热更新；适合公式、过滤器和小型规则。
 

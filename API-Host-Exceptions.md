@@ -1,12 +1,14 @@
-# Exceptions and Diagnostics
+# 异常与诊断
 
-> 编译、运行时与源码位置错误
->
-> Compilation, runtime, and source-location errors
+> Exceptions and Diagnostics
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 AuroraScript 的异常层次以 `AuroraException` 为基础。编译失败使用 `AuroraCompilationException` 及诊断列表；运行失败使用 `AuroraRuntimeException` 及脚本栈帧。
 

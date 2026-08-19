@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `ScriptSources` 提供最常见 Resolver 的工厂：文件系统、内存和有序组合。Resolver 只负责解析路径、读取源码和枚举源码；编译器负责构建模块图。
 

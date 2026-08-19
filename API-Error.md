@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Error` 用于创建可 `throw` 的错误值。运行时会保留错误消息和脚本调用栈，适合向调用方说明无法继续执行的条件。
 

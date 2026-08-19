@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Object` 创建普通对象，并提供属性复制、相等比较和冻结工具。普通对象仍可直接使用对象字面量 `{}`；当需要从原型派生时使用构造器。
 

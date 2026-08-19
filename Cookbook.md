@@ -14,6 +14,8 @@
 
 ## 从内存加载模块
 
+> Loading Modules from Memory
+
 适合测试、规则编辑器或不希望将脚本落盘的场景。
 
 > Use this for tests, rule editors, or cases where scripts should not be written to disk.
@@ -39,6 +41,8 @@ var score = domain.Execute("RULES", "score", ScriptDatum.FromNumber(21));
 
 ## 传递宿主状态
 
+> Passing Host State
+
 把每次运行独有的数据放入 `ScriptObject`，脚本通过 `$state` 读取。不要把每个请求的数据写进 Engine 级全局原型。
 
 > Put per-run data in a `ScriptObject` and read it through `$state`. Do not write per-request data into the engine-level global prototype.
@@ -58,6 +62,8 @@ export func tenantMessage() {
 ```
 
 ## 组合模块
+
+> Composing Modules
 
 让每个模块只导出明确的函数或常量，使用相对路径导入。路径的最终解析由 Source Resolver 决定。
 
@@ -84,6 +90,8 @@ export func run(name) {
 
 ## 安全地处理 JSON
 
+> Safely Handling JSON
+
 只对可信且格式正确的文本调用 `JSON.parse`。输入不合法时先在宿主边界返回错误，或者在脚本中捕获并转换为项目约定的错误结果。
 
 > Call `JSON.parse` only on trusted, well-formed text. For invalid input, return an error at the host boundary or catch and translate it to the project's agreed error result.
@@ -99,6 +107,8 @@ return readEnabled('{"enabled":true}');
 
 ## 构造长文本
 
+> Building Long Text
+
 循环中使用 `StringBuffer`，最后一次性读取文本。
 
 > Use `StringBuffer` in a loop and read the text once at the end.
@@ -112,6 +122,8 @@ return buffer.toString();
 ```
 
 ## 执行前检查
+
+> Pre-execution Checks
 
 在自动生成、热更新或用户编辑脚本的流程中，先调用编译检查，再创建或替换运行 Domain。MCP 客户端可以使用 `aurora_check_script` 或 `aurora_check_file` 完成同样的预检。
 

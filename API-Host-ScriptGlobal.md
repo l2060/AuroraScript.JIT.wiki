@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `ScriptGlobal` 是宿主向脚本暴露值、委托和对象的主要入口。`Define` 可以设置可写性和可枚举性；`SetPropertyValue` 用于更新已有或动态全局成员。
 

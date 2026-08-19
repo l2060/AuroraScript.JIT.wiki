@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `ScriptModule` 是模块对象，通常由 `ScriptDomain.GetModule` 或函数元数据获得。它主要用于诊断、路径处理和高级宿主集成。
 

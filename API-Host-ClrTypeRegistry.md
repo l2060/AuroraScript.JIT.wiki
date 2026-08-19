@@ -1,12 +1,14 @@
-# ClrTypeRegistry and TypeAccess
+# CLR 类型注册与访问控制
 
-> 控制脚本可见 CLR 类型
->
-> Control CLR types visible to scripts
+> ClrTypeRegistry and TypeAccess
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `ClrTypeRegistry` 将脚本别名映射到 CLR 类型。注册等同于向脚本授予能力，因此只应注册经过审查的类型，并以最小 `TypeAccess` 暴露成员。
 

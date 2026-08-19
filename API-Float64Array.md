@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Float64Array` 使用连续的原生 `double` 存储分数、一般数值、`NaN` 和无穷值。长度固定，不支持动态增删元素。
 

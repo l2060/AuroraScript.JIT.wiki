@@ -8,7 +8,11 @@
 
 [首页](Home) · [性能与基准](Performance-and-Benchmarks)
 
+> [Home](Home) · [Performance and Benchmarks](Performance-and-Benchmarks)
+
 ## 本地构建
+
+> Local Build
 
 主库、测试和语言工具都使用 .NET 项目。先还原依赖，再按需要构建对应项目。
 
@@ -21,6 +25,8 @@ dotnet build language-tools/AuroraScript.VisualStudio/AuroraScript.VisualStudio.
 ```
 
 ## 测试
+
+> Testing
 
 功能测试项目多目标到 `net8.0`、`net9.0` 和 `net10.0`。运行对应目标前，本机必须安装相应 runtime。
 
@@ -36,11 +42,15 @@ dotnet test tests/AuroraScript.Tests/AuroraScript.Tests.csproj -c Release
 
 ## 文档与 schema
 
+> Documentation and Schema
+
 `documents/` 是语言工具和 MCP 的随包语言资料。修改公开 API 或语言特性时，同步更新相应 schema、示例和 Wiki；避免仅更新 README 或仅更新代码。
 
 > `documents/` is the packaged language material for tooling and MCP. When changing a public API or language feature, update the corresponding schema, examples, and Wiki together; avoid updating only a README or only code.
 
 ## 提交前检查
+
+> Pre-commit Checks
 
 - 运行受影响项目的构建与测试。
 - 运行相关 benchmark 或至少 `--smoke`，若更改位于热路径。

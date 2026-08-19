@@ -9,13 +9,19 @@
 
 [返回 .NET Host API 参考](API-Host-Reference)
 
+> [Back to .NET Host API Reference](API-Host-Reference)
+
 ## 用途
+
+> Purpose
 
 MemorySource 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
 
 > Script source backed by an in-memory string.
 
 ## 简单示例
+
+> Simple Example
 
 下面是 `MemorySource` 的最小使用方式。
 > A minimal use of `MemorySource`.
@@ -30,6 +36,8 @@ Console.WriteLine(source.SourcePath); // main.as
 ```
 
 ## 成员
+
+> Members
 
 ### `MemorySource(string baseDirectory, string fullPath, string text)`
 

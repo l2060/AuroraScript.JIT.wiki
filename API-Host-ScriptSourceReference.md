@@ -9,13 +9,19 @@ Resolver 成功解析 import/include 路径后返回的稳定来源标识。
 
 [返回 .NET Host API 参考](API-Host-Reference)
 
+> [Back to .NET Host API Reference](API-Host-Reference)
+
 ## 用途
+
+> Purpose
 
 ScriptSourceReference 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
 
 > Stable identity returned by a resolver after an import/include path is resolved.
 
 ## 简单示例
+
+> Simple Example
 
 下面是 `ScriptSourceReference` 的最小使用方式。
 > A minimal use of `ScriptSourceReference`.
@@ -29,6 +35,8 @@ Console.WriteLine(reference.FullPath); // mem://app/main.as
 ```
 
 ## 成员
+
+> Members
 
 ### `Constructor`
 

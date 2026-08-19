@@ -9,13 +9,19 @@
 
 [返回 .NET Host API 参考](API-Host-Reference)
 
+> [Back to .NET Host API Reference](API-Host-Reference)
+
 ## 用途
+
+> Purpose
 
 ScriptSourceQuery 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
 
 > Query options used by GetAllSourcesAsync.
 
 ## 简单示例
+
+> Simple Example
 
 下面是 `ScriptSourceQuery` 的最小使用方式。
 > A minimal use of `ScriptSourceQuery`.
@@ -27,6 +33,8 @@ Console.WriteLine(query.Extension); // .as
 ```
 
 ## 成员
+
+> Members
 
 ### `ScriptSourceQuery(string extension, Encoding encoding = null)`
 

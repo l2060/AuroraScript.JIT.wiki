@@ -8,11 +8,15 @@
 
 [首页](Home) · [语言指南](Language-Guide)
 
+> [Home](Home) · [Language Guide](Language-Guide)
+
 性能数据用于比较版本和发现回归，不是跨机器的承诺。部署前请在目标 CPU、运行时、宿主配置和真实脚本上重新测量。
 
 > Performance data is for comparing versions and detecting regressions, not a cross-machine guarantee. Remeasure on the target CPU, runtime, host configuration, and real scripts before deployment.
 
 ## 运行基准
+
+> Running Benchmarks
 
 统一 Benchmark 项目位于 `benchmark/`，同时覆盖运行时热路径与编译 pipeline。
 
@@ -36,6 +40,8 @@ dotnet run --project benchmark/Benchmark.csproj -c Release
 > Coverage includes domain creation, empty calls, function calls, module calls, closure calls, objects, arrays, HashMap, strings, JSON, Regex, CLR interop, and the lexer, parser, emitter, single-/multi-module compilation, and `CompileBlock`.
 
 ## 已记录的热路径结果
+
+> Recorded Hot-path Results
 
 下列数据来自 2026-08-15 的 Release/net10.0 BenchmarkDotNet `ShortRun`。它们是文档基线；完整套件可用不带 `--filter` 的命令重建。
 
@@ -62,6 +68,8 @@ dotnet run --project benchmark/Benchmark.csproj -c Release -- \
 > The environment was BenchmarkDotNet `0.15.8`, Windows 11 `10.0.28000.2704`, Intel Core i7-13700KF, .NET SDK `10.0.400`, Runtime `.NET 10.0.11`, and the `ShortRun` job. The benchmark reuses prebuilt host argument arrays, so `Allocated` reflects the actual execution path only.
 
 ## 写法建议
+
+> Writing Recommendations
 
 - 在热点循环中缓存 `length`、模块常量和重复属性读取。
 - 数值密集且长度已知时使用 Packed Array，而不是通用 `Array`。

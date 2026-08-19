@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Regex` 创建可复用的正则表达式。它可以直接传给 `String.match`、`String.matchAll` 与 `String.replace`，或使用 `test` 只判断是否匹配。
 

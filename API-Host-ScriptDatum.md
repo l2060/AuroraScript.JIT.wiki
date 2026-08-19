@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `ScriptDatum` 是宿主与脚本边界上的轻量值类型。优先使用 `From...` 工厂创建它，使用 `Kind` 和 `TryGet...` 检查它；不要假定任意脚本结果都是 CLR 原生类型。
 

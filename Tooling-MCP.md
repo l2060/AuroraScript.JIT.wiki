@@ -8,11 +8,15 @@
 
 [工具链](Tooling) · [API 参考](API-Reference)
 
+> [Tooling](Tooling) · [API Reference](API-Reference)
+
 `AuroraScript.Mcp` 是面向支持 Model Context Protocol 的 AI 客户端的 stdio 服务器。它提供语言资料、schema、示例、脚本检查、运行和诊断解释；通信通道为 stdin/stdout JSON-RPC，不能向 stdout 写入额外日志。
 
 > `AuroraScript.Mcp` is a stdio server for AI clients that support Model Context Protocol. It provides language material, schemas, examples, script checking, execution, and diagnostic explanation; it uses stdin/stdout JSON-RPC, so no extra logs may be written to stdout.
 
 ## 安装与配置
+
+> Installation and Configuration
 
 安装全局 .NET 工具：
 
@@ -57,6 +61,8 @@ enabled = true
 
 ## 推荐工作流
 
+> Recommended Workflow
+
 1. 先读取 `aurora://docs/script-best-practices` 和 `aurora://schema/runtime-api`。
 2. 使用 `aurora_search_runtime_api` 或 `aurora_get_runtime_api`，不要猜测 API 名称。
 3. 生成后使用 `aurora_check_script` 或 `aurora_check_file` 检查。
@@ -70,6 +76,8 @@ enabled = true
 > 5. Use `aurora_validate_best_practices` to find common poor patterns in AI-authored scripts.
 
 ## 资源
+
+> Resources
 
 服务内置以下稳定 URI：
 
@@ -91,6 +99,8 @@ enabled = true
 > Discover resources through MCP `resources/list` and read their contents through `resources/read`.
 
 ## 工具参考
+
+> Tool Reference
 
 每个工具的参数名保持英文；参数说明先给出中文，再以下方引用给出英文。
 
@@ -482,6 +492,8 @@ API 条目及其签名、参数与说明。
 ```
 
 ## 文件系统覆盖规则
+
+> File-system Overlay Rules
 
 `aurora_check_file`、`aurora_run_file` 和 `aurora_build_workspace` 会把可选内存 `sources` 放在磁盘 Resolver 之前。键会用 `/` 规范化并相对 `rootDirectory` 解析；较早的 Resolver 优先，但只有解析后的目标仍在内存 root 下时，内存覆盖才会命中。不同协议或不相交 root 不会相互覆盖。
 

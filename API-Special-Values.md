@@ -1,12 +1,14 @@
-# $state and $args
+# 内置上下文值
 
-> 内置上下文值
->
-> Built-in context values
+> $state and $args
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `$state` 和 `$args` 不是构造器，而是编译器提供的上下文值。它们不能被用作 `CompileBlock` 的参数名。
 

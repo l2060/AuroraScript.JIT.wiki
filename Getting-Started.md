@@ -8,16 +8,23 @@
 
 [首页](Home) · [宿主集成](Host-Integration) · [语言指南](Language-Guide)
 
+> [Home](Home) · [Host Integration](Host-Integration) · [Language Guide](Language-Guide)
+
 <details open>
-<summary>本页内容</summary>
+<summary>本页内容 · On This Page</summary>
 
 - [安装](#安装)
+  > [Installation](#安装)
 - [第一个模块](#第一个模块)
+  > [Your First Module](#第一个模块)
 - [下一步](#下一步)
+  > [Next Steps](#下一步)
 
 </details>
 
 ## 安装
+
+> Installation
 
 在 .NET 宿主项目中安装 NuGet 包：
 
@@ -32,6 +39,8 @@ dotnet add package AuroraScript.JIT --version 4.0.0
 > The package targets `net8.0`, `net9.0`, and `net10.0`. `Dynamic` and `OnlyRun` work on all three targets; `Persistence` requires `net9.0` or later.
 
 ## 第一个模块
+
+> Your First Module
 
 先创建脚本文件 `scripts/main.as`。`@module` 必须是第一条有效语句。
 
@@ -74,6 +83,8 @@ Console.WriteLine(result); // 42
 > `AuroraEngine` owns configuration and compilation; `ScriptDomain` is an isolated execution environment with its own global object and module instances.
 
 ## 下一步
+
+> Next Steps
 
 - 学习模块、函数、闭包与语法：[语言指南](Language-Guide)。
 - 注入全局变量、状态或 CLR 类型：[宿主集成](Host-Integration)。

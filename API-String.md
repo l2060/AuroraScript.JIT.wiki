@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 AuroraScript 字符串是不可变值。所有实例方法都返回新文本或结果，不会修改原字符串。索引按 .NET UTF-16 code unit 计数。
 

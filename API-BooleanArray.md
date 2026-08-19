@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `BooleanArray` 以连续原生布尔值保存大量开关状态。元素初始为 `false`，长度固定；使用数值索引访问，不能动态添加或删除元素。
 

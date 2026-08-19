@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Number` 将值转换为 AuroraScript number，并提供数值边界常量和检查函数。无法转换的输入得到 `NaN`；应使用 `Number.isNaN` 检查，而不是用 `==` 比较 `NaN`。
 

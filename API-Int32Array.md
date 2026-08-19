@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Int32Array` 使用连续的原生 `int` 存储，适合索引、距离、计数器和数值循环。长度固定，不能使用 `push`、`pop` 或删除元素；越界索引会抛出运行时错误。
 

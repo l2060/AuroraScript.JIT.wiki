@@ -9,7 +9,11 @@
 
 [返回 .NET Host API 参考](API-Host-Reference)
 
+> [Back to .NET Host API Reference](API-Host-Reference)
+
 ## 用途
+
+> Purpose
 
 ScriptProxy 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
 
@@ -21,6 +25,8 @@ ScriptProxy 是公开宿主类型。通过下方签名选择调用方式；对�
 > The options object expects script closures named get, set, or unset.
 
 ## 简单示例
+
+> Simple Example
 
 下面是 `ScriptProxy` 的最小使用方式。
 > A minimal use of `ScriptProxy`.
@@ -38,6 +44,8 @@ export func run() {
 ```
 
 ## 成员
+
+> Members
 
 ### `ScriptProxy(ScriptObject target, ScriptObject options)`
 

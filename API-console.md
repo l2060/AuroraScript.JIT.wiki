@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `console` 将脚本诊断输出交给宿主配置的标准输出、标准错误输出和计时器。它适合诊断和开发，不应成为高频热路径的一部分。
 

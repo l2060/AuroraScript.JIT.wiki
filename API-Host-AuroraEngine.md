@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `AuroraEngine` 是一次编译配置的中心。构造后先注册所需 CLR 类型和宿主全局原型，再调用 `BuildAsync`；随后可以从同一 Engine 创建多个相互隔离的 Domain。
 

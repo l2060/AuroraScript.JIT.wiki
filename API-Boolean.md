@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Boolean` 按 AuroraScript 的真值规则转换值。它不是可变包装对象；结果始终是基础布尔值 `true` 或 `false`。
 

@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `StringBuffer` 适合在循环中拼接大量文本。完成后使用 `toString` 保留缓冲区，或使用 `stringAndRelease` 获取文本并确定性释放。释放后不要继续使用同一实例。
 

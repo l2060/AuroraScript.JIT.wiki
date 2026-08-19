@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `OptimizationOptions` 控制优化等级、模块内直接调用、模块常量内联和脚本栈跟踪。通过 `EngineOptions.WithOptimization` 设置。
 
@@ -38,6 +42,8 @@
   `builder.StackTrace = true;`
 
 ### `OptimizationOptionsBuilder` 与 `With...` 方法
+
+> `OptimizationOptionsBuilder` and `With...` Methods
 
 **Parameters:**
 

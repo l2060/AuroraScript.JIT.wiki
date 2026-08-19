@@ -9,13 +9,19 @@
 
 [返回 .NET Host API 参考](API-Host-Reference)
 
+> [Back to .NET Host API Reference](API-Host-Reference)
+
 ## 用途
+
+> Purpose
 
 ScriptResolveContext 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
 
 > Context used by ResolveAsync when resolving import/include paths.
 
 ## 简单示例
+
+> Simple Example
 
 下面是 `ScriptResolveContext` 的最小使用方式。
 > A minimal use of `ScriptResolveContext`.
@@ -27,6 +33,8 @@ Console.WriteLine(context.Extension); // .as
 ```
 
 ## 成员
+
+> Members
 
 ### `ScriptResolveContext(string extension, Encoding encoding = null)`
 

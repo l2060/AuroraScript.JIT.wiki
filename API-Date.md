@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Date` 包装 .NET 日期时间。字符串解析使用固定的、不受机器区域影响的格式，例如 `yyyy-MM-dd`、`yyyy-MM-dd HH:mm:ss` 和 `yyyy-MM-ddTHH:mm:ss`；需要当前时间时使用 `Date.now()` 或 `Date.utcNow()`。
 

@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Math` 提供纯数值运算。三角函数以弧度为单位；`random` 返回伪随机数，不应用于安全令牌或密码学用途。
 

@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `HotPatch` 仅在宿主启用热更新时可用。补丁的顶层代码会在应用时执行，因此只应对可信脚本和经过验证的模块图使用。`replace` 清空目标模块原有成员后应用新代码；`incremental` 保留现有成员并新增或覆盖补丁声明。
 

@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `HashMap` 是面向键查找的集合。基本类型键按值比较，对象键按对象身份比较；没有对应键的 `get` 返回 `null`。它适合频繁按键读取的数据，不保证键的遍历顺序。
 

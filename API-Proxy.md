@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Proxy` 包装一个目标对象，并将属性读取和写入交给处理器。选项对象必须提供 `get` 和 `set`；处理器应保持明确、无递归副作用，以避免难以追踪的行为。
 

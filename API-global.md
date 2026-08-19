@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `global` 是编译器提供的当前 Domain 全局对象。宿主注入的全局变量和函数可通过它读取；它也公开已加载模块注册表。普通脚本可以直接读取未被局部变量遮蔽的宿主全局名，`global` 更适合需要显式对象访问时使用。
 

@@ -6,7 +6,11 @@
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `RuntimeOptions` 是 `EngineOptions.Runtime` 的不可变快照。通过 `EngineOptions.WithRuntime` 和 `RuntimeOptionsBuilder` 配置。
 
@@ -46,6 +50,8 @@
   `var pooling = options.StringPooling;`
 
 ### `RuntimeOptionsBuilder` 属性与 `With...` 方法
+
+> `RuntimeOptionsBuilder` Properties and `With...` Methods
 
 **Parameters:**
 

@@ -1,12 +1,14 @@
-# ScriptSource and References
+# 脚本源码与引用
 
-> 源码文本与稳定身份
->
-> Source text and stable identity
+> ScriptSource and References
 
 [.NET Host API 目录](API-Host-Reference)
 
+> [.NET Host API Directory](API-Host-Reference)
+
 ## 概述
+
+> Overview
 
 `ScriptSource` 表示源码文本及其路径身份；`MemorySource` 是字符串后备实现；`ScriptSourceReference` 是 Resolver 解析后可稳定路由的身份。它们通常由 Resolver 创建，应用代码通常使用 `ScriptSources`。
 

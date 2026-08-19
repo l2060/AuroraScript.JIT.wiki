@@ -6,7 +6,11 @@
 
 [脚本 API 目录](API-Script-Reference)
 
+> [Script API Directory](API-Script-Reference)
+
 ## 概述
+
+> Overview
 
 `Path` 只处理路径文本：它规范化 `/`、点路径和协议路径，例如 `mem://app/main.as`，但不读取文件系统。静态方法通常返回字符串；实例方法会修改并返回同一个 `Path`。
 
