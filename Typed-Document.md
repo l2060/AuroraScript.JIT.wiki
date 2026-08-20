@@ -18,9 +18,9 @@ TDoc 是 AuroraScript 的带类型文本数据格式。它将一个 AuroraScript
 
 > TDoc is AuroraScript's typed text-data format. It writes one AuroraScript value as a standalone document and restores ordinary objects, arrays, packed arrays, `Date`, `Path`, `Regex`, `HashMap`, `StringBuffer`, and host-registered CLR/CIL objects when read.
 
-TDoc 不是第二套脚本语法：文档内容不会执行代码，也不支持变量、函数调用、脚本 `tdoc` 标记或内联表达式。独立文档从根值直接开始。
+独立 TDoc 文档不是第二套脚本语法：文档内容不会执行代码，也不支持变量、函数调用、脚本 `tdoc` 标记或内联表达式，并且从根值直接开始。
 
-> TDoc is not a second scripting syntax: document content does not execute code and does not support variables, calls, the script `tdoc` marker, or inline expressions. A standalone document starts directly with its root value.
+> A standalone TDoc document is not a second scripting syntax: its content does not execute code and does not support variables, calls, the script `tdoc` marker, or inline expressions; it starts directly with its root value.
 
 ## 用途
 
@@ -74,6 +74,109 @@ var tdoc = new AuroraTypedDocument(engine);
 var text = tdoc.Serialize(ScriptDatum.FromString("Aurora"));
 var value = tdoc.Deserialize(text);
 ```
+
+## 脚本原生 `tdoc` 字面量
+
+> Native `tdoc` Literals in Scripts
+
+在 `.as` 脚本中，可以用小写 `tdoc` 直接构造一个 TDoc 值。它是编译器识别的表达式边界，不是 `TDoc` 全局对象的方法调用；结果是普通的 AuroraScript 运行时值，可以赋给变量、作为返回值或放在模块初始化器中。
+
+> In an `.as` script, lowercase `tdoc` constructs a TDoc value directly. It is a compiler-recognized expression boundary, not a method call on the `TDoc` global; the result is a normal AuroraScript runtime value that can be assigned, returned, or created in a module initializer.
+
+### 基本语法
+
+> Basic Syntax
+
+```aurorascript
+func createProfile(user, baseAge) {
+    return tdoc Object {
+        readonly String id $(user.id),
+        name "Aurora",
+        age $(baseAge + 1),
+        tags [String "system", Number 4],
+    };
+}
+```
+
+语法形状如下：
+
+> The syntax shape is:
+
+```ebnf
+tdoc-literal = "tdoc" typed-value ;
+typed-value  = [ type-name ] raw-value ;
+raw-value    = "null" | boolean | number | string | array | object | interpolation ;
+array        = "[" [ typed-value { "," typed-value } [ "," ] ] "]" ;
+object       = "{" [ member { "," member } [ "," ] ] "}" ;
+member       = [ "readonly" ] [ type-name ] property-name raw-value ;
+property-name = identifier | string ;
+interpolation = "$(" aurora-expression ")" ;
+```
+
+- `tdoc` 必须使用小写，并且后面必须紧跟一个 TDoc 值；独立 `.tdoc` 文件不写这个前缀。
+  > `tdoc` is lowercase and must be followed by one TDoc value; standalone `.tdoc` files do not write this prefix.
+- 类型名是可选的。`Object`、`Array`、`String`、`Number` 和 `Boolean` 等可由字面量唯一推断的类型可以省略；`Int8Array`、`Date`、`Path`、`Regex`、`HashMap` 和 `StringBuffer` 等内置类型可以显式写出以保留身份。
+  > The type name is optional. Types uniquely inferred from their literals, such as `Object`, `Array`, `String`, `Number`, and `Boolean`, may be omitted; built-in types such as `Int8Array`, `Date`, `Path`, `Regex`, `HashMap`, and `StringBuffer` may be written explicitly to preserve identity.
+- 脚本原生字面量不会通过类型名构造注册的 CLR/CIL 对象；已有实例可以通过 `$()` 注入。注册类型别名的文本读写由 `TDoc.parse`、`TDoc.stringify` 和宿主 `AuroraTypedDocument` API 负责。
+  > Native script literals do not construct registered CLR/CIL objects from a type name; an existing instance may be supplied through `$()`. Text round-tripping of registered aliases is provided by `TDoc.parse`, `TDoc.stringify`, and the host `AuroraTypedDocument` API.
+- 对象成员使用空格分隔的 `类型名 属性名 值` 形式，不使用 `:`。只有一个标识符时，它是属性名，例如 `name "Aurora"`；两个连续标识符表示 `String name "Aurora"` 这样的显式类型和属性名。
+  > Object members use space-separated `type-name property-name value` syntax, not `:`. With one identifier it is a property name, such as `name "Aurora"`; two adjacent identifiers mean an explicit type and property name, such as `String name "Aurora"`.
+- `readonly` 只能修饰对象成员，作用是浅层只读属性；它不会冻结属性值内部的对象。
+  > `readonly` applies only to object members and creates a shallow read-only property; it does not freeze an object stored in that property.
+
+### 动态值
+
+> Dynamic Values
+
+只有值位置允许使用 `$()`。括号内是普通 AuroraScript 表达式，在脚本运行时求值；数组元素、对象成员值和根值都可以使用它。
+
+> Only value positions accept `$()`. The contents are ordinary AuroraScript expressions evaluated at script runtime; it can be used for array elements, object member values, and the root value.
+
+```aurorascript
+func createProfile(user, baseAge) {
+    return tdoc Object {
+        readonly String id $(user.id),
+        role $(user.role),
+        age $(baseAge + 1),
+        tags [$(user.role), "system"],
+    };
+}
+```
+
+属性名和类型名必须是静态文本，不支持动态注入：
+
+> Property names and type names must be static text; dynamic injection is not supported:
+
+```aurorascript
+tdoc Object { $(key) "value" }      // invalid: dynamic property name
+tdoc $(typeName) { enabled true }    // invalid: dynamic type name
+```
+
+TDoc 纯数据部分不会执行函数调用或其他脚本表达式；需要动态计算时必须明确写在 `$()` 中。模板字符串、任意一元表达式和未包裹的函数调用不能直接作为 TDoc 值。
+
+> The pure TDoc data portion does not execute calls or other script expressions; dynamic computation must be explicit inside `$()`. Template strings, arbitrary unary expressions, and unwrapped calls cannot be used directly as TDoc values.
+
+### 与独立 `.tdoc` 文档的边界
+
+> Boundary with Standalone `.tdoc` Documents
+
+脚本原生字面量和独立文档共享对象、数组、类型名、尾逗号和 `readonly` 语法，但入口不同：
+
+> Native script literals and standalone documents share objects, arrays, type names, trailing commas, and `readonly`, but their entry points differ:
+
+| 入口 | 根值写法 | `$()` | 典型用途 |
+| --- | --- | --- | --- |
+| `.as` 脚本 | `tdoc Object { ... }` | 允许，仅用于值 | 在代码中构造配置或请求 |
+| `.tdoc` 文件 / `TDoc.parse` | `Object { ... }` | 禁止 | 配置、持久化和宿主交换 |
+
+> | Entry | Root syntax | `$()` | Typical use |
+> | --- | --- | --- | --- |
+> | `.as` script | `tdoc Object { ... }` | Allowed for values only | Construct configuration or requests in code |
+> | `.tdoc` file / `TDoc.parse` | `Object { ... }` | Forbidden | Configuration, persistence, and host exchange |
+
+`tdoc` 表达式本身不会产生文本。需要文本时调用 `TDoc.stringify(value, indented, emitTypes)`；需要从文本恢复值时调用 `TDoc.parse(text)`。独立 `.tdoc` 文件不能包含变量、函数调用或 `$()`。
+
+> A `tdoc` expression does not produce text by itself. Call `TDoc.stringify(value, indented, emitTypes)` when text is needed, and `TDoc.parse(text)` to restore a value from text. Standalone `.tdoc` files cannot contain variables, calls, or `$()`.
 
 ## 对象视图与可跳过值
 

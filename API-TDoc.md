@@ -38,6 +38,75 @@ return compact;
 
 > `compact` is `{name "Aurora",Int8Array scores [1,2,3,],}`: inferable `Object` and `String` types are omitted, while `Int8Array` always remains explicit.
 
+## 脚本原生 `tdoc` 字面量
+
+> Native `tdoc` Literals
+
+`tdoc` 是 `.as` 脚本中的原生表达式前缀，用来直接构造 TDoc 值。它与 `TDoc.parse`/`TDoc.stringify` 不同：前者在编译后的脚本表达式中产生运行时值，后两者负责字符串和运行时值之间的转换。
+
+> `tdoc` is the native expression prefix in an `.as` script for constructing a TDoc value directly. Unlike `TDoc.parse` and `TDoc.stringify`, it produces a runtime value in compiled script code; those methods convert between text and runtime values.
+
+### `tdoc [type-name] value`
+
+**语法**
+
+> Syntax
+
+```aurorascript
+func createProfile(user) {
+    return tdoc Object {
+        readonly String id $(user.id),
+        name "Aurora",
+        tags [String "system", Number 4],
+    };
+}
+```
+
+**语法规则**
+
+> Syntax Rules
+
+- `tdoc` 必须是小写；根值可以省略类型名，也可以写一个显式类型名。
+  > `tdoc` is lowercase; the root may omit its type name or specify an explicit type name.
+- 对象成员使用 `readonly`、可选类型名、属性名和值的空格分隔形式，例如 `readonly String id "u-1"`；不支持 `id: "u-1"`。
+  > Object members use space-separated `readonly`, optional type name, property name, and value, such as `readonly String id "u-1"`; `id: "u-1"` is not supported.
+- 值可以是 `null`、Boolean、Number、引号字符串、数组、对象或受支持的显式类型。
+  > A value may be `null`, Boolean, Number, a quoted string, an array, an object, or a supported explicit type.
+- 脚本原生字面量的显式类型限于编译器支持的内置 TDoc 类型；注册的 CLR/CIL 实例应通过 `$()` 注入，不能写成 `tdoc User { ... }`。
+  > Explicit types in native script literals are limited to built-in TDoc types supported by the compiler; registered CLR/CIL instances should be supplied through `$()`, not written as `tdoc User { ... }`.
+- `$()` 只允许出现在值位置，括号中使用普通 AuroraScript 表达式；属性名和类型名不能动态计算。
+  > `$()` is allowed only in value positions and contains an ordinary AuroraScript expression; property names and type names cannot be computed dynamically.
+- 该表达式返回普通 AuroraScript 值；它不会自动生成 TDoc 文本。要生成文本，请调用 `TDoc.stringify`。
+  > The expression returns a normal AuroraScript value; it does not generate TDoc text automatically. Call `TDoc.stringify` when text is required.
+
+**简单示例**
+
+> Simple Example
+
+```aurorascript
+func makeSettings(user) {
+    var settings = tdoc Object {
+        readonly String id $(user.id),
+        enabled $(user.enabled),
+        values [1, $(user.defaultValue), 3],
+    };
+    return TDoc.stringify(settings, false);
+}
+```
+
+**不支持的写法**
+
+> Unsupported Forms
+
+```aurorascript
+tdoc Object { $(key) "value" }      // dynamic property name: invalid
+tdoc $(typeName) { enabled true }    // dynamic type name: invalid
+```
+
+独立 `.tdoc` 文件和 `TDoc.parse(text)` 不写 `tdoc` 前缀，也不允许 `$()`；它们从根值直接开始。脚本原生字面量和独立文档共享 TDoc 的类型、`readonly` 和尾逗号规则，但解析入口不同。
+
+> Standalone `.tdoc` files and `TDoc.parse(text)` omit the `tdoc` prefix and do not allow `$()`; they start directly with the root value. Native script literals and standalone documents share TDoc types, `readonly`, and trailing-comma rules, but use different parsing entry points.
+
 ## API
 
 > API
