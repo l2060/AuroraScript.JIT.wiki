@@ -12,9 +12,9 @@
 
 > Overview
 
-`Date` 包装 .NET 日期时间。字符串解析使用固定的、不受机器区域影响的格式，例如 `yyyy-MM-dd`、`yyyy-MM-dd HH:mm:ss` 和 `yyyy-MM-ddTHH:mm:ss`；需要当前时间时使用 `Date.now()` 或 `Date.utcNow()`。
+`Date` 包装 .NET 日期时间。字符串解析使用固定的、不受机器区域影响的格式，例如 `yyyy-MM-dd`、`yyyy-MM-dd HH:mm:ss`、`yyyy-MM-dd HH:mm:ss.fff`、`yyyy-MM-dd HH:mm:ss fff` 和 `yyyy-MM-ddTHH:mm:ss.fff`。如果宿主配置了 `Runtime.DateTimeFormat`，构造器和 `Date.parse` 会优先尝试该格式；需要当前时间时使用 `Date.now()` 或 `Date.utcNow()`。
 
-> `Date` wraps .NET date/time values. String parsing uses fixed, machine-culture-independent formats such as `yyyy-MM-dd`, `yyyy-MM-dd HH:mm:ss`, and `yyyy-MM-ddTHH:mm:ss`; use `Date.now()` or `Date.utcNow()` for the current time.
+> `Date` wraps .NET date/time values. String parsing uses fixed, machine-culture-independent formats such as `yyyy-MM-dd`, `yyyy-MM-dd HH:mm:ss`, `yyyy-MM-dd HH:mm:ss.fff`, `yyyy-MM-dd HH:mm:ss fff`, and `yyyy-MM-ddTHH:mm:ss.fff`. When the host configures `Runtime.DateTimeFormat`, the constructor and `Date.parse` try that format first; use `Date.now()` or `Date.utcNow()` for the current time.
 
 ### `new Date(value)`
 
@@ -86,6 +86,11 @@ return Date.utcNow().year;
 
 ```javascript
 return Date.parse("2026-08-19 10:30:00").hour; // 10
+```
+
+```javascript
+var precise = Date.parse("1991-02-01 12:32:55 666");
+return precise.millisecond; // 666
 ```
 
 ### 日期组成属性
