@@ -115,3 +115,5 @@ declare func HOST_ADD(left, right);
   > [Cookbook](Cookbook): complete small examples for common tasks.
 - [性能与基准](Performance-and-Benchmarks)：热点写法与可复现测量方法。
   > [Performance and Benchmarks](Performance-and-Benchmarks): hot-path patterns and reproducible measurement.
+- [TDoc 类型文档](Typed-Document)：保留日期、Packed Array、路径和已注册 CLR/CIL 类型的数据格式。
+  > [TDoc Typed Document](Typed-Document): a data format that preserves dates, packed arrays, paths, and registered CLR/CIL types.

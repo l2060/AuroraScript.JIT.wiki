@@ -17,6 +17,8 @@
   > [Getting Started](Getting-Started)
 - [语言指南](Language-Guide)
   > [Language Guide](Language-Guide)
+- [TDoc 类型文档](Typed-Document)
+  > [TDoc Typed Document]
 - [API 参考](API-Reference)
   > [API Reference](API-Reference)
 - [宿主集成](Host-Integration)
@@ -52,11 +54,13 @@ AuroraScript 是嵌入 .NET 宿主程序的轻量脚本引擎。脚本被编译�
 2. 编写脚本时使用[语言指南](Language-Guide)和[脚本 API 参考](API-Script-Reference)。
 3. 在 C# 中嵌入引擎时阅读[宿主集成](Host-Integration)和[.NET Host API 参考](API-Host-Reference)。
 4. 使用 AI、MCP、Language Server 或 Visual Studio 时前往[工具链](Tooling)。
+5. 需要保留 AuroraScript 类型的配置或持久化数据时阅读[TDoc 类型文档](Typed-Document)。
 
 > 1. New users should begin with [Getting Started](Getting-Started).
 > 2. Script authors should use the [Language Guide](Language-Guide) and [Script API Reference](API-Script-Reference).
 > 3. .NET hosts should read [Host Integration](Host-Integration) and the [.NET Host API Reference](API-Host-Reference).
 > 4. For AI, MCP, the language server, or Visual Studio, see [Tooling](Tooling).
+> 5. Read [TDoc Typed Document](Typed-Document) when configuration or persisted data must retain AuroraScript types.
 
 每个脚本 API 对象各有独立页面；每个公开成员都包含用途、参数、返回值、边界行为和可复制的最小示例。
 

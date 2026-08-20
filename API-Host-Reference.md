@@ -108,6 +108,10 @@
 <details>
 <summary>序列化、诊断与异常 · Serialization, Diagnostics, and Exceptions</summary>
 
+- [AuroraTypedDocument](API-Host-AuroraTypedDocument)
+- [TypedDocumentSerializer](API-Host-TypedDocumentSerializer)
+- [TypedDocumentOptions](API-Host-TypedDocumentOptions)
+- [TypedDocumentException](API-Host-TypedDocumentException)
 - [ScriptJsonSerializer](API-Host-ScriptJsonSerializer)
 - [StandardScriptJsonSerializer](API-Host-StandardScriptJsonSerializer)
 - [DebuggerScriptSerializer](API-Host-DebuggerScriptSerializer)

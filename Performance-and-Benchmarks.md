@@ -35,9 +35,38 @@ dotnet run --project benchmark/Benchmark.csproj -c Release
 
 > Run the smoke check, simple CSV comparison, or the complete BenchmarkDotNet suite with the commands above.
 
-重点覆盖 Domain 创建、空调用、函数调用、模块调用、闭包调用、对象、数组、HashMap、字符串、JSON、Regex、CLR 互操作，以及 Lexer、Parser、Emitter、单模块/多模块编译与 `CompileBlock`。
+重点覆盖 Domain 创建、空调用、函数调用、模块调用、闭包调用、对象、数组、HashMap、字符串、JSON、TDoc、Regex、CLR 互操作，以及 Lexer、Parser、Emitter、单模块/多模块编译与 `CompileBlock`。
 
-> Coverage includes domain creation, empty calls, function calls, module calls, closure calls, objects, arrays, HashMap, strings, JSON, Regex, CLR interop, and the lexer, parser, emitter, single-/multi-module compilation, and `CompileBlock`.
+> Coverage includes domain creation, empty calls, function calls, module calls, closure calls, objects, arrays, HashMap, strings, JSON, TDoc, Regex, CLR interop, and the lexer, parser, emitter, single-/multi-module compilation, and `CompileBlock`.
+
+TDoc 基准包含原始值读写、普通嵌套对象读写、一般 `Array`、`Int32Array` 与宽对象读取，用于跟踪解析热路径、普通对象写入和 Packed Array 的分配回归。
+
+> TDoc benchmarks cover primitive reads/writes, ordinary nested-object reads/writes, general `Array`, `Int32Array`, and wide-object reads to track parser hot paths, ordinary-object writing, and packed-array allocation regressions.
+
+```bash
+dotnet run --project benchmark/Benchmark.csproj -c Release -- --filter "*TypedDocument*"
+```
+
+## TDoc 热路径基线
+
+> TDoc Hot-path Baseline
+
+下列结果来自 2026-08-20 的 Release/net10.0 BenchmarkDotNet `ShortRun`。环境为 Windows 11、Intel Xeon W-2235、.NET SDK 10.0.400 与 Runtime .NET 10.0.11。`ShortRun` 用于回归对比，不应视为跨机器的绝对服务等级承诺。
+
+> The results below are from a Release/net10.0 BenchmarkDotNet `ShortRun` on 2026-08-20: Windows 11, Intel Xeon W-2235, .NET SDK 10.0.400, and Runtime .NET 10.0.11. `ShortRun` is for regression comparison, not an absolute cross-machine service-level guarantee.
+
+| 指标 | Mean | Allocated | 说明 |
+| --- | ---: | ---: | --- |
+| `SerializePrimitive` | 226.0 ns | 32 B | 结果字符串分配；无中间树 |
+| `DeserializePrimitive` | 246.7 ns | 0 B | 流式扫描与直接绑定 |
+| `SerializeNestedObject` | 1.289 µs | 296 B | 规范化文本与结果字符串 |
+| `DeserializeNestedObject` | 2.410 µs | 640 B | 构造目标脚本对象 |
+| `SerializePackedInt32Array1024` | 144.817 µs | 20,360 B | 文本结果为主要分配 |
+| `DeserializePackedInt32Array1024` | 168.155 µs | 4,192 B | 目标 `int[]`/Packed Array |
+| `DeserializeGenericArray1024` | 178.815 µs | 32,992 B | 每个元素的通用 `ScriptDatum` 存储 |
+| `DeserializeWideObject256` | 371.489 µs | 16,608 B | 256 个目标对象属性 |
+
+> The table records mean time and managed allocation. Primitive parsing stays allocation-free; object and array allocations shown here are the returned data or output text, not an intermediate syntax tree.
 
 ## 已记录的热路径结果
 

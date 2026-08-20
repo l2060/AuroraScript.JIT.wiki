@@ -8,6 +8,8 @@
   > [Getting Started](Getting-Started)
 - [语言指南](Language-Guide)
   > [Language Guide](Language-Guide)
+- [TDoc 类型文档](Typed-Document)
+  > [TDoc Typed Document](Typed-Document)
 
 ## API 参考
 

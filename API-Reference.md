@@ -17,6 +17,8 @@
   > [Script API](API-Script-Reference)
 - [.NET 宿主 API](API-Host-Reference)
   > [.NET Host API](API-Host-Reference)
+- [TDoc 类型文档格式](Typed-Document)
+  > [TDoc Typed Document Format](Typed-Document)
 - [MCP 工具与资源](Tooling-MCP)
   > [MCP Tools and Resources](Tooling-MCP)
 
@@ -34,6 +36,8 @@
   > [Script API](API-Script-Reference) covers every script global, constructor, static member, and instance member.
 - [.NET 宿主 API](API-Host-Reference)覆盖引擎、配置、Domain、源码解析、CLR 互操作、诊断和运行时值。
   > [.NET Host API](API-Host-Reference) covers the engine, configuration, domains, source resolution, CLR interop, diagnostics, and runtime values.
+- [TDoc 类型文档格式](Typed-Document)说明文本语法、类型保真、只读属性、CLR/CIL 注册边界和脚本/宿主入口。
+  > [TDoc Typed Document Format](Typed-Document) explains text syntax, type fidelity, read-only properties, CLR/CIL registration boundaries, and script/host entry points.
 - [MCP](Tooling-MCP)说明工具、资源、输入、输出和调用示例。
   > [MCP](Tooling-MCP) documents tools, resources, inputs, outputs, and invocation examples.
 
