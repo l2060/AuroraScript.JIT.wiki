@@ -18,9 +18,9 @@ TDoc 是 AuroraScript 的带类型文本数据格式。它将一个 AuroraScript
 
 > TDoc is AuroraScript's typed text-data format. It writes one AuroraScript value as a standalone document and restores ordinary objects, arrays, packed arrays, `Date`, `Path`, `Regex`, `HashMap`, `StringBuffer`, and host-registered CLR/CIL objects when read.
 
-TDoc 不是第二套脚本语法：文档内容不会执行代码，也不支持变量、函数调用、`@data` 标记或内联表达式。独立文档从根值直接开始。
+TDoc 不是第二套脚本语法：文档内容不会执行代码，也不支持变量、函数调用、脚本 `tdoc` 标记或内联表达式。独立文档从根值直接开始。
 
-> TDoc is not a second scripting syntax: document content does not execute code and does not support variables, calls, an `@data` marker, or inline expressions. A standalone document starts directly with its root value.
+> TDoc is not a second scripting syntax: document content does not execute code and does not support variables, calls, the script `tdoc` marker, or inline expressions. A standalone document starts directly with its root value.
 
 ## 用途
 
@@ -121,9 +121,9 @@ type-name     = identifier ;
 
 > String values must use single or double quotes. `Object { id UX01 }` and `Object { id UX01-03 }` are both invalid: `UX01` is in an identifier position in the former, and `-` is not part of an identifier in the latter. Write `Object { id "UX01" }` or `Object { id "UX01-03" }` instead.
 
-支持 `//` 行注释、`/* ... */` 块注释和尾逗号。`@data` 在独立文档中无效并会产生语法错误。
+支持 `//` 行注释、`/* ... */` 块注释和尾逗号。脚本 `tdoc` 标记在独立文档中无效并会产生语法错误。
 
-> Line comments (`//`), block comments (`/* ... */`), and trailing commas are supported. `@data` is invalid in standalone documents and produces a syntax error.
+> Line comments (`//`), block comments (`/* ... */`), and trailing commas are supported. The script `tdoc` marker is invalid in standalone documents and produces a syntax error.
 
 ## 类型与推断
 

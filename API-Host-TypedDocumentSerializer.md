@@ -71,8 +71,8 @@ TDoc 文本。
 
 > Boundary Behavior
 
-- 文本不含 `@data` 标记；默认使用四空格缩进、尾逗号，并仅输出无法由字面量推断的类型名。
-  > Text contains no `@data` marker; the default uses four-space indentation, trailing commas, and only type names that cannot be inferred from literals.
+- 文本不含脚本 `tdoc` 标记；默认使用四空格缩进、尾逗号，并仅输出无法由字面量推断的类型名。
+  > Text contains no script `tdoc` marker; the default uses four-space indentation, trailing commas, and only type names that cannot be inferred from literals.
 - 写入运行时不可表示值时不会因为该值失败：对象属性会省略；数组元素以及 `HashMap` 条目中的不可表示键或值会写为 `null`；根值会写为 `null`。这包括函数、代理、访问器属性、未注册 CLR/CIL 对象、非有限 Number，以及已见过的循环/共享引用。
   > Writing an unrepresentable runtime value does not fail because of that value: object properties are omitted; array elements and unrepresentable keys or values in a `HashMap` entry become `null`; and a root value becomes `null`. This includes functions, proxies, accessor properties, unregistered CLR/CIL objects, non-finite Numbers, and previously seen circular/shared references.
 - `ScriptObject` 的可枚举 prototype 属性会写为扁平的可见成员；读取后不会还原原型链。

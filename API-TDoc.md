@@ -51,8 +51,8 @@ return compact;
 **Parameters:**
 
 - `text`<br>
-  要解析的完整 TDoc 文本。文档从根值开始，不要加 `@data`。
-  > Complete TDoc text to parse. The document starts with its root value; do not add `@data`.
+  要解析的完整 TDoc 文本。文档从根值开始，不要加脚本 `tdoc` 标记。
+  > Complete TDoc text to parse. The document starts with its root value; do not add the script `tdoc` marker.
 
 **Returns**
 
