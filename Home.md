@@ -38,12 +38,12 @@ AuroraScript is a lightweight scripting engine embedded in .NET hosts. Scripts c
 4. 使用 AI、MCP、Language Server 或 Visual Studio 时前往[工具链](Tooling)。
 5. 需要保留 AuroraScript 类型的配置或持久化数据时阅读[TDoc 类型文档](Typed-Document)。
 
-> 1. New users should begin with [Getting Started](Getting-Started).
-> 2. Script authors should use the [Language Guide](Language-Guide) and [Script API Reference](API-Script-Reference).
-> 3. .NET hosts should read [Host Integration](Host-Integration) and the [.NET Host API Reference](API-Host-Reference).
-> 4. For AI, MCP, the language server, or Visual Studio, see [Tooling](Tooling).
-> 5. Read [TDoc Typed Document](Typed-Document) when configuration or persisted data must retain AuroraScript types.
+1. New users should begin with [Getting Started](Getting-Started).
+2. Script authors should use the [Language Guide](Language-Guide) and [Script API Reference](API-Script-Reference).
+3. .NET hosts should read [Host Integration](Host-Integration) and the [.NET Host API Reference](API-Host-Reference).
+4. For AI, MCP, the language server, or Visual Studio, see [Tooling](Tooling).
+5. Read [TDoc Typed Document](Typed-Document) when configuration or persisted data must retain AuroraScript types.
 
-> 每个脚本 API 对象各有独立页面；每个公开成员都包含用途、参数、返回值、边界行为和可复制的最小示例。
+每个脚本 API 对象各有独立页面；每个公开成员都包含用途、参数、返回值、边界行为和可复制的最小示例。
 
-> Each script API object has its own page. Every public member includes its purpose, parameters, return value, boundary behavior, and a copyable minimal example.
+Each script API object has its own page. Every public member includes its purpose, parameters, return value, boundary behavior, and a copyable minimal example.
