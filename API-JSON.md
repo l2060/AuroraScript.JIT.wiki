@@ -1,64 +1,60 @@
 # JSON
 
-> JSON 解析与序列化
->
-> JSON parsing and serialization
+JSON parsing and serialization API.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`JSON` converts between AuroraScript values and JSON text. It is a static object with no constructor.
 
-> Overview
+Ordinary objects, general arrays, packed arrays, [HashMap](API-HashMap), and serializable primitive values are supported.
 
-`JSON` 用于在 AuroraScript 值与 JSON 文本之间转换。支持普通对象、一般数组、Packed Array、`HashMap` 与可序列化的基础值；循环引用不能序列化。
+> [!TIP]
+> `JSON` targets standard interoperability and can reduce runtime types to plain objects, arrays, or strings. Use [TDoc](API-TDoc) when AuroraScript type identity has to survive a round trip.
 
-> `JSON` converts between AuroraScript values and JSON text. It supports ordinary objects, general arrays, packed arrays, `HashMap`, and serializable primitive values; circular references cannot be serialized.
+## Methods
 
 ### `JSON.parse(text)`
 
-**Parameters:**
+**Parameters**
 
-- `text`  
-  有效的 JSON 字符串。
-  > Valid JSON string.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | Yes | Valid JSON text. |
 
 **Returns**
 
-对应的 AuroraScript 值。
-> The corresponding AuroraScript value.
+`any` — the corresponding AuroraScript value.
 
-**边界行为**
+**Behavior**
 
-格式错误的文本会产生运行时错误。
-> Malformed input raises a runtime error.
+Malformed input raises a runtime error.
+
+**Example**
 
 ```javascript
 var config = JSON.parse('{"name":"Aurora","enabled":true}');
-return config.name;
+return config.name; // "Aurora"
 ```
 
 ### `JSON.stringify(value, [indented])`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  待序列化值。
-  > Value to serialize.
-- `indented`  
-  可选布尔值，`true` 时输出缩进文本。
-  > Optional Boolean; `true` produces indented output.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `any` | Yes | Value to serialize. |
+| `indented` | `boolean` | No | `true` produces indented output. |
 
 **Returns**
 
-JSON 字符串。
-> JSON string.
+`string` — the JSON text.
 
-**边界行为**
+> [!WARNING]
+> A circular reference cannot be serialized and raises a runtime error. Break the cycle before serializing.
 
-遇到循环引用会抛出运行时错误。
-> A circular reference raises a runtime error.
+**Example**
 
 ```javascript
 var text = JSON.stringify({ name: "Aurora", values: [1, 2] }, true);

@@ -1,30 +1,18 @@
 # MemorySource
 
-由内存字符串承载的脚本源码。
-> Script source backed by an in-memory string.
+Script source backed by an in-memory string.
 
-命名空间：`AuroraScript.Source`。类型：class。
+Namespace: `AuroraScript.Source`. Kind: class.
 
-> Namespace: `AuroraScript.Source`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`MemorySource` is the [ScriptSource](API-Host-ScriptSource) implementation for text a host already holds: generated code, an unsaved editor buffer, or a record loaded from a database. A custom resolver typically returns instances of this type from `GetSourceAsync` and `GetAllSourcesAsync`.
 
-## 用途
+## Quick Reference
 
-> Purpose
-
-MemorySource 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Script source backed by an in-memory string.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `MemorySource` 的最小使用方式。
-> A minimal use of `MemorySource`.
+A minimal use of `MemorySource`.
 
 ```csharp
 var source = new MemorySource(
@@ -35,162 +23,136 @@ var source = new MemorySource(
 Console.WriteLine(source.SourcePath); // main.as
 ```
 
-## 成员
+## Constructors
 
-> Members
-
-### `MemorySource(string baseDirectory, string fullPath, string text)`
-
-创建 `MemorySource` 实例。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `baseDirectory`  
-  来源所属的 Resolver 根目录。
-  > Resolver root directory owning the source.
-- `fullPath`  
-  来源的规范化完整路径。
-  > Normalized full path of the source.
-- `text`  
-  要保存或读取的文本。
-  > Text to store or read.
-
-**Returns**
-
-新建的 `MemorySource` 实例。
-> A new `MemorySource` instance.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `MemorySource`
 
 ```csharp
-var value = new MemorySource(/* 参数 */);
+MemorySource(string baseDirectory, string fullPath, string text)
 ```
 
-### `string BaseDirectory`
+Creates a source over an in-memory string.
 
-读取 `BaseDirectory` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `baseDirectory` | `string` | Yes | Resolver root that owns the source. |
+| `fullPath` | `string` | Yes | Normalized full path or virtual source identifier. |
+| `text` | `string` | Yes | Script text. |
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+A new `MemorySource` instance.
 
 ```csharp
-MemorySource value = /* 从宿主 API 获取实例 */;
-var current = value.BaseDirectory;
+var source = new MemorySource("mem://app/", "main.as", "@module(MAIN);");
 ```
 
-### `string SourcePath`
+## Properties
 
-读取 `SourcePath` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `BaseDirectory`
 
 ```csharp
-MemorySource value = /* 从宿主 API 获取实例 */;
-var current = value.SourcePath;
+string BaseDirectory
 ```
 
-### `string FullPath`
+Resolver root used for module-relative paths and source read routing.
 
-读取 `FullPath` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-MemorySource value = /* 从宿主 API 获取实例 */;
-var current = value.FullPath;
+Console.WriteLine(source.BaseDirectory); // mem://app/
 ```
 
-### `string Code`
-
-读取 `Code` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `SourcePath`
 
 ```csharp
-MemorySource value = /* 从宿主 API 获取实例 */;
-var current = value.Code;
+string SourcePath
 ```
 
-### `string ReadSource()`
+Module-relative path used by the compiler and runtime.
 
-调用 `ReadSource` 完成其公开操作。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-MemorySource value = /* 从宿主 API 获取实例 */;
-var result = value.ReadSource();
+Console.WriteLine(source.SourcePath); // main.as
+```
+
+### `FullPath`
+
+```csharp
+string FullPath
+```
+
+Absolute file path or virtual source identifier.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `string`.
+
+```csharp
+Console.WriteLine(source.FullPath);
+```
+
+### `Code`
+
+```csharp
+string Code
+```
+
+Script text held by this source.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `string`.
+
+```csharp
+Console.WriteLine(source.Code);
+```
+
+## Methods
+
+### `ReadSource`
+
+```csharp
+string ReadSource()
+```
+
+Returns the script text.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `string`.
+
+**Behavior**
+
+The text is already in memory, so the read does not touch the file system.
+
+```csharp
+var code = source.ReadSource();
 ```

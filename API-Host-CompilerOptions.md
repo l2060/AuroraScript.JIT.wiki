@@ -1,62 +1,18 @@
 # CompilerOptions
 
-> 源码输入与编译设置
->
-> Source input and compilation settings
+Compiler input and compilation mode settings.
 
-[.NET Host API 目录](API-Host-Reference)
+Namespace: `AuroraScript`. Kind: record.
 
-> [.NET Host API Directory](API-Host-Reference)
+[Back to .NET Host API Reference](API-Host-Reference)
 
-## 概述
+## Overview
 
-> Overview
+`CompilerOptions` controls where scripts are read from, which compilation mode is used, and module compilation parallelism. The record is immutable; set it through `EngineOptions.WithCompiler`, which hands a [CompilerOptionsBuilder](API-Host-CompilerOptionsBuilder) to the callback.
 
-`CompilerOptions` 决定脚本从哪里读取、使用何种编译模式以及并行度。通过 `EngineOptions.WithCompiler` 设置。
+## Quick Reference
 
-> `CompilerOptions` controls where scripts are read from, which compilation mode is used, and parallelism. Set it through `EngineOptions.WithCompiler`.
-
-### 属性
-
-> Properties
-
-- `Default`  
-  默认配置。  
-  > Default configuration.  
-  `var options = CompilerOptions.Default;`
-- `Mode`  
-  `Dynamic`、`OnlyRun` 或 `Persistence`。  
-  > Compilation mode.  
-  `builder.Mode = CompilationMode.Dynamic;`
-- `ExtName`  
-  要枚举的脚本扩展名。  
-  > Script extension to enumerate.  
-  `builder.ExtName = ".as";`
-- `MaxDegreeOfParallelism`  
-  模块编译并行度。  
-  > Module compilation parallelism.  
-  `builder.MaxDegreeOfParallelism = 4;`
-- `SourceResolver`  
-  入口、`import` 和 `include` 的来源。  
-  > Source for entries, imports, and includes.  
-  `builder.SourceResolver = ScriptSources.FileSystem("scripts");`
-
-### `CompilerOptionsBuilder` 和 `With...` 方法
-
-> `CompilerOptionsBuilder` and `With...` Methods
-
-**Parameters:**
-
-- `WithMode` 接收 `CompilationMode`。
-- `WithExtName` 接收扩展名。
-- `WithMaxDegreeOfParallelism` 接收正并行度。
-- `WithSourceResolver` 接收 Resolver。
-  > `WithMode` takes `CompilationMode`; `WithExtName` an extension; `WithMaxDegreeOfParallelism` positive parallelism; `WithSourceResolver` a resolver.
-
-**Returns**
-
-所有 `With...` 方法返回同一 Builder。
-> All `With...` methods return the same builder.
+A minimal use of `CompilerOptions`.
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(builder => builder
@@ -64,4 +20,109 @@ var options = EngineOptions.Default.WithCompiler(builder => builder
     .WithExtName(".as")
     .WithMaxDegreeOfParallelism(4)
     .WithSourceResolver(ScriptSources.FileSystem("scripts")));
+```
+
+## Fields
+
+### `Default`
+
+```csharp
+static readonly CompilerOptions Default
+```
+
+Default compiler configuration.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `CompilerOptions`.
+
+```csharp
+var options = CompilerOptions.Default;
+```
+
+## Properties
+
+### `Mode`
+
+```csharp
+CompilationMode Mode
+```
+
+Emit strategy for compiled scripts.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns [CompilationMode](API-Host-CompilationMode).
+
+```csharp
+var mode = EngineOptions.Default.Compiler.Mode;
+```
+
+### `ExtName`
+
+```csharp
+string ExtName
+```
+
+Script extension enumerated by the resolver.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `string`.
+
+```csharp
+var extension = EngineOptions.Default.Compiler.ExtName;
+```
+
+### `MaxDegreeOfParallelism`
+
+```csharp
+int MaxDegreeOfParallelism
+```
+
+Module compilation parallelism.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `int`.
+
+```csharp
+var parallelism = EngineOptions.Default.Compiler.MaxDegreeOfParallelism;
+```
+
+### `SourceResolver`
+
+```csharp
+IScriptSourceResolver SourceResolver
+```
+
+Resolver used to locate and load entry, import, and include sources.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns [IScriptSourceResolver](API-Host-IScriptSourceResolver).
+
+```csharp
+var options = EngineOptions.Default.WithCompiler(builder =>
+    builder.SourceResolver = ScriptSources.FileSystem("scripts"));
 ```

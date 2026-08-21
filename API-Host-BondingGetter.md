@@ -1,30 +1,18 @@
 # BondingGetter
 
-将 `ClrGetterDelegate` 包装为宿主动态 getter 的脚本对象。
-> Script object wrapper for a ClrGetterDelegate.
+Script object wrapper for a `ClrGetterDelegate`.
 
-命名空间：`AuroraScript.Runtime.Types`。类型：class。
+Namespace: `AuroraScript.Runtime.Types`. Kind: class.
 
-> Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`BondingGetter` exposes a host-computed value as a script property. Each read calls the wrapped [ClrGetterDelegate](API-Host-ClrGetterDelegate), which writes into the `ref` result slot, so the value can be produced on demand instead of stored.
 
-## 用途
+## Quick Reference
 
-> Purpose
-
-BondingGetter 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Script object wrapper for a ClrGetterDelegate.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `BondingGetter` 的最小使用方式。
-> A minimal use of `BondingGetter`.
+A minimal use of `BondingGetter`.
 
 ```csharp
 ClrGetterDelegate answer = (
@@ -37,85 +25,78 @@ ClrGetterDelegate answer = (
 var getter = new BondingGetter(answer);
 ```
 
-## 成员
+## Constructors
 
-> Members
-
-### `BondingGetter(ClrGetterDelegate callback)`
-
-创建 `BondingGetter` 实例。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `callback`  
-  由运行时调用的回调。
-  > Callback invoked by the runtime.
-
-**Returns**
-
-新建的 `BondingGetter` 实例。
-> A new `BondingGetter` instance.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `BondingGetter`
 
 ```csharp
-var value = new BondingGetter(/* 参数 */);
+BondingGetter(ClrGetterDelegate callback)
 ```
 
-### `string Name`
+Wraps a host getter delegate as a script-readable value.
 
-读取 `Name` 字段。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `callback` | `ClrGetterDelegate` | Yes | Callback invoked by the runtime on each read. |
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+A new `BondingGetter` instance.
 
 ```csharp
-BondingGetter value = /* 从宿主 API 获取实例 */;
-var current = value.Name;
+var getter = new BondingGetter(answer);
 ```
 
-### `void Invoke(ScriptObject @object, ref ScriptDatum result)`
+## Fields
 
-调用 `Invoke` 完成其公开操作。
-> Use the member according to its public signature.
+### `Name`
 
-**Parameters:**
+```csharp
+string Name
+```
 
-- `object`  
-  要读取或包装的对象。
-  > Object to read or wrap.
-- `result`  
-  接收调用结果的变量。
-  > Variable receiving the call result.
+Getter name reported to scripts.
+
+**Parameters**
+
+None.
 
 **Returns**
 
-无。
-> None.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-BondingGetter value = /* 从宿主 API 获取实例 */;
-value.Invoke(/* object */, /* result */);
+Console.WriteLine(getter.Name);
+```
+
+## Methods
+
+### `Invoke`
+
+```csharp
+void Invoke(ScriptObject @object, ref ScriptDatum result)
+```
+
+Invokes the wrapped getter for the supplied object.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `object` | `ScriptObject` | Yes | Object the property is read from. |
+| `result` | `ref ScriptDatum` | Yes | Slot receiving the read value. |
+
+**Returns**
+
+None.
+
+**Behavior**
+
+The runtime normally calls `Invoke` on property access; a host calls it directly only when reading the value outside script execution.
+
+```csharp
+var result = ScriptDatum.Null;
+getter.Invoke(hostObject, ref result);
 ```

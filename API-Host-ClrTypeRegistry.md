@@ -1,74 +1,94 @@
-# CLR 类型注册与访问控制
+# ClrTypeRegistry
 
-> ClrTypeRegistry and TypeAccess
+Host-side registry mapping script-visible aliases to CLR types.
 
-[.NET Host API 目录](API-Host-Reference)
+Namespace: `AuroraScript.Runtime.Interop`. Kind: class.
 
-> [.NET Host API Directory](API-Host-Reference)
+[Back to .NET Host API Reference](API-Host-Reference)
 
-## 概述
+## Overview
 
-> Overview
+`ClrTypeRegistry` maps script aliases to CLR types. Registration grants capability to scripts, so register reviewed types only and expose the smallest suitable [TypeAccess](API-Host-TypeAccess).
 
-`ClrTypeRegistry` 将脚本别名映射到 CLR 类型。注册等同于向脚本授予能力，因此只应注册经过审查的类型，并以最小 `TypeAccess` 暴露成员。
+An engine owns one registry, reachable as `AuroraEngine.ClrRegistry`. `AuroraEngine.RegisterType` is a shortcut over the same registry.
 
-> `ClrTypeRegistry` maps script aliases to CLR types. Registration grants capability to scripts, so register reviewed types only and expose the smallest suitable `TypeAccess`.
+> [!WARNING]
+> A registered alias is a capability handed to every script the engine runs. Prefer `TypeAccess.Constructor` or `TypeAccess.Static` over `TypeAccess.All` when the script only needs one of them.
 
-### `RegisterType(type, alias, access)`
+## Quick Reference
 
-**Parameters:**
-
-- `type`  
-  CLR 类型。
-  > CLR type.
-- `alias`  
-  脚本可见别名。
-  > Script-visible alias.
-- `access`  
-  允许的构造器/静态访问范围。
-  > Allowed constructor/static access.
-
-**Returns**
-
-无。
-> None.
+A minimal use of `ClrTypeRegistry`.
 
 ```csharp
 engine.ClrRegistry.RegisterType(typeof(HostCalculator), "Calculator", TypeAccess.All);
 ```
 
-### `UnregisterType(alias)`
+## Methods
 
-**Parameters:**
+### `RegisterType`
 
-- `alias`  
-  要移除的脚本别名。
-  > Script alias to remove.
+```csharp
+void RegisterType(Type type, string alias, TypeAccess access)
+```
+
+Registers a CLR type under a script-visible alias.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `type` | `Type` | Yes | CLR type to expose. |
+| `alias` | `string` | Yes | Script-visible alias. |
+| `access` | `TypeAccess` | Yes | Allowed constructor and static-member access. |
 
 **Returns**
 
-是否移除了注册项。
-> Whether a registration was removed.
+None.
+
+```csharp
+engine.ClrRegistry.RegisterType(typeof(HostCalculator), "Calculator", TypeAccess.All);
+```
+
+### `UnregisterType`
+
+```csharp
+bool UnregisterType(string alias)
+```
+
+Removes a registration by alias.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `alias` | `string` | Yes | Script alias to remove. |
+
+**Returns**
+
+`true` when a registration was removed; otherwise `false`.
 
 ```csharp
 var removed = engine.ClrRegistry.UnregisterType("Calculator");
 ```
 
-### `TryGetClrType(alias, out descriptor)`
+### `TryGetClrType`
 
-**Parameters:**
+```csharp
+bool TryGetClrType(string alias, out ClrType descriptor)
+```
 
-- `alias`  
-  脚本别名。
-  > Script alias.
-- `descriptor`  
-  接收 `ClrType` 描述符。
-  > Receives the `ClrType` descriptor.
+Looks up the descriptor registered for an alias.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `alias` | `string` | Yes | Script alias to look up. |
+| `descriptor` | `out ClrType` | Yes | Receives the [ClrType](API-Host-ClrType) descriptor. |
 
 **Returns**
 
-是否找到注册项。
-> Whether a registration exists.
+`true` when a registration exists; otherwise `false`.
 
 ```csharp
 if (engine.ClrRegistry.TryGetClrType("Calculator", out var descriptor))
@@ -77,42 +97,42 @@ if (engine.ClrRegistry.TryGetClrType("Calculator", out var descriptor))
 }
 ```
 
-### `Dispose()`
+### `Dispose`
 
-**Parameters:**
+```csharp
+void Dispose()
+```
 
-- 无。
-  > None.
+Releases registry-lifetime resources.
+
+**Parameters**
+
+None.
 
 **Returns**
 
-无。
-> None.
+None.
 
-**用途**
+**Behavior**
 
-释放 Registry 生命周期资源；通常由拥有它的 Engine 生命周期统一管理。
-> Releases registry-lifetime resources; normally managed with the owning engine's lifetime.
+The registry is normally managed with the owning engine's lifetime; dispose it explicitly only when the host owns the registry directly.
 
 ```csharp
 engine.ClrRegistry.Dispose();
 ```
 
-### `TypeAccess.Constructor` / `Static` / `All`
+## Access Levels
 
-- `Constructor`  
-  仅构造器。  
-  > Constructors only.  
-  `engine.RegisterType<HostCalculator>("Calculator", TypeAccess.Constructor);`
-- `Static`  
-  仅静态成员。  
-  > Static members only.  
-  `engine.RegisterType<HostMath>("HostMath", TypeAccess.Static);`
-- `All`  
-  构造器与静态成员。  
-  > Constructors and static members.  
-  `engine.RegisterType<HostCalculator>("Calculator", TypeAccess.All);`
+[TypeAccess](API-Host-TypeAccess) selects which members an alias exposes. Instance members are available only from successfully constructed or host-injected instances.
 
-实例成员只能来自成功构造或宿主注入的实例。
+| Value | Exposes |
+|---|---|
+| `Constructor` | Constructors only. |
+| `Static` | Static members only. |
+| `All` | Constructors and static members. |
 
-> Instance members are available only from successfully constructed or host-injected instances.
+```csharp
+engine.RegisterType<HostCalculator>("Calculator", TypeAccess.Constructor);
+engine.RegisterType<HostMath>("HostMath", TypeAccess.Static);
+engine.RegisterType<HostCalculator>("Calculator", TypeAccess.All);
+```

@@ -1,36 +1,36 @@
 # Proxy
 
-> 动态对象访问拦截
->
-> Dynamic object-access interception
+Dynamic interception of object property reads and writes.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`Proxy` wraps a target object and routes property reads and writes through handler functions supplied by the caller. Use it for computed views, access logging, or validation layers over an existing object.
 
-> Overview
+> [!CAUTION]
+> Handlers must be explicit and free of recursive side effects. Reading or writing the same proxy unconditionally from inside a handler causes unbounded re-entry.
 
-`Proxy` 包装一个目标对象，并将属性读取和写入交给处理器。选项对象必须提供 `get` 和 `set`；处理器应保持明确、无递归副作用，以避免难以追踪的行为。
-
-> `Proxy` wraps a target object and delegates property reads and writes to handlers. The options object must provide `get` and `set`; handlers should be explicit and free of recursive side effects.
+## Constructors
 
 ### `new Proxy(target, options)`
 
-**Parameters:**
+**Parameters**
 
-- `target`  
-  被包装的对象。
-  > Object to wrap.
-- `options`  
-  包含 `get(obj, key)` 和 `set(obj, key, value)` 的对象。
-  > Object containing `get(obj, key)` and `set(obj, key, value)`.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `target` | `object` | Yes | Object to wrap. |
+| `options` | `object` | Yes | Handler object that must provide both `get(obj, key)` and `set(obj, key, value)`. |
 
 **Returns**
 
-`Proxy` 对象。
-> A `Proxy` object.
+`Proxy` — the proxy object.
+
+**Behavior**
+
+Both handlers are required. An options object that omits `get` or `set` is an invalid construction.
+
+**Example**
 
 ```javascript
 var source = { count: 1 };
@@ -41,8 +41,3 @@ var proxy = new Proxy(source, {
 proxy.count = 2;
 return proxy.count; // 2
 ```
-
-**边界行为**
-
-缺少 `get` 或 `set` 是无效构造；不要在处理器内无条件再次读取或写入同一 Proxy。
-> Missing `get` or `set` is invalid; do not unconditionally re-read or re-write the same proxy from a handler.

@@ -1,132 +1,307 @@
 # ScriptObject
 
-> 宿主创建动态对象的基类
->
-> Base class for host-created dynamic objects
+Base dynamic object type used for host-created objects, user state, globals, modules, and runtime objects.
 
-[.NET Host API 目录](API-Host-Reference)
+[Back to .NET Host API Reference](API-Host-Reference)
 
-> [.NET Host API Directory](API-Host-Reference)
+## Overview
 
-## 概述
+`ScriptObject` is the base dynamic object used for host-created values, user state, globals, modules, and runtime objects. Property operations have distinct retrieval, assignment, deletion, definition, and copy semantics.
 
-> Overview
+## Quick Reference
 
-`ScriptObject` 是用户状态、全局、模块和很多运行时对象的基类。宿主若要把结构化状态注入 `$state`，应派生它并用 `Define` 建立成员。
+```csharp
+var profile = new ScriptObject();
+profile.Define("name", ScriptDatum.FromString("Aurora"));
+var name = profile.GetPropertyValue("name");
+```
 
-> `ScriptObject` is the base class for user state, globals, modules, and many runtime values. To inject structured state through `$state`, derive from it and define members with `Define`.
+## Constructors
 
-### `ScriptObject()` / `Prototype`
+### `ScriptObject()`
 
-**Parameters:**
+Creates an empty dynamic object.
 
-- 构造器无参数。
-  > Constructor has no parameters.
+```csharp
+ScriptObject()
+```
+
+**Parameters**
+
+None.
 
 **Returns**
 
-新动态对象；`Prototype` 读取其原型。
-> New dynamic object; `Prototype` reads its prototype.
+A new `ScriptObject` instance.
+
+
+## Properties
+
+### `Prototype`
+
+Gets or sets the prototype used for inherited property lookup.
 
 ```csharp
-var value = new ScriptObject();
-var prototype = value.Prototype;
+ScriptObject Prototype
 ```
 
-### `IsFrozen` / `Immutable` / `Frozen()`
+**Parameters**
 
-**用途**
-
-检查或冻结对象，防止后续修改。
-> Inspect or freeze an object to prevent later mutation.
-
-```csharp
-var value = new ScriptObject();
-value.Frozen();
-Console.WriteLine(value.IsFrozen);
-```
-
-### `Define(key, value, [writeable], [enumerable])`
-
-**Parameters:**
-
-- `key`  
-  成员名。
-  > Member name.
-- `value`  
-  `ScriptObject` 或 `ScriptDatum`。
-  > `ScriptObject` or `ScriptDatum`.
-- `writeable`、`enumerable`  
-  属性描述符。
-  > Property descriptors.
+None.
 
 **Returns**
 
-无。
-> None.
+Returns `ScriptObject`.
+
+### `IsFrozen`
+
+Indicates whether mutation has been disabled by `Frozen()`.
 
 ```csharp
-var state = new ScriptObject();
-state.Define("Name", ScriptDatum.FromString("Aurora"));
+bool IsFrozen
 ```
 
-### `GetPropertyValue(key)` / `SetPropertyValue(key, value)` / `DeletePropertyValue(key)`
+**Parameters**
 
-**Parameters:**
-
-- `key`  
-  属性名。
-  > Property name.
-- `value`  
-  要设置的 `ScriptObject`。
-  > `ScriptObject` to set.
+None.
 
 **Returns**
 
-获取值、无返回或删除是否成功。
-> Retrieved value, no value, or deletion success.
+Returns `bool`.
+
+### `Immutable`
+
+Indicates whether the object is immutable.
 
 ```csharp
-var value = new ScriptObject();
-value.SetPropertyValue("Child", new ScriptObject());
-var child = value.GetPropertyValue("Child");
-var removed = value.DeletePropertyValue("Child");
+bool Immutable
 ```
 
-### `CopyProperties` / `CopyPropertysFrom` / `CopyEnumerablePropertysFrom`
+**Parameters**
 
-**Parameters:**
-
-- 目标或源对象，以及可选 `force`/`enumerableOnly` 标志。
-  > Target or source object plus optional `force`/`enumerableOnly` flags.
+None.
 
 **Returns**
 
-无。
-> None.
+Returns `bool`.
 
-**用途**
 
-复制属性描述的高级操作。
-> Advanced property-descriptor copying.
+## Methods
+
+### `Frozen`
+
+Prevents subsequent mutation of the object.
 
 ```csharp
-var source = new ScriptObject();
-source.Define("Name", ScriptDatum.FromString("Aurora"));
-var target = new ScriptObject();
-source.CopyProperties(target);
+void Frozen()
 ```
 
-### `DeepClone()` / `EnumerationKeys()` / `GetEnumerator()` / `IsTrue()`
+**Parameters**
+
+None.
 
 **Returns**
 
-分别为深度副本、可枚举键、脚本枚举器和 AuroraScript 真值。
-> Deep clone, enumerable keys, script enumerator, and AuroraScript truthiness.
+None.
+
+### `GetPropertyValue`
+
+Retrieves the property identified by `key`.
 
 ```csharp
-var value = new ScriptObject();
-value.Define("Name", ScriptDatum.FromString("Aurora"));
-var copy = value.DeepClone();
-var keys = value.EnumerationKeys();
+ScriptObject GetPropertyValue(string key)
 ```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `key` | `string` | Yes | Property name to retrieve, assign, delete, or define. |
+
+**Returns**
+
+Returns `ScriptObject`.
+
+### `SetPropertyValue`
+
+Assigns an object-valued property.
+
+```csharp
+void SetPropertyValue(string key, ScriptObject value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `key` | `string` | Yes | Property name to retrieve, assign, delete, or define. |
+| `value` | `ScriptObject` | Yes | Property value. |
+
+**Returns**
+
+None.
+
+### `DeletePropertyValue`
+
+Deletes the property identified by `key`.
+
+```csharp
+bool DeletePropertyValue(string key)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `key` | `string` | Yes | Property name to retrieve, assign, delete, or define. |
+
+**Returns**
+
+Returns `bool`.
+
+### `Define`
+
+Defines an own property and its writeability and enumerability.
+
+```csharp
+void Define(string key, ScriptObject value, bool writeable = true, bool enumerable = true)
+```
+
+```csharp
+void Define(string key, ScriptDatum value, bool writeable = true, bool enumerable = true)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `key` | `string` | Yes | Property name to retrieve, assign, delete, or define. |
+| `value` | `ScriptObject / ScriptDatum` | Yes | Property value. |
+| `writeable` | `bool` | No | Whether the property may be assigned after definition. |
+| `enumerable` | `bool` | No | Whether the property appears during enumeration. |
+
+**Returns**
+
+None.
+
+### `CopyProperties`
+
+Copies properties from this object to `target`.
+
+```csharp
+void CopyProperties(ScriptObject target, bool force = false, bool enumerableOnly = false)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `target` | `ScriptObject` | Yes | Destination object that receives copied properties. |
+| `force` | `bool` | No | Whether existing destination properties may be overwritten. |
+| `enumerableOnly` | `bool` | No | Whether to copy enumerable properties only. |
+
+**Returns**
+
+None.
+
+### `CopyPropertysFrom`
+
+Copies properties from another object into this object.
+
+```csharp
+void CopyPropertysFrom(ScriptObject scriptObject, bool force = false)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `scriptObject` | `ScriptObject` | Yes | Source object whose properties are copied. |
+| `force` | `bool` | No | Whether existing destination properties may be overwritten. |
+
+**Returns**
+
+None.
+
+### `CopyEnumerablePropertysFrom`
+
+Copies enumerable properties from another object into this object.
+
+```csharp
+void CopyEnumerablePropertysFrom(ScriptObject scriptObject, bool force = false)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `scriptObject` | `ScriptObject` | Yes | Source object whose properties are copied. |
+| `force` | `bool` | No | Whether existing destination properties may be overwritten. |
+
+**Returns**
+
+None.
+
+### `DeepClone`
+
+Creates a deep clone of this object.
+
+```csharp
+ScriptObject DeepClone()
+```
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `ScriptObject`.
+
+### `EnumerationKeys`
+
+Returns enumerable property keys.
+
+```csharp
+List<string> EnumerationKeys()
+```
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `List<string>`.
+
+### `GetEnumerator`
+
+Creates an enumerator over this object.
+
+```csharp
+ScriptEnumerator GetEnumerator()
+```
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `ScriptEnumerator`.
+
+### `IsTrue`
+
+Returns the script truthiness of this object.
+
+```csharp
+bool IsTrue()
+```
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `bool`.

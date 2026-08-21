@@ -1,35 +1,21 @@
 # ClrType
 
-已注册 CLR 类型的脚本可见包装对象。
-> Script-visible wrapper for a registered CLR type.
+Script-visible wrapper for a registered CLR type.
 
-命名空间：`AuroraScript.Runtime.Interop`。类型：class。
+Namespace: `AuroraScript.Runtime.Interop`. Kind: class.
 
-> Namespace: `AuroraScript.Runtime.Interop`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`ClrType` is the descriptor a script sees after a CLR type has been registered under an alias. It carries the access policy chosen at registration time, so construction and static-member access follow the [TypeAccess](API-Host-TypeAccess) value the host supplied.
 
-## 用途
+> [!NOTE]
+> Hosts normally obtain this through `AuroraEngine.RegisterType` or [ClrTypeRegistry](API-Host-ClrTypeRegistry).`TryGetClrType`.
 
-> Purpose
+## Quick Reference
 
-ClrType 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Script-visible wrapper for a registered CLR type.
-
-**注意**
-
-宿主通常通过 `AuroraEngine.RegisterType` 或 `ClrTypeRegistry.TryGetClrType` 获得该对象。
-> Hosts normally obtain this through AuroraEngine.RegisterType or ClrTypeRegistry.TryGetClrType.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `ClrType` 的最小使用方式。
-> A minimal use of `ClrType`.
+A minimal use of `ClrType`.
 
 ```csharp
 engine.RegisterType<DateTime>("HostDate", TypeAccess.Constructor);
@@ -40,38 +26,38 @@ if (engine.ClrRegistry.TryGetClrType("HostDate", out var type))
 }
 ```
 
-## 成员
+## Methods
 
-> Members
+### `Construct`
 
-### `void Construct(ScriptContext ctx, Span<ScriptDatum> args, ref ScriptDatum result)`
+```csharp
+void Construct(ScriptContext ctx, Span<ScriptDatum> args, ref ScriptDatum result)
+```
 
-调用 `Construct` 完成其公开操作。
-> Constructs a CLR instance when constructor access is allowed.
+Constructs a CLR instance when constructor access is allowed.
 
-**Parameters:**
+**Parameters**
 
-- `ctx`  
-  当前脚本执行上下文。
-  > Current script execution context.
-- `args`  
-  传给脚本或回调的实参数组。
-  > Argument array passed to a script or callback.
-- `result`  
-  接收调用结果的变量。
-  > Variable receiving the call result.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `ctx` | `ScriptContext` | Yes | Active script execution context. |
+| `args` | `Span<ScriptDatum>` | Yes | Constructor arguments. |
+| `result` | `ref ScriptDatum` | Yes | Slot receiving the constructed instance. |
 
 **Returns**
 
-无。
-> None.
+None. The constructed instance is written to `result`.
 
-**调用示意**
+**Behavior**
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Construction requires `TypeAccess.Constructor` or `TypeAccess.All` at registration; the runtime normally calls this on `new` in script code.
 
 ```csharp
-ClrType value = /* 从宿主 API 获取实例 */;
-value.Construct(/* ctx */, /* args */, /* result */);
+engine.RegisterType<HostCalculator>("Calculator", TypeAccess.Constructor);
+
+if (engine.ClrRegistry.TryGetClrType("Calculator", out var descriptor))
+{
+    var instance = ScriptDatum.Null;
+    descriptor.Construct(context, Span<ScriptDatum>.Empty, ref instance);
+}
 ```

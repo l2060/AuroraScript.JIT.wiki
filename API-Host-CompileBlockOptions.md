@@ -1,47 +1,21 @@
 # CompileBlockOptions
 
-> 轻量脚本块的选项
->
-> Options for a lightweight script block
+Options for compiling a lightweight script block.
 
-[.NET Host API 目录](API-Host-Reference)
+Namespace: `AuroraScript`. Kind: class.
 
-> [.NET Host API Directory](API-Host-Reference)
+[Back to .NET Host API Reference](API-Host-Reference)
 
-## 概述
+## Overview
 
-> Overview
+`CompileBlockOptions` defines the positional parameter names of a block and the virtual source name used in diagnostics.
 
-`CompileBlockOptions` 定义 `CompileBlock` 的位置参数名和诊断中的虚拟源码名。CompileBlock 只接受语句体，不能包含 `@module`、`@global()`、`import`、`include`、`export` 或 `declare`。
+> [!IMPORTANT]
+> A block accepts a statement body only; it cannot contain `@module`, `@global()`, `import`, `include`, `export`, or `declare`.
 
-> `CompileBlockOptions` defines positional parameter names and the virtual source name used in diagnostics. A CompileBlock accepts a statement body only; it cannot contain `@module`, `@global()`, `import`, `include`, `export`, or `declare`.
+## Quick Reference
 
-### `Parameters`
-
-**用途**
-
-将位置实参暴露为块内局部变量。
-> Exposes positional arguments as local variables inside the block.
-
-**边界**
-
-名称不得为空、重复或使用 `global`、`$args`、`$state`。
-> Names cannot be empty, duplicate, or use `global`, `$args`, or `$state`.
-
-```csharp
-var options = new CompileBlockOptions { Parameters = ["left", "right"] };
-```
-
-### `SourceName`
-
-**用途**
-
-在诊断中显示的虚拟文件名。
-> Virtual filename shown in diagnostics.
-
-```csharp
-var options = new CompileBlockOptions { SourceName = "rules/discount.as" };
-```
+A minimal use of `CompileBlockOptions`.
 
 ```csharp
 using var block = engine.CompileBlock("return left + right;", new CompileBlockOptions
@@ -49,4 +23,50 @@ using var block = engine.CompileBlock("return left + right;", new CompileBlockOp
     Parameters = ["left", "right"],
     SourceName = "rules/sum.as"
 });
+```
+
+## Properties
+
+### `Parameters`
+
+```csharp
+IReadOnlyList<string> Parameters
+```
+
+Names of positional arguments exposed as local variables.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `IReadOnlyList<string>`.
+
+**Behavior**
+
+Names cannot be empty, duplicate, or use `global`, `$args`, or `$state`.
+
+```csharp
+var options = new CompileBlockOptions { Parameters = ["left", "right"] };
+```
+
+### `SourceName`
+
+```csharp
+string SourceName
+```
+
+Virtual source name used in diagnostics.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `string`.
+
+```csharp
+var options = new CompileBlockOptions { SourceName = "rules/discount.as" };
 ```

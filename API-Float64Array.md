@@ -1,63 +1,84 @@
 # Float64Array
 
-> 固定长度双精度浮点数组
->
-> Fixed-length double-precision floating-point array
+Fixed-length packed array of 64-bit floating-point numbers.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`Float64Array` is a primitive-backed array for allocation-efficient floating-point workloads. Elements live in contiguous native `double` storage and can hold fractions, general numeric values, `NaN`, and infinities.
 
-> Overview
-
-`Float64Array` 使用连续的原生 `double` 存储分数、一般数值、`NaN` 和无穷值。长度固定，不支持动态增删元素。
-
-> `Float64Array` uses contiguous native `double` storage for fractions, general numeric values, `NaN`, and infinities. Its length is fixed and elements cannot be dynamically added or removed.
-
-### `new Float64Array([length])`
-
-**Parameters:**
-
-- `length`  
-  可选的非负长度。
-  > Optional non-negative length.
-
-**Returns**
-
-元素初始化为 `0` 的 `Float64Array`。
-> An array initialized to `0`.
+The length is fixed at construction. `push`, `pop`, and element deletion are unavailable; elements are read and written through numeric indexes.
 
 ```javascript
 var weights = new Float64Array(2);
 weights[0] = 1.25;
-return weights[0];
+return weights[0]; // 1.25
 ```
 
-### `length`
+> [!WARNING]
+> Indexing outside `0` to `length - 1` raises a runtime error. Validate computed indexes before reading or writing.
 
-**用途**
+Use `Int32Array` when every element is a whole number, or `Array` when the element type must vary or the collection has to grow.
 
-返回固定长度。
-> Returns the fixed length.
+## Constructors
+
+### `new Float64Array([length])`
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `length` | `number` | No | Non-negative element count. Omitting it creates an empty array. |
+
+**Returns**
+
+`Float64Array` — a fixed-length array whose elements start at `0`.
+
+**Example**
+
+```javascript
+var rates = new Float64Array(4);
+return rates[3]; // 0
+```
+
+## Properties
+
+### `values.length`
+
+**Returns**
+
+`number` — the fixed element count.
+
+**Behavior**
+
+Read-only. The value never changes for a given instance.
+
+**Example**
 
 ```javascript
 return new Float64Array(5).length; // 5
 ```
 
-### `fill([value])`
+## Methods
 
-**Parameters:**
+### `values.fill([value])`
 
-- `value`  
-  可选数值；缺省为 `0`。
-  > Optional number; defaults to `0`.
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | No | Value written to every element. Defaults to `0`. |
 
 **Returns**
 
-当前数组。
-> This array.
+`Float64Array` — this array, so calls can be chained.
+
+**Behavior**
+
+Every element is overwritten in place with the numeric conversion of the value.
+
+**Example**
 
 ```javascript
 var rates = new Float64Array(3);

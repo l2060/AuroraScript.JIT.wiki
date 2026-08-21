@@ -1,83 +1,94 @@
 # Number
 
-> 数值转换、常量与解析
->
-> Numeric conversion, constants, and parsing
+Numeric conversion, numeric-boundary constants, and parsing helpers.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`Number` converts values to an AuroraScript number and exposes the numeric-boundary constants plus the numeric checks and parsers. Input that cannot be converted produces `NaN`.
 
-> Overview
+`Number` is callable, so `Number(value)` converts a value directly and always produces a primitive number rather than a wrapper object.
 
-`Number` 将值转换为 AuroraScript number，并提供数值边界常量和检查函数。无法转换的输入得到 `NaN`；应使用 `Number.isNaN` 检查，而不是用 `==` 比较 `NaN`。
+> [!IMPORTANT]
+> `NaN` is not equal to itself, so `value == Number.NaN` is never `true`. Use `Number.isNaN(value)` to test for it.
 
-> `Number` converts values to AuroraScript numbers and provides numeric-boundary constants and checks. Input that cannot be converted produces `NaN`; use `Number.isNaN` rather than `==` to test it.
+## Quick Reference
+
+| Member | Returns | Summary |
+| --- | --- | --- |
+| `Number([value])` | `number` | Converts a value to a number. |
+| `Number.MAX_VALUE` | `number` | Largest finite number. |
+| `Number.MIN_VALUE` | `number` | Smallest positive number. |
+| `Number.MAX_SAFE_INTEGER` | `number` | Largest safely representable integer. |
+| `Number.MIN_SAFE_INTEGER` | `number` | Smallest safely representable integer. |
+| `Number.NaN` | `number` | Not-a-Number constant. |
+| `Number.POSITIVE_INFINITY` | `number` | Positive infinity. |
+| `Number.NEGATIVE_INFINITY` | `number` | Negative infinity. |
+| `Number.isNaN(value)` | `boolean` | Reports whether a value is `NaN`. |
+| `Number.isInteger(value)` | `boolean` | Reports whether a value is an integer. |
+| `Number.isInfinity(value)` | `boolean` | Reports whether a value is infinite. |
+| `Number.parseFloat(value)` | `number` | Parses a floating-point number. |
+| `Number.parseInt(value)` | `number` | Parses an integer. |
+| `number.toString([radix])` | `string` | Formats the number as text. |
+
+## Constructors
 
 ### `Number([value])`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  可选待转换值。
-  > Optional value to convert.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `any` | No | Value to convert. |
 
 **Returns**
 
-数值，转换失败时为 `NaN`。
-> Number, or `NaN` when conversion fails.
+`number` — the converted number, or `NaN` when the conversion fails.
+
+**Example**
 
 ```javascript
 return Number("42"); // 42
 ```
 
-### 数值常量
+## Constants
 
-> Numeric constants
+All `Number` constants are read-only numbers.
 
-- `Number.MAX_VALUE`  
-  最大有限数。  
-  > Largest finite value.  
-  `return Number.MAX_VALUE > 0;`
-- `Number.MIN_VALUE`  
-  最小正数。  
-  > Smallest positive value.  
-  `return Number.MIN_VALUE > 0;`
-- `Number.MAX_SAFE_INTEGER`  
-  最大安全整数。  
-  > Largest safe integer.  
-  `return Number.MAX_SAFE_INTEGER;`
-- `Number.MIN_SAFE_INTEGER`  
-  最小安全整数。  
-  > Smallest safe integer.  
-  `return Number.MIN_SAFE_INTEGER;`
-- `Number.NaN`  
-  非数字常量。  
-  > Not-a-number constant.  
-  `return Number.isNaN(Number.NaN);`
-- `Number.POSITIVE_INFINITY`  
-  正无穷。  
-  > Positive infinity.  
-  `return Number.POSITIVE_INFINITY > 1;`
-- `Number.NEGATIVE_INFINITY`  
-  负无穷。  
-  > Negative infinity.  
-  `return Number.NEGATIVE_INFINITY < -1;`
+| Constant | Type | Description |
+| --- | --- | --- |
+| `Number.MAX_VALUE` | `number` | Largest finite number the runtime can represent. |
+| `Number.MIN_VALUE` | `number` | Smallest positive number the runtime can represent. |
+| `Number.MAX_SAFE_INTEGER` | `number` | Largest integer that can be represented exactly. |
+| `Number.MIN_SAFE_INTEGER` | `number` | Smallest integer that can be represented exactly. |
+| `Number.NaN` | `number` | Not-a-Number constant. |
+| `Number.POSITIVE_INFINITY` | `number` | Positive infinity. |
+| `Number.NEGATIVE_INFINITY` | `number` | Negative infinity. |
+
+**Example**
+
+```javascript
+var withinSafeRange = Number.MAX_SAFE_INTEGER > 0 && Number.MIN_SAFE_INTEGER < 0;
+var bounded = Number.NEGATIVE_INFINITY < Number.MIN_VALUE && Number.MAX_VALUE < Number.POSITIVE_INFINITY;
+return withinSafeRange && bounded && Number.isNaN(Number.NaN); // true
+```
+
+## Methods
 
 ### `Number.isNaN(value)`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  要检查的数值。
-  > Number to inspect.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | Yes | Value to inspect. |
 
 **Returns**
 
-是否为 `NaN`。
-> Whether it is `NaN`.
+`boolean` — whether the value is `NaN`.
+
+**Example**
 
 ```javascript
 return Number.isNaN(Number("not a number")); // true
@@ -85,16 +96,17 @@ return Number.isNaN(Number("not a number")); // true
 
 ### `Number.isInteger(value)`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  要检查的数值。
-  > Number to inspect.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | Yes | Value to inspect. |
 
 **Returns**
 
-是否为整数。
-> Whether it is an integer.
+`boolean` — whether the value is an integer.
+
+**Example**
 
 ```javascript
 return Number.isInteger(42); // true
@@ -102,16 +114,17 @@ return Number.isInteger(42); // true
 
 ### `Number.isInfinity(value)`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  要检查的数值。
-  > Number to inspect.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | Yes | Value to inspect. |
 
 **Returns**
 
-是否为正无穷或负无穷。
-> Whether it is positive or negative infinity.
+`boolean` — whether the value is positive or negative infinity.
+
+**Example**
 
 ```javascript
 return Number.isInfinity(Number.POSITIVE_INFINITY); // true
@@ -119,16 +132,17 @@ return Number.isInfinity(Number.POSITIVE_INFINITY); // true
 
 ### `Number.parseFloat(value)`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  字符串或数值。
-  > String or number.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `string` or `number` | Yes | Text or number to parse. |
 
 **Returns**
 
-解析出的浮点数；失败时为 `NaN`。
-> Parsed floating-point value, or `NaN` on failure.
+`number` — the parsed floating-point value, or `NaN` when parsing fails.
+
+**Example**
 
 ```javascript
 return Number.parseFloat("3.14"); // 3.14
@@ -136,16 +150,17 @@ return Number.parseFloat("3.14"); // 3.14
 
 ### `Number.parseInt(value)`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  字符串或数值。
-  > String or number.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `string` or `number` | Yes | Text or number to parse. |
 
 **Returns**
 
-解析出的整数；失败时为 `NaN`。
-> Parsed integer, or `NaN` on failure.
+`number` — the parsed integer, or `NaN` when parsing fails.
+
+**Example**
 
 ```javascript
 return Number.parseInt("42"); // 42
@@ -153,16 +168,17 @@ return Number.parseInt("42"); // 42
 
 ### `number.toString([radix])`
 
-**Parameters:**
+**Parameters**
 
-- `radix`  
-  可选进制。
-  > Optional radix.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `radix` | `number` | No | Base used to format the number. |
 
 **Returns**
 
-数字文本。
-> Text representation of the number.
+`string` — the formatted number.
+
+**Example**
 
 ```javascript
 return (42).toString(); // "42"

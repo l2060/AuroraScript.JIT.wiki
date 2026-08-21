@@ -1,30 +1,21 @@
 # ClosureFunction
 
-由 `GetMethod` 或函数值属性返回的已编译脚本函数对象。
-> Compiled script function object returned by GetMethod and function-valued properties.
+Compiled script function object returned by `GetMethod` and function-valued properties.
 
-命名空间：`AuroraScript.Runtime.Types`。类型：class。
+Namespace: `AuroraScript.Runtime.Types`. Kind: class.
 
-> Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`ClosureFunction` is a handle to a compiled script function together with its captured environment. Hosts obtain one from [ScriptDomain](API-Host-ScriptDomain).`GetMethod` or by reading a function-valued property, then invoke it directly.
 
-## 用途
+> [!TIP]
+> Prefer `ScriptDomain.Execute` for ordinary calls. Use `ClosureFunction` when the host needs to control the `ScriptContext` or invoke the same closure repeatedly, for example from a callback stored by the host.
 
-> Purpose
+## Quick Reference
 
-ClosureFunction 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Compiled script function object returned by GetMethod and function-valued properties.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `ClosureFunction` 的最小使用方式。
-> A minimal use of `ClosureFunction`.
+A minimal use of `ClosureFunction`.
 
 ```csharp
 var run = domain.GetMethod("MAIN", "run");
@@ -35,119 +26,108 @@ if (run is not null)
 }
 ```
 
-## 成员
+## Fields
 
-> Members
-
-### `string FuncName`
-
-读取 `FuncName` 字段。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `FuncName`
 
 ```csharp
-ClosureFunction value = /* 从宿主 API 获取实例 */;
-var current = value.FuncName;
+string FuncName
 ```
 
-### `ScriptModule Module`
+Script function name.
 
-读取 `Module` 字段。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `ScriptModule`。
-> Returns `ScriptModule`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-ClosureFunction value = /* 从宿主 API 获取实例 */;
-var current = value.Module;
+Console.WriteLine(run.FuncName);
 ```
 
-### `ScriptDatum InvokeClr(ScriptContext ctx, params ScriptDatum[] args)`
+### `Module`
 
-调用 `InvokeClr` 完成其公开操作。
-> Invokes the closure using an active script context.
+```csharp
+ScriptModule Module
+```
 
-**Parameters:**
+Module the function was compiled in.
 
-- `ctx`  
-  当前脚本执行上下文。
-  > Current script execution context.
-- `args`  
-  传给脚本或回调的实参数组。
-  > Argument array passed to a script or callback.
+**Parameters**
+
+None.
 
 **Returns**
 
-返回 `ScriptDatum`。
-> Returns `ScriptDatum`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `ScriptModule`.
 
 ```csharp
-ClosureFunction value = /* 从宿主 API 获取实例 */;
-var result = value.InvokeClr(/* ctx */, /* args */);
+var module = run.Module;
+```
+
+## Methods
+
+### `InvokeClr`
+
+```csharp
+ScriptDatum InvokeClr(ScriptContext ctx, params ScriptDatum[] args)
+```
+
+Invokes the closure using an active script context.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `ctx` | `ScriptContext` | Yes | Active script execution context. |
+| `args` | `ScriptDatum[]` | No | Positional arguments passed to the function. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+**Behavior**
+
+Use this overload while already inside script execution, such as from a host callback that received a `ScriptContext`.
+
+```csharp
+ClrDatumDelegate invoke = (
+    ScriptContext ctx,
+    ScriptObject module,
+    Span<ScriptDatum> args,
+    ref ScriptDatum result) =>
+{
+    result = run.InvokeClr(ctx, ScriptDatum.FromNumber(20));
+};
 ```
 
 ### `InvokeClrDetached`
 
-**签名**
+```csharp
+ScriptDatum InvokeClrDetached(params ScriptDatum[] args)
+ScriptDatum InvokeClrDetached(ScriptObject userState, params ScriptDatum[] args)
+```
 
-- `ScriptDatum InvokeClrDetached(params ScriptDatum[] args)`
-- `ScriptDatum InvokeClrDetached(ScriptObject userState, params ScriptDatum[] args)`
+Invokes the closure from a new root context; use for deferred or asynchronous host calls.
 
-调用 `InvokeClrDetached` 完成其公开操作。
-> Invokes the closure from a new root context; use for deferred or asynchronous host calls.
+**Parameters**
 
-**Parameters:**
-
-- `args`  
-  传给脚本或回调的实参数组。
-  > Argument array passed to a script or callback.
-- `userState`  
-  与执行上下文关联的用户状态。
-  > User state associated with the execution context.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `userState` | `ScriptObject` | Yes | Host state attached to the new root context. Used by the second overload. |
+| `args` | `ScriptDatum[]` | No | Positional arguments passed to the function. |
 
 **Returns**
 
-返回 `ScriptDatum`。
-> Returns `ScriptDatum`.
+Returns `ScriptDatum`.
 
-**调用示意**
+**Behavior**
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+The call creates its own root context, so it is safe after the originating `Execute` call has returned.
 
 ```csharp
-ClosureFunction value = /* 从宿主 API 获取实例 */;
-var result = value.InvokeClrDetached(/* args */);
+var result = run.InvokeClrDetached(ScriptDatum.FromNumber(20));
 ```

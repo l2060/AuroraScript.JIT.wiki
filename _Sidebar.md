@@ -1,25 +1,34 @@
-## AuroraScript Documentation
+### AuroraScript.JIT 4.0.0
 
 - [Home](Home)
+
+### Learn
+
 - [Getting Started](Getting-Started)
 - [Language Guide](Language-Guide)
-- [TDoc Typed Document](Typed-Document)
-
-## API Reference
-
-- [API Reference](API-Reference)
-- [Script API](API-Script-Reference)
-- [.NET Host API](API-Host-Reference)
-
-## Usage and Tooling
-
-- [Host Integration](Host-Integration)
-- [Tooling](Tooling)
-- [Performance and Benchmarks](Performance-and-Benchmarks)
+- [Typed Document (TDoc)](Typed-Document)
 - [Cookbook](Cookbook)
 
-## Project Maintenance
+### Build
+
+- [Host Integration](Host-Integration)
+- [Performance and Benchmarks](Performance-and-Benchmarks)
+- [Troubleshooting and Security Boundaries](Troubleshooting-and-Security)
+
+### API
+
+- [API Reference](API-Reference)
+- [Script API Reference](API-Script-Reference)
+- [.NET Host API Reference](API-Host-Reference)
+
+### Tooling
+
+- [Tooling](Tooling)
+- [MCP Server](Tooling-MCP)
+- [Language Server](Tooling-Language-Server)
+- [AuroraScript for Visual Studio](Tooling-Visual-Studio)
+
+### Project
 
 - [Development, Testing, and Contribution](Development-and-Testing)
 - [Migration to 4.0](Migration-to-4.0)
-- [Troubleshooting and Security Boundaries](Troubleshooting-and-Security)

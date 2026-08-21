@@ -1,95 +1,151 @@
 # ClrMarshaller
 
-> CLR 与脚本值转换
->
-> Conversion between CLR and script values
+Value conversion helper between CLR values and AuroraScript runtime values.
 
-[.NET Host API 目录](API-Host-Reference)
+Namespace: `AuroraScript.Runtime.Interop`. Kind: class.
 
-> [.NET Host API Directory](API-Host-Reference)
+[Back to .NET Host API Reference](API-Host-Reference)
 
-## 概述
+## Overview
 
-> Overview
+`ClrMarshaller` provides explicit boundary conversion. When an API already accepts [ScriptDatum](API-Host-ScriptDatum), pass the datum directly to avoid unnecessary object wrapping and conversion back.
 
-`ClrMarshaller` 提供显式边界转换。当 API 已经接收 `ScriptDatum` 时优先传递 Datum，避免不必要的对象包装与反转换。
+> [!TIP]
+> Use `ToDatum` and `ToScript` for ordinary host values; use `ScriptDatum` factories when exact runtime kinds are required.
 
-> `ClrMarshaller` provides explicit boundary conversion. When an API already accepts `ScriptDatum`, pass the datum directly to avoid unnecessary object wrapping and conversion back.
+## Quick Reference
 
-### `ToDatum(value)` / `WriteToDatum(ref datum, value)`
-
-**Parameters:**
-
-- `value`  
-  CLR 值。
-  > CLR value.
-- `datum`  
-  接收写入的 Datum。
-  > Datum receiving the write.
-
-**Returns**
-
-`ToDatum` 返回转换结果；`WriteToDatum` 无返回。
-> `ToDatum` returns converted value; `WriteToDatum` returns none.
-
-```csharp
-var datum = ClrMarshaller.ToDatum(new[] { 1, 2, 3 });
-ClrMarshaller.WriteToDatum(ref datum, "Aurora");
-```
-
-### `ToDatums(values)`
-
-**Parameters:**
-
-- `values`  
-  `object[]` 或 `ScriptObject[]`。
-  > `object[]` or `ScriptObject[]`.
-
-**Returns**
-
-`ScriptDatum[]`。
-> `ScriptDatum[]`.
+A minimal use of `ClrMarshaller`.
 
 ```csharp
 var arguments = ClrMarshaller.ToDatums(new object[] { 20, 22 });
 var result = domain.Execute("MAIN", "add", arguments);
 ```
 
-### `ToScript(value)`
+## Methods
 
-**Parameters:**
+### `ToDatum`
 
-- `value`  
-  CLR 值。
-  > CLR value.
+```csharp
+static ScriptDatum ToDatum(object value)
+```
+
+Converts a CLR value to a runtime value.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `object` | Yes | CLR value to convert. |
 
 **Returns**
 
-可供脚本使用的 `ScriptObject`。
-> `ScriptObject` usable by scripts.
+Returns `ScriptDatum`.
+
+```csharp
+var datum = ClrMarshaller.ToDatum(new[] { 1, 2, 3 });
+```
+
+### `WriteToDatum`
+
+```csharp
+static void WriteToDatum(ref ScriptDatum datum, object value)
+```
+
+Writes a converted CLR value into an existing datum slot.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `datum` | `ref ScriptDatum` | Yes | Slot receiving the converted value. |
+| `value` | `object` | Yes | CLR value to convert. |
+
+**Returns**
+
+None.
+
+**Behavior**
+
+Prefer this overload inside raw [ClrDatumDelegate](API-Host-ClrDatumDelegate) callbacks, where the result slot is already available by reference.
+
+```csharp
+var datum = ClrMarshaller.ToDatum(new[] { 1, 2, 3 });
+ClrMarshaller.WriteToDatum(ref datum, "Aurora");
+```
+
+### `ToDatums`
+
+```csharp
+static ScriptDatum[] ToDatums(object[] values)
+static ScriptDatum[] ToDatums(ScriptObject[] arguments)
+```
+
+Converts an argument array to runtime values.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `values` | `object[]` | Yes | CLR values to convert. Used by the first overload. |
+| `arguments` | `ScriptObject[]` | Yes | Script objects to convert. Used by the second overload. |
+
+**Returns**
+
+Returns `ScriptDatum[]`.
+
+```csharp
+var arguments = ClrMarshaller.ToDatums(new object[] { 20, 22 });
+var result = domain.Execute("MAIN", "add", arguments);
+```
+
+### `ToScript`
+
+```csharp
+static ScriptObject ToScript(object value)
+```
+
+Converts a CLR value to a script object.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `object` | Yes | CLR value to convert. |
+
+**Returns**
+
+Returns `ScriptObject` usable by scripts.
 
 ```csharp
 var scriptValue = ClrMarshaller.ToScript(new { Name = "Aurora" });
 ```
 
-### `TryConvertArgument(value, targetType, out result)`
+### `TryConvertArgument`
 
-**Parameters:**
+```csharp
+static bool TryConvertArgument(ScriptObject scriptValue, Type targetType, out object result)
+static bool TryConvertArgument(in ScriptDatum datum, Type targetType, out object result)
+```
 
-- `value`  
-  `ScriptObject` 或 `ScriptDatum`。
-  > `ScriptObject` or `ScriptDatum`.
-- `targetType`  
-  所需 CLR 类型。
-  > Requested CLR type.
-- `result`  
-  接收转换结果。
-  > Receives conversion result.
+Attempts to convert a script value to a requested CLR type.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `scriptValue` | `ScriptObject` | Yes | Script object to convert. Used by the first overload. |
+| `datum` | `in ScriptDatum` | Yes | Runtime value to convert. Used by the second overload. |
+| `targetType` | `Type` | Yes | Requested CLR type. |
+| `result` | `out object` | Yes | Receives the conversion result. |
 
 **Returns**
 
-转换是否成功。
-> Whether conversion succeeded.
+`true` when conversion succeeded; otherwise `false`.
+
+**Behavior**
+
+The method reports failure through its return value instead of throwing, so the host decides how to handle an incompatible script value.
 
 ```csharp
 var value = ScriptDatum.FromNumber(42);

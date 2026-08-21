@@ -1,30 +1,21 @@
 # AuroraCompilationException
 
-包含一条或多条脚本编译诊断信息的异常。
-> Exception containing one or more script compilation diagnostics.
+Exception containing one or more script compilation diagnostics.
 
-命名空间：`AuroraScript`。类型：class。
+Namespace: `AuroraScript`. Kind: class.
 
-> Namespace: `AuroraScript`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`AuroraCompilationException` is thrown when compilation fails. It aggregates every [AuroraCompilationDiagnostic](API-Host-AuroraCompilationDiagnostic) produced by the compiler, and surfaces the first diagnostic's file, line, and column directly on the exception so a host can log a single location without walking the list.
 
-## 用途
+> [!TIP]
+> Catch `AuroraCompilationException` for compile diagnostics and [AuroraRuntimeException](API-Host-AuroraRuntimeException) for script stack traces.
 
-> Purpose
+## Quick Reference
 
-AuroraCompilationException 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Exception containing one or more script compilation diagnostics.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `AuroraCompilationException` 的最小使用方式。
-> A minimal use of `AuroraCompilationException`.
+A minimal use of `AuroraCompilationException`.
 
 ```csharp
 try
@@ -38,206 +29,171 @@ catch (AuroraCompilationException ex)
 }
 ```
 
-## 成员
+## Constructors
 
-> Members
-
-### `AuroraCompilationException(IEnumerable<AuroraCompilationDiagnostic> diagnostics)`
-
-创建 `AuroraCompilationException` 实例。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `diagnostics`  
-  按签名提供的 `IEnumerable<AuroraCompilationDiagnostic>` 参数。
-  > The `IEnumerable<AuroraCompilationDiagnostic>` parameter required by the signature.
-
-**Returns**
-
-新建的 `AuroraCompilationException` 实例。
-> A new `AuroraCompilationException` instance.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `AuroraCompilationException`
 
 ```csharp
-var value = new AuroraCompilationException(/* 参数 */);
+AuroraCompilationException(IEnumerable<AuroraCompilationDiagnostic> diagnostics)
 ```
 
-### `IReadOnlyList<AuroraCompilationDiagnostic> Diagnostics`
+Creates a compilation exception from a diagnostic sequence.
 
-读取 `Diagnostics` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `diagnostics` | `IEnumerable<AuroraCompilationDiagnostic>` | Yes | Diagnostics to aggregate on the exception. |
 
 **Returns**
 
-返回 `IReadOnlyList<AuroraCompilationDiagnostic>`。
-> Returns `IReadOnlyList<AuroraCompilationDiagnostic>`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+A new `AuroraCompilationException` instance.
 
 ```csharp
-AuroraCompilationException value = /* 从宿主 API 获取实例 */;
-var current = value.Diagnostics;
+throw new AuroraCompilationException(diagnostics);
 ```
 
-### `int Count`
+## Properties
 
-读取 `Count` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `int`。
-> Returns `int`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Diagnostics`
 
 ```csharp
-AuroraCompilationException value = /* 从宿主 API 获取实例 */;
-var current = value.Count;
+IReadOnlyList<AuroraCompilationDiagnostic> Diagnostics
 ```
 
-### `AuroraCompilationDiagnostic FirstDiagnostic`
+All diagnostics carried by this exception.
 
-读取 `FirstDiagnostic` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `AuroraCompilationDiagnostic`。
-> Returns `AuroraCompilationDiagnostic`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `IReadOnlyList<AuroraCompilationDiagnostic>`.
 
 ```csharp
-AuroraCompilationException value = /* 从宿主 API 获取实例 */;
-var current = value.FirstDiagnostic;
+foreach (var diagnostic in ex.Diagnostics)
+    Console.Error.WriteLine(diagnostic.Message);
 ```
 
-### `string FileName`
-
-读取 `FileName` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Count`
 
 ```csharp
-AuroraCompilationException value = /* 从宿主 API 获取实例 */;
-var current = value.FileName;
+int Count
 ```
 
-### `int LineNumber`
+Number of diagnostics carried by this exception.
 
-读取 `LineNumber` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `int`。
-> Returns `int`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `int`.
 
 ```csharp
-AuroraCompilationException value = /* 从宿主 API 获取实例 */;
-var current = value.LineNumber;
+Console.Error.WriteLine($"{ex.Count} compilation error(s)");
 ```
 
-### `int ColumnNumber`
-
-读取 `ColumnNumber` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `int`。
-> Returns `int`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `FirstDiagnostic`
 
 ```csharp
-AuroraCompilationException value = /* 从宿主 API 获取实例 */;
-var current = value.ColumnNumber;
+AuroraCompilationDiagnostic FirstDiagnostic
 ```
 
-### `string ToString()`
+First diagnostic in the list, useful for a single-line summary.
 
-调用 `ToString` 完成其公开操作。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `AuroraCompilationDiagnostic`.
 
 ```csharp
-AuroraCompilationException value = /* 从宿主 API 获取实例 */;
-var result = value.ToString();
+Console.Error.WriteLine(ex.FirstDiagnostic);
+```
+
+### `FileName`
+
+```csharp
+string FileName
+```
+
+Source file name reported for the exception.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `string`.
+
+```csharp
+Console.Error.WriteLine(ex.FileName);
+```
+
+### `LineNumber`
+
+```csharp
+int LineNumber
+```
+
+Line reported for the exception.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `int`.
+
+```csharp
+Console.Error.WriteLine(ex.LineNumber);
+```
+
+### `ColumnNumber`
+
+```csharp
+int ColumnNumber
+```
+
+Column reported for the exception.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `int`.
+
+```csharp
+Console.Error.WriteLine($"{ex.FileName}:{ex.LineNumber}:{ex.ColumnNumber}");
+```
+
+## Methods
+
+### `ToString`
+
+```csharp
+string ToString()
+```
+
+Formats the exception and its diagnostics as displayable text.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `string`.
+
+```csharp
+Console.Error.WriteLine(ex.ToString());
 ```

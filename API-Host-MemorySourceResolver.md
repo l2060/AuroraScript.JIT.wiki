@@ -1,45 +1,23 @@
 # MemorySourceResolver
 
-内存型 `IScriptSourceResolver` 实现。
-> In-memory IScriptSourceResolver implementation.
+In-memory `IScriptSourceResolver` implementation.
 
-命名空间：`AuroraScript.Source`。类型：class。
+Namespace: `AuroraScript.Source`. Kind: class.
 
-> Namespace: `AuroraScript.Source`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`MemorySourceResolver` serves scripts from a virtual path table instead of disk, which suits generated code, unsaved editor buffers, and tests. Create one directly or through `ScriptSources.Memory(root)`.
 
-## 用途
+> [!NOTE]
+> - `ResolveAsync` only returns sources that fall under `Root` and exist in the memory table.
+> - Place memory before file system in a [CompositeScriptSourceResolver](API-Host-CompositeScriptSourceResolver) to override disk sources whose resolved target falls under the memory root.
+> - A parent memory root can override a child file-system dependency when the resolved target is under the memory root.
 
-> Purpose
+## Quick Reference
 
-MemorySourceResolver 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> In-memory IScriptSourceResolver implementation.
-
-**注意**
-
-`ResolveAsync` 只返回位于 `Root` 下且存在于内存表中的来源。
-> ResolveAsync only returns sources that fall under Root and exist in the memory table.
-
-**注意**
-
-在 Composite 中将内存 Resolver 放在文件系统 Resolver 前，可覆盖根路径下的磁盘来源。
-> Place memory before file system in Composite to override disk sources whose resolved target falls under the memory root.
-
-**注意**
-
-当解析目标位于内存根路径下时，父级内存根可以覆盖子级文件系统依赖。
-> A parent memory root can override a child file-system dependency when the resolved target is under the memory root.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `MemorySourceResolver` 的最小使用方式。
-> A minimal use of `MemorySourceResolver`.
+A minimal use of `MemorySourceResolver`.
 
 ```csharp
 var resolver = new MemorySourceResolver("mem://app/")
@@ -48,85 +26,79 @@ var resolver = new MemorySourceResolver("mem://app/")
 Console.WriteLine(resolver.Root); // mem://app/
 ```
 
-## 成员
+## Constructors
 
-> Members
-
-### `MemorySourceResolver(string root = "mem://app/")`
-
-创建 `MemorySourceResolver` 实例。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `root`  
-  解析器或来源的根路径。
-  > Root path for a resolver or source.
-
-**Returns**
-
-新建的 `MemorySourceResolver` 实例。
-> A new `MemorySourceResolver` instance.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `MemorySourceResolver`
 
 ```csharp
-var value = new MemorySourceResolver(/* 参数 */);
+MemorySourceResolver(string root = "mem://app/")
 ```
 
-### `string Root`
+Creates a resolver rooted at a virtual source namespace.
 
-读取 `Root` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `root` | `string` | No | Virtual root; defaults to `mem://app/`. |
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+A new `MemorySourceResolver` instance.
 
 ```csharp
-MemorySourceResolver value = /* 从宿主 API 获取实例 */;
-var current = value.Root;
+var resolver = new MemorySourceResolver("mem://app/");
 ```
 
-### `MemorySourceResolver Add(string path, string source)`
+## Properties
 
-调用 `Add` 完成其公开操作。
-> Adds or replaces a virtual memory source.
+### `Root`
 
-**Parameters:**
+```csharp
+string Root
+```
 
-- `path`  
-  要解析或读取的路径。
-  > Path to resolve or read.
-- `source`  
-  要处理的脚本源码。
-  > Script source to process.
+Normalized virtual root of this resolver.
+
+**Parameters**
+
+None.
 
 **Returns**
 
-返回 `MemorySourceResolver`。
-> Returns `MemorySourceResolver`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-MemorySourceResolver value = /* 从宿主 API 获取实例 */;
-var result = value.Add(/* path */, /* source */);
+Console.WriteLine(resolver.Root); // mem://app/
+```
+
+## Methods
+
+### `Add`
+
+```csharp
+MemorySourceResolver Add(string path, string source)
+```
+
+Adds or replaces a virtual memory source.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `path` | `string` | Yes | Absolute path or a path relative to `Root`. |
+| `source` | `string` | Yes | Script text stored for the path. |
+
+**Returns**
+
+Returns the same `MemorySourceResolver`, so calls can be chained.
+
+**Behavior**
+
+`path` may be absolute or relative to `Root`. It is normalized to a full source path with `/` separators before storage.
+
+```csharp
+var resolver = new MemorySourceResolver("mem://app/")
+    .Add("main.as", "@module(MAIN); export func run() { return 42; }")
+    .Add("lib/util.as", "@module(UTIL); export func id(value) { return value; }");
 ```

@@ -1,197 +1,175 @@
 # OptimizationOptionsBuilder
 
-供 `EngineOptions.WithOptimization` 使用的可变配置构建器。
-> Mutable builder used by EngineOptions.WithOptimization.
+Mutable builder used by EngineOptions.WithOptimization.
 
-命名空间：`AuroraScript`。类型：class。
+[Back to .NET Host API Reference](API-Host-Reference)
 
-> Namespace: `AuroraScript`. Kind: class.
+## Overview
 
-[返回 .NET Host API 参考](API-Host-Reference)
+Mutable builder used by `EngineOptions.WithOptimization`.
 
-> [Back to .NET Host API Reference](API-Host-Reference)
-
-## 用途
-
-> Purpose
-
-OptimizationOptionsBuilder 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Mutable builder used by EngineOptions.WithOptimization.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `OptimizationOptionsBuilder` 的最小使用方式。
-> A minimal use of `OptimizationOptionsBuilder`.
+## Quick Reference
 
 ```csharp
-var options = EngineOptions.Default.WithOptimization(builder =>
-{
-    builder.Level = OptimizeOptions.Release;
-    builder.AutoModuleDirectCall = true;
-});
+var options = EngineOptions.Default.WithOptimization(builder => builder.WithLevel(OptimizeOptions.Release).WithStackTrace(true));
 ```
 
-## 成员
-
-> Members
+## Constructors
 
 ### `OptimizationOptionsBuilder(OptimizationOptions options)`
 
-创建 `OptimizationOptionsBuilder` 实例。
-> Use the member according to its public signature.
+Initializes the builder from existing immutable options.
 
-**Parameters:**
+```csharp
+OptimizationOptionsBuilder(OptimizationOptions options)
+```
 
-- `options`  
-  控制此操作的配置。
-  > Configuration controlling this operation.
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `options` | `OptimizationOptions` | Yes | Options copied into the mutable builder. |
 
 **Returns**
 
-新建的 `OptimizationOptionsBuilder` 实例。
-> A new `OptimizationOptionsBuilder` instance.
+A new builder instance.
 
-**调用示意**
+## Properties
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Level`
+
+Gets or sets the optimization level.
 
 ```csharp
-var value = new OptimizationOptionsBuilder(/* 参数 */);
+OptimizeOptions Level
 ```
 
-### `OptimizeOptions Level`
+**Parameters**
 
-读取 `Level` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `OptimizeOptions`。
-> Returns `OptimizeOptions`.
+Returns `OptimizeOptions`.
 
-**调用示意**
+### `AutoModuleDirectCall`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Gets or sets automatic direct calls between modules.
 
 ```csharp
-OptimizationOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.Level;
+bool AutoModuleDirectCall
 ```
 
-### `bool AutoModuleDirectCall`
+**Parameters**
 
-读取 `AutoModuleDirectCall` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `bool`。
-> Returns `bool`.
+Returns `bool`.
 
-**调用示意**
+### `ModuleConstInlining`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Gets or sets module-constant inlining.
 
 ```csharp
-OptimizationOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.AutoModuleDirectCall;
+bool ModuleConstInlining
 ```
 
-### `bool ModuleConstInlining`
+**Parameters**
 
-读取 `ModuleConstInlining` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `bool`。
-> Returns `bool`.
+Returns `bool`.
 
-**调用示意**
+### `StackTrace`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Gets or sets stack-trace generation.
 
 ```csharp
-OptimizationOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.ModuleConstInlining;
+bool StackTrace
 ```
 
-### `bool StackTrace`
+**Parameters**
 
-读取 `StackTrace` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `bool`。
-> Returns `bool`.
+Returns `bool`.
 
-**调用示意**
+## Methods
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `WithLevel`
+
+Sets `Level` and returns this builder for chaining.
 
 ```csharp
-OptimizationOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.StackTrace;
+OptimizationOptionsBuilder WithLevel(OptimizeOptions value)
 ```
 
-### `WithMethods`
+**Parameters**
 
-**签名**
-
-- `OptimizationOptionsBuilder WithLevel(OptimizeOptions value)`
-- `OptimizationOptionsBuilder WithAutoModuleDirectCall(bool value)`
-- `OptimizationOptionsBuilder WithModuleConstInlining(bool value)`
-- `OptimizationOptionsBuilder WithStackTrace(bool value)`
-
-调用 `WithMethods` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `value`  
-  要处理、保存或转换的值。
-  > Value to process, store, or convert.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `OptimizeOptions` | Yes | New value for the optimization level. |
 
 **Returns**
 
-由公开签名定义的返回值。
-> The value defined by the public signature.
+Returns `OptimizationOptionsBuilder`.
 
-**调用示意**
+### `WithAutoModuleDirectCall`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Sets `AutoModuleDirectCall` and returns this builder for chaining.
 
 ```csharp
-OptimizationOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var result = value.WithMethods(/* value */);
+OptimizationOptionsBuilder WithAutoModuleDirectCall(bool value)
 ```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `bool` | Yes | New value for automatic direct calls between modules. |
+
+**Returns**
+
+Returns `OptimizationOptionsBuilder`.
+
+### `WithModuleConstInlining`
+
+Sets `ModuleConstInlining` and returns this builder for chaining.
+
+```csharp
+OptimizationOptionsBuilder WithModuleConstInlining(bool value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `bool` | Yes | New value for module-constant inlining. |
+
+**Returns**
+
+Returns `OptimizationOptionsBuilder`.
+
+### `WithStackTrace`
+
+Sets `StackTrace` and returns this builder for chaining.
+
+```csharp
+OptimizationOptionsBuilder WithStackTrace(bool value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `bool` | Yes | New value for stack-trace generation. |
+
+**Returns**
+
+Returns `OptimizationOptionsBuilder`.

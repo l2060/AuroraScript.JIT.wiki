@@ -1,30 +1,18 @@
 # ScriptEnumerator
 
-由 `ScriptObject` 与 `ScriptArray` 枚举 API 返回的迭代器。
-> Enumerator returned by ScriptObject and ScriptArray enumeration APIs.
+Enumerator returned by ScriptObject and ScriptArray enumeration APIs.
 
-命名空间：`AuroraScript.Runtime.Types`。类型：class。
+Namespace: `AuroraScript.Runtime.Types`. Kind: class.
 
-> Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+Enumerator returned by ScriptObject and ScriptArray enumeration APIs.
 
-## 用途
+## Quick Reference
 
-> Purpose
-
-ScriptEnumerator 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Enumerator returned by ScriptObject and ScriptArray enumeration APIs.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `ScriptEnumerator` 的最小使用方式。
-> A minimal use of `ScriptEnumerator`.
+A minimal use of `ScriptEnumerator`.
 
 ```csharp
 var values = new ScriptArray();
@@ -37,191 +25,148 @@ while (iterator.NextValue(out var item))
 }
 ```
 
-## 成员
+## Constructors
 
-> Members
+### `ScriptEnumerator(ScriptArray array)`
 
-### `Constructor`
+Creates a `ScriptEnumerator` instance.
 
-**签名**
+```csharp
+ScriptEnumerator(ScriptArray array)
+```
 
-- `ScriptEnumerator(ScriptArray array)`
-- `ScriptEnumerator(ScriptDatum[] items)`
-- `ScriptEnumerator(List<ScriptDatum> items)`
+**Parameters**
 
-创建 `ScriptEnumerator` 实例。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `array`  
-  按签名提供的 `ScriptArray` 参数。
-  > The `ScriptArray` parameter required by the signature.
-- `items`  
-  按签名提供的 `ScriptDatum[]` 参数。
-  > The `ScriptDatum[]` parameter required by the signature.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `array` | `ScriptArray` | Yes | Source array or span copied or enumerated by the new instance. |
 
 **Returns**
 
-新建的 `ScriptEnumerator` 实例。
-> A new `ScriptEnumerator` instance.
+A new `ScriptEnumerator` instance.
 
-**调用示意**
+### `ScriptEnumerator(ScriptDatum[] items)`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Creates a `ScriptEnumerator` instance.
 
 ```csharp
-var value = new ScriptEnumerator(/* 参数 */);
+ScriptEnumerator(ScriptDatum[] items)
 ```
 
-### `static ScriptEnumerator FromString(string value)`
+**Parameters**
 
-调用 `FromString` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `value`  
-  要处理、保存或转换的值。
-  > Value to process, store, or convert.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `items` | `ScriptDatum[]` | Yes | Items copied into the enumerator. |
 
 **Returns**
 
-返回 `ScriptEnumerator`。
-> Returns `ScriptEnumerator`.
+A new `ScriptEnumerator` instance.
 
-**调用示意**
+### `ScriptEnumerator(List<ScriptDatum> items)`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Creates a `ScriptEnumerator` instance.
 
 ```csharp
-var result = ScriptEnumerator.FromString(/* value */);
+ScriptEnumerator(List<ScriptDatum> items)
 ```
 
-### `ScriptDatum Value()`
+**Parameters**
 
-调用 `Value` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `items` | `List<ScriptDatum>` | Yes | Items copied into the enumerator. |
 
 **Returns**
 
-返回 `ScriptDatum`。
-> Returns `ScriptDatum`.
+A new `ScriptEnumerator` instance.
 
-**调用示意**
+## Methods
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `FromString`
 
 ```csharp
-ScriptEnumerator value = /* 从宿主 API 获取实例 */;
-var result = value.Value();
+static ScriptEnumerator FromString(string value)
 ```
 
-### `bool NextValue(out ScriptDatum data)`
+**Parameters**
 
-调用 `NextValue` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `data`  
-  按签名提供的 `ScriptDatum` 参数。
-  > The `ScriptDatum` parameter required by the signature.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `string` | Yes | String whose characters are exposed by the enumerator. |
 
 **Returns**
 
-返回 `bool`。
-> Returns `bool`.
+Returns `ScriptEnumerator`.
 
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Value`
 
 ```csharp
-ScriptEnumerator value = /* 从宿主 API 获取实例 */;
-var result = value.NextValue(/* data */);
+ScriptDatum Value()
 ```
 
-### `bool HasValue()`
+**Parameters**
 
-调用 `HasValue` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `bool`。
-> Returns `bool`.
+Returns `ScriptDatum`.
 
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `NextValue`
 
 ```csharp
-ScriptEnumerator value = /* 从宿主 API 获取实例 */;
-var result = value.HasValue();
+bool NextValue(out ScriptDatum data)
 ```
 
-### `void Next()`
+**Parameters**
 
-调用 `Next` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `data` | `ScriptDatum` | Yes | The `ScriptDatum` parameter required by the signature. |
 
 **Returns**
 
-无。
-> None.
+Returns `bool`.
 
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `HasValue`
 
 ```csharp
-ScriptEnumerator value = /* 从宿主 API 获取实例 */;
-value.Next();
+bool HasValue()
 ```
 
-### `void Reset()`
+**Parameters**
 
-调用 `Reset` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-无。
-> None.
+Returns `bool`.
 
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Next`
 
 ```csharp
-ScriptEnumerator value = /* 从宿主 API 获取实例 */;
-value.Reset();
+void Next()
 ```
+
+**Parameters**
+
+None.
+
+**Returns**
+
+None.
+
+### `Reset`
+
+```csharp
+void Reset()
+```
+
+**Parameters**
+
+None.
+
+**Returns**
+
+None.

@@ -1,30 +1,18 @@
 # AuroraStackTrace
 
-单个脚本调用栈帧。
-> Single script stack frame.
+Single script stack frame.
 
-命名空间：`AuroraScript.Runtime`。类型：class。
+Namespace: `AuroraScript.Runtime`. Kind: class.
 
-> Namespace: `AuroraScript.Runtime`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`AuroraStackTrace` describes one frame of a script-level call stack: the script file, the method, and the line. Hosts normally read frames from [AuroraRuntimeException](API-Host-AuroraRuntimeException).`StackTrace` rather than constructing them, but the constructor is public so a host can synthesize frames for its own error reporting.
 
-## 用途
+## Quick Reference
 
-> Purpose
-
-AuroraStackTrace 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Single script stack frame.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `AuroraStackTrace` 的最小使用方式。
-> A minimal use of `AuroraStackTrace`.
+A minimal use of `AuroraStackTrace`.
 
 ```csharp
 var frame = new AuroraStackTrace(
@@ -35,162 +23,133 @@ var frame = new AuroraStackTrace(
 Console.WriteLine(frame);
 ```
 
-## 成员
+## Constructors
 
-> Members
-
-### `AuroraStackTrace(string path, string method, int line)`
-
-创建 `AuroraStackTrace` 实例。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `path`  
-  要解析或读取的路径。
-  > Path to resolve or read.
-- `method`  
-  按签名提供的 `string` 参数。
-  > The `string` parameter required by the signature.
-- `line`  
-  按签名提供的 `int` 参数。
-  > The `int` parameter required by the signature.
-
-**Returns**
-
-新建的 `AuroraStackTrace` 实例。
-> A new `AuroraStackTrace` instance.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `AuroraStackTrace`
 
 ```csharp
-var value = new AuroraStackTrace(/* 参数 */);
+AuroraStackTrace(string path, string method, int line)
 ```
 
-### `string FileName`
+Creates a script stack frame.
 
-读取 `FileName` 字段。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `path` | `string` | Yes | Script path the frame belongs to. |
+| `method` | `string` | Yes | Script method name. |
+| `line` | `int` | Yes | Script line number. |
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+A new `AuroraStackTrace` instance.
 
 ```csharp
-AuroraStackTrace value = /* 从宿主 API 获取实例 */;
-var current = value.FileName;
+var frame = new AuroraStackTrace("scripts/main.as", "run", 12);
 ```
 
-### `string FullPath`
+## Fields
 
-读取 `FullPath` 字段。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `FileName`
 
 ```csharp
-AuroraStackTrace value = /* 从宿主 API 获取实例 */;
-var current = value.FullPath;
+string FileName
 ```
 
-### `string Method`
+File name portion of the frame path.
 
-读取 `Method` 字段。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-AuroraStackTrace value = /* 从宿主 API 获取实例 */;
-var current = value.Method;
+Console.WriteLine(frame.FileName);
 ```
 
-### `int Line`
-
-读取 `Line` 字段。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `int`。
-> Returns `int`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `FullPath`
 
 ```csharp
-AuroraStackTrace value = /* 从宿主 API 获取实例 */;
-var current = value.Line;
+string FullPath
 ```
 
-### `string ToString()`
+Full script path of the frame.
 
-调用 `ToString` 完成其公开操作。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-AuroraStackTrace value = /* 从宿主 API 获取实例 */;
-var result = value.ToString();
+Console.WriteLine(frame.FullPath);
+```
+
+### `Method`
+
+```csharp
+string Method
+```
+
+Script method name of the frame.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `string`.
+
+```csharp
+Console.WriteLine(frame.Method);
+```
+
+### `Line`
+
+```csharp
+int Line
+```
+
+Script line number of the frame.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `int`.
+
+```csharp
+Console.WriteLine($"{frame.FileName}:{frame.Line}");
+```
+
+## Methods
+
+### `ToString`
+
+```csharp
+string ToString()
+```
+
+Formats the frame as a displayable stack line.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `string`.
+
+```csharp
+foreach (var frame in ex.StackTrace)
+    Console.Error.WriteLine(frame.ToString());
 ```

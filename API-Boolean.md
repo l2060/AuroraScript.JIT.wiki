@@ -1,88 +1,79 @@
 # Boolean
 
-> 布尔转换与常量
->
-> Boolean conversion and constants
+Boolean conversion plus the `true` and `false` constants.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`Boolean` converts values using AuroraScript truthiness. It is not a mutable wrapper object; the result is always the primitive Boolean `true` or `false`.
 
-> Overview
+`Boolean` is callable, so `Boolean(value)` converts a value directly.
 
-`Boolean` 按 AuroraScript 的真值规则转换值。它不是可变包装对象；结果始终是基础布尔值 `true` 或 `false`。
-
-> `Boolean` converts values using AuroraScript truthiness. It is not a mutable wrapper object; the result is always the primitive Boolean `true` or `false`.
+## Constructors
 
 ### `Boolean([value])`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  可选待转换值。  
-  > Optional value to convert.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `any` | No | Value to convert. |
 
 **Returns**
 
-布尔结果。
-> Boolean result.
+`boolean` — the truthiness of the value.
+
+**Example**
 
 ```javascript
 return Boolean("text"); // true
 ```
 
+## Constants
+
+| Constant | Type | Description |
+| --- | --- | --- |
+| `Boolean.true` | `boolean` | Boolean true constant. |
+| `Boolean.false` | `boolean` | Boolean false constant. |
+
+**Example**
+
+```javascript
+return Boolean.true && !Boolean.false; // true
+```
+
+## Methods
+
 ### `Boolean.valueOf(value)`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  待转换值。  
-  > Value to convert.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `any` | Yes | Value to convert. |
 
 **Returns**
 
-布尔结果。
-> Boolean result.
+`boolean` — the truthiness of the value.
+
+**Example**
 
 ```javascript
 return Boolean.valueOf(0); // false
 ```
 
-### `Boolean.true`
-
-**Returns**
-
-布尔真常量。
-> Boolean true constant.
-
-```javascript
-return Boolean.true;
-```
-
-### `Boolean.false`
-
-**Returns**
-
-布尔假常量。
-> Boolean false constant.
-
-```javascript
-return Boolean.false;
-```
-
 ### `value.toString()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-`"true"` 或 `"false"`。
-> `"true"` or `"false"`.
+`string` — `"true"` or `"false"`.
+
+**Example**
 
 ```javascript
 return Boolean(true).toString(); // "true"

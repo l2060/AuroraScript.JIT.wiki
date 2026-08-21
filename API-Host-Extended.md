@@ -1,35 +1,21 @@
 # Extended
 
-用于读取 `ScriptDatum` Span 并检查运行时值标记的宿主回调帮助器。
-> Host callback helpers for reading ScriptDatum spans and checking runtime value flags.
+Host callback helpers for reading `ScriptDatum` spans and checking runtime value flags.
 
-命名空间：`AuroraScript`。类型：class。
+Namespace: `AuroraScript`. Kind: class.
 
-> Namespace: `AuroraScript`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`Extended` is a static class of extension methods. The span readers pull a typed value out of a positional argument span without copying or boxing it, and `Include` tests a [ValueKind](API-Host-ValueKind) flag.
 
-## 用途
+> [!NOTE]
+> These helpers are mainly useful inside [ClrDatumDelegate](API-Host-ClrDatumDelegate) or other raw `ScriptDatum` host callbacks.
 
-> Purpose
+## Quick Reference
 
-Extended 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Host callback helpers for reading ScriptDatum spans and checking runtime value flags.
-
-**注意**
-
-这些帮助器主要用于 `ClrDatumDelegate` 或其他直接处理 `ScriptDatum` 的宿主回调。
-> These helpers are mainly useful inside ClrDatumDelegate or other raw ScriptDatum host callbacks.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `Extended` 的最小使用方式。
-> A minimal use of `Extended`.
+A minimal use of `Extended`.
 
 ```csharp
 Span<ScriptDatum> args = [ScriptDatum.FromNumber(42)];
@@ -40,78 +26,77 @@ if (args.TryGetInt32(0, out var value))
 }
 ```
 
-## 成员
+## Methods
 
-> Members
-
-### `static bool Include(this ValueKind valueKind, ValueKind flag)`
-
-调用 `Include` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `valueKind`  
-  按签名提供的 `ValueKind` 参数。
-  > The `ValueKind` parameter required by the signature.
-- `flag`  
-  要检查或应用的标志。
-  > Flag to inspect or apply.
-
-**Returns**
-
-返回 `bool`。
-> Returns `bool`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Include`
 
 ```csharp
-var result = Extended.Include(/* valueKind */, /* flag */);
+static bool Include(this ValueKind valueKind, ValueKind flag)
 ```
 
-### `SpanReaders`
+Tests whether a value kind contains a flag.
 
-**签名**
+**Parameters**
 
-- `static bool TryGetNumber(this Span<ScriptDatum> source, int index, out double value)`
-- `static bool TryGetInteger(this Span<ScriptDatum> source, int index, out long value)`
-- `static bool TryGetInt32(this Span<ScriptDatum> source, int index, out int value)`
-- `static bool TryGetStrictNumber(this Span<ScriptDatum> source, int index, out double value)`
-- `static bool TryGetString(this Span<ScriptDatum> source, int index, out string value)`
-- `static bool TryGetObject(this Span<ScriptDatum> source, int index, out ScriptObject value)`
-- `static bool TryGetEnumerator(this Span<ScriptDatum> source, int index, out ScriptEnumerator value)`
-- `static bool TryGetFunction(this Span<ScriptDatum> source, int index, out ClosureFunction value)`
-- `static bool TryGetBoolean(this Span<ScriptDatum> source, int index, out bool value)`
-- `static bool TryGetRef(this Span<ScriptDatum> source, int index, ref ScriptDatum value)`
-
-调用 `SpanReaders` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `source`  
-  要处理的脚本源码。
-  > Script source to process.
-- `index`  
-  要访问、移除或检查的零基索引。
-  > Zero-based index to access, remove, or inspect.
-- `value`  
-  要处理、保存或转换的值。
-  > Value to process, store, or convert.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `valueKind` | `ValueKind` | Yes | Value kind to inspect. |
+| `flag` | `ValueKind` | Yes | Flag to test for. |
 
 **Returns**
 
-由公开签名定义的返回值。
-> The value defined by the public signature.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+`true` when the flag is set; otherwise `false`.
 
 ```csharp
-var result = Extended.SpanReaders(/* source */, /* index */, /* value */);
+if (datum.Kind.Include(ValueKind.String))
+{
+    Console.WriteLine(ScriptDatum.ToString(datum));
+}
+```
+
+### Span readers
+
+```csharp
+static bool TryGetNumber(this Span<ScriptDatum> source, int index, out double value)
+static bool TryGetInteger(this Span<ScriptDatum> source, int index, out long value)
+static bool TryGetInt32(this Span<ScriptDatum> source, int index, out int value)
+static bool TryGetStrictNumber(this Span<ScriptDatum> source, int index, out double value)
+static bool TryGetString(this Span<ScriptDatum> source, int index, out string value)
+static bool TryGetObject(this Span<ScriptDatum> source, int index, out ScriptObject value)
+static bool TryGetEnumerator(this Span<ScriptDatum> source, int index, out ScriptEnumerator value)
+static bool TryGetFunction(this Span<ScriptDatum> source, int index, out ClosureFunction value)
+static bool TryGetBoolean(this Span<ScriptDatum> source, int index, out bool value)
+static bool TryGetRef(this Span<ScriptDatum> source, int index, ref ScriptDatum value)
+```
+
+Reads one positional argument as a specific type.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `source` | `Span<ScriptDatum>` | Yes | Argument span supplied to the host callback. |
+| `index` | `int` | Yes | Zero-based argument index to read. |
+| `value` | `out` or `ref` parameter | Yes | Receives the read value. Its type depends on the reader. |
+
+**Returns**
+
+`true` when the argument exists and matches the requested type; otherwise `false`.
+
+**Behavior**
+
+- `TryGetNumber` applies script number coercion; `TryGetStrictNumber` accepts number values only.
+- `TryGetRef` takes the target by `ref` so the callback can read and write the same slot.
+- Reading past the end of `source` returns `false` instead of throwing, so a callback can treat missing arguments as optional.
+
+```csharp
+ClrDatumDelegate add = (
+    ScriptContext ctx,
+    ScriptObject module,
+    Span<ScriptDatum> args,
+    ref ScriptDatum result) =>
+{
+    if (args.TryGetNumber(0, out var left) && args.TryGetNumber(1, out var right))
+        result = ScriptDatum.FromNumber(left + right);
+};
 ```

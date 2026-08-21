@@ -1,69 +1,89 @@
-# 异常与诊断
+# Exceptions and Diagnostics
 
-> Exceptions and Diagnostics
+Overview of the AuroraScript host exception hierarchy and the diagnostic types it carries.
 
-[.NET Host API 目录](API-Host-Reference)
+[Back to .NET Host API Reference](API-Host-Reference)
 
-> [.NET Host API Directory](API-Host-Reference)
+## Overview
 
-## 概述
+AuroraScript's exception hierarchy starts with [AuroraException](API-Host-AuroraException). Compilation failures use [AuroraCompilationException](API-Host-AuroraCompilationException) and its diagnostics; runtime failures use [AuroraRuntimeException](API-Host-AuroraRuntimeException) and script stack frames.
 
-> Overview
+Each exception page documents the full member list; this page shows how the types fit together at a host boundary.
 
-AuroraScript 的异常层次以 `AuroraException` 为基础。编译失败使用 `AuroraCompilationException` 及诊断列表；运行失败使用 `AuroraRuntimeException` 及脚本栈帧。
+## Quick Reference
 
-> AuroraScript's exception hierarchy starts with `AuroraException`. Compilation failures use `AuroraCompilationException` and its diagnostics; runtime failures use `AuroraRuntimeException` and script stack frames.
-
-### `AuroraException()` / `AuroraException(message[, innerException])`
-
-**Parameters:**
-
-- `message`  
-  错误描述。
-  > Error description.
-- `innerException`  
-  可选内部异常。
-  > Optional inner exception.
-
-**Returns**
-
-基础引擎异常。
-> Base engine exception.
-
-```csharp
-throw new AuroraException("Engine configuration is invalid.");
-```
-
-### `AuroraCompilationException(diagnostics)`
-
-**Parameters:**
-
-- `diagnostics`  
-  一个或多个 `AuroraCompilationDiagnostic`。
-  > One or more diagnostics.
-
-**Returns**
-
-聚合编译异常。
-> Aggregate compilation exception.
+| Type | Thrown by | Carries |
+|---|---|---|
+| [AuroraException](API-Host-AuroraException) | Any engine operation | Message and optional inner exception. |
+| [AuroraCompilationException](API-Host-AuroraCompilationException) | `BuildAsync`, `CompileBlock` | One or more [AuroraCompilationDiagnostic](API-Host-AuroraCompilationDiagnostic) entries. |
+| [AuroraRuntimeException](API-Host-AuroraRuntimeException) | `Execute`, closure invocation | Module name, line, and [AuroraStackTrace](API-Host-AuroraStackTrace) frames. |
 
 ```csharp
 try
 {
     await engine.BuildAsync("main.as");
+    using var domain = engine.CreateDomain();
+    domain.Execute("MAIN", "run");
 }
 catch (AuroraCompilationException ex)
 {
-    Console.WriteLine(ex.FirstDiagnostic);
+    Console.Error.WriteLine($"{ex.FileName}:{ex.LineNumber}:{ex.ColumnNumber}");
+    Console.Error.WriteLine(ex.FirstDiagnostic.Message);
+}
+catch (AuroraRuntimeException ex)
+{
+    Console.Error.WriteLine($"{ex.ModuleName}:{ex.LineNumber}");
+    foreach (var frame in ex.StackTrace)
+        Console.Error.WriteLine(frame);
 }
 ```
 
-### `Diagnostics` / `Count` / `FirstDiagnostic` / `FileName` / `LineNumber` / `ColumnNumber` / `ToString()`
+## AuroraException
 
-**用途**
+```csharp
+AuroraException()
+AuroraException(string message)
+AuroraException(string message, Exception innerException)
+```
 
-从编译异常读取全部或首个诊断，以及便于显示的文件和位置。
-> Read all or first compilation diagnostic and display-friendly file/location details.
+Base engine exception.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `message` | `string` | No | Error description. |
+| `innerException` | `Exception` | No | Optional inner exception. |
+
+**Returns**
+
+A new `AuroraException` instance.
+
+```csharp
+throw new AuroraException("Engine configuration is invalid.");
+```
+
+## AuroraCompilationException
+
+```csharp
+AuroraCompilationException(IEnumerable<AuroraCompilationDiagnostic> diagnostics)
+```
+
+Aggregate compilation exception.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `diagnostics` | `IEnumerable<AuroraCompilationDiagnostic>` | Yes | One or more diagnostics. |
+
+**Returns**
+
+A new `AuroraCompilationException` instance.
+
+**Members**
+
+`Diagnostics`, `Count`, `FirstDiagnostic`, `FileName`, `LineNumber`, `ColumnNumber`, and `ToString()` read all or the first compilation diagnostic plus display-friendly file and location details.
 
 ```csharp
 catch (AuroraCompilationException ex)
@@ -73,47 +93,43 @@ catch (AuroraCompilationException ex)
 }
 ```
 
-### `AuroraCompilationDiagnostic`
+## AuroraCompilationDiagnostic
 
-**成员**
+**Members**
 
-`Message`、`Location`、`FileName`、`LineNumber`、`ColumnNumber`、`ToString()` 分别给出错误文本、`SourceSpan` 和展示位置。
-> Provide error text, `SourceSpan`, and display location.
+`Message`, `Location`, `FileName`, `LineNumber`, `ColumnNumber`, and `ToString()` provide the error text, its `SourceSpan`, and a display location.
 
 ```csharp
 AuroraCompilationDiagnostic diagnostic = ex.FirstDiagnostic;
 Console.WriteLine(diagnostic.ToString());
 ```
 
-### `AuroraRuntimeException(message | error | exception, stackTrace)`
+## AuroraRuntimeException
 
-**Parameters:**
+```csharp
+AuroraRuntimeException(Exception ex, IReadOnlyList<AuroraStackTrace> stackTrace)
+AuroraRuntimeException(string message)
+AuroraRuntimeException(ScriptError error)
+```
 
-- `message`、`ScriptError` 或原始异常与脚本栈。
-  > Message, `ScriptError`, or underlying exception with script stack.
+Runtime exception with script context.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `ex` | `Exception` | Yes | Underlying exception. Required by the first overload. |
+| `stackTrace` | `IReadOnlyList<AuroraStackTrace>` | Yes | Script stack frames. Required by the first overload. |
+| `message` | `string` | Yes | Error description. Required by the second overload. |
+| `error` | `ScriptError` | Yes | Script error value. Required by the third overload. |
 
 **Returns**
 
-带脚本上下文的运行时异常。
-> Runtime exception with script context.
+A new `AuroraRuntimeException` instance.
 
-```csharp
-try
-{
-    domain.Execute("MAIN", "run");
-}
-catch (AuroraRuntimeException ex)
-{
-    Console.WriteLine(ex.ToString());
-}
-```
+**Members**
 
-### `ModuleName` / `LineNumber` / `StackTrace` / `ToString()`
-
-**用途**
-
-显示运行错误来源、行号和脚本调用栈。
-> Display runtime error origin, line, and script call stack.
+`ModuleName`, `LineNumber`, `StackTrace`, and `ToString()` display the runtime error origin, line, and script call stack.
 
 ```csharp
 catch (AuroraRuntimeException ex)
@@ -123,36 +139,36 @@ catch (AuroraRuntimeException ex)
 }
 ```
 
-### `SourceSpan`
+## SourceSpan
 
-**成员**
+**Members**
 
-`None`、`StartLine`、`StartColumn`、`EndLine`、`EndColumn`、`Offset`、`Length`、`FileName`、`ToString()` 描述源码范围。
-> Describe source range.
+`None`, `StartLine`, `StartColumn`, `EndLine`, `EndColumn`, `Offset`, `Length`, `FileName`, and `ToString()` describe a source range. See [SourceSpan](API-Host-SourceSpan).
 
 ```csharp
 var location = diagnostic.Location;
 Console.WriteLine($"{location.FileName}:{location.StartLine}:{location.StartColumn}");
 ```
 
-### `AuroraStackTrace(path, method, line)`
+## AuroraStackTrace
 
-**Parameters:**
+```csharp
+AuroraStackTrace(string path, string method, int line)
+```
 
-- `path`  
-  脚本路径。
-  > Script path.
-- `method`  
-  方法名。
-  > Method name.
-- `line`  
-  行号。
-  > Line number.
+Single script stack frame.
 
-**成员**
+**Parameters**
 
-`FileName`、`FullPath`、`Method`、`Line`、`ToString()`。
-> File name, full path, method, line, and formatter.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `path` | `string` | Yes | Script path. |
+| `method` | `string` | Yes | Method name. |
+| `line` | `int` | Yes | Line number. |
+
+**Members**
+
+`FileName`, `FullPath`, `Method`, `Line`, and `ToString()`. See [AuroraStackTrace](API-Host-AuroraStackTrace).
 
 ```csharp
 var frame = new AuroraStackTrace("scripts/main.as", "run", 12);

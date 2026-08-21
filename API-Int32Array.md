@@ -1,64 +1,84 @@
 # Int32Array
 
-> 固定长度 32 位有符号整数数组
->
-> Fixed-length signed 32-bit integer array
+Fixed-length packed array of signed 32-bit integers.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`Int32Array` is a primitive-backed array for allocation-efficient numeric workloads such as indexes, distances, counters, and tight numeric loops. Elements live in contiguous native `int` storage, so the array avoids the per-element object allocation of a general `Array`.
 
-> Overview
-
-`Int32Array` 使用连续的原生 `int` 存储，适合索引、距离、计数器和数值循环。长度固定，不能使用 `push`、`pop` 或删除元素；越界索引会抛出运行时错误。
-
-> `Int32Array` uses contiguous native `int` storage for indexes, distances, counters, and numeric loops. Its length is fixed; `push`, `pop`, and element deletion are unavailable. Out-of-range indexing raises a runtime error.
-
-### `new Int32Array([length])`
-
-**Parameters:**
-
-- `length`  
-  可选的非负长度；省略时创建空数组。
-  > Optional non-negative length; omitting it creates an empty array.
-
-**Returns**
-
-全部元素初始化为 `0` 的 `Int32Array`。
-> An `Int32Array` whose elements start at `0`.
+The length is fixed at construction. `push`, `pop`, and element deletion are unavailable; elements are read and written through numeric indexes.
 
 ```javascript
 var scores = new Int32Array(3);
 scores[0] = 42;
-return scores[0];
+return scores[0]; // 42
 ```
 
-### `length`
+> [!WARNING]
+> Indexing outside `0` to `length - 1` raises a runtime error. Validate computed indexes before reading or writing.
 
-**用途**
+Use `Array` instead when the element type must vary or when the collection has to grow.
 
-读取固定长度；只读。
-> Reads the fixed length; read-only.
+## Constructors
 
-```javascript
-var values = new Int32Array(4);
-return values.length; // 4
-```
+### `new Int32Array([length])`
 
-### `fill([value])`
+**Parameters**
 
-**Parameters:**
-
-- `value`  
-  可选数值，写入前转换为 32 位有符号整数；缺省值为 `0`。
-  > Optional number converted to a signed 32-bit integer; defaults to `0`.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `length` | `number` | No | Non-negative element count. Omitting it creates an empty array. |
 
 **Returns**
 
-当前数组，便于链式使用。
-> This array for chaining.
+`Int32Array` — a fixed-length array whose elements start at `0`.
+
+**Example**
+
+```javascript
+var counters = new Int32Array(4);
+return counters[3]; // 0
+```
+
+## Properties
+
+### `values.length`
+
+**Returns**
+
+`number` — the fixed element count.
+
+**Behavior**
+
+Read-only. The value never changes for a given instance.
+
+**Example**
+
+```javascript
+return new Int32Array(4).length; // 4
+```
+
+## Methods
+
+### `values.fill([value])`
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | No | Value written to every element. Defaults to `0`. |
+
+**Returns**
+
+`Int32Array` — this array, so calls can be chained.
+
+**Behavior**
+
+The value is converted to a signed 32-bit integer before it is stored, and every element is overwritten in place.
+
+**Example**
 
 ```javascript
 var slots = new Int32Array(3);

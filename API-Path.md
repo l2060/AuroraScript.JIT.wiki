@@ -1,55 +1,114 @@
 # Path
 
-> 支持协议的路径值
->
-> Protocol-aware path value
+Protocol-aware path value with static text helpers and mutable instance methods.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`Path` manipulates path text only. It normalizes separators, dot segments, and protocol paths such as `mem://app/main.as`, but it never touches the file system, so no method checks whether a path exists.
 
-> Overview
+The two halves of the API behave differently:
 
-`Path` 只处理路径文本：它规范化 `/`、点路径和协议路径，例如 `mem://app/main.as`，但不读取文件系统。静态方法通常返回字符串；实例方法会修改并返回同一个 `Path`。
+- Static methods take path text or a `Path` and mostly return a normalized `string`.
+- Instance methods mutate the receiver in place and return the same `Path`, so they can be chained.
 
-> `Path` manipulates path text only: it normalizes `/`, dot segments, and protocol paths such as `mem://app/main.as`, but never reads the file system. Static methods usually return strings; instance methods mutate and return the same `Path`.
+> [!NOTE]
+> `Path.baseModule`, `Path.currentFile`, and `Path.currentDirectory` need a module context. They return `null` when called outside a module.
 
-### `new Path(root, ...segments)` / `Path.of(root, ...segments)`
+## Quick Reference
 
-**Parameters:**
+| Member | Returns | Summary |
+| --- | --- | --- |
+| `new Path([root], ...segments)` | `Path` | Creates a normalized mutable path. |
+| `Path.of(root, ...segments)` | `Path` | Creates a normalized mutable path. |
+| `Path.isPath(value)` | `boolean` | Reports whether the value is a `Path`. |
+| `Path.join(root, ...segments)` | `string` | Joins and normalizes segments. |
+| `Path.baseModule(...segments)` | `string` | Joins segments onto the current module directory. |
+| `Path.normalize(path)` | `string` | Normalizes separators and dot segments. |
+| `Path.directoryName(path)` | `string` | Parent directory of a path. |
+| `Path.fileName(path)` | `string` | Final segment of a path. |
+| `Path.extName(path)` | `string` | Extension of a path, including the dot. |
+| `Path.protocol(path)` | `string` | Protocol scheme of a path. |
+| `Path.changeExt(path, extension)` | `string` | Changes or adds an extension. |
+| `Path.isRooted(path)` | `boolean` | Reports whether a path is rooted or protocol-qualified. |
+| `Path.isUnderRoot(root, path)` | `boolean` | Reports whether a path sits under a root. |
+| `Path.currentFile()` | `string` | Full path of the current module. |
+| `Path.currentDirectory()` | `string` | Directory of the current module. |
+| `path.append(...segments)` | `Path` | Appends segments in place. |
+| `path.reset(root, ...segments)` | `Path` | Replaces the current path in place. |
+| `path.changeExt(extension)` | `Path` | Changes the extension in place. |
+| `path.directoryName()` | `string` | Parent directory of the current path. |
+| `path.fileName()` | `string` | Final segment of the current path. |
+| `path.extName()` | `string` | Extension of the current path. |
+| `path.protocol()` | `string` | Protocol scheme of the current path. |
+| `path.clone()` | `Path` | Copies the path into a new `Path`. |
+| `path.toString()` | `string` | Normalized path text. |
 
-- `root`  
-  根路径或 `Path`。  
-  > Root path or `Path`.
-- `segments`  
-  零个或多个后续路径片段。  
-  > Zero or more subsequent path segments.
+## Constructors
+
+### `new Path([root], ...segments)`
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `root` | `string` or `Path` | No | Root path the result starts from. |
+| `segments` | `string` or `Path` | No | Additional segments, passed as variadic arguments. |
 
 **Returns**
 
-已规范化的可变 `Path`。  
-> Normalized mutable `Path`.
+`Path` — a mutable, normalized path.
+
+**Example**
 
 ```javascript
-var first = new Path("mem://app/scripts", "..", "main.as");
-var second = Path.of("assets", "ui", "icon.png");
-return first.toString() + ":" + second.toString();
+var path = new Path("mem://app/scripts", "..", "main.as");
+return path.toString(); // mem://app/main.as
+```
+
+## Methods
+
+### `Path.of(root, ...segments)`
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `root` | `string` or `Path` | Yes | Root path the result starts from. |
+| `segments` | `string` or `Path` | No | Additional segments, passed as variadic arguments. |
+
+**Returns**
+
+`Path` — a mutable, normalized path.
+
+**Behavior**
+
+Equivalent to the constructor, and often easier to read inside an expression.
+
+**Example**
+
+```javascript
+return Path.of("assets", "ui", "icon.png").toString(); // assets/ui/icon.png
 ```
 
 ### `Path.isPath(value)`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  要检查的值。  
-  > Value to inspect.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `any` | Yes | Value to inspect. |
 
 **Returns**
 
-是否为 `Path` 对象。  
-> Whether it is a `Path` object.
+`boolean` — whether the value is a `Path` object.
+
+**Behavior**
+
+Path text alone is a `string`, so `Path.isPath("assets")` is `false`.
+
+**Example**
 
 ```javascript
 return Path.isPath(new Path("scripts")); // true
@@ -57,36 +116,40 @@ return Path.isPath(new Path("scripts")); // true
 
 ### `Path.join(root, ...segments)`
 
-**Parameters:**
+**Parameters**
 
-- `root`  
-  起始路径。  
-  > Starting path.
-- `segments`  
-  要拼接的路径片段。  
-  > Path segments to join.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `root` | `string` or `Path` | Yes | Starting path. |
+| `segments` | `string` or `Path` | No | Segments to join, passed as variadic arguments. |
 
 **Returns**
 
-规范化路径字符串。  
-> Normalized path string.
+`string` — the joined, normalized path text.
+
+**Behavior**
+
+Pure text manipulation; the file system is never consulted.
+
+**Example**
 
 ```javascript
-return Path.join("scripts", "shared", "main.as");
+return Path.join("scripts", "shared", "main.as"); // scripts/shared/main.as
 ```
 
 ### `Path.baseModule(...segments)`
 
-**Parameters:**
+**Parameters**
 
-- `segments`  
-  相对当前模块目录的路径片段。  
-  > Path segments relative to the current module directory.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `segments` | `string` or `Path` | No | Segments relative to the current module source directory. |
 
 **Returns**
 
-模块目录下的规范化路径；模块外为 `null`。  
-> Normalized path below the module directory, or `null` outside a module context.
+`string` — the normalized path, or `null` outside a module context.
+
+**Example**
 
 ```javascript
 @module(MAIN);
@@ -98,51 +161,89 @@ export func assetPath() {
 
 ### `Path.normalize(path)`
 
-**Parameters:**
+**Parameters**
 
-- `path`  
-  路径文本或 `Path`。  
-  > Path text or `Path`.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | `string` or `Path` | Yes | Path text or `Path` to normalize. |
 
 **Returns**
 
-统一 `/` 和点片段后的文本。  
-> Text with normalized `/` and dot segments.
+`string` — text with normalized separators and dot segments resolved.
+
+**Example**
 
 ```javascript
 return Path.normalize("assets/../scripts/main.as"); // scripts/main.as
 ```
 
-### `Path.directoryName(path)` / `Path.fileName(path)` / `Path.extName(path)`
+### `Path.directoryName(path)`
 
-**Parameters:**
+**Parameters**
 
-- `path`  
-  路径文本或 `Path`。  
-  > Path text or `Path`.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | `string` or `Path` | Yes | Path text or `Path`. |
 
 **Returns**
 
-父目录、最后片段或扩展名（含 `.`；没有扩展名时为空字符串）。  
-> Parent directory, final segment, or extension (including `.`; empty when absent).
+`string` — the parent directory path.
+
+**Example**
 
 ```javascript
-var path = "assets/ui/icon.png";
-return Path.directoryName(path) + ":" + Path.fileName(path) + ":" + Path.extName(path);
+return Path.directoryName("assets/ui/icon.png"); // assets/ui
+```
+
+### `Path.fileName(path)`
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | `string` or `Path` | Yes | Path text or `Path`. |
+
+**Returns**
+
+`string` — the final path segment.
+
+**Example**
+
+```javascript
+return Path.fileName("assets/ui/icon.png"); // icon.png
+```
+
+### `Path.extName(path)`
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | `string` or `Path` | Yes | Path text or `Path`. |
+
+**Returns**
+
+`string` — the extension of the final segment, including the leading dot, or an empty string when there is none.
+
+**Example**
+
+```javascript
+return Path.extName("assets/ui/icon.png"); // .png
 ```
 
 ### `Path.protocol(path)`
 
-**Parameters:**
+**Parameters**
 
-- `path`  
-  路径文本或 `Path`。  
-  > Path text or `Path`.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | `string` or `Path` | Yes | Path text or `Path`. |
 
 **Returns**
 
-协议名（不带分隔符）；普通路径为空字符串。  
-> Protocol name without its separator; empty string for ordinary paths.
+`string` — the protocol scheme without its trailing separator, or an empty string for a non-protocol path.
+
+**Example**
 
 ```javascript
 return Path.protocol("mem://app/main.as"); // mem
@@ -150,19 +251,18 @@ return Path.protocol("mem://app/main.as"); // mem
 
 ### `Path.changeExt(path, extension)`
 
-**Parameters:**
+**Parameters**
 
-- `path`  
-  原路径。  
-  > Original path.
-- `extension`  
-  新扩展名，可包含或省略 `.`。  
-  > New extension, with or without `.`.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | `string` or `Path` | Yes | Original path. |
+| `extension` | `string` or `Path` | Yes | New extension, with or without the leading dot. |
 
 **Returns**
 
-更改扩展名后的规范化文本。  
-> Normalized text with changed extension.
+`string` — the normalized path text with the extension changed or added.
+
+**Example**
 
 ```javascript
 return Path.changeExt("scripts/main", "as"); // scripts/main.as
@@ -170,16 +270,17 @@ return Path.changeExt("scripts/main", "as"); // scripts/main.as
 
 ### `Path.isRooted(path)`
 
-**Parameters:**
+**Parameters**
 
-- `path`  
-  路径文本或 `Path`。  
-  > Path text or `Path`.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `path` | `string` or `Path` | Yes | Path text or `Path`. |
 
 **Returns**
 
-是否为根路径或带协议路径。  
-> Whether it is rooted or protocol-qualified.
+`boolean` — whether the path is rooted or carries a protocol scheme.
+
+**Example**
 
 ```javascript
 return Path.isRooted("mem://app/main.as"); // true
@@ -187,144 +288,216 @@ return Path.isRooted("mem://app/main.as"); // true
 
 ### `Path.isUnderRoot(root, path)`
 
-**Parameters:**
+**Parameters**
 
-- `root`  
-  根路径。  
-  > Root path.
-- `path`  
-  待检查路径。  
-  > Path to check.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `root` | `string` or `Path` | Yes | Root path. |
+| `path` | `string` or `Path` | Yes | Path to check. |
 
 **Returns**
 
-规范化后是否位于根下。  
-> Whether the normalized path is under the root.
+`boolean` — whether the normalized path sits under the normalized root.
+
+**Behavior**
+
+Both arguments are normalized first, so `..` segments cannot be used to escape the root undetected. This makes it a useful containment check for host-supplied paths.
+
+**Example**
 
 ```javascript
 return Path.isUnderRoot("scripts", "scripts/shared/main.as"); // true
 ```
 
-### `Path.currentFile()` / `Path.currentDirectory()`
+### `Path.currentFile()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-当前模块的完整路径或目录；模块外为 `null`。  
-> Current module full path or directory, or `null` outside a module context.
+`string` — the full path of the current module, or `null` outside a module context.
+
+**Example**
 
 ```javascript
 @module(MAIN);
 
-export func currentLocation() {
-    return Path.currentFile() + ":" + Path.currentDirectory();
+export func location() {
+    return Path.currentFile();
+}
+```
+
+### `Path.currentDirectory()`
+
+**Parameters**
+
+None.
+
+**Returns**
+
+`string` — the directory of the current module, or `null` outside a module context.
+
+**Example**
+
+```javascript
+@module(MAIN);
+
+export func directory() {
+    return Path.currentDirectory();
 }
 ```
 
 ### `path.append(...segments)`
 
-**Parameters:**
+**Parameters**
 
-- `segments`  
-  要追加的路径片段。  
-  > Path segments to append.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `segments` | `string` or `Path` | No | Segments to append, passed as variadic arguments. |
 
 **Returns**
 
-当前 `Path`。  
-> This `Path`.
+`Path` — this path.
 
-**副作用**
+**Behavior**
 
-原地修改。  
-> Mutates in place.
+Mutates the receiver in place, then normalizes the result.
+
+**Example**
 
 ```javascript
 var path = new Path("assets");
-return path.append("ui", "icon.png").toString();
+return path.append("ui", "icon.png").toString(); // assets/ui/icon.png
 ```
 
 ### `path.reset(root, ...segments)`
 
-**Parameters:**
+**Parameters**
 
-- `root`  
-  新根路径。  
-  > New root path.
-- `segments`  
-  后续路径片段。  
-  > Subsequent path segments.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `root` | `string` or `Path` | Yes | New root path. |
+| `segments` | `string` or `Path` | No | Additional segments, passed as variadic arguments. |
 
 **Returns**
 
-当前 `Path`。  
-> This `Path`.
+`Path` — this path.
 
-**副作用**
+**Behavior**
 
-用新路径替换旧路径。  
-> Replaces the current path.
+Discards the current text and replaces it in place, which lets one `Path` instance be reused across a loop.
+
+**Example**
 
 ```javascript
 var path = new Path("old");
-return path.reset("new", "main.as").toString();
+return path.reset("new", "main.as").toString(); // new/main.as
 ```
 
 ### `path.changeExt(extension)`
 
-**Parameters:**
+**Parameters**
 
-- `extension`  
-  新扩展名。  
-  > New extension.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `extension` | `string` or `Path` | Yes | New extension, with or without the leading dot. |
 
 **Returns**
 
-当前 `Path`。  
-> This `Path`.
+`Path` — this path.
 
-**副作用**
+**Behavior**
 
-原地更改扩展名。  
-> Changes the extension in place.
+Changes or adds the extension in place.
+
+**Example**
 
 ```javascript
 var path = new Path("scripts/main");
-return path.changeExt("as").toString();
+return path.changeExt("as").toString(); // scripts/main.as
 ```
 
-### `path.directoryName()` / `path.fileName()` / `path.extName()` / `path.protocol()`
+### `path.directoryName()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-当前路径的父目录、最后片段、扩展名或协议。  
-> Current path's parent directory, final segment, extension, or protocol.
+`string` — the parent directory of the current path.
+
+**Example**
 
 ```javascript
-var path = new Path("mem://app/main.as");
-return path.directoryName() + ":" + path.fileName() + ":" + path.extName() + ":" + path.protocol();
+return new Path("mem://app/main.as").directoryName(); // mem://app
+```
+
+### `path.fileName()`
+
+**Parameters**
+
+None.
+
+**Returns**
+
+`string` — the final segment of the current path.
+
+**Example**
+
+```javascript
+return new Path("mem://app/main.as").fileName(); // main.as
+```
+
+### `path.extName()`
+
+**Parameters**
+
+None.
+
+**Returns**
+
+`string` — the extension of the current path, including the leading dot, or an empty string when there is none.
+
+**Example**
+
+```javascript
+return new Path("mem://app/main.as").extName(); // .as
+```
+
+### `path.protocol()`
+
+**Parameters**
+
+None.
+
+**Returns**
+
+`string` — the protocol scheme of the current path without its trailing separator, or an empty string for a non-protocol path.
+
+**Example**
+
+```javascript
+return new Path("mem://app/main.as").protocol(); // mem
 ```
 
 ### `path.clone()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-相同文本的新 `Path`。  
-> New `Path` with the same text.
+`Path` — a new `Path` holding the same text.
+
+**Behavior**
+
+Because instance methods mutate in place, clone before handing a path to code that may modify it.
+
+**Example**
 
 ```javascript
 var original = new Path("scripts/main.as");
@@ -335,16 +508,16 @@ return original.toString(); // scripts/main.as
 
 ### `path.toString()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-规范化路径文本。  
-> Normalized path text.
+`string` — the normalized path text.
+
+**Example**
 
 ```javascript
-return new Path("assets", "..", "scripts/main.as").toString();
+return new Path("assets", "..", "scripts/main.as").toString(); // scripts/main.as
 ```

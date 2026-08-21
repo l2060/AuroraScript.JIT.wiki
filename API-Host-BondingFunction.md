@@ -1,35 +1,21 @@
 # BondingFunction
 
-将 `ClrDatumDelegate` 包装为脚本可调用函数的对象。
-> Script callable wrapper for a ClrDatumDelegate.
+Script callable wrapper for a `ClrDatumDelegate`.
 
-命名空间：`AuroraScript.Runtime.Types`。类型：class。
+Namespace: `AuroraScript.Runtime.Types`. Kind: class.
 
-> Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`BondingFunction` turns a raw [ClrDatumDelegate](API-Host-ClrDatumDelegate) into a value that scripts can call like any other function. It is the advanced path: the delegate receives the script context, the owning module, the argument span, and a `ref` result slot.
 
-## 用途
+> [!TIP]
+> For simple host functions, passing a normal CLR delegate to `ScriptGlobal.Define` is usually easier.
 
-> Purpose
+## Quick Reference
 
-BondingFunction 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Script callable wrapper for a ClrDatumDelegate.
-
-**注意**
-
-简单的宿主函数通常直接将普通 CLR delegate 传给 `ScriptGlobal.Define`，这样更方便。
-> For simple host functions, passing a normal CLR delegate to ScriptGlobal.Define is usually easier.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `BondingFunction` 的最小使用方式。
-> A minimal use of `BondingFunction`.
+A minimal use of `BondingFunction`.
 
 ```csharp
 ClrDatumDelegate answer = (
@@ -44,132 +30,114 @@ ClrDatumDelegate answer = (
 var function = new BondingFunction(answer);
 ```
 
-## 成员
+## Constructors
 
-> Members
-
-### `BondingFunction(ClrDatumDelegate callback)`
-
-创建 `BondingFunction` 实例。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `callback`  
-  由运行时调用的回调。
-  > Callback invoked by the runtime.
-
-**Returns**
-
-新建的 `BondingFunction` 实例。
-> A new `BondingFunction` instance.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `BondingFunction`
 
 ```csharp
-var value = new BondingFunction(/* 参数 */);
+BondingFunction(ClrDatumDelegate callback)
 ```
 
-### `ScriptObject Target`
+Wraps a host delegate as a script-callable function.
 
-读取 `Target` 字段。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `callback` | `ClrDatumDelegate` | Yes | Callback invoked by the runtime. |
 
 **Returns**
 
-返回 `ScriptObject`。
-> Returns `ScriptObject`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+A new `BondingFunction` instance.
 
 ```csharp
-BondingFunction value = /* 从宿主 API 获取实例 */;
-var current = value.Target;
+var function = new BondingFunction(answer);
 ```
 
-### `ClrDatumDelegate DatumMethod`
+## Properties
 
-读取 `DatumMethod` 字段。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `ClrDatumDelegate`。
-> Returns `ClrDatumDelegate`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Name`
 
 ```csharp
-BondingFunction value = /* 从宿主 API 获取实例 */;
-var current = value.DatumMethod;
+string Name
 ```
 
-### `BondingFunction Bind(ScriptObject target)`
+Function name reported to scripts.
 
-调用 `Bind` 完成其公开操作。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- `target`  
-  操作的目标对象。
-  > Target object for the operation.
+None.
 
 **Returns**
 
-返回 `BondingFunction`。
-> Returns `BondingFunction`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-BondingFunction value = /* 从宿主 API 获取实例 */;
-var result = value.Bind(/* target */);
+Console.WriteLine(function.Name);
 ```
 
-### `string Name`
+## Fields
 
-读取 `Name` 属性。
-> Use the member according to its public signature.
+### `Target`
 
-**Parameters:**
+```csharp
+ScriptObject Target
+```
 
-- 无。
-  > None.
+Object the function is bound to, or `null` when unbound.
+
+**Parameters**
+
+None.
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `ScriptObject`.
 
 ```csharp
-BondingFunction value = /* 从宿主 API 获取实例 */;
-var current = value.Name;
+var target = function.Target;
+```
+
+### `DatumMethod`
+
+```csharp
+ClrDatumDelegate DatumMethod
+```
+
+Underlying host delegate the function invokes.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `ClrDatumDelegate`.
+
+```csharp
+var callback = function.DatumMethod;
+```
+
+## Methods
+
+### `Bind`
+
+```csharp
+BondingFunction Bind(ScriptObject target)
+```
+
+Returns a function bound to the supplied target object.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `target` | `ScriptObject` | Yes | Object to bind as the call target. |
+
+**Returns**
+
+Returns `BondingFunction`.
+
+```csharp
+var bound = function.Bind(hostService);
 ```

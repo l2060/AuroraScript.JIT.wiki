@@ -1,50 +1,106 @@
 # Date
 
-> 日期与时间值
->
-> Date and time value
+Date and time value with component accessors and formatting.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`Date` wraps a .NET date/time value. A date is created from a tick count or from a supported formatted date string, and all component properties are read-only.
 
-> Overview
+String parsing is culture-independent. The host `Runtime.DateTimeFormat` is tried first when it is configured, followed by the built-in invariant formats:
 
-`Date` 包装 .NET 日期时间。字符串解析使用固定的、不受机器区域影响的格式，例如 `yyyy-MM-dd`、`yyyy-MM-dd HH:mm:ss`、`yyyy-MM-dd HH:mm:ss.fff`、`yyyy-MM-dd HH:mm:ss fff` 和 `yyyy-MM-ddTHH:mm:ss.fff`。如果宿主配置了 `Runtime.DateTimeFormat`，构造器和 `Date.parse` 会优先尝试该格式；需要当前时间时使用 `Date.now()` 或 `Date.utcNow()`。
+- `yyyy-MM-dd`
+- `yyyy-MM-dd HH:mm:ss`
+- `yyyy-MM-dd HH:mm:ss.fff`
+- `yyyy-MM-dd HH:mm:ss fff`
+- `yyyy-MM-ddTHH:mm:ss.fff`
 
-> `Date` wraps .NET date/time values. String parsing uses fixed, machine-culture-independent formats such as `yyyy-MM-dd`, `yyyy-MM-dd HH:mm:ss`, `yyyy-MM-dd HH:mm:ss.fff`, `yyyy-MM-dd HH:mm:ss fff`, and `yyyy-MM-ddTHH:mm:ss.fff`. When the host configures `Runtime.DateTimeFormat`, the constructor and `Date.parse` try that format first; use `Date.now()` or `Date.utcNow()` for the current time.
+> [!NOTE]
+> The constructor does not read the system clock. Use `Date.now()` for the current local time or `Date.utcNow()` for the current UTC time.
+
+## Quick Reference
+
+| Member | Returns | Summary |
+| --- | --- | --- |
+| `new Date(value)` | `date` | Creates a date from ticks or a supported date string. |
+| `Date.now()` | `date` | Current local timestamp. |
+| `Date.utcNow()` | `date` | Current UTC timestamp. |
+| `Date.parse(value)` | `date` | Parses a date/time string or tick value. |
+| `date.year` | `number` | Year component. |
+| `date.month` | `number` | Month component, `1` through `12`. |
+| `date.day` | `number` | Day-of-month component. |
+| `date.hour` | `number` | Hour component. |
+| `date.minute` | `number` | Minute component. |
+| `date.second` | `number` | Second component. |
+| `date.millisecond` | `number` | Millisecond component. |
+| `date.dayOfWeek` | `number` | Day-of-week component. |
+| `date.dayOfYear` | `number` | Day-of-year component. |
+| `date.ticks` | `number` | Underlying tick value. |
+| `date.toString([format])` | `string` | Formats the date as text. |
+
+## Constructors
 
 ### `new Date(value)`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  ticks 数值或受支持的日期文本。
-  > Numeric ticks or supported date text.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `number` or `string` | Yes | Tick count, or date text in a supported format. |
 
 **Returns**
 
-`Date` 值。
-> `Date` value.
+`date` — the parsed date value.
+
+**Behavior**
+
+The host `Runtime.DateTimeFormat` is tried first, then the built-in invariant formats listed in the overview.
+
+**Example**
 
 ```javascript
 var date = new Date("2026-08-19");
 return date.year; // 2026
 ```
 
+## Properties
+
+All `Date` component properties are read-only numbers.
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `date.year` | `number` | Year component. |
+| `date.month` | `number` | Month component, `1` through `12`. |
+| `date.day` | `number` | Day-of-month component. |
+| `date.hour` | `number` | Hour component. |
+| `date.minute` | `number` | Minute component. |
+| `date.second` | `number` | Second component. |
+| `date.millisecond` | `number` | Millisecond component. |
+| `date.dayOfWeek` | `number` | Day-of-week component, as its enumeration number. |
+| `date.dayOfYear` | `number` | Day-of-year component. |
+| `date.ticks` | `number` | Underlying tick value. |
+
+**Example**
+
+```javascript
+var date = new Date("2026-08-19 10:30:45.123");
+return date.year + ":" + date.month + ":" + date.day + ":" + date.millisecond; // 2026:8:19:123
+```
+
+## Methods
+
 ### `Date.now()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-当前本地时间的 `Date`。
-> `Date` for current local time.
+`date` — the current local timestamp.
+
+**Example**
 
 ```javascript
 return Date.now().year;
@@ -52,15 +108,15 @@ return Date.now().year;
 
 ### `Date.utcNow()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-当前 UTC 时间的 `Date`。
-> `Date` for current UTC time.
+`date` — the current UTC timestamp.
+
+**Example**
 
 ```javascript
 return Date.utcNow().year;
@@ -68,21 +124,24 @@ return Date.utcNow().year;
 
 ### `Date.parse(value)`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  ticks 或受支持格式的文本。
-  > Ticks or text in a supported format.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `string` or `number` | Yes | Date text in a supported format, or a tick count. |
 
 **Returns**
 
-`Date` 值。
-> `Date` value.
+`date` — the parsed date value.
 
-**边界行为**
+**Behavior**
 
-不匹配受支持格式的文本不能作为可靠输入。
-> Text outside supported formats is not reliable input.
+The host `Runtime.DateTimeFormat` is tried first, then the built-in invariant formats.
+
+> [!WARNING]
+> Text outside the supported formats is not reliable input. Normalize incoming date strings before parsing them.
+
+**Example**
 
 ```javascript
 return Date.parse("2026-08-19 10:30:00").hour; // 10
@@ -93,69 +152,21 @@ var precise = Date.parse("1991-02-01 12:32:55 666");
 return precise.millisecond; // 666
 ```
 
-### 日期组成属性
-
-> Date component properties
-
-以下属性只读，均从当前 `Date` 返回数字。
-
-> All properties below are read-only and return a number from the current `Date`.
-
-- `date.year`  
-  年。  
-  > Year.  
-  `return Date.now().year;`
-- `date.month`  
-  月（1–12）。  
-  > Month (1–12).  
-  `return Date.now().month;`
-- `date.day`  
-  日。  
-  > Day of month.  
-  `return Date.now().day;`
-- `date.hour`  
-  小时。  
-  > Hour.  
-  `return Date.now().hour;`
-- `date.minute`  
-  分钟。  
-  > Minute.  
-  `return Date.now().minute;`
-- `date.second`  
-  秒。  
-  > Second.  
-  `return Date.now().second;`
-- `date.millisecond`  
-  毫秒。  
-  > Millisecond.  
-  `return Date.now().millisecond;`
-- `date.dayOfWeek`  
-  星期枚举数值。  
-  > Day-of-week enum number.  
-  `return Date.now().dayOfWeek;`
-- `date.dayOfYear`  
-  一年中的第几天。  
-  > Day of year.  
-  `return Date.now().dayOfYear;`
-- `date.ticks`  
-  底层 ticks。  
-  > Underlying ticks.  
-  `return Date.now().ticks;`
-
 ### `date.toString([format])`
 
-**Parameters:**
+**Parameters**
 
-- `format`  
-  可选 .NET 日期格式字符串；省略时使用宿主 `Runtime.DateTimeFormat`。
-  > Optional .NET date-format string; omitting it uses host `Runtime.DateTimeFormat`.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `format` | `string` | No | .NET date-format string. Omitting it uses the host `Runtime.DateTimeFormat`. |
 
 **Returns**
 
-格式化后的日期文本。
-> Formatted date text.
+`string` — the formatted date text.
+
+**Example**
 
 ```javascript
 var date = new Date("2026-08-19");
-return date.toString("yyyy/MM/dd"); // 2026/08/19
+return date.toString("yyyy/MM/dd"); // "2026/08/19"
 ```

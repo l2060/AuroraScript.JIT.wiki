@@ -1,30 +1,23 @@
 # ClrDatumDelegate
 
-直接操作 `ScriptDatum` 的原生宿主函数高级委托签名。
-> Advanced delegate shape for native host functions that operate directly on ScriptDatum values.
+Advanced delegate shape for native host functions that operate directly on `ScriptDatum` values.
 
-命名空间：`AuroraScript.Runtime.Types`。类型：delegate。
+Namespace: `AuroraScript.Runtime.Types`. Kind: delegate.
 
-> Namespace: `AuroraScript.Runtime.Types`. Kind: delegate.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`ClrDatumDelegate` is the lowest-level host function shape. The runtime hands over the active context, the owning module, the argument span, and a `ref` result slot, so the callback reads and writes runtime values without boxing or intermediate conversion.
 
-## 用途
+Wrap a delegate in [BondingFunction](API-Host-BondingFunction) to expose it as a script-callable value, and use the [Extended](API-Host-Extended) span readers to pull typed arguments out of `args`.
 
-> Purpose
+> [!TIP]
+> For simple host functions, passing a normal CLR delegate to `ScriptGlobal.Define` is usually easier; use this shape only when the host needs raw `ScriptDatum` access.
 
-ClrDatumDelegate 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
+## Quick Reference
 
-> Advanced delegate shape for native host functions that operate directly on ScriptDatum values.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `ClrDatumDelegate` 的最小使用方式。
-> A minimal use of `ClrDatumDelegate`.
+A minimal use of `ClrDatumDelegate`.
 
 ```csharp
 ClrDatumDelegate answer = (
@@ -37,41 +30,41 @@ ClrDatumDelegate answer = (
 };
 ```
 
-## 成员
+## Methods
 
-> Members
+### `Invoke`
 
-### `void Invoke(ScriptContext ctx, ScriptObject module, Span<ScriptDatum> args, ref ScriptDatum result)`
+```csharp
+void Invoke(ScriptContext ctx, ScriptObject module, Span<ScriptDatum> args, ref ScriptDatum result)
+```
 
-调用 `Invoke` 完成其公开操作。
-> Use the member according to its public signature.
+Delegate signature invoked by the runtime.
 
-**Parameters:**
+**Parameters**
 
-- `ctx`  
-  当前脚本执行上下文。
-  > Current script execution context.
-- `module`  
-  要关联或执行的脚本模块。
-  > Script module to associate or execute.
-- `args`  
-  传给脚本或回调的实参数组。
-  > Argument array passed to a script or callback.
-- `result`  
-  接收调用结果的变量。
-  > Variable receiving the call result.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `ctx` | `ScriptContext` | Yes | Active script execution context. |
+| `module` | `ScriptObject` | Yes | Module or object owning the call. |
+| `args` | `Span<ScriptDatum>` | Yes | Positional arguments supplied by the script. |
+| `result` | `ref ScriptDatum` | Yes | Slot receiving the return value. |
 
 **Returns**
 
-无。
-> None.
+None. The return value is written to `result`.
 
-**调用示意**
+**Behavior**
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+`args` is a stack-based span that is only valid for the duration of the call; copy any value the host needs to keep.
 
 ```csharp
-ClrDatumDelegate value = /* 从宿主 API 获取实例 */;
-value.Invoke(/* ctx */, /* module */, /* args */, /* result */);
+ClrDatumDelegate add = (
+    ScriptContext ctx,
+    ScriptObject module,
+    Span<ScriptDatum> args,
+    ref ScriptDatum result) =>
+{
+    if (args.TryGetNumber(0, out var left) && args.TryGetNumber(1, out var right))
+        result = ScriptDatum.FromNumber(left + right);
+};
 ```

@@ -1,75 +1,67 @@
 # CompiledBlock
 
-> 可直接调用的已编译语句块
->
-> Directly invokable compiled statement block
+Disposable compiled function-body block.
 
-[.NET Host API 目录](API-Host-Reference)
+Namespace: `AuroraScript.Runtime`. Kind: class.
 
-> [.NET Host API Directory](API-Host-Reference)
+[Back to .NET Host API Reference](API-Host-Reference)
 
-## 概述
+## Overview
 
-> Overview
+`CompiledBlock` is produced by `AuroraEngine.CompileBlock`. It does not enter the module system, does not support `import` or `include`, and does not participate in hot patching; it suits formulas, filters, and small rules.
 
-`CompiledBlock` 是 `AuroraEngine.CompileBlock` 的结果。它不进入模块系统、不支持 import/include，也不参与热更新；适合公式、过滤器和小型规则。
+The type is disposable because block compilation registers dynamic delegates. Dispose the block when the host stops using it.
 
-> `CompiledBlock` is produced by `AuroraEngine.CompileBlock`. It does not enter the module system, does not support import/include, and does not participate in hot patching; it suits formulas, filters, and small rules.
+## Quick Reference
 
-### `Invoke(...arguments)`
-
-**Parameters:**
-
-- 可传 `ScriptDatum[]` 或 `ScriptObject[]`；部分重载还接收 `ScriptDomain` 或 `ScriptContext`。
-  > Accepts `ScriptDatum[]` or `ScriptObject[]`; some overloads also accept `ScriptDomain` or `ScriptContext`.
-
-**Returns**
-
-`ScriptDatum`。
-> `ScriptDatum`.
+A minimal use of `CompiledBlock`.
 
 ```csharp
 using var block = engine.CompileBlock("return value * 2;", ["value"]);
 var result = block.Invoke(ScriptDatum.FromNumber(21));
 ```
 
-### `Invoke(domain, ...arguments)`
+## Methods
 
-**Parameters:**
+### `Invoke`
 
-- `domain`  
-  要使用的 Domain。
-  > Domain to use.
-- `arguments`  
-  位置实参。
-  > Positional arguments.
+```csharp
+ScriptDatum Invoke(params ScriptDatum[] arguments)
+ScriptDatum Invoke(params ScriptObject[] arguments)
+ScriptDatum Invoke(ScriptDomain domain)
+ScriptDatum Invoke(ScriptDomain domain, params ScriptDatum[] arguments)
+ScriptDatum Invoke(ScriptDomain domain, params ScriptObject[] arguments)
+ScriptDatum Invoke(ScriptContext context, ReadOnlySpan<ScriptDatum> arguments)
+```
+
+Invokes the compiled block.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `arguments` | `ScriptDatum[]` or `ScriptObject[]` | No | Positional arguments matching the block parameter names. |
+| `domain` | `ScriptDomain` | Yes | Domain supplying globals and state for the call. Used by the domain overloads. |
+| `context` | `ScriptContext` | Yes | Explicit script context. Used by the context overload. |
 
 **Returns**
 
-`ScriptDatum`。
-> `ScriptDatum`.
+Returns `ScriptDatum`.
+
+**Behavior**
+
+Pass a domain or context when the block must observe domain globals or an existing execution context; the parameterless-domain overloads run the block on their own.
+
+```csharp
+using var block = engine.CompileBlock("return value * 2;", ["value"]);
+var result = block.Invoke(ScriptDatum.FromNumber(21));
+```
 
 ```csharp
 using var domain = engine.CreateDomain();
 using var block = engine.CompileBlock("return value + 1;", ["value"]);
 var result = block.Invoke(domain, ScriptDatum.FromNumber(41));
 ```
-
-### `Invoke(context, arguments)`
-
-**Parameters:**
-
-- `context`  
-  显式脚本上下文。
-  > Explicit script context.
-- `arguments`  
-  `ReadOnlySpan<ScriptDatum>` 参数。
-  > `ReadOnlySpan<ScriptDatum>` arguments.
-
-**Returns**
-
-`ScriptDatum`。
-> `ScriptDatum`.
 
 ```csharp
 using var domain = engine.CreateDomain();
@@ -78,22 +70,25 @@ var values = new[] { ScriptDatum.FromNumber(42) };
 var result = block.Invoke(new ScriptContext(domain), values);
 ```
 
-### `Dispose()`
+### `Dispose`
 
-**Parameters:**
+```csharp
+void Dispose()
+```
 
-- 无。
-  > None.
+Releases dynamic delegates registered during block compilation.
+
+**Parameters**
+
+None.
 
 **Returns**
 
-无。
-> None.
+None.
 
-**用途**
+**Behavior**
 
-确定性释放编译期间注册的动态 delegate。
-> Deterministically releases dynamically registered delegates.
+Disposal is deterministic; do not invoke the block afterward.
 
 ```csharp
 using (var block = engine.CompileBlock("return 42;", Array.Empty<string>()))

@@ -1,110 +1,137 @@
 # StringBuffer
 
-> 增量字符串构建
->
-> Incremental string construction
+Mutable buffer for high-volume incremental string building.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`StringBuffer` is for building substantial text, typically inside a loop, without allocating an intermediate string per concatenation. Read the result with `toString` to keep the buffer usable, or with `stringAndRelease` to take the text and release the buffer deterministically.
 
-> Overview
+> [!WARNING]
+> Do not keep using an instance after `release` or `stringAndRelease`. The buffer resources are gone at that point.
 
-`StringBuffer` 适合在循环中拼接大量文本。完成后使用 `toString` 保留缓冲区，或使用 `stringAndRelease` 获取文本并确定性释放。释放后不要继续使用同一实例。
+## Quick Reference
 
-> `StringBuffer` is for building substantial text in loops. Use `toString` to retain the buffer, or `stringAndRelease` to get text and release it deterministically. Do not continue using an instance after release.
+| Member | Returns | Summary |
+| --- | --- | --- |
+| `new StringBuffer([initialValue])` | `StringBuffer` | Creates a buffer, optionally seeded with text. |
+| `buffer.append(...values)` | `null` | Appends values. |
+| `buffer.appendLine(...values)` | `null` | Appends values followed by a line break. |
+| `buffer.insert(index, value)` | `null` | Inserts text at an index. |
+| `buffer.clear()` | `null` | Clears the buffer contents. |
+| `buffer.toString()` | `string` | Returns the current contents. |
+| `buffer.release()` | `null` | Releases the buffer resources. |
+| `buffer.stringAndRelease()` | `string` | Returns the contents, then releases the buffer. |
+
+## Constructors
 
 ### `new StringBuffer([initialValue])`
 
-**Parameters:**
+**Parameters**
 
-- `initialValue`  
-  可选初始文本。
-  > Optional initial text.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `initialValue` | `string` | No | Text the buffer starts with. |
 
 **Returns**
 
-新缓冲区。
-> A new buffer.
+`StringBuffer` — a new buffer.
+
+**Example**
 
 ```javascript
 var buffer = new StringBuffer("Hello");
-return buffer.toString();
+return buffer.toString(); // "Hello"
 ```
 
-### `append(...values)`
+## Methods
 
-**Parameters:**
+### `buffer.append(...values)`
 
-- `values`  
-  一个或多个待追加值。
-  > One or more values to append.
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `values` | `any` | Yes | One or more values to append, passed as variadic arguments. |
 
 **Returns**
 
-`null`。
-> `null`.
+`null`.
+
+**Behavior**
+
+Each value is converted to text and appended in order.
+
+**Example**
 
 ```javascript
 var buffer = new StringBuffer();
 buffer.append("A", 1);
-return buffer.toString(); // A1
+return buffer.toString(); // "A1"
 ```
 
-### `appendLine(...values)`
+### `buffer.appendLine(...values)`
 
-**Parameters:**
+**Parameters**
 
-- `values`  
-  一个或多个待追加值。
-  > One or more values to append.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `values` | `any` | Yes | One or more values to append, passed as variadic arguments. |
 
 **Returns**
 
-`null`，并追加换行。
-> `null`, after adding a line break.
+`null`.
+
+**Behavior**
+
+Appends the values, then a line break.
+
+**Example**
 
 ```javascript
 var buffer = new StringBuffer();
 buffer.appendLine("first");
+buffer.append("second");
 return buffer.toString();
 ```
 
-### `insert(index, value)`
+### `buffer.insert(index, value)`
 
-**Parameters:**
+**Parameters**
 
-- `index`  
-  插入位置。
-  > Insertion index.
-- `value`  
-  待插入字符串。
-  > String to insert.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `index` | `number` | Yes | Position at which the text is inserted. |
+| `value` | `string` | Yes | Text to insert. |
 
 **Returns**
 
-`null`。
-> `null`.
+`null`.
+
+**Example**
 
 ```javascript
 var buffer = new StringBuffer("ac");
 buffer.insert(1, "b");
-return buffer.toString(); // abc
+return buffer.toString(); // "abc"
 ```
 
-### `clear()`
+### `buffer.clear()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-`null`。
-> `null`.
+`null`.
+
+**Behavior**
+
+Empties the contents but keeps the buffer usable, unlike `release`.
+
+**Example**
 
 ```javascript
 var buffer = new StringBuffer("old");
@@ -112,39 +139,42 @@ buffer.clear();
 return buffer.toString(); // ""
 ```
 
-### `toString()`
+### `buffer.toString()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-当前文本，不释放缓冲区。
-> Current text without releasing the buffer.
+`string` — the current contents.
+
+**Behavior**
+
+Does not release the buffer, so appending can continue afterwards.
+
+**Example**
 
 ```javascript
 var buffer = new StringBuffer("value");
-return buffer.toString();
+return buffer.toString(); // "value"
 ```
 
-### `release()`
+### `buffer.release()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-`null`。
-> `null`.
+`null`.
 
-**副作用**
+**Behavior**
 
-释放内部资源。
-> Releases internal resources.
+Releases the internal resources. Call it when the accumulated text is no longer needed.
+
+**Example**
 
 ```javascript
 var buffer = new StringBuffer("temporary");
@@ -152,20 +182,24 @@ buffer.release();
 return 0;
 ```
 
-### `stringAndRelease()`
+### `buffer.stringAndRelease()`
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-当前文本，然后释放缓冲区。
-> Current text, then releases the buffer.
+`string` — the current contents.
+
+**Behavior**
+
+Reads the text and releases the buffer in one step. This is the usual last call on a buffer.
+
+**Example**
 
 ```javascript
 var buffer = new StringBuffer("done");
 var text = buffer.stringAndRelease();
-return text;
+return text; // "done"
 ```

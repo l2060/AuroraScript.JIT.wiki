@@ -1,54 +1,59 @@
 # Regex
 
-> 正则表达式值
->
-> Regular-expression value
+Reusable regular-expression value.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`Regex` creates a compiled, reusable regular expression. Pass an instance to [`text.match`](API-String), [`text.matchAll`](API-String), or [`text.replace`](API-String), or call `test` when only a Boolean answer is needed.
 
-> Overview
+Creating the regex once outside a loop avoids repeating the pattern work on every iteration.
 
-`Regex` 创建可复用的正则表达式。它可以直接传给 `String.match`、`String.matchAll` 与 `String.replace`，或使用 `test` 只判断是否匹配。
-
-> `Regex` creates reusable regular expressions. Pass one directly to `String.match`, `String.matchAll`, or `String.replace`, or use `test` when only a Boolean result is required.
+## Constructors
 
 ### `new Regex(pattern, [flags])`
 
-**Parameters:**
+**Parameters**
 
-- `pattern`  
-  正则模式字符串或已有 `Regex`。
-  > Regex pattern string or existing `Regex`.
-- `flags`  
-  可选标志字符串。
-  > Optional flag string.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `pattern` | `string` or `Regex` | Yes | Pattern text, or an existing `Regex`. |
+| `flags` | `string` | No | Flag string, such as `i` for case-insensitive or `g` for global. |
 
 **Returns**
 
-`Regex` 实例；仅传已有 Regex 且未提供 flags 时会返回该 Regex。
-> A `Regex`; passing an existing regex without flags returns it unchanged.
+`Regex` — the regular expression.
+
+**Behavior**
+
+Passing an existing `Regex` without flags returns that same instance unchanged.
+
+> [!IMPORTANT]
+> `text.matchAll` needs a global regex. Include the `g` flag when you want every match rather than the first.
+
+**Example**
 
 ```javascript
 var number = new Regex("^[0-9]+$");
 return number.test("42"); // true
 ```
 
+## Methods
+
 ### `regex.test(value)`
 
-**Parameters:**
+**Parameters**
 
-- `value`  
-  要检查的文本。
-  > Text to inspect.
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | Yes | Text to test. |
 
 **Returns**
 
-是否匹配。
-> Whether it matches.
+`boolean` — whether the regex matches the input text.
+
+**Example**
 
 ```javascript
 var word = new Regex("aurora", "i");

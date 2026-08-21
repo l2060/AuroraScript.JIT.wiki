@@ -1,30 +1,18 @@
 # CompilerOptionsBuilder
 
-供 `EngineOptions.WithCompiler` 使用的可变配置构建器。
-> Mutable builder used by EngineOptions.WithCompiler.
+Mutable builder used by `EngineOptions.WithCompiler`.
 
-命名空间：`AuroraScript`。类型：class。
+Namespace: `AuroraScript`. Kind: class.
 
-> Namespace: `AuroraScript`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`CompilerOptionsBuilder` is the mutable view of [CompilerOptions](API-Host-CompilerOptions) handed to the `EngineOptions.WithCompiler` callback. Either assign the properties directly or chain the `With...` methods; both produce the same frozen options record when the callback returns.
 
-## 用途
+## Quick Reference
 
-> Purpose
-
-CompilerOptionsBuilder 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Mutable builder used by EngineOptions.WithCompiler.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `CompilerOptionsBuilder` 的最小使用方式。
-> A minimal use of `CompilerOptionsBuilder`.
+A minimal use of `CompilerOptionsBuilder`.
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(builder =>
@@ -34,164 +22,204 @@ var options = EngineOptions.Default.WithCompiler(builder =>
 });
 ```
 
-## 成员
+## Constructors
 
-> Members
-
-### `CompilerOptionsBuilder(CompilerOptions options)`
-
-创建 `CompilerOptionsBuilder` 实例。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `options`  
-  控制此操作的配置。
-  > Configuration controlling this operation.
-
-**Returns**
-
-新建的 `CompilerOptionsBuilder` 实例。
-> A new `CompilerOptionsBuilder` instance.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `CompilerOptionsBuilder`
 
 ```csharp
-var value = new CompilerOptionsBuilder(/* 参数 */);
+CompilerOptionsBuilder(CompilerOptions options)
 ```
 
-### `CompilationMode Mode`
+Creates a builder seeded from existing compiler options.
 
-读取 `Mode` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `options` | `CompilerOptions` | Yes | Options the builder starts from. |
 
 **Returns**
 
-返回 `CompilationMode`。
-> Returns `CompilationMode`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+A new `CompilerOptionsBuilder` instance.
 
 ```csharp
-CompilerOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.Mode;
+var builder = new CompilerOptionsBuilder(CompilerOptions.Default);
 ```
 
-### `string ExtName`
+## Properties
 
-读取 `ExtName` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Mode`
 
 ```csharp
-CompilerOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.ExtName;
+CompilationMode Mode
 ```
 
-### `int MaxDegreeOfParallelism`
+Emit strategy for compiled scripts.
 
-读取 `MaxDegreeOfParallelism` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `int`。
-> Returns `int`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns [CompilationMode](API-Host-CompilationMode).
 
 ```csharp
-CompilerOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.MaxDegreeOfParallelism;
+builder.Mode = CompilationMode.Dynamic;
 ```
 
-### `IScriptSourceResolver SourceResolver`
-
-读取 `SourceResolver` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `IScriptSourceResolver`。
-> Returns `IScriptSourceResolver`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `ExtName`
 
 ```csharp
-CompilerOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.SourceResolver;
+string ExtName
 ```
 
-### `WithMethods`
+Script extension enumerated by the resolver.
 
-**签名**
+**Parameters**
 
-- `CompilerOptionsBuilder WithMode(CompilationMode value)`
-- `CompilerOptionsBuilder WithExtName(string value)`
-- `CompilerOptionsBuilder WithMaxDegreeOfParallelism(int value)`
-- `CompilerOptionsBuilder WithSourceResolver(IScriptSourceResolver value)`
-
-调用 `WithMethods` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `value`  
-  要处理、保存或转换的值。
-  > Value to process, store, or convert.
+None.
 
 **Returns**
 
-由公开签名定义的返回值。
-> The value defined by the public signature.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-CompilerOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var result = value.WithMethods(/* value */);
+builder.ExtName = ".as";
+```
+
+### `MaxDegreeOfParallelism`
+
+```csharp
+int MaxDegreeOfParallelism
+```
+
+Module compilation parallelism.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `int`.
+
+```csharp
+builder.MaxDegreeOfParallelism = 4;
+```
+
+### `SourceResolver`
+
+```csharp
+IScriptSourceResolver SourceResolver
+```
+
+Resolver used to locate and load entry, import, and include sources.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns [IScriptSourceResolver](API-Host-IScriptSourceResolver).
+
+```csharp
+builder.SourceResolver = ScriptSources.FileSystem("scripts");
+```
+
+## Methods
+
+Every `With...` method returns the same builder, so calls can be chained.
+
+### `WithMode`
+
+```csharp
+CompilerOptionsBuilder WithMode(CompilationMode value)
+```
+
+Sets the emit strategy.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `CompilationMode` | Yes | Emit strategy to use. |
+
+**Returns**
+
+Returns the same `CompilerOptionsBuilder`.
+
+```csharp
+builder.WithMode(CompilationMode.Dynamic);
+```
+
+### `WithExtName`
+
+```csharp
+CompilerOptionsBuilder WithExtName(string value)
+```
+
+Sets the script extension to enumerate.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `string` | Yes | Script extension, such as `.as`. |
+
+**Returns**
+
+Returns the same `CompilerOptionsBuilder`.
+
+```csharp
+builder.WithExtName(".as");
+```
+
+### `WithMaxDegreeOfParallelism`
+
+```csharp
+CompilerOptionsBuilder WithMaxDegreeOfParallelism(int value)
+```
+
+Sets module compilation parallelism.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `int` | Yes | Positive degree of parallelism. |
+
+**Returns**
+
+Returns the same `CompilerOptionsBuilder`.
+
+```csharp
+builder.WithMaxDegreeOfParallelism(4);
+```
+
+### `WithSourceResolver`
+
+```csharp
+CompilerOptionsBuilder WithSourceResolver(IScriptSourceResolver value)
+```
+
+Sets the resolver used for entry, import, and include sources.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `IScriptSourceResolver` | Yes | Resolver to use. |
+
+**Returns**
+
+Returns the same `CompilerOptionsBuilder`.
+
+```csharp
+var options = EngineOptions.Default.WithCompiler(builder => builder
+    .WithMode(CompilationMode.Dynamic)
+    .WithExtName(".as")
+    .WithMaxDegreeOfParallelism(4)
+    .WithSourceResolver(ScriptSources.FileSystem("scripts")));
 ```

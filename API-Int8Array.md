@@ -1,63 +1,84 @@
 # Int8Array
 
-> 固定长度 8 位有符号整数数组
->
-> Fixed-length signed 8-bit integer array
+Fixed-length packed array of signed 8-bit integers.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`Int8Array` is a primitive-backed array for compact signed-byte data such as small-range state, tile data, or flag tables. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`.
 
-> Overview
-
-`Int8Array` 用于紧凑的有符号字节数据，例如小范围状态、图块数据或标记表。它是固定长度数组，不能 `push`、`pop` 或删除元素，越界索引会抛出运行时错误。
-
-> `Int8Array` is for compact signed-byte data such as small-range state, tile data, or flag tables. It has a fixed length, does not support `push`, `pop`, or deletion, and throws for out-of-range indexes.
-
-### `new Int8Array([length])`
-
-**Parameters:**
-
-- `length`  
-  可选的非负长度。
-  > Optional non-negative length.
-
-**Returns**
-
-元素初始化为 `0` 的 `Int8Array`。
-> An `Int8Array` initialized to `0`.
+The length is fixed at construction. `push`, `pop`, and element deletion are unavailable; elements are read and written through numeric indexes.
 
 ```javascript
 var flags = new Int8Array(2);
 flags[1] = -1;
-return flags[1];
+return flags[1]; // -1
 ```
 
-### `length`
+> [!WARNING]
+> Indexing outside `0` to `length - 1` raises a runtime error. Validate computed indexes before reading or writing.
 
-**用途**
+Use `Array` instead when the element type must vary or when the collection has to grow.
 
-读取不可变数组长度。
-> Reads the immutable array length.
+## Constructors
+
+### `new Int8Array([length])`
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `length` | `number` | No | Non-negative element count. Omitting it creates an empty array. |
+
+**Returns**
+
+`Int8Array` — a fixed-length array whose elements start at `0`.
+
+**Example**
+
+```javascript
+var bytes = new Int8Array(3);
+return bytes[0]; // 0
+```
+
+## Properties
+
+### `values.length`
+
+**Returns**
+
+`number` — the fixed element count.
+
+**Behavior**
+
+Read-only. The value never changes for a given instance.
+
+**Example**
 
 ```javascript
 return new Int8Array(8).length; // 8
 ```
 
-### `fill([value])`
+## Methods
 
-**Parameters:**
+### `values.fill([value])`
 
-- `value`  
-  可选数值，转换为有符号 8 位整数；缺省为 `0`。
-  > Optional number converted to signed 8-bit integer; defaults to `0`.
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `number` | No | Value written to every element. Defaults to `0`. |
 
 **Returns**
 
-当前数组。
-> This array.
+`Int8Array` — this array, so calls can be chained.
+
+**Behavior**
+
+The value is converted to a signed 8-bit integer before it is stored, and every element is overwritten in place.
+
+**Example**
 
 ```javascript
 var bytes = new Int8Array(2);

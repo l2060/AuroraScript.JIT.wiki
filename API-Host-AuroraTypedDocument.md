@@ -1,34 +1,25 @@
 # AuroraTypedDocument
 
-> Engine-bound TDoc host helper
+Engine-bound TDoc helper for serializing script values as text, files, and streams.
 
-命名空间：`AuroraScript.Runtime.Serialization`。类型：class。适用版本：**4.0.0**。
+Namespace: `AuroraScript.Runtime.Serialization`. Kind: class. Applies to **4.0.0**.
 
-> Namespace: `AuroraScript.Runtime.Serialization`. Kind: class. Applies to **4.0.0**.
+[Back to .NET Host API Reference](API-Host-Reference) · [TDoc Format](Typed-Document)
 
-[.NET Host API 目录](API-Host-Reference) · [TDoc 格式](Typed-Document)
+## Overview
 
-> [.NET Host API Directory](API-Host-Reference) · [TDoc Format](Typed-Document)
+`AuroraTypedDocument` is a host helper bound to one `AuroraEngine`. It adds file and `Stream` I/O on top of [TypedDocumentSerializer](API-Host-TypedDocumentSerializer) text serialization.
 
-## 介绍
+Binding an engine is essential: the engine supplies `DateTimeFormat` and determines which CLR/CIL types and aliases TDoc may read or write.
 
-> Introduction
+Create and reuse one instance when a host repeatedly reads or writes TDoc configuration, snapshots, or messages; use [TypedDocumentSerializer](API-Host-TypedDocumentSerializer) for a one-off text conversion.
 
-`AuroraTypedDocument` 是绑定到一个 `AuroraEngine` 的宿主帮助对象。它在 `TypedDocumentSerializer` 的字符串读写能力之上，补充了文件与 `Stream` 的读写入口。
+> [!NOTE]
+> File and stream helpers use UTF-8 without a BOM by default. Stream helpers leave caller-owned streams open by default, so the caller retains their lifecycle.
 
-> `AuroraTypedDocument` is a host helper bound to one `AuroraEngine`. It adds file and `Stream` I/O on top of `TypedDocumentSerializer` text serialization.
+## Quick Reference
 
-绑定引擎不是可选细节：引擎提供 `DateTimeFormat`，并决定哪些 CLR/CIL 类型及别名能够被 TDoc 读取或写入。
-
-> Binding an engine is essential: the engine supplies `DateTimeFormat` and determines which CLR/CIL types and aliases TDoc may read or write.
-
-## 用途与快速开始
-
-> Use Cases and Quick Start
-
-当宿主需要持续读写同一种 TDoc 配置、快照或消息时，创建一个实例并复用它；单次字符串转换可直接使用 [TypedDocumentSerializer](API-Host-TypedDocumentSerializer)。
-
-> Create and reuse one instance when a host repeatedly reads or writes TDoc configuration, snapshots, or messages; use [TypedDocumentSerializer](API-Host-TypedDocumentSerializer) for a one-off text conversion.
+A minimal use of `AuroraTypedDocument`.
 
 ```csharp
 using AuroraScript;
@@ -46,38 +37,26 @@ tdoc.WriteFile("settings.tdoc", ScriptDatum.FromObject(root));
 var restored = tdoc.ReadFile("settings.tdoc");
 ```
 
-默认文件和流编码为无 BOM 的 UTF-8。流默认保持打开，调用者仍拥有流的生命周期。
+## Constructors
 
-> Files and streams default to UTF-8 without a BOM. Streams remain open by default, so the caller retains their lifecycle.
+### `AuroraTypedDocument`
 
-## API
+```csharp
+AuroraTypedDocument(AuroraEngine engine, TypedDocumentOptions options = null)
+```
 
-> API
+Creates an engine-bound helper.
 
-### `AuroraTypedDocument(AuroraEngine engine, TypedDocumentOptions options = null)`
+**Parameters**
 
-创建绑定引擎的帮助对象。
-
-> Creates an engine-bound helper.
-
-**Parameters:**
-
-- `engine`<br>
-  用于日期格式和 CLR/CIL 注册表的 AuroraScript 引擎。不能为 `null`。
-  > AuroraScript engine used for date formatting and the CLR/CIL registry. Cannot be `null`.
-- `options`<br>
-  可选默认 TDoc 选项。各操作传入的 `options` 会优先于此值。
-  > Optional default TDoc options. Per-operation `options` take precedence.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `engine` | `AuroraEngine` | Yes | AuroraScript engine used for date formatting and the CLR/CIL registry. Cannot be `null`. |
+| `options` | `TypedDocumentOptions` | No | Default TDoc options. Per-operation `options` take precedence. |
 
 **Returns**
 
-新建的 `AuroraTypedDocument` 实例。
-
-> A new `AuroraTypedDocument` instance.
-
-**简单示例**
-
-> Simple Example
+A new `AuroraTypedDocument` instance.
 
 ```csharp
 var tdoc = new AuroraTypedDocument(
@@ -85,80 +64,72 @@ var tdoc = new AuroraTypedDocument(
     new TypedDocumentOptions { Indented = false });
 ```
 
-### `AuroraEngine Engine`
+## Properties
 
-返回构造时绑定的引擎。
+### `Engine`
 
-> Returns the engine bound at construction.
+```csharp
+AuroraEngine Engine
+```
 
-**Parameters:**
+Returns the engine bound at construction.
 
-- 无。
-  > None.
+**Parameters**
+
+None.
 
 **Returns**
 
-`AuroraEngine`。
-
-> `AuroraEngine`.
-
-**简单示例**
-
-> Simple Example
+Returns `AuroraEngine`.
 
 ```csharp
 var format = tdoc.Engine.Options.Runtime.DateTimeFormat;
 ```
 
-### `TypedDocumentOptions Options`
+### `Options`
 
-返回帮助对象的默认选项。该记录不可变；如需改变配置，请创建新实例或在单次调用中传入新选项。
+```csharp
+TypedDocumentOptions Options
+```
 
-> Returns the helper's default options. The record is immutable; create a new helper or pass new per-call options to change configuration.
+Returns the helper's default options.
 
-**Parameters:**
+**Parameters**
 
-- 无。
-  > None.
+None.
 
 **Returns**
 
-`TypedDocumentOptions`。
+Returns `TypedDocumentOptions`.
 
-> `TypedDocumentOptions`.
+**Behavior**
 
-**简单示例**
-
-> Simple Example
+The record is immutable; create a new helper or pass new per-call options to change configuration.
 
 ```csharp
 var emitTypes = tdoc.Options.EmitTypeNames;
 ```
 
-### `string Serialize(ScriptDatum value, TypedDocumentOptions options = null)`
+## Methods
 
-将值写为 TDoc 字符串。
+### `Serialize`
 
-> Writes a value as a TDoc string.
+```csharp
+string Serialize(ScriptDatum value, TypedDocumentOptions options = null)
+```
 
-**Parameters:**
+Writes a value as a TDoc string.
 
-- `value`<br>
-  待序列化的 AuroraScript 值。
-  > AuroraScript value to serialize.
-- `options`<br>
-  可选单次写入选项；为 `null` 时使用 `Options`。
-  > Optional per-write options; `Options` is used when `null`.
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `ScriptDatum` | Yes | AuroraScript value to serialize. |
+| `options` | `TypedDocumentOptions` | No | Per-write options; `Options` is used when `null`. |
 
 **Returns**
 
-TDoc 文本。
-
-> TDoc text.
-
-**简单示例**
-
-> Simple Example
+TDoc text.
 
 ```csharp
 var text = tdoc.Serialize(
@@ -167,136 +138,112 @@ var text = tdoc.Serialize(
 // 42.5
 ```
 
-### `ScriptDatum Deserialize(string text, TypedDocumentOptions options = null)`
+### `Deserialize`
 
-将 TDoc 字符串读为 `ScriptDatum`。使用 `ScriptDatum` 使根级 Number、String、Boolean 与 `null` 不会被强制包装成对象。
+```csharp
+ScriptDatum Deserialize(string text, TypedDocumentOptions options = null)
+```
 
-> Reads TDoc text as `ScriptDatum`. Using `ScriptDatum` preserves root Number, String, Boolean, and `null` values without forcing object wrapping.
+Reads TDoc text as `ScriptDatum`.
 
-**Parameters:**
+**Parameters**
 
-- `text`<br>
-  完整 TDoc 文本。不能为 `null`。
-  > Complete TDoc text. Cannot be `null`.
-- `options`<br>
-  可选单次读取选项；为 `null` 时使用 `Options`。
-  > Optional per-read options; `Options` is used when `null`.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `text` | `string` | Yes | Complete TDoc text. Cannot be `null`. |
+| `options` | `TypedDocumentOptions` | No | Per-read options; `Options` is used when `null`. |
 
 **Returns**
 
-读取到的 `ScriptDatum`。
+Parsed `ScriptDatum`.
 
-> Parsed `ScriptDatum`.
+**Behavior**
 
-**简单示例**
-
-> Simple Example
+Using `ScriptDatum` preserves root Number, String, Boolean, and `null` values without forcing object wrapping.
 
 ```csharp
 var value = tdoc.Deserialize("Int8Array [-1, 0, 1]");
 var bytes = (ScriptInt8Array)value.Object;
 ```
 
-### `void WriteFile(string path, ScriptDatum value, TypedDocumentOptions options = null, Encoding encoding = null)`
+### `WriteFile`
 
-序列化值并覆盖写入文件。默认使用无 BOM UTF-8。
+```csharp
+void WriteFile(string path, ScriptDatum value, TypedDocumentOptions options = null, Encoding encoding = null)
+```
 
-> Serializes a value and overwrites a file. UTF-8 without a BOM is the default.
+Serializes a value and overwrites a file.
 
-**Parameters:**
+**Parameters**
 
-- `path`<br>
-  目标文件路径。父目录必须已存在。
-  > Target file path. Its parent directory must already exist.
-- `value`<br>
-  待写入的 AuroraScript 值。
-  > AuroraScript value to write.
-- `options`<br>
-  可选单次写入选项。
-  > Optional per-write options.
-- `encoding`<br>
-  可选文本编码；为 `null` 时使用无 BOM UTF-8。
-  > Optional text encoding; UTF-8 without a BOM is used when `null`.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `path` | `string` | Yes | Target file path. Its parent directory must already exist. |
+| `value` | `ScriptDatum` | Yes | AuroraScript value to write. |
+| `options` | `TypedDocumentOptions` | No | Per-write options. |
+| `encoding` | `Encoding` | No | Text encoding; UTF-8 without a BOM is used when `null`. |
 
 **Returns**
 
-无。
-
-> None.
-
-**简单示例**
-
-> Simple Example
+None.
 
 ```csharp
 tdoc.WriteFile("settings.tdoc", ScriptDatum.FromString("Aurora"));
 ```
 
-### `ScriptDatum ReadFile(string path, TypedDocumentOptions options = null, Encoding encoding = null)`
+### `ReadFile`
 
-读取整个文件并解析 TDoc。读取错误会自动把文件路径作为错误来源。
+```csharp
+ScriptDatum ReadFile(string path, TypedDocumentOptions options = null, Encoding encoding = null)
+```
 
-> Reads an entire file and parses TDoc. A read error automatically uses the file path as its source.
+Reads an entire file and parses TDoc.
 
-**Parameters:**
+**Parameters**
 
-- `path`<br>
-  要读取的文件路径。
-  > File path to read.
-- `options`<br>
-  可选单次读取选项。
-  > Optional per-read options.
-- `encoding`<br>
-  可选文本编码；为 `null` 时使用无 BOM UTF-8。
-  > Optional text encoding; UTF-8 without a BOM is used when `null`.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `path` | `string` | Yes | File path to read. |
+| `options` | `TypedDocumentOptions` | No | Per-read options. |
+| `encoding` | `Encoding` | No | Text encoding; UTF-8 without a BOM is used when `null`. |
 
 **Returns**
 
-读取到的 `ScriptDatum`。
+Parsed `ScriptDatum`.
 
-> Parsed `ScriptDatum`.
+**Behavior**
 
-**简单示例**
-
-> Simple Example
+A read error automatically uses the file path as its source.
 
 ```csharp
 var settings = tdoc.ReadFile("settings.tdoc");
 ```
 
-### `void WriteStream(Stream stream, ScriptDatum value, TypedDocumentOptions options = null, Encoding encoding = null, bool leaveOpen = true)`
+### `WriteStream`
 
-序列化值并写入流。写入完成前会刷新内部 `StreamWriter`。
+```csharp
+void WriteStream(Stream stream, ScriptDatum value, TypedDocumentOptions options = null, Encoding encoding = null, bool leaveOpen = true)
+```
 
-> Serializes a value and writes it to a stream. The internal `StreamWriter` flushes before completion.
+Serializes a value and writes it to a stream.
 
-**Parameters:**
+**Parameters**
 
-- `stream`<br>
-  可写目标流。不能为 `null`。
-  > Writable target stream. Cannot be `null`.
-- `value`<br>
-  待写入的 AuroraScript 值。
-  > AuroraScript value to write.
-- `options`<br>
-  可选单次写入选项。
-  > Optional per-write options.
-- `encoding`<br>
-  可选文本编码；为 `null` 时使用无 BOM UTF-8。
-  > Optional text encoding; UTF-8 without a BOM is used when `null`.
-- `leaveOpen`<br>
-  是否在操作后保持流打开。默认 `true`。
-  > Whether to keep the stream open after the operation. Defaults to `true`.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `stream` | `Stream` | Yes | Writable target stream. Cannot be `null`. |
+| `value` | `ScriptDatum` | Yes | AuroraScript value to write. |
+| `options` | `TypedDocumentOptions` | No | Per-write options. |
+| `encoding` | `Encoding` | No | Text encoding; UTF-8 without a BOM is used when `null`. |
+| `leaveOpen` | `bool` | No | Whether to keep the stream open after the operation. Defaults to `true`. |
 
 **Returns**
 
-无。
+None.
 
-> None.
+**Behavior**
 
-**简单示例**
-
-> Simple Example
+The internal `StreamWriter` flushes before completion.
 
 ```csharp
 using System.IO;
@@ -306,36 +253,30 @@ tdoc.WriteStream(stream, ScriptDatum.FromBoolean(true));
 stream.Position = 0; // stream remains open by default
 ```
 
-### `ScriptDatum ReadStream(Stream stream, TypedDocumentOptions options = null, Encoding encoding = null, bool leaveOpen = true)`
+### `ReadStream`
 
-从当前位置读取流的其余文本并解析 TDoc。读取支持 BOM 检测。
+```csharp
+ScriptDatum ReadStream(Stream stream, TypedDocumentOptions options = null, Encoding encoding = null, bool leaveOpen = true)
+```
 
-> Reads the remaining text from the current stream position and parses TDoc. Reading supports BOM detection.
+Reads the remaining text from the current stream position and parses TDoc.
 
-**Parameters:**
+**Parameters**
 
-- `stream`<br>
-  可读源流。不能为 `null`。
-  > Readable source stream. Cannot be `null`.
-- `options`<br>
-  可选单次读取选项。
-  > Optional per-read options.
-- `encoding`<br>
-  可选默认文本编码；检测到 BOM 时会使用 BOM 指定编码。
-  > Optional default text encoding; a detected BOM takes precedence.
-- `leaveOpen`<br>
-  是否在操作后保持流打开。默认 `true`。
-  > Whether to keep the stream open after the operation. Defaults to `true`.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `stream` | `Stream` | Yes | Readable source stream. Cannot be `null`. |
+| `options` | `TypedDocumentOptions` | No | Per-read options. |
+| `encoding` | `Encoding` | No | Default text encoding; a detected BOM takes precedence. |
+| `leaveOpen` | `bool` | No | Whether to keep the stream open after the operation. Defaults to `true`. |
 
 **Returns**
 
-读取到的 `ScriptDatum`。
+Parsed `ScriptDatum`.
 
-> Parsed `ScriptDatum`.
+**Behavior**
 
-**简单示例**
-
-> Simple Example
+Reading supports BOM detection.
 
 ```csharp
 using System;
@@ -347,24 +288,14 @@ var value = tdoc.ReadStream(stream);
 Console.WriteLine(value); // Aurora
 ```
 
-## 异常与边界
+## Exceptions and Boundaries
 
-> Exceptions and Boundaries
+- While reading, text syntax, type binding, and range problems produce [TypedDocumentException](API-Host-TypedDocumentException). While writing, unrepresentable values such as functions, unregistered CLR/CIL objects, and circular or shared references follow TDoc's skippable-value rules and do not independently cause an exception.
+- File and stream I/O exceptions come directly from .NET, such as `FileNotFoundException`, `DirectoryNotFoundException`, or `NotSupportedException`.
+- This type does not create directories or handle locks, transactions, or concurrency coordination; the host handles those at its I/O boundary.
 
-- 读取时，文本语法、类型绑定和范围问题会产生 [TypedDocumentException](API-Host-TypedDocumentException)。写入时，函数、未注册 CLR/CIL 对象和循环/共享引用等不可表示值会按 TDoc 的可跳过值规则降级，不会单独造成异常。
-  > While reading, text syntax, type binding, and range problems produce [TypedDocumentException](API-Host-TypedDocumentException). While writing, unrepresentable values such as functions, unregistered CLR/CIL objects, and circular/shared references follow TDoc's skippable-value rules and do not independently cause an exception.
-- 文件和流的 I/O 异常直接来自 .NET，例如 `FileNotFoundException`、`DirectoryNotFoundException` 或 `NotSupportedException`。
-  > File and stream I/O exceptions come directly from .NET, such as `FileNotFoundException`, `DirectoryNotFoundException`, or `NotSupportedException`.
-- 本类型不负责创建目录、锁、事务或并发协调；由宿主在其 I/O 边界处理。
-  > This type does not create directories or handle locks, transactions, or concurrency coordination; the host handles those at its I/O boundary.
-
-## 相关 API
-
-> Related APIs
+## Related APIs
 
 - [TypedDocumentSerializer](API-Host-TypedDocumentSerializer)
-  > [TypedDocumentSerializer](API-Host-TypedDocumentSerializer)
 - [TypedDocumentOptions](API-Host-TypedDocumentOptions)
-  > [TypedDocumentOptions](API-Host-TypedDocumentOptions)
-- [TDoc 脚本 API](API-TDoc)
-  > [TDoc Script API](API-TDoc)
+- [TDoc Script API](API-TDoc)

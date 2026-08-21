@@ -1,30 +1,20 @@
 # AuroraCompilationDiagnostic
 
-面向宿主公开的单条脚本编译诊断信息。
-> Single script compilation diagnostic exposed to hosts.
+Single script compilation diagnostic exposed to hosts.
 
-命名空间：`AuroraScript`。类型：class。
+Namespace: `AuroraScript`. Kind: class.
 
-> Namespace: `AuroraScript`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`AuroraCompilationDiagnostic` carries one compilation problem reported by the compiler: a message and the source location it belongs to. Hosts normally reach diagnostics through [AuroraCompilationException](API-Host-AuroraCompilationException), which exposes the full list plus the first entry.
 
-## 用途
+`Location` is the authoritative range; `FileName`, `LineNumber`, and `ColumnNumber` are display-friendly projections of it.
 
-> Purpose
+## Quick Reference
 
-AuroraCompilationDiagnostic 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Single script compilation diagnostic exposed to hosts.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `AuroraCompilationDiagnostic` 的最小使用方式。
-> A minimal use of `AuroraCompilationDiagnostic`.
+A minimal use of `AuroraCompilationDiagnostic`.
 
 ```csharp
 try
@@ -38,156 +28,131 @@ catch (AuroraCompilationException ex)
 }
 ```
 
-## 成员
+## Properties
 
-> Members
-
-### `string Message`
-
-读取 `Message` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Message`
 
 ```csharp
-AuroraCompilationDiagnostic value = /* 从宿主 API 获取实例 */;
-var current = value.Message;
+string Message
 ```
 
-### `SourceSpan Location`
+Diagnostic text describing the compilation problem.
 
-读取 `Location` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `SourceSpan`。
-> Returns `SourceSpan`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-AuroraCompilationDiagnostic value = /* 从宿主 API 获取实例 */;
-var current = value.Location;
+Console.Error.WriteLine(diagnostic.Message);
 ```
 
-### `string FileName`
-
-读取 `FileName` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Location`
 
 ```csharp
-AuroraCompilationDiagnostic value = /* 从宿主 API 获取实例 */;
-var current = value.FileName;
+SourceSpan Location
 ```
 
-### `int LineNumber`
+Source range the diagnostic points at.
 
-读取 `LineNumber` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `int`。
-> Returns `int`.
+Returns `SourceSpan`.
 
-**调用示意**
+**Behavior**
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+`Location` is a [SourceSpan](API-Host-SourceSpan) and can be `SourceSpan.None` when the compiler has no usable range.
 
 ```csharp
-AuroraCompilationDiagnostic value = /* 从宿主 API 获取实例 */;
-var current = value.LineNumber;
+var span = diagnostic.Location;
+Console.Error.WriteLine($"{span.StartLine}:{span.StartColumn}");
 ```
 
-### `int ColumnNumber`
-
-读取 `ColumnNumber` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
-
-**Returns**
-
-返回 `int`。
-> Returns `int`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `FileName`
 
 ```csharp
-AuroraCompilationDiagnostic value = /* 从宿主 API 获取实例 */;
-var current = value.ColumnNumber;
+string FileName
 ```
 
-### `string ToString()`
+Source file name reported for the diagnostic.
 
-调用 `ToString` 完成其公开操作。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-AuroraCompilationDiagnostic value = /* 从宿主 API 获取实例 */;
-var result = value.ToString();
+Console.Error.WriteLine(diagnostic.FileName);
+```
+
+### `LineNumber`
+
+```csharp
+int LineNumber
+```
+
+Line the diagnostic points at.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `int`.
+
+```csharp
+Console.Error.WriteLine(diagnostic.LineNumber);
+```
+
+### `ColumnNumber`
+
+```csharp
+int ColumnNumber
+```
+
+Column the diagnostic points at.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `int`.
+
+```csharp
+Console.Error.WriteLine(diagnostic.ColumnNumber);
+```
+
+## Methods
+
+### `ToString`
+
+```csharp
+string ToString()
+```
+
+Formats the diagnostic as displayable text.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `string`.
+
+```csharp
+Console.Error.WriteLine(diagnostic.ToString());
 ```

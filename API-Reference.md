@@ -1,46 +1,46 @@
-# API 参考
+# API Reference
 
-> API Reference
+Applies to **AuroraScript.JIT 4.0.0**.
 
-适用版本：**4.0.0**。
+[Documentation Home](Home)
 
-> Applies to **4.0.0**.
+This page is the entry point for AuroraScript's public contracts. The reference is split by audience and contract type, and every object or type has its own page instead of being collected into one long article.
 
-[返回首页](Home)
+## Reference Hubs
 
-> [Back to Home](Home)
+| Hub | Audience | Contents |
+| --- | --- | --- |
+| [Script API Reference](API-Script-Reference) | Script authors | Every script global, constructor, static member, and instance member. |
+| [.NET Host API Reference](API-Host-Reference) | .NET host developers | Engine, configuration, domains, source resolution, CLR interop, runtime values, diagnostics. |
+| [Typed Document (TDoc) Format](Typed-Document) | Both | Text syntax, type fidelity, read-only properties, CLR/CIL registration boundaries, script and host entry points. |
+| [MCP Tools and Resources](Tooling-MCP) | AI clients and tooling | Tools, resources, inputs, outputs, and invocation examples. |
 
-<details open>
-<summary>API 目录 · API Directory</summary>
+## By Task
 
-- [脚本 API](API-Script-Reference)
-  > [Script API](API-Script-Reference)
-- [.NET 宿主 API](API-Host-Reference)
-  > [.NET Host API](API-Host-Reference)
-- [TDoc 类型文档格式](Typed-Document)
-  > [TDoc Typed Document Format](Typed-Document)
-- [MCP 工具与资源](Tooling-MCP)
-  > [MCP Tools and Resources](Tooling-MCP)
+- Look up a script object, method, or operator: [Script API Reference](API-Script-Reference).
+- Configure compilation, optimization, or output: [.NET Host API Reference](API-Host-Reference#engine-and-configuration).
+- Load scripts from files, memory, or a custom source: [.NET Host API Reference](API-Host-Reference#sources-and-resolution).
+- Exchange values between scripts and C#: [.NET Host API Reference](API-Host-Reference#script-values-and-runtime-objects).
+- Expose CLR types or callbacks to scripts: [.NET Host API Reference](API-Host-Reference#clr-interop-and-callbacks).
+- Read or write typed documents: [TDoc script API](API-TDoc) and [TDoc format](Typed-Document).
+- Diagnose compilation or runtime failures: [.NET Host API Reference](API-Host-Reference#serialization-diagnostics-and-exceptions).
 
-</details>
+## Page Conventions
 
-## 使用方式
+Reference pages provide:
 
-> How to Use This Reference
+- the full public signatures exposed by the corresponding schema,
+- parameter types, optionality, and descriptions,
+- return values,
+- boundary, exception, or lifecycle behavior where it matters,
+- focused examples for common usage,
+- links back to the relevant reference hub.
 
-这里是 AuroraScript 公开契约的入口，而不是一篇堆叠所有 API 的长文。
+Script API examples are written in AuroraScript; host API examples are written in C#.
 
-> This is the entry point for AuroraScript's public contracts, rather than one giant page containing every API.
+## See Also
 
-- [脚本 API](API-Script-Reference)覆盖每个脚本全局对象、构造器、静态成员和实例成员。
-  > [Script API](API-Script-Reference) covers every script global, constructor, static member, and instance member.
-- [.NET 宿主 API](API-Host-Reference)覆盖引擎、配置、Domain、源码解析、CLR 互操作、诊断和运行时值。
-  > [.NET Host API](API-Host-Reference) covers the engine, configuration, domains, source resolution, CLR interop, diagnostics, and runtime values.
-- [TDoc 类型文档格式](Typed-Document)说明文本语法、类型保真、只读属性、CLR/CIL 注册边界和脚本/宿主入口。
-  > [TDoc Typed Document Format](Typed-Document) explains text syntax, type fidelity, read-only properties, CLR/CIL registration boundaries, and script/host entry points.
-- [MCP](Tooling-MCP)说明工具、资源、输入、输出和调用示例。
-  > [MCP](Tooling-MCP) documents tools, resources, inputs, outputs, and invocation examples.
-
-成员页统一包含签名、`Parameters:`、`Returns`、边界行为、简单代码样例和相关 API。脚本 API 示例使用 AuroraScript；宿主 API 示例使用 C#。
-
-> Member pages consistently include signatures, `Parameters:`, `Returns`, boundary behavior, a simple code sample, and related APIs. Script API samples use AuroraScript; host API samples use C#.
+- [Getting Started](Getting-Started)
+- [Language Guide](Language-Guide)
+- [Host Integration](Host-Integration)
+- [Performance and Benchmarks](Performance-and-Benchmarks)

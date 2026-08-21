@@ -1,169 +1,738 @@
 # ScriptDatum
 
-> 宿主可见的脚本值
->
-> Host-visible script value
+Represents a tagged AuroraScript value at the host boundary.
 
-[.NET Host API 目录](API-Host-Reference)
+[Back to .NET Host API Reference](API-Host-Reference)
 
-> [.NET Host API Directory](API-Host-Reference)
+## Overview
 
-## 概述
+Primary host-visible runtime value. Use factories or ClrMarshaller to create values and Kind/TryGet helpers to inspect them.
 
-> Overview
-
-`ScriptDatum` 是宿主与脚本边界上的轻量值类型。优先使用 `From...` 工厂创建它，使用 `Kind` 和 `TryGet...` 检查它；不要假定任意脚本结果都是 CLR 原生类型。
-
-> `ScriptDatum` is the lightweight value type at the host/script boundary. Prefer `From...` factories to create it, and use `Kind` and `TryGet...` to inspect it; do not assume arbitrary script results are native CLR values.
-
-### 常量
-
-> Constants
-
-- `Null`  
-  脚本 `null`。  
-  > Script `null`.  
-  `var value = ScriptDatum.Null;`
-- `NaN`  
-  脚本非数字。  
-  > Script NaN.  
-  `var value = ScriptDatum.NaN;`
-- `True` / `False`  
-  布尔常量。  
-  > Boolean constants.  
-  `var value = ScriptDatum.True;`
-
-### `Kind`、`Number`、`Boolean`、`Object`、`String`
-
-**用途**
-
-检查当前有效负载；只有与 `Kind` 相符时才读取对应字段。
-> Inspect the current payload; read a corresponding field only when `Kind` matches.
+## Quick Reference
 
 ```csharp
-var value = ScriptDatum.FromNumber(42);
-if (value.Kind == ValueKind.Number)
+var datum = ScriptDatum.FromNumber(42);
+if (datum.Kind == ValueKind.Number)
 {
-    Console.WriteLine(value.Number);
+    Console.WriteLine(datum.Number);
 }
 ```
 
-### `FromBoolean` / `FromNumber` / `FromString` / `FromArray` / `FromDate` / `FromRegex` / `FromObject` / `FromError` / `FromBonding`
+## Properties
 
-**Parameters:**
+### `Null`
 
-- 各工厂接收对应 CLR 或 AuroraScript 值。
-  > Each factory takes its matching CLR or AuroraScript value.
+The script null value.
+
+```csharp
+static readonly ScriptDatum Null
+```
+
+**Parameters**
+
+None.
 
 **Returns**
 
-对应种类的 `ScriptDatum`。
-> `ScriptDatum` of the corresponding kind.
+Returns `ScriptDatum`.
+
+### `NaN`
+
+The script not-a-number value.
 
 ```csharp
-var number = ScriptDatum.FromNumber(42);
-var text = ScriptDatum.FromString("Aurora");
-var enabled = ScriptDatum.FromBoolean(true);
+static readonly ScriptDatum NaN
 ```
 
-### `ToObject` / `ToString` / `GetTypeName` / `TypeOf`
+**Parameters**
 
-**Parameters:**
-
-- `d`  
-  要转换或检查的 Datum。
-  > Datum to convert or inspect.
+None.
 
 **Returns**
 
-分别为对象包装、文本、类型名和脚本 `typeof` 值。
-> Object wrapper, text, type name, and script `typeof` value.
+Returns `ScriptDatum`.
+
+### `True`
+
+The script true value.
 
 ```csharp
-var value = ScriptDatum.FromString("Aurora");
-Console.WriteLine(ScriptDatum.ToString(value));
-Console.WriteLine(ScriptDatum.GetTypeName(value));
+static readonly ScriptDatum True
 ```
 
-### `IsTrue` / `IsFalse` / `TryToNumber` / `TryToInteger`
+**Parameters**
 
-**Parameters:**
-
-- `d`  
-  要检查或转换的 Datum。
-  > Datum to inspect or convert.
-- `out value`  
-  接收转换结果。
-  > Receives converted result.
+None.
 
 **Returns**
 
-布尔检查结果或转换是否成功。
-> Boolean check result or conversion success.
+Returns `ScriptDatum`.
+
+### `False`
+
+The script false value.
 
 ```csharp
-var value = ScriptDatum.FromString("42");
-if (ScriptDatum.TryToNumber(value, out var number))
-{
-    Console.WriteLine(number);
-}
+static readonly ScriptDatum False
 ```
 
-### `TryGetAnyObject` / `TryGetObject` / `TryGetArray` / `TryGetString` / `TryGetDate` / `TryGetRegex` / `TryGetFunction` / `TryGetError`
+**Parameters**
 
-**Parameters:**
-
-- `d`  
-  要匹配的 Datum。
-  > Datum to match.
-- `out value`  
-  接收强类型值。
-  > Receives typed value.
+None.
 
 **Returns**
 
-Datum 是否具有请求类型。
-> Whether the datum has the requested type.
+Returns `ScriptDatum`.
+
+### `Kind`
+
+The tag that identifies the active payload.
 
 ```csharp
-var value = ScriptDatum.FromString("Aurora");
-if (ScriptDatum.TryGetString(value, out var text))
-{
-    Console.WriteLine(text.Value);
-}
+ValueKind Kind
 ```
 
-### `Clone(d, [deepth])`
+**Parameters**
 
-**Parameters:**
-
-- `d`  
-  待克隆值。
-  > Datum to clone.
-- `deepth`  
-  是否深度克隆。
-  > Whether to clone deeply.
+None.
 
 **Returns**
 
-克隆后的 Datum。
-> Cloned datum.
+Returns `ValueKind`.
+
+### `Number`
+
+The numeric payload; inspect it when `Kind` is `Number`.
 
 ```csharp
-var copy = ScriptDatum.Clone(ScriptDatum.FromString("Aurora"));
+double Number
 ```
 
-### 隐式转换
+**Parameters**
 
-> Implicit conversions
+None.
 
-**用途**
+**Returns**
 
-`bool`、`string` 和常见数值可直接赋给 `ScriptDatum`。
-> `bool`, `string`, and common numbers can be assigned directly to `ScriptDatum`.
+Returns `double`.
+
+### `Boolean`
+
+The Boolean payload; inspect it when `Kind` is `Boolean`.
 
 ```csharp
-ScriptDatum count = 42;
-ScriptDatum title = "Aurora";
-ScriptDatum enabled = true;
+bool Boolean
 ```
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `bool`.
+
+### `Object`
+
+The object payload for object-backed kinds.
+
+```csharp
+ScriptObject Object
+```
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `ScriptObject`.
+
+### `String`
+
+The string payload; inspect it when `Kind` is `String`.
+
+```csharp
+StringValue String
+```
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns `StringValue`.
+
+## Methods
+
+### `FromBoolean`
+
+Creates a datum containing a Boolean.
+
+```csharp
+static ScriptDatum FromBoolean(bool value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `bool` | Yes | Source value to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `FromNumber`
+
+Creates a datum containing a number.
+
+```csharp
+static ScriptDatum FromNumber(double value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `double` | Yes | Source value to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `FromString`
+
+Creates a datum containing a string.
+
+```csharp
+static ScriptDatum FromString(string value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `string` | Yes | Source value to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `FromString`
+
+Creates a datum containing a string.
+
+```csharp
+static ScriptDatum FromString(StringValue value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `StringValue` | Yes | Source value to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `FromArray`
+
+Creates a datum containing a script array.
+
+```csharp
+static ScriptDatum FromArray(ScriptArray value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `ScriptArray` | Yes | Source value to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `FromDate`
+
+Creates a datum containing a date.
+
+```csharp
+static ScriptDatum FromDate(DateTime date)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `date` | `DateTime` | Yes | Source date to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `FromDate`
+
+Creates a datum containing a date.
+
+```csharp
+static ScriptDatum FromDate(DateTimeOffset date)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `date` | `DateTimeOffset` | Yes | Source date to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `FromRegex`
+
+Creates a datum containing a regular expression.
+
+```csharp
+static ScriptDatum FromRegex(ScriptRegex value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `ScriptRegex` | Yes | Source value to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `FromObject`
+
+Creates a datum containing a script object.
+
+```csharp
+static ScriptDatum FromObject(ScriptObject value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `ScriptObject` | Yes | Source value to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `FromError`
+
+Creates a datum containing a script error.
+
+```csharp
+static ScriptDatum FromError(ScriptError value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `ScriptError` | Yes | Source value to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `FromBonding`
+
+Creates a datum containing a raw host callback.
+
+```csharp
+static ScriptDatum FromBonding(ClrDatumDelegate value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `ClrDatumDelegate` | Yes | Source value to wrap. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `ToObject`
+
+Returns the object representation of a datum.
+
+```csharp
+static ScriptObject ToObject(ScriptDatum d)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+
+**Returns**
+
+Returns `ScriptObject`.
+
+### `IsTrue`
+
+Tests script truthiness.
+
+```csharp
+static bool IsTrue(ScriptDatum d)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+
+**Returns**
+
+Returns `bool`.
+
+### `IsFalse`
+
+Tests script falsiness.
+
+```csharp
+static bool IsFalse(ScriptDatum d)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+
+**Returns**
+
+Returns `bool`.
+
+### `GetTypeName`
+
+Returns the runtime type name.
+
+```csharp
+static string GetTypeName(ScriptDatum d)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+
+**Returns**
+
+Returns `string`.
+
+### `TypeOf`
+
+Returns the script `typeof` result.
+
+```csharp
+static ScriptDatum TypeOf(ScriptDatum d)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `ToString`
+
+Returns the script string representation.
+
+```csharp
+static string ToString(ScriptDatum d)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+
+**Returns**
+
+Returns `string`.
+
+### `TryToNumber`
+
+Attempts numeric conversion without throwing for a conversion failure.
+
+```csharp
+static bool TryToNumber(in ScriptDatum d, out double value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `value` | `out double` | Yes | Receives the converted or extracted value when the method returns `true`. |
+
+**Returns**
+
+Returns `bool`.
+
+### `TryToInteger`
+
+Attempts integer conversion without throwing for a conversion failure.
+
+```csharp
+static bool TryToInteger(in ScriptDatum d, out long value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `value` | `out long` | Yes | Receives the converted or extracted value when the method returns `true`. |
+
+**Returns**
+
+Returns `bool`.
+
+### `TryGetAnyObject`
+
+Attempts to read any object-backed payload.
+
+```csharp
+static bool TryGetAnyObject(in ScriptDatum d, out ScriptObject value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `value` | `out ScriptObject` | Yes | Receives the converted or extracted value when the method returns `true`. |
+
+**Returns**
+
+Returns `bool`.
+
+### `TryGetObject`
+
+Attempts to read an object payload.
+
+```csharp
+static bool TryGetObject(in ScriptDatum d, out ScriptObject value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `value` | `out ScriptObject` | Yes | Receives the converted or extracted value when the method returns `true`. |
+
+**Returns**
+
+Returns `bool`.
+
+### `TryGetArray`
+
+Attempts to read an array payload.
+
+```csharp
+static bool TryGetArray(in ScriptDatum d, out ScriptArray value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `value` | `out ScriptArray` | Yes | Receives the converted or extracted value when the method returns `true`. |
+
+**Returns**
+
+Returns `bool`.
+
+### `TryGetString`
+
+Attempts to read a string payload.
+
+```csharp
+static bool TryGetString(in ScriptDatum d, out StringValue value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `value` | `out StringValue` | Yes | Receives the converted or extracted value when the method returns `true`. |
+
+**Returns**
+
+Returns `bool`.
+
+### `TryGetDate`
+
+Attempts to read a date payload.
+
+```csharp
+static bool TryGetDate(in ScriptDatum d, out ScriptDate value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `value` | `out ScriptDate` | Yes | Receives the converted or extracted value when the method returns `true`. |
+
+**Returns**
+
+Returns `bool`.
+
+### `TryGetRegex`
+
+Attempts to read a regular-expression payload.
+
+```csharp
+static bool TryGetRegex(in ScriptDatum d, out ScriptRegex value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `value` | `out ScriptRegex` | Yes | Receives the converted or extracted value when the method returns `true`. |
+
+**Returns**
+
+Returns `bool`.
+
+### `TryGetFunction`
+
+Attempts to read a closure payload.
+
+```csharp
+static bool TryGetFunction(in ScriptDatum d, out ClosureFunction value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `value` | `out ClosureFunction` | Yes | Receives the converted or extracted value when the method returns `true`. |
+
+**Returns**
+
+Returns `bool`.
+
+### `TryGetError`
+
+Attempts to read an error payload.
+
+```csharp
+static bool TryGetError(in ScriptDatum d, out ScriptError value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `value` | `out ScriptError` | Yes | Receives the converted or extracted value when the method returns `true`. |
+
+**Returns**
+
+Returns `bool`.
+
+### `Clone`
+
+Clones a datum; optionally deep-clones object-backed content.
+
+```csharp
+static ScriptDatum Clone(in ScriptDatum d, bool deepth = false)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
+| `deepth` | `bool` | No | `true` to request a deep clone; otherwise performs the default clone. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+## Conversions
+
+### `bool to ScriptDatum`
+
+Implicitly converts `bool` values to `ScriptDatum`.
+
+```text
+bool -> ScriptDatum
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| source | `bool` | Yes | CLR value to convert. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `string to ScriptDatum`
+
+Implicitly converts `string` values to `ScriptDatum`.
+
+```text
+string -> ScriptDatum
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| source | `string` | Yes | CLR value to convert. |
+
+**Returns**
+
+Returns `ScriptDatum`.
+
+### `int/long/float/double and related numeric types to ScriptDatum`
+
+Implicitly converts `int/long/float/double and related numeric types` values to `ScriptDatum`.
+
+```text
+int/long/float/double and related numeric types -> ScriptDatum
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| source | `int/long/float/double and related numeric types` | Yes | CLR value to convert. |
+
+**Returns**
+
+Returns `ScriptDatum`.

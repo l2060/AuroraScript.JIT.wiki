@@ -1,40 +1,22 @@
 # FileSystemScriptSourceResolver
 
-以目录为根的默认文件系统脚本源码 Resolver。
-> Default file-system source resolver rooted at a directory.
+Default file-system source resolver rooted at a directory.
 
-命名空间：`AuroraScript.Source`。类型：class。
+Namespace: `AuroraScript.Source`. Kind: class.
 
-> Namespace: `AuroraScript.Source`. Kind: class.
+[Back to .NET Host API Reference](API-Host-Reference)
 
-[返回 .NET Host API 参考](API-Host-Reference)
+## Overview
 
-> [Back to .NET Host API Reference](API-Host-Reference)
+`FileSystemScriptSourceResolver` reads scripts from disk. Entry paths resolve from `Root`; `import` and `include` dependencies resolve from the directory of the importing file. Create one directly or through `ScriptSources.FileSystem(root)`.
 
-## 用途
+> [!NOTE]
+> - Dependency resolution follows `importer.FullPath` and may resolve outside `Root` if the relative path points there and the file exists.
+> - References returned by this resolver still use this resolver `Root` as `BaseDirectory`, so `GetSourceAsync` routes back here.
 
-> Purpose
+## Quick Reference
 
-FileSystemScriptSourceResolver 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Default file-system source resolver rooted at a directory.
-
-**注意**
-
-依赖解析从 importer 的 `FullPath` 出发；相对路径指向且文件存在时，目标可能位于 `Root` 外。
-> Dependency resolution follows importer.FullPath and may resolve outside Root if the relative path points there and the file exists.
-
-**注意**
-
-此 Resolver 返回的引用仍将自身 `Root` 作为 `BaseDirectory`，以便 `GetSourceAsync` 路由回它。
-> References returned by this resolver still use this resolver Root as BaseDirectory so GetSourceAsync routes back here.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `FileSystemScriptSourceResolver` 的最小使用方式。
-> A minimal use of `FileSystemScriptSourceResolver`.
+A minimal use of `FileSystemScriptSourceResolver`.
 
 ```csharp
 var resolver = ScriptSources.FileSystem("./scripts");
@@ -43,152 +25,136 @@ var options = EngineOptions.Default.WithCompiler(builder =>
     builder.SourceResolver = resolver);
 ```
 
-## 成员
+## Constructors
 
-> Members
-
-### `FileSystemScriptSourceResolver(string root = null, Encoding encoding = null)`
-
-创建 `FileSystemScriptSourceResolver` 实例。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `root`  
-  解析器或来源的根路径。
-  > Root path for a resolver or source.
-- `encoding`  
-  读写文本使用的编码。
-  > Encoding used to read or write text.
-
-**Returns**
-
-新建的 `FileSystemScriptSourceResolver` 实例。
-> A new `FileSystemScriptSourceResolver` instance.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `FileSystemScriptSourceResolver`
 
 ```csharp
-var value = new FileSystemScriptSourceResolver(/* 参数 */);
+FileSystemScriptSourceResolver(string root = null, Encoding encoding = null)
 ```
 
-### `string Root`
+Creates a resolver rooted at a directory.
 
-读取 `Root` 属性。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- 无。
-  > None.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `root` | `string` | No | Script root directory. |
+| `encoding` | `Encoding` | No | Text encoding used to read source files. |
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+A new `FileSystemScriptSourceResolver` instance.
 
 ```csharp
-FileSystemScriptSourceResolver value = /* 从宿主 API 获取实例 */;
-var current = value.Root;
+var resolver = new FileSystemScriptSourceResolver("./scripts");
 ```
 
-### `ValueTask<ScriptSourceReference?> ResolveAsync(ScriptSourceReference? importer, string requestedPath, ScriptResolveContext context, CancellationToken cancellationToken = default)`
+## Properties
 
-调用 `ResolveAsync` 完成其公开操作。
-> Resolves an entry from Root or a dependency from the importing file path.
-
-**Parameters:**
-
-- `importer`  
-  发起依赖解析的来源。
-  > Source initiating dependency resolution.
-- `requestedPath`  
-  导入或包含请求的原始路径。
-  > Raw path requested by import or include.
-- `context`  
-  当前脚本执行上下文。
-  > Current script execution context.
-- `cancellationToken`  
-  取消异步操作的令牌。
-  > Token that cancels the asynchronous operation.
-
-**Returns**
-
-返回 `ValueTask<ScriptSourceReference?>`。
-> Returns `ValueTask<ScriptSourceReference?>`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `Root`
 
 ```csharp
-FileSystemScriptSourceResolver value = /* 从宿主 API 获取实例 */;
-var result = value.ResolveAsync(/* importer */, /* requestedPath */, /* context */, /* cancellationToken */);
+string Root
 ```
 
-### `ValueTask<ScriptSource> GetSourceAsync(ScriptSourceReference reference, CancellationToken cancellationToken = default)`
+Normalized root directory of this resolver.
 
-调用 `GetSourceAsync` 完成其公开操作。
-> Use the member according to its public signature.
+**Parameters**
 
-**Parameters:**
-
-- `reference`  
-  已解析来源的稳定引用。
-  > Stable reference to a resolved source.
-- `cancellationToken`  
-  取消异步操作的令牌。
-  > Token that cancels the asynchronous operation.
+None.
 
 **Returns**
 
-返回 `ValueTask<ScriptSource>`。
-> Returns `ValueTask<ScriptSource>`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Returns `string`.
 
 ```csharp
-FileSystemScriptSourceResolver value = /* 从宿主 API 获取实例 */;
-var result = value.GetSourceAsync(/* reference */, /* cancellationToken */);
+Console.WriteLine(resolver.Root);
 ```
 
-### `IAsyncEnumerable<ScriptSource> GetAllSourcesAsync(ScriptSourceQuery query, CancellationToken cancellationToken = default)`
+## Methods
 
-调用 `GetAllSourcesAsync` 完成其公开操作。
-> Enumerates script files under Root for BuildAsync().
+### `ResolveAsync`
 
-**Parameters:**
+```csharp
+ValueTask<ScriptSourceReference?> ResolveAsync(ScriptSourceReference? importer, string requestedPath, ScriptResolveContext context, CancellationToken cancellationToken = default)
+```
 
-- `query`  
-  用于筛选来源的查询。
-  > Query used to filter sources.
-- `cancellationToken`  
-  取消异步操作的令牌。
-  > Token that cancels the asynchronous operation.
+Resolves an entry from `Root` or a dependency from the importing file path.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `importer` | `ScriptSourceReference?` | Yes | Importing source, or `null` for an entry path. |
+| `requestedPath` | `string` | Yes | Raw path written in the script. |
+| `context` | `ScriptResolveContext` | Yes | Resolution context carrying extension and encoding. |
+| `cancellationToken` | `CancellationToken` | No | Token that cancels the operation. |
 
 **Returns**
 
-返回 `IAsyncEnumerable<ScriptSource>`。
-> Returns `IAsyncEnumerable<ScriptSource>`.
-
-**调用示意**
-
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+A [ScriptSourceReference](API-Host-ScriptSourceReference) when the file exists; otherwise `null`.
 
 ```csharp
-FileSystemScriptSourceResolver value = /* 从宿主 API 获取实例 */;
-var result = value.GetAllSourcesAsync(/* query */, /* cancellationToken */);
+var reference = await resolver.ResolveAsync(
+    null,
+    "main.as",
+    new ScriptResolveContext(".as"));
+```
+
+### `GetSourceAsync`
+
+```csharp
+ValueTask<ScriptSource> GetSourceAsync(ScriptSourceReference reference, CancellationToken cancellationToken = default)
+```
+
+Returns source text for a resolved reference.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `reference` | `ScriptSourceReference` | Yes | Reference previously produced for this resolver root. |
+| `cancellationToken` | `CancellationToken` | No | Token that cancels the operation. |
+
+**Returns**
+
+Returns [ScriptSource](API-Host-ScriptSource).
+
+```csharp
+if (reference is not null)
+{
+    var source = await resolver.GetSourceAsync(reference.Value);
+    Console.WriteLine(source.SourcePath);
+}
+```
+
+### `GetAllSourcesAsync`
+
+```csharp
+IAsyncEnumerable<ScriptSource> GetAllSourcesAsync(ScriptSourceQuery query, CancellationToken cancellationToken = default)
+```
+
+Enumerates script files under `Root` for `BuildAsync()`.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `query` | `ScriptSourceQuery` | Yes | Query carrying the script extension and encoding. |
+| `cancellationToken` | `CancellationToken` | No | Token that cancels enumeration. |
+
+**Returns**
+
+Returns `IAsyncEnumerable<ScriptSource>`.
+
+**Behavior**
+
+The file-system resolver does not apply language-server workspace directory filters such as `bin`, `obj`, or `node_modules`.
+
+```csharp
+await foreach (var source in resolver.GetAllSourcesAsync(new ScriptSourceQuery(".as")))
+{
+    Console.WriteLine(source.FullPath);
+}
 ```

@@ -1,63 +1,89 @@
-# 脚本 API 参考
+# Script API Reference
 
-> Script API Reference
+Applies to **AuroraScript.JIT 4.0.0**.
 
-适用版本：**4.0.0**。
+[API Reference](API-Reference) · [Language Guide](Language-Guide)
 
-> Applies to **4.0.0**.
+Every entry below links to a dedicated page for a single object rather than to a section of a summary article. Each page documents the object's constructor, static members, and instance members with parameters, return values, boundary behavior, and a minimal AuroraScript example.
 
-[返回 API 参考](API-Reference)
+## On This Page
 
-> [Back to API Reference](API-Reference)
+- [Core Values and Objects](#core-values-and-objects)
+- [Typed Arrays](#typed-arrays)
+- [Collections, Text, and Paths](#collections-text-and-paths)
+- [Serialization and Typed Documents](#serialization-and-typed-documents)
+- [Runtime and Utilities](#runtime-and-utilities)
 
-<details open>
-<summary>对象目录 · Object Directory</summary>
+## Core Values and Objects
 
-### 基础值与对象
+| Object | Purpose |
+| --- | --- |
+| [Object](API-Object) | Object creation, comparison, and copying. |
+| [Array](API-Array) | Growable general-purpose array. |
+| [String](API-String) | Text conversion and processing. |
+| [Number](API-Number) | Numeric conversion, constants, and parsing. |
+| [Boolean](API-Boolean) | Boolean conversion and constants. |
+| [Date](API-Date) | Date and time value. |
+| [Error](API-Error) | Script error value. |
 
-> Basic Values and Objects
+## Typed Arrays
 
-- [Object](API-Object)
-- [Array](API-Array)
-- [Int32Array](API-Int32Array)
-- [Int8Array](API-Int8Array)
-- [Float64Array](API-Float64Array)
-- [BooleanArray](API-BooleanArray)
-- [String](API-String)
-- [Number](API-Number)
-- [Boolean](API-Boolean)
-- [Date](API-Date)
-- [Error](API-Error)
+Typed arrays are fixed-length, packed arrays whose element type is chosen at construction. They trade the flexibility of [Array](API-Array) for compact storage and predictable numeric behavior.
 
-### 集合、文本与路径
+Signed integer elements:
 
-> Collections, Text, and Paths
+| Object | Element type |
+| --- | --- |
+| [Int8Array](API-Int8Array) | Signed 8-bit integer. |
+| [Int16Array](API-Int16Array) | Signed 16-bit integer. |
+| [Int32Array](API-Int32Array) | Signed 32-bit integer. |
+| [Int64Array](API-Int64Array) | Signed 64-bit integer. |
 
-- [HashMap](API-HashMap)
-- [Regex](API-Regex)
-- [StringBuffer](API-StringBuffer)
-- [Path](API-Path)
-- [JSON](API-JSON)
-- [TDoc](API-TDoc)
+Unsigned integer elements:
 
-### 实用对象
+| Object | Element type |
+| --- | --- |
+| [UInt8Array](API-UInt8Array) | Unsigned 8-bit integer. |
+| [UInt16Array](API-UInt16Array) | Unsigned 16-bit integer. |
+| [UInt32Array](API-UInt32Array) | Unsigned 32-bit integer. |
+| [UInt64Array](API-UInt64Array) | Unsigned 64-bit integer. |
 
-> Utility Objects
+Other element types:
 
-- [Math](API-Math)
-- [console](API-console)
-- [Proxy](API-Proxy)
-- [HotPatch](API-HotPatch)
-- [global](API-global)
-- [$state 与 $args](API-Special-Values)
-  > [$state and $args](API-Special-Values)
+| Object | Element type |
+| --- | --- |
+| [Float64Array](API-Float64Array) | Double-precision floating-point number. |
+| [BooleanArray](API-BooleanArray) | Boolean. |
 
-</details>
+## Collections, Text, and Paths
 
-每个链接都对应一个独立对象文件，而不是一篇汇总文章。对象页面中的每个成员都会列出参数、返回值、关键边界行为和最小 AuroraScript 示例。
+| Object | Purpose |
+| --- | --- |
+| [HashMap](API-HashMap) | Key-value collection. |
+| [StringBuffer](API-StringBuffer) | Incremental string construction. |
+| [Regex](API-Regex) | Regular-expression value. |
+| [Path](API-Path) | Protocol-aware path value. |
 
-> Every link leads to a separate object file rather than a summary article. Each member page lists parameters, return values, important boundary behavior, and a minimal AuroraScript example.
+## Serialization and Typed Documents
 
-类型名称、成员名称和代码标识符保持原样；说明以中文正文和下方英文引用呈现，因此可以直接复制代码而不受语言切换影响。
+| Object | Purpose |
+| --- | --- |
+| [JSON](API-JSON) | JSON parsing and serialization. |
+| [TDoc](API-TDoc) | Typed document reading and writing; see the [TDoc format](Typed-Document) for the text syntax. |
 
-> Type names, member names, and code identifiers remain unchanged. Descriptions use Chinese primary text followed by quoted English, so code can be copied without language switching.
+## Runtime and Utilities
+
+| Object | Purpose |
+| --- | --- |
+| [Math](API-Math) | Mathematical constants and functions. |
+| [console](API-console) | Output and named timing. |
+| [Proxy](API-Proxy) | Dynamic object-access interception. |
+| [HotPatch](API-HotPatch) | Runtime module updates. |
+| [global](API-global) | Global execution object for the current `ScriptDomain`. |
+| [$state and $args](API-Special-Values) | Compiler-provided context values rather than constructors. |
+
+## Notes
+
+- Type names, member names, and code identifiers are written exactly as the runtime exposes them, so examples can be copied without edits.
+- AuroraScript is not an ECMAScript implementation: only the members documented here are guaranteed to exist, regardless of what a JavaScript engine would provide.
+- Hosts can add or restrict globals; see [Host Integration](Host-Integration) for how the global object is populated.

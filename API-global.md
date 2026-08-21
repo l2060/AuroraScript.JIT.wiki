@@ -1,32 +1,27 @@
 # global
 
-> 当前 ScriptDomain 的全局执行对象
->
-> Global execution object for the current ScriptDomain
+Compiler-provided global execution object for the current script domain.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`global` is the global object the compiler provides for the current script domain. Host-injected variables and functions can be read through it, and it exposes the loaded-module registry.
 
-> Overview
+A script can normally read an unshadowed host global by name directly. Reach for `global` when explicit object access is useful, for example when a local variable shadows the name you need.
 
-`global` 是编译器提供的当前 Domain 全局对象。宿主注入的全局变量和函数可通过它读取；它也公开已加载模块注册表。普通脚本可以直接读取未被局部变量遮蔽的宿主全局名，`global` 更适合需要显式对象访问时使用。
-
-> `global` is the compiler-provided global object for the current domain. Host-injected variables and functions can be read through it, and it exposes the loaded-module registry. Scripts can usually read an unshadowed host global directly; use `global` when explicit object access is useful.
+## Properties
 
 ### `global.modules`
 
 **Returns**
 
-当前 Domain 已加载模块的注册表对象。
-> Registry object for modules loaded in the current domain.
+`object` — the registry of modules loaded in the current script domain.
 
-**用途**
+> [!NOTE]
+> The registry is intended for diagnostics and advanced host integration. Its internal layout is not a stable application data structure, so do not build application logic on its shape.
 
-仅用于诊断或高级集成；不要依赖其内部布局作为稳定的应用数据结构。
-> Intended for diagnostics or advanced integration; do not depend on its internal layout as application data.
+**Example**
 
 ```javascript
 @module(MAIN);

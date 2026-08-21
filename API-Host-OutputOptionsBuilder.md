@@ -1,144 +1,107 @@
 # OutputOptionsBuilder
 
-供 `EngineOptions.WithOutput` 使用的可变配置构建器。
-> Mutable builder used by EngineOptions.WithOutput.
+Mutable builder used by EngineOptions.WithOutput.
 
-命名空间：`AuroraScript`。类型：class。
+[Back to .NET Host API Reference](API-Host-Reference)
 
-> Namespace: `AuroraScript`. Kind: class.
+## Overview
 
-[返回 .NET Host API 参考](API-Host-Reference)
+Mutable builder used by `EngineOptions.WithOutput`.
 
-> [Back to .NET Host API Reference](API-Host-Reference)
-
-## 用途
-
-> Purpose
-
-OutputOptionsBuilder 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Mutable builder used by EngineOptions.WithOutput.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `OutputOptionsBuilder` 的最小使用方式。
-> A minimal use of `OutputOptionsBuilder`.
+## Quick Reference
 
 ```csharp
-var options = EngineOptions.Default.WithOutput(builder =>
-{
-    builder.AssemblyFile = "generated/AuroraScripts.dll";
-});
+var options = EngineOptions.Default.WithOutput(builder => builder.WithAssemblyFile("generated/AuroraScripts.dll").WithConfused(false));
 ```
 
-## 成员
-
-> Members
+## Constructors
 
 ### `OutputOptionsBuilder(OutputOptions options)`
 
-创建 `OutputOptionsBuilder` 实例。
-> Use the member according to its public signature.
+Initializes the builder from existing immutable options.
 
-**Parameters:**
+```csharp
+OutputOptionsBuilder(OutputOptions options)
+```
 
-- `options`  
-  控制此操作的配置。
-  > Configuration controlling this operation.
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `options` | `OutputOptions` | Yes | Options copied into the mutable builder. |
 
 **Returns**
 
-新建的 `OutputOptionsBuilder` 实例。
-> A new `OutputOptionsBuilder` instance.
+A new builder instance.
 
-**调用示意**
+## Properties
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `AssemblyFile`
+
+Gets or sets the persistent assembly output path.
 
 ```csharp
-var value = new OutputOptionsBuilder(/* 参数 */);
+string AssemblyFile
 ```
 
-### `string AssemblyFile`
+**Parameters**
 
-读取 `AssemblyFile` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
+Returns `string`.
 
-**调用示意**
+### `Confused`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Gets or sets output confusion.
 
 ```csharp
-OutputOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.AssemblyFile;
+bool Confused
 ```
 
-### `bool Confused`
+**Parameters**
 
-读取 `Confused` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `bool`。
-> Returns `bool`.
+Returns `bool`.
 
-**调用示意**
+## Methods
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `WithAssemblyFile`
+
+Sets `AssemblyFile` and returns this builder for chaining.
 
 ```csharp
-OutputOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.Confused;
+OutputOptionsBuilder WithAssemblyFile(string value)
 ```
 
-### `WithMethods`
+**Parameters**
 
-**签名**
-
-- `OutputOptionsBuilder WithAssemblyFile(string value)`
-- `OutputOptionsBuilder WithConfused(bool value)`
-
-调用 `WithMethods` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `value`  
-  要处理、保存或转换的值。
-  > Value to process, store, or convert.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `string` | Yes | New value for the persistent assembly output path. |
 
 **Returns**
 
-由公开签名定义的返回值。
-> The value defined by the public signature.
+Returns `OutputOptionsBuilder`.
 
-**调用示意**
+### `WithConfused`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Sets `Confused` and returns this builder for chaining.
 
 ```csharp
-OutputOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var result = value.WithMethods(/* value */);
+OutputOptionsBuilder WithConfused(bool value)
 ```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `bool` | Yes | New value for output confusion. |
+
+**Returns**
+
+Returns `OutputOptionsBuilder`.

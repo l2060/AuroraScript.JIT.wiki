@@ -1,63 +1,84 @@
 # BooleanArray
 
-> 固定长度布尔数组
->
-> Fixed-length Boolean array
+Fixed-length packed array of Boolean values.
 
-[脚本 API 目录](API-Script-Reference)
+[Script API Reference](API-Script-Reference)
 
-> [Script API Directory](API-Script-Reference)
+## Overview
 
-## 概述
+`BooleanArray` is a primitive-backed array for compact Boolean state such as visited sets, feature flags, and occupancy tables. Elements live in contiguous native storage and start as `false`.
 
-> Overview
-
-`BooleanArray` 以连续原生布尔值保存大量开关状态。元素初始为 `false`，长度固定；使用数值索引访问，不能动态添加或删除元素。
-
-> `BooleanArray` stores large flag sets as contiguous native Boolean values. Elements start as `false`, the length is fixed, and elements are accessed by numeric index without dynamic add/remove operations.
-
-### `new BooleanArray([length])`
-
-**Parameters:**
-
-- `length`  
-  可选的非负长度。
-  > Optional non-negative length.
-
-**Returns**
-
-元素初始化为 `false` 的 `BooleanArray`。
-> A `BooleanArray` initialized to `false`.
+The length is fixed at construction. `push`, `pop`, and element deletion are unavailable; elements are read and written through numeric indexes.
 
 ```javascript
 var visited = new BooleanArray(2);
 visited[0] = true;
-return visited[0];
+return visited[0]; // true
 ```
 
-### `length`
+> [!WARNING]
+> Indexing outside `0` to `length - 1` raises a runtime error. Validate computed indexes before reading or writing.
 
-**用途**
+Use `Array` instead when the element type must vary or when the collection has to grow.
 
-返回固定长度。
-> Returns the fixed length.
+## Constructors
+
+### `new BooleanArray([length])`
+
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `length` | `number` | No | Non-negative element count. Omitting it creates an empty array. |
+
+**Returns**
+
+`BooleanArray` — a fixed-length array whose elements start at `false`.
+
+**Example**
+
+```javascript
+var flags = new BooleanArray(4);
+return flags[3]; // false
+```
+
+## Properties
+
+### `values.length`
+
+**Returns**
+
+`number` — the fixed element count.
+
+**Behavior**
+
+Read-only. The value never changes for a given instance.
+
+**Example**
 
 ```javascript
 return new BooleanArray(6).length; // 6
 ```
 
-### `fill([value])`
+## Methods
 
-**Parameters:**
+### `values.fill([value])`
 
-- `value`  
-  可选值，按 AuroraScript 真值规则转换；缺省为 `false`。
-  > Optional value converted using AuroraScript truthiness; defaults to `false`.
+**Parameters**
+
+| Name | Type | Required | Description |
+| --- | --- | --- | --- |
+| `value` | `boolean` | No | Value written to every element. Defaults to `false`. |
 
 **Returns**
 
-当前数组。
-> This array.
+`BooleanArray` — this array, so calls can be chained.
+
+**Behavior**
+
+Every element is overwritten in place with the Boolean conversion of the value, using AuroraScript truthiness.
+
+**Example**
 
 ```javascript
 var ready = new BooleanArray(3);

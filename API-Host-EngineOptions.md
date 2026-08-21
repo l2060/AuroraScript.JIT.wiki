@@ -1,116 +1,222 @@
 # EngineOptions
 
-> 不可变引擎配置根对象
->
-> Immutable engine configuration root
+Immutable root configuration for compiler, runtime, optimization, and output behavior.
 
-[.NET Host API 目录](API-Host-Reference)
+Namespace: `AuroraScript`. Kind: record.
 
-> [.NET Host API Directory](API-Host-Reference)
+[Back to .NET Host API Reference](API-Host-Reference)
 
-## 概述
+## Overview
 
-> Overview
+`EngineOptions` is an immutable record. Start from `Default` and call the `With...` methods; each callback modifies only its builder and returns new options without changing the original.
 
-`EngineOptions` 是不可变 record。始终从 `Default` 开始并调用 `With...` 方法；每个回调只修改相应 Builder，然后返回新配置，不会修改原配置。
+Read the frozen child records through `Runtime`, `Compiler`, `Optimization`, and `Output`.
 
-> `EngineOptions` is an immutable record. Start from `Default` and call `With...`; each callback modifies only its builder and returns new options without changing the original.
+## Quick Reference
+
+A minimal use of `EngineOptions`.
+
+```csharp
+var options = EngineOptions.Default.WithCompiler(builder =>
+    builder.SourceResolver = ScriptSources.FileSystem("./scripts"));
+
+var engine = new AuroraEngine(options);
+```
+
+## Fields
 
 ### `Default`
 
+```csharp
+static readonly EngineOptions Default
+```
+
+Default root configuration.
+
+**Parameters**
+
+None.
+
 **Returns**
 
-默认根配置。
-> Default root configuration.
+Returns `EngineOptions`.
 
 ```csharp
 var options = EngineOptions.Default;
 ```
 
-### `Runtime` / `Compiler` / `Optimization` / `Output`
+## Properties
 
-**Returns**
-
-已冻结的子配置。
-> Immutable child configuration.
-
-**用途**
-
-读取最终配置；修改时使用对应 `With...` 方法。
-> Read final settings; use matching `With...` method to modify them.
+### `Runtime`
 
 ```csharp
-var options = EngineOptions.Default;
-var mode = options.Compiler.Mode;
-var hotReload = options.Runtime.EnableHotReload;
+RuntimeOptions Runtime
 ```
 
-### `WithCompiler(configure)`
+Frozen runtime configuration.
 
-**Parameters:**
+**Parameters**
 
-- `configure`  
-  接收 `CompilerOptionsBuilder` 的回调。
-  > Callback receiving `CompilerOptionsBuilder`.
+None.
 
 **Returns**
 
-新 `EngineOptions`。
-> New `EngineOptions`.
+Returns [RuntimeOptions](API-Host-RuntimeOptions).
+
+```csharp
+var hotReload = EngineOptions.Default.Runtime.EnableHotReload;
+```
+
+### `Compiler`
+
+```csharp
+CompilerOptions Compiler
+```
+
+Frozen compiler configuration.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns [CompilerOptions](API-Host-CompilerOptions).
+
+```csharp
+var mode = EngineOptions.Default.Compiler.Mode;
+```
+
+### `Optimization`
+
+```csharp
+OptimizationOptions Optimization
+```
+
+Frozen optimization configuration.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns [OptimizationOptions](API-Host-OptimizationOptions).
+
+```csharp
+var optimization = EngineOptions.Default.Optimization;
+```
+
+### `Output`
+
+```csharp
+OutputOptions Output
+```
+
+Frozen output configuration.
+
+**Parameters**
+
+None.
+
+**Returns**
+
+Returns [OutputOptions](API-Host-OutputOptions).
+
+```csharp
+var output = EngineOptions.Default.Output;
+```
+
+## Methods
+
+Each `With...` method returns a new `EngineOptions`; the original instance is unchanged.
+
+### `WithCompiler`
+
+```csharp
+EngineOptions WithCompiler(Action<CompilerOptionsBuilder> configure)
+```
+
+Returns new options with compiler settings applied.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `configure` | `Action<CompilerOptionsBuilder>` | Yes | Callback receiving a [CompilerOptionsBuilder](API-Host-CompilerOptionsBuilder). |
+
+**Returns**
+
+Returns a new `EngineOptions`.
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(builder =>
     builder.Mode = CompilationMode.Dynamic);
 ```
 
-### `WithRuntime(configure)`
+### `WithRuntime`
 
-**Parameters:**
+```csharp
+EngineOptions WithRuntime(Action<RuntimeOptionsBuilder> configure)
+```
 
-- `configure`  
-  接收 `RuntimeOptionsBuilder` 的回调。
-  > Callback receiving `RuntimeOptionsBuilder`.
+Returns new options with runtime settings applied.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `configure` | `Action<RuntimeOptionsBuilder>` | Yes | Callback receiving a [RuntimeOptionsBuilder](API-Host-RuntimeOptionsBuilder). |
 
 **Returns**
 
-新 `EngineOptions`。
-> New `EngineOptions`.
+Returns a new `EngineOptions`.
 
 ```csharp
 var options = EngineOptions.Default.WithRuntime(builder =>
     builder.HotReload = false);
 ```
 
-### `WithOptimization(configure)`
+### `WithOptimization`
 
-**Parameters:**
+```csharp
+EngineOptions WithOptimization(Action<OptimizationOptionsBuilder> configure)
+```
 
-- `configure`  
-  接收 `OptimizationOptionsBuilder` 的回调。
-  > Callback receiving `OptimizationOptionsBuilder`.
+Returns new options with optimization settings applied.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `configure` | `Action<OptimizationOptionsBuilder>` | Yes | Callback receiving an [OptimizationOptionsBuilder](API-Host-OptimizationOptionsBuilder). |
 
 **Returns**
 
-新 `EngineOptions`。
-> New `EngineOptions`.
+Returns a new `EngineOptions`.
 
 ```csharp
 var options = EngineOptions.Default.WithOptimization(builder =>
     builder.AutoModuleDirectCall = true);
 ```
 
-### `WithOutput(configure)`
+### `WithOutput`
 
-**Parameters:**
+```csharp
+EngineOptions WithOutput(Action<OutputOptionsBuilder> configure)
+```
 
-- `configure`  
-  接收 `OutputOptionsBuilder` 的回调。
-  > Callback receiving `OutputOptionsBuilder`.
+Returns new options with output settings applied.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `configure` | `Action<OutputOptionsBuilder>` | Yes | Callback receiving an [OutputOptionsBuilder](API-Host-OutputOptionsBuilder). |
 
 **Returns**
 
-新 `EngineOptions`。
-> New `EngineOptions`.
+Returns a new `EngineOptions`.
 
 ```csharp
 var options = EngineOptions.Default.WithOutput(builder =>

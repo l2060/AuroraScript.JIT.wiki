@@ -1,249 +1,243 @@
 # RuntimeOptionsBuilder
 
-供 `EngineOptions.WithRuntime` 使用的可变配置构建器。
-> Mutable builder used by EngineOptions.WithRuntime.
+Mutable builder used by EngineOptions.WithRuntime.
 
-命名空间：`AuroraScript`。类型：class。
+[Back to .NET Host API Reference](API-Host-Reference)
 
-> Namespace: `AuroraScript`. Kind: class.
+## Overview
 
-[返回 .NET Host API 参考](API-Host-Reference)
+Mutable builder used by `EngineOptions.WithRuntime`.
 
-> [Back to .NET Host API Reference](API-Host-Reference)
-
-## 用途
-
-> Purpose
-
-RuntimeOptionsBuilder 是公开宿主类型。通过下方签名选择调用方式；对运行时对象、生命周期和异常，应由宿主在边界处明确处理。
-
-> Mutable builder used by EngineOptions.WithRuntime.
-
-## 简单示例
-
-> Simple Example
-
-下面是 `RuntimeOptionsBuilder` 的最小使用方式。
-> A minimal use of `RuntimeOptionsBuilder`.
+## Quick Reference
 
 ```csharp
-var options = EngineOptions.Default.WithRuntime(builder =>
-{
-    builder.HotReload = true;
-    builder.StringPooling = StringPoolingStrategy.Intern;
-});
+var options = EngineOptions.Default.WithRuntime(builder => builder.WithHotReload(true).WithStringPooling(StringPoolingStrategy.Intern));
 ```
 
-## 成员
-
-> Members
+## Constructors
 
 ### `RuntimeOptionsBuilder(RuntimeOptions options)`
 
-创建 `RuntimeOptionsBuilder` 实例。
-> Use the member according to its public signature.
+Initializes the builder from existing immutable options.
 
-**Parameters:**
+```csharp
+RuntimeOptionsBuilder(RuntimeOptions options)
+```
 
-- `options`  
-  控制此操作的配置。
-  > Configuration controlling this operation.
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `options` | `RuntimeOptions` | Yes | Options copied into the mutable builder. |
 
 **Returns**
 
-新建的 `RuntimeOptionsBuilder` 实例。
-> A new `RuntimeOptionsBuilder` instance.
+A new builder instance.
 
-**调用示意**
+## Properties
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `HotReload`
+
+Gets or sets hot-reload behavior.
 
 ```csharp
-var value = new RuntimeOptionsBuilder(/* 参数 */);
+bool HotReload
 ```
 
-### `bool HotReload`
+**Parameters**
 
-读取 `HotReload` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `bool`。
-> Returns `bool`.
+Returns `bool`.
 
-**调用示意**
+### `JsonSerializer`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Gets or sets the runtime JSON serializer.
 
 ```csharp
-RuntimeOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.HotReload;
+ScriptJsonSerializer JsonSerializer
 ```
 
-### `ScriptJsonSerializer JsonSerializer`
+**Parameters**
 
-读取 `JsonSerializer` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `ScriptJsonSerializer`。
-> Returns `ScriptJsonSerializer`.
+Returns `ScriptJsonSerializer`.
 
-**调用示意**
+### `DateTimeFormat`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Gets or sets the runtime date-time format.
 
 ```csharp
-RuntimeOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.JsonSerializer;
+string DateTimeFormat
 ```
 
-### `string DateTimeFormat`
+**Parameters**
 
-读取 `DateTimeFormat` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `string`。
-> Returns `string`.
+Returns `string`.
 
-**调用示意**
+### `ConsoleStdOut`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Gets or sets the standard-output writer.
 
 ```csharp
-RuntimeOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.DateTimeFormat;
+TextWriter ConsoleStdOut
 ```
 
-### `TextWriter ConsoleStdOut`
+**Parameters**
 
-读取 `ConsoleStdOut` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `TextWriter`。
-> Returns `TextWriter`.
+Returns `TextWriter`.
 
-**调用示意**
+### `ConsoleErrorOut`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Gets or sets the error-output writer.
 
 ```csharp
-RuntimeOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.ConsoleStdOut;
+TextWriter ConsoleErrorOut
 ```
 
-### `TextWriter ConsoleErrorOut`
+**Parameters**
 
-读取 `ConsoleErrorOut` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `TextWriter`。
-> Returns `TextWriter`.
+Returns `TextWriter`.
 
-**调用示意**
+### `StringPooling`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Gets or sets the string-pooling strategy.
 
 ```csharp
-RuntimeOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.ConsoleErrorOut;
+StringPoolingStrategy StringPooling
 ```
 
-### `StringPoolingStrategy StringPooling`
+**Parameters**
 
-读取 `StringPooling` 属性。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- 无。
-  > None.
+None.
 
 **Returns**
 
-返回 `StringPoolingStrategy`。
-> Returns `StringPoolingStrategy`.
+Returns `StringPoolingStrategy`.
 
-**调用示意**
+## Methods
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+### `WithHotReload`
+
+Sets `HotReload` and returns this builder for chaining.
 
 ```csharp
-RuntimeOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var current = value.StringPooling;
+RuntimeOptionsBuilder WithHotReload(bool value)
 ```
 
-### `WithMethods`
+**Parameters**
 
-**签名**
-
-- `RuntimeOptionsBuilder WithHotReload(bool value)`
-- `RuntimeOptionsBuilder WithJsonSerializer(ScriptJsonSerializer value)`
-- `RuntimeOptionsBuilder WithDateTimeFormat(string value)`
-- `RuntimeOptionsBuilder WithConsoleStdOut(TextWriter value)`
-- `RuntimeOptionsBuilder WithConsoleErrorOut(TextWriter value)`
-- `RuntimeOptionsBuilder WithStringPooling(StringPoolingStrategy value)`
-
-调用 `WithMethods` 完成其公开操作。
-> Use the member according to its public signature.
-
-**Parameters:**
-
-- `value`  
-  要处理、保存或转换的值。
-  > Value to process, store, or convert.
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `bool` | Yes | New value for hot-reload behavior. |
 
 **Returns**
 
-由公开签名定义的返回值。
-> The value defined by the public signature.
+Returns `RuntimeOptionsBuilder`.
 
-**调用示意**
+### `WithJsonSerializer`
 
-以下示例展示调用形状；将占位实例和参数替换为宿主中的实际值。
-> The example shows the call shape; replace placeholder instances and arguments with actual host values.
+Sets `JsonSerializer` and returns this builder for chaining.
 
 ```csharp
-RuntimeOptionsBuilder value = /* 从宿主 API 获取实例 */;
-var result = value.WithMethods(/* value */);
+RuntimeOptionsBuilder WithJsonSerializer(ScriptJsonSerializer value)
 ```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `ScriptJsonSerializer` | Yes | New value for the runtime json serializer. |
+
+**Returns**
+
+Returns `RuntimeOptionsBuilder`.
+
+### `WithDateTimeFormat`
+
+Sets `DateTimeFormat` and returns this builder for chaining.
+
+```csharp
+RuntimeOptionsBuilder WithDateTimeFormat(string value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `string` | Yes | New value for the runtime date-time format. |
+
+**Returns**
+
+Returns `RuntimeOptionsBuilder`.
+
+### `WithConsoleStdOut`
+
+Sets `ConsoleStdOut` and returns this builder for chaining.
+
+```csharp
+RuntimeOptionsBuilder WithConsoleStdOut(TextWriter value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `TextWriter` | Yes | New value for the standard-output writer. |
+
+**Returns**
+
+Returns `RuntimeOptionsBuilder`.
+
+### `WithConsoleErrorOut`
+
+Sets `ConsoleErrorOut` and returns this builder for chaining.
+
+```csharp
+RuntimeOptionsBuilder WithConsoleErrorOut(TextWriter value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `TextWriter` | Yes | New value for the error-output writer. |
+
+**Returns**
+
+Returns `RuntimeOptionsBuilder`.
+
+### `WithStringPooling`
+
+Sets `StringPooling` and returns this builder for chaining.
+
+```csharp
+RuntimeOptionsBuilder WithStringPooling(StringPoolingStrategy value)
+```
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `value` | `StringPoolingStrategy` | Yes | New value for the string-pooling strategy. |
+
+**Returns**
+
+Returns `RuntimeOptionsBuilder`.
