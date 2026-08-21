@@ -6,11 +6,11 @@ Applies to **AuroraScript.JIT 4.0.0**.
 [GitHub Repository](https://github.com/l2060/AuroraScript.JIT)
 
 <details open>
-<summary>文档目录 · Documentation Directory</summary>
+<summary>Documentation Directory</summary>
 
 - [Getting Started](Getting-Started)
 - [Language Guide](Language-Guide)
-- [TDoc Typed Document]
+- [Typed Document(TDoc)](Typed-Document)
 - [API Reference](API-Reference)
 - [Host Integration](Host-Integration)
 - [Tooling](Tooling)
@@ -24,9 +24,11 @@ Applies to **AuroraScript.JIT 4.0.0**.
 
 ## Overview
 
-> AuroraScript 是嵌入 .NET 宿主程序的轻量脚本引擎。脚本被编译为 CIL，并由 CLR/JIT 执行；它借鉴 JavaScript 的表达式、对象、数组、闭包和模块写法，但**不是 ECMAScript 实现**，也不承诺浏览器或 Node.js 兼容性。
+AuroraScript 是嵌入 .NET 宿主程序的轻量脚本引擎。脚本被编译为 CIL，并由 CLR/JIT 执行；它借鉴 JavaScript 的表达式、对象、数组、闭包和模块写法，但**不是 ECMAScript 实现**，也不承诺浏览器或 Node.js 兼容性。
 
-> AuroraScript is a lightweight scripting engine embedded in .NET hosts. Scripts compile to CIL and execute through the CLR/JIT. Its expressions, objects, arrays, closures, and module syntax are JavaScript-inspired, but it is **not an ECMAScript implementation** and does not promise browser or Node.js compatibility.
+AuroraScript is a lightweight scripting engine embedded in .NET hosts. Scripts compile to CIL and execute through the CLR/JIT. Its expressions, objects, arrays, closures, and module syntax are JavaScript-inspired, but it is **not an ECMAScript implementation** and does not promise browser or Node.js compatibility.
+
+---
 
 ## Start Here
 
