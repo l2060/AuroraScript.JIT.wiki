@@ -50,10 +50,10 @@ using AuroraScript.Runtime.Types;
 
 public sealed class UserState : ScriptObject
 {
+    public Int64 Count = 3;
     public UserState()
     {
         Define("Name", StringValue.Of("Aurora"));
-        Define("Count", NumberValue.Of(3));
     }
 }
 
