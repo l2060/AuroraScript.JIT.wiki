@@ -1,6 +1,6 @@
 # Regex
 
-Reusable regular-expression value.
+A reusable regular-expression value.
 
 [Script API Reference](API-Script-Reference)
 
@@ -9,6 +9,17 @@ Reusable regular-expression value.
 `Regex` creates a compiled, reusable regular expression. Pass an instance to [`text.match`](API-String), [`text.matchAll`](API-String), or [`text.replace`](API-String), or call `test` when only a Boolean answer is needed.
 
 Creating the regex once outside a loop avoids repeating the pattern work on every iteration.
+
+## Regex Literal Syntax
+
+Use a slash literal when the pattern and flags are fixed in the script. It produces the same `Regex` value that the constructor does.
+
+```aurorascript
+var identifier = /^[A-Z][A-Z0-9_]*$/i;
+return identifier.test("aurora_4"); // true
+```
+
+The lexer recognizes `g`, `i`, `m`, `u`, and `y` as flags after a slash literal. Escape a slash that belongs to the pattern as `\\/`. A slash is treated as a regex literal only where a new expression can begin; after a value it is the division operator. Use `new Regex(pattern, flags)` when either part is computed at runtime.
 
 ## Constructors
 

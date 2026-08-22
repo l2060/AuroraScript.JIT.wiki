@@ -1,8 +1,23 @@
 # Array
 
-Growable general-purpose array with static factory helpers and the standard collection methods.
+Growable general-purpose array with static factory helpers and collection methods.
 
 [Script API Reference](API-Script-Reference)
+
+## Script Syntax
+
+Use a general array when elements may have different kinds or the collection must grow:
+
+```aurorascript
+var values = [1, "two", null];
+values.push(3);
+var copy = [...values];
+var slots = new Array(3);       // 3 null slots
+var reserved = Array.withCapacity(100); // length remains 0
+return [values.length, copy.length, slots[0], reserved.length];
+```
+
+Array literals support omitted elements (which become `null`) and `...` spread. For a known-length homogeneous numeric or Boolean collection, use a [packed array](API-Int32Array): it has fixed length and contiguous native storage, while a general `Array` supports `push`, `pop`, and mixed values.
 
 ## Overview
 
@@ -13,11 +28,25 @@ For fixed-size numeric or Boolean workloads, prefer a packed array such as [Int8
 > [!NOTE]
 > `Array.isArray` reports `true` only for a general `Array`. Packed arrays return `false`.
 
+## Array Literal Syntax
+
+Square brackets create a general, growable `Array`. Elements may be any AuroraScript value, and a spread element expands an existing array into the new one.
+
+```aurorascript
+var values = [1, , 3, ...[4, 5]];
+return values; // [1, null, 3, 4, 5]
+```
+
+An omitted element becomes `null`. `new Array(length)` creates that many `null` slots, while `Array.withCapacity(capacity)` reserves storage without changing the length. Use the latter when you only want room for later `push` calls.
+
+> [!NOTE]
+> The `[...]` literal always creates a general `Array`. Packed arrays have no element-list literal; construct them explicitly, for example `new Int32Array(length)`, then assign their indexes.
+
 ## Quick Reference
 
 | Member | Returns | Summary |
 | --- | --- | --- |
-| `new Array([capacity])` | `array` | Creates an empty array, optionally reserving capacity. |
+| `new Array([length])` | `array` | Creates an array with `length` null slots, or an empty array when omitted. |
 | `Array.from(iterable, [callback])` | `array` | Creates an array from an iterable value, optionally mapping each item. |
 | `Array.isArray(value)` | `boolean` | Reports whether the value is a general array. |
 | `Array.of(...items)` | `array` | Creates an array from the supplied arguments. |
@@ -48,28 +77,28 @@ For fixed-size numeric or Boolean workloads, prefer a packed array such as [Int8
 
 ## Constructors
 
-### `new Array([capacity])`
+### `new Array([length])`
 
 **Parameters**
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `capacity` | `number` | No | Reserved capacity for later growth. |
+| `length` | `number` | No | Number of initial `null` slots. |
 
 **Returns**
 
-`array` — an empty array.
+`array` — an array whose initial slots contain `null`.
 
 **Behavior**
 
-A single numeric argument reserves capacity only. It does not create `capacity` null slots, so the new array still has a length of `0`.
+A single numeric argument creates that many `null` slots. Use `Array.withCapacity` when you need reserved storage with an initial length of `0`.
 
 **Example**
 
 ```javascript
 var items = new Array(8);
 items.push("first");
-return items.length; // 1
+return [items.length, items[0], items[8]]; // [9, null, "first"]
 ```
 
 ## Properties

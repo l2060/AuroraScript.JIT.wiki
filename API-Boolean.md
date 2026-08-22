@@ -10,6 +10,18 @@ Boolean conversion plus the `true` and `false` constants.
 
 `Boolean` is callable, so `Boolean(value)` converts a value directly.
 
+## Script Syntax
+
+Use the lowercase literals `true` and `false` for primitive Boolean values. They are usually clearer than the equivalent constants `Boolean.true` and `Boolean.false`.
+
+```aurorascript
+var enabled = true;
+var disabled = false;
+return enabled && !disabled; // true
+```
+
+Use `Boolean(value)` or `Boolean.valueOf(value)` only when a value needs AuroraScript truthiness conversion. The built-in absence value is the separate `null` literal; see [Special Values](API-Special-Values#null).
+
 ## Constructors
 
 ### `Boolean([value])`

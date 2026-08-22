@@ -1,23 +1,10 @@
 # Cookbook
 
-Adapt focused examples for common module-loading, host-state, data, and execution workflows.
+Copy-ready recipes for module loading, host state, data processing, and execution workflows.
 
 Applies to **4.0.0**.
 
 [Home](Home) · [Language Guide](Language-Guide) · [Host Integration](Host-Integration)
-
-<details>
-<summary>On this page</summary>
-
-- [Loading Modules from Memory](#loading-modules-from-memory)
-- [Passing Host State](#passing-host-state)
-- [Composing Modules](#composing-modules)
-- [Safely Handling JSON](#safely-handling-json)
-- [Building Long Text](#building-long-text)
-- [Pre-execution Checks](#pre-execution-checks)
-- [Next steps](#next-steps)
-
-</details>
 
 ## Loading Modules from Memory
 
@@ -122,3 +109,4 @@ var result = domain.Execute("MAIN", "run");
 
 - [Host Integration](Host-Integration) for production host configuration.
 - [Script API Reference](API-Script-Reference) for complete member semantics.
+

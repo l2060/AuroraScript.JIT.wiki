@@ -1,4 +1,4 @@
-### AuroraScript.JIT 4.0.0
+### AuroraScript.JIT 4.0.0 Documentation
 
 - [Home](Home)
 
@@ -9,13 +9,13 @@
 - [Typed Document (TDoc)](Typed-Document)
 - [Cookbook](Cookbook)
 
-### Build
+### Build and Integrate
 
 - [Host Integration](Host-Integration)
 - [Performance and Benchmarks](Performance-and-Benchmarks)
 - [Troubleshooting and Security Boundaries](Troubleshooting-and-Security)
 
-### API
+### API Reference
 
 - [API Reference](API-Reference)
 - [Script API Reference](API-Script-Reference)

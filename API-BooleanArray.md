@@ -4,6 +4,8 @@ Fixed-length packed array of Boolean values.
 
 [Script API Reference](API-Script-Reference)
 
+`new BooleanArray(length)` uses contiguous native `bool` storage initialized to `false`. It is useful for visited sets, feature flags, and occupancy tables. The length is fixed; use indexes or `fill` to update elements because `push` and `pop` are unavailable.
+
 ## Overview
 
 `BooleanArray` is a primitive-backed array for compact Boolean state such as visited sets, feature flags, and occupancy tables. Elements live in contiguous native storage and start as `false`.

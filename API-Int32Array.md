@@ -4,6 +4,8 @@ Fixed-length packed array of signed 32-bit integers.
 
 [Script API Reference](API-Script-Reference)
 
+`new Int32Array(length)` uses contiguous `int` storage initialized to zero. It is useful for indexes, distances, counters, bitwise operations, and numeric hot loops. The length is fixed and `push`/`pop` are unavailable.
+
 ## Overview
 
 `Int32Array` is a primitive-backed array for allocation-efficient numeric workloads such as indexes, distances, counters, and tight numeric loops. Elements live in contiguous native `int` storage, so the array avoids the per-element object allocation of a general `Array`.

@@ -1,19 +1,10 @@
 # Getting Started
 
-Install AuroraScript.JIT, compile your first module, and execute it from a .NET host.
+Install AuroraScript.JIT, compile your first module, and call it from a .NET host.
 
 Applies to **4.0.0**.
 
 [Home](Home) · [Host Integration](Host-Integration) · [Language Guide](Language-Guide)
-
-<details>
-<summary>On this page</summary>
-
-- [Installation](#installation)
-- [Your First Module](#your-first-module)
-- [Next steps](#next-steps)
-
-</details>
 
 ## Installation
 
@@ -68,3 +59,4 @@ Console.WriteLine(result); // 42
 - Look up objects, methods, and parameters: [Script API Reference](API-Script-Reference).
 - Choose compilation modes and optimize hot paths: [Performance and Benchmarks](Performance-and-Benchmarks).
 - Use MCP, LSP, or the VSIX: [Tooling](Tooling).
+

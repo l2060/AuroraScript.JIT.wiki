@@ -4,6 +4,8 @@ Fixed-length packed array of unsigned 16-bit integers.
 
 [Script API Reference](API-Script-Reference)
 
+`new UInt16Array(length)` uses contiguous `ushort` storage initialized to zero. It is useful for character codes, identifier tables, and non-negative mid-range counters. The length is fixed and `push`/`pop` are unavailable.
+
 ## Overview
 
 `UInt16Array` is a primitive-backed array for compact unsigned short data such as character codes, identifier tables, and mid-range counters. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`.

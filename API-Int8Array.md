@@ -4,6 +4,8 @@ Fixed-length packed array of signed 8-bit integers.
 
 [Script API Reference](API-Script-Reference)
 
+`new Int8Array(length)` creates contiguous `sbyte` storage initialized to zero. The length is read-only and `push`/`pop` are unavailable; indexed reads and writes convert to signed 8-bit integers, making this type suitable for compact state, tile data, and flag tables.
+
 ## Overview
 
 `Int8Array` is a primitive-backed array for compact signed-byte data such as small-range state, tile data, or flag tables. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`.

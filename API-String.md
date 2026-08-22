@@ -10,6 +10,39 @@ AuroraScript strings are immutable values. Every instance method returns new tex
 
 `String` is callable, so `String(value)` converts a value directly and always produces a primitive string rather than a wrapper object.
 
+## Script Syntax
+
+Write primitive strings directly in script code. Choose a quoted form whose delimiter does not occur in the text, and use a template when part of the result comes from an expression.
+
+| Form | Example | Behavior |
+| --- | --- | --- |
+| Single-quoted string | `'Aurora'` | Ordinary immutable string. |
+| Double-quoted string | `"Aurora"` | Ordinary immutable string. |
+| Template string | `Hello, ${name}!` | Evaluates every `${expression}` and concatenates the result into the string. |
+
+Template interpolation accepts any AuroraScript expression, including property access, calls, object literals, and nested templates. Expressions are evaluated from left to right.
+
+```aurorascript
+var user = { name: "Aurora" };
+var message = `Hello, ${user.name}! total=${20 + 22}`;
+return message; // "Hello, Aurora! total=42"
+```
+
+Quoted and template strings recognize the standard control escapes `\\a`, `\\b`, `\\f`, `\\n`, `\\r`, `\\t`, `\\v`, `\\0`, and `\\\\`. Escape a delimiter when it appears in its own quoted form. In a template, `\\${` writes a literal `${` instead of starting interpolation.
+
+### Block strings
+
+A block string begins with `|> ` (the marker must be followed by one space). Each continuation line may be indented, but must begin with the same marker:
+
+```aurorascript
+var notice =
+    |> first line
+    |> second line
+    ;
+```
+
+The `|> ` markers and indentation before continuation markers are not part of the value; the physical line breaks are preserved. A block string is an ordinary string, not a template: `${name}` is literal text and escapes such as `\\n` are not decoded.
+
 ## Quick Reference
 
 | Member | Returns | Summary |

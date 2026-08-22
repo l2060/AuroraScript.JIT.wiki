@@ -4,6 +4,8 @@ Fixed-length packed array of unsigned 32-bit integers.
 
 [Script API Reference](API-Script-Reference)
 
+`new UInt32Array(length)` uses contiguous `uint` storage initialized to zero. It is useful for hashes, packed colors, masks, and non-negative counters. The length is fixed and `push`/`pop` are unavailable.
+
 ## Overview
 
 `UInt32Array` is a primitive-backed array for allocation-efficient unsigned numeric workloads such as hashes, packed colors, and non-negative counters. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`.

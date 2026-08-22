@@ -29,11 +29,11 @@ This page is the entry point for AuroraScript's public contracts. The reference 
 
 Reference pages provide:
 
-- the full public signatures exposed by the corresponding schema,
-- parameter types, optionality, and descriptions,
-- return values,
-- boundary, exception, or lifecycle behavior where it matters,
-- focused examples for common usage,
+- the full public signatures exposed by the corresponding schema;
+- parameter types, optionality, and descriptions;
+- return values;
+- boundary, exception, or lifecycle behavior where it matters;
+- focused examples for common usage;
 - links back to the relevant reference hub.
 
 Script API examples are written in AuroraScript; host API examples are written in C#.

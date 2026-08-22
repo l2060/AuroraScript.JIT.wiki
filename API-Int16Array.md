@@ -4,6 +4,8 @@ Fixed-length packed array of signed 16-bit integers.
 
 [Script API Reference](API-Script-Reference)
 
+`new Int16Array(length)` uses contiguous `short` storage initialized to zero. It is useful for audio samples, coordinate deltas, and mid-range counters. The length is fixed and `push`/`pop` are unavailable.
+
 ## Overview
 
 `Int16Array` is a primitive-backed array for compact signed short data such as audio samples, coordinate deltas, and mid-range counters. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`.

@@ -4,6 +4,8 @@ Fixed-length packed array of signed 64-bit integers.
 
 [Script API Reference](API-Script-Reference)
 
+`new Int64Array(length)` uses contiguous `long` storage initialized to zero. It is useful for ticks, offsets, and wide integers. Script `number` values are doubles, so elements outside the safe-integer range cannot be read exactly; use TDoc when exact persistence is required.
+
 ## Overview
 
 `Int64Array` is a primitive-backed array for wide signed integer data such as tick values, byte offsets, and large identifiers. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`.

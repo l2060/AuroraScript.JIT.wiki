@@ -13,6 +13,24 @@ Numeric conversion, numeric-boundary constants, and parsing helpers.
 > [!IMPORTANT]
 > `NaN` is not equal to itself, so `value == Number.NaN` is never `true`. Use `Number.isNaN(value)` to test for it.
 
+## Script Syntax
+
+Every numeric literal creates an AuroraScript `number` (a double-precision floating-point value).
+
+| Form | Examples | Notes |
+| --- | --- | --- |
+| Decimal integer or fraction | `42`, `3.1415` | A decimal literal must start with a digit. |
+| Decimal exponent | `6.02e23`, `1e-3` | The exponent may use `e` or `E` and an optional sign. |
+| Decimal digit separators | `100_00`, `1_000_000`, `1.25_0` | Separators improve readability and do not change the value. |
+| Hexadecimal integer | `0xFFF`, `0XCAFE` | Case-insensitive `x` prefix; evaluates in base 16. |
+
+A leading `+` or `-` is a unary operator, so `-42` is valid script syntax even though the sign is not part of the numeric token.
+
+> [!NOTE]
+> A separator must occur between decimal digits. Forms such as `1_`, `1__0`, and `1_.0` are invalid. Hexadecimal literals do not support separators, so write `0x1F2E`, not `0x1_F2_E`. Binary, octal, and BigInt literal prefixes/suffixes are not supported.
+
+Use `Number.NaN`, `Number.POSITIVE_INFINITY`, and `Number.NEGATIVE_INFINITY` for non-finite values; they are constants, not numeric literal spellings. Integers outside `Number.MIN_SAFE_INTEGER` through `Number.MAX_SAFE_INTEGER` can lose precision.
+
 ## Quick Reference
 
 | Member | Returns | Summary |

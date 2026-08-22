@@ -4,7 +4,7 @@ Applies to **AuroraScript.JIT 4.0.0**.
 
 [API Reference](API-Reference) · [Language Guide](Language-Guide)
 
-Every entry below links to a dedicated page for a single object rather than to a section of a summary article. Each page documents the object's constructor, static members, and instance members with parameters, return values, boundary behavior, and a minimal AuroraScript example.
+Every entry below links to a dedicated page for one object. Each page documents constructors, static members, instance members, parameters, return values, boundary behavior, and a minimal AuroraScript example. Read the [Language Guide](Language-Guide#literals-and-type-construction) first for literal spelling and type construction.
 
 ## On This Page
 
@@ -55,6 +55,8 @@ Other element types:
 | [Float64Array](API-Float64Array) | Double-precision floating-point number. |
 | [BooleanArray](API-BooleanArray) | Boolean. |
 
+The runtime currently provides `Float64Array` but not `Float32Array` or another `Float*` constructor. The script language has no separate `Unit` or `void` value; a function with a bare `return;` yields the normal absence value.
+
 ## Collections, Text, and Paths
 
 | Object | Purpose |
@@ -80,10 +82,10 @@ Other element types:
 | [Proxy](API-Proxy) | Dynamic object-access interception. |
 | [HotPatch](API-HotPatch) | Runtime module updates. |
 | [global](API-global) | Global execution object for the current `ScriptDomain`. |
-| [$state and $args](API-Special-Values) | Compiler-provided context values rather than constructors. |
+| [Special Values](API-Special-Values) | The `null` literal plus compiler-provided context values rather than constructors. |
 
 ## Notes
 
-- Type names, member names, and code identifiers are written exactly as the runtime exposes them, so examples can be copied without edits.
-- AuroraScript is not an ECMAScript implementation: only the members documented here are guaranteed to exist, regardless of what a JavaScript engine would provide.
-- Hosts can add or restrict globals; see [Host Integration](Host-Integration) for how the global object is populated.
+- Type names, member names, and code identifiers must use the spelling exposed by the runtime; the examples are copy-ready.
+- AuroraScript is not an ECMAScript implementation. Regardless of what another JavaScript engine provides, only the members listed here are guaranteed.
+- Hosts may add or restrict global values; see [Host Integration](Host-Integration) for global injection.

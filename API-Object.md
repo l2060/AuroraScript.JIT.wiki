@@ -10,6 +10,24 @@ Object creation plus comparison, copying, enumeration, and freezing utilities.
 
 `Object` is callable, so `Object(prototype)` and `new Object(prototype)` both produce an object.
 
+## Object Literal Syntax
+
+Curly braces create an ordinary object directly. A property can use an unquoted identifier, a quoted string key, or a numeric, Boolean, or `null` key. When an identifier is both the key and an existing variable name, the shorthand form copies that variable's value. Spread entries copy enumerable properties from another object.
+
+```aurorascript
+var name = "Aurora";
+var profile = {
+    name,
+    "display-name": name,
+    version: 4,
+    ...{ enabled: true },
+};
+
+return profile["display-name"]; // "Aurora"
+```
+
+Computed property names such as `{ [key]: value }` and object-literal method declarations are not supported. Use a quoted key or assign a function value explicitly instead.
+
 ## Quick Reference
 
 | Member | Returns | Summary |

@@ -1,28 +1,10 @@
 # Typed Document (TDoc)
 
-Use TDoc to serialize and restore AuroraScript values while preserving supported runtime types.
+TDoc serializes and restores AuroraScript values while preserving the supported runtime types.
 
 Applies to **4.0.0**.
 
 [Home](Home) · [Script TDoc API](API-TDoc) · [.NET TDoc API](API-Host-AuroraTypedDocument)
-
-<details>
-<summary>On this page</summary>
-
-- [Introduction](#introduction)
-- [Use Cases](#use-cases)
-- [Quick Example](#quick-example)
-- [Native `tdoc` Literals in Scripts](#native-tdoc-literals-in-scripts)
-- [Object View and Skippable Values](#object-view-and-skippable-values)
-- [Text Structure](#text-structure)
-- [Types and Inference](#types-and-inference)
-- [`readonly` Properties](#readonly-properties)
-- [Date, Regex, and HashMap](#date-regex-and-hashmap)
-- [CLR/CIL Type Boundary](#clrcil-type-boundary)
-- [Errors and Diagnostics](#errors-and-diagnostics)
-- [Next steps](#next-steps)
-
-</details>
 
 ## Introduction
 
@@ -188,12 +170,14 @@ Line comments (`//`), block comments (`/* ... */`), and trailing commas are supp
 | `Regex { ... }` | `ScriptRegex` | Yes |
 | `Path "a/b.as"` | `ScriptPathValue` | Yes |
 | `HashMap [ [key, value] ]` | `ScriptHashMap` | Yes |
-| `Int32Array` / `Int8Array` / `Float64Array` / `BooleanArray` | Corresponding packed array | Always |
+| `Int8Array`, `UInt8Array`, `Int16Array`, `UInt16Array`, `Int32Array`, `UInt32Array`, `Int64Array`, `UInt64Array`, `Float64Array`, `BooleanArray` | Corresponding packed array | Always |
 | Registered type, for example `User { ... }` | Registered CLR/CIL instance | Always |
 
 The table lists read results and whether a type name is emitted by default.
 
 `EmitTypeNames` defaults to `false`, so the writer emits only type names that cannot be uniquely inferred from raw literals. `Object`, `Array`, `String`, `Number`, and `Boolean` are omitted by default; `Date`, all object-like built-ins, all packed arrays, and registered CLR/CIL types still force a type name. Set `EmitTypeNames` to `true` to force every available type name.
+
+`Float32Array` is not a supported TDoc or script type in the current runtime. Use `Float64Array` for floating-point packed data, or convert single-precision data in the host before/after serialization.
 
 ```text
 // default: EmitTypeNames = false

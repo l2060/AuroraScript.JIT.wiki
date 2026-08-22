@@ -4,6 +4,8 @@ Fixed-length packed array of unsigned 64-bit integers.
 
 [Script API Reference](API-Script-Reference)
 
+`new UInt64Array(length)` uses contiguous `ulong` storage initialized to zero. It is useful for 64-bit hashes, masks, and large sequence numbers. Script reads and writes still pass through double-precision `number` boundaries; use a TDoc typed value for arbitrary exact 64-bit data.
+
 ## Overview
 
 `UInt64Array` is a primitive-backed array for wide non-negative integer data such as 64-bit hashes, bit masks, and large sequence numbers. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`.

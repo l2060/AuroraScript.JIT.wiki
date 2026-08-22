@@ -1,17 +1,27 @@
-# $state and $args
+# Special Values
 
-Compiler-provided context values available inside script code.
+The built-in absence value and compiler-provided script context values.
 
 [Script API Reference](API-Script-Reference)
 
 ## Overview
 
-`$state` and `$args` are not constructors or global objects. They are context values the compiler supplies, so they are read directly rather than constructed or called.
+`null` is a language literal. `$state` and `$args` are not constructors or global objects; the compiler supplies them, so they are read directly rather than constructed or called.
 
 > [!IMPORTANT]
 > Neither name can be used as a `CompileBlock` parameter name.
 
-## Values
+## `null`
+
+`null` is the built-in primitive value for an intentionally absent value. It is falsey, can be stored in arrays and objects, and can be compared directly. Reading a property or index from `null` raises a runtime error.
+
+```aurorascript
+var selected = null;
+if (selected == null) selected = "default";
+return selected; // "default"
+```
+
+## Context Values
 
 ### `$state`
 

@@ -1,21 +1,10 @@
 # Performance and Benchmarks
 
-Run reproducible benchmarks, compare documented baselines, and optimize measured hot paths.
+Run reproducible benchmarks, compare recorded baselines, and optimize measured hot paths.
 
 Applies to **4.0.0**.
 
 [Home](Home) · [Language Guide](Language-Guide)
-
-<details>
-<summary>On this page</summary>
-
-- [Running Benchmarks](#running-benchmarks)
-- [TDoc Hot-path Baseline](#tdoc-hot-path-baseline)
-- [Recorded Hot-path Results](#recorded-hot-path-results)
-- [Writing Recommendations](#writing-recommendations)
-- [Next steps](#next-steps)
-
-</details>
 
 ## Running Benchmarks
 
@@ -58,6 +47,24 @@ The results below are from a Release/net10.0 BenchmarkDotNet `ShortRun` on 2026-
 | `DeserializeWideObject256` | 371.489 µs | 16,608 B | 256 properties on the target object |
 
 The table records mean time and managed allocation. Primitive parsing stays allocation-free; object and array allocations shown here are the returned data or output text, not an intermediate syntax tree.
+
+## Interpreting a 1M TDoc Map Measurement
+
+For example, a report such as `AuroraTypedDocument.Deserialize | 38 ms | 1,000,136 KB` for a roughly 1 MB `map.tdoc` should be treated as an end-to-end allocation and throughput signal, not as a parser-only cost. The dominant costs are usually the returned object graph (one property entry and value wrapper per field), key/value string creation, dictionary growth, numeric conversion, and garbage-collector work. A streaming reader avoids an intermediate syntax tree, but it cannot avoid allocating the values that the caller asks it to materialize.
+
+To reduce time and allocation for a large map:
+
+- Keep the reader streaming and bind directly into the final `ScriptObject`/`HashMap`; do not parse to a temporary generic tree first.
+- Pre-size maps when the field count is known, and reuse a serializer/reader instance and scratch buffers when the API permits it.
+- Use packed arrays (`Int32Array`, `UInt8Array`, `Float64Array`, and the other typed arrays) for homogeneous bulk data instead of a general array of `ScriptDatum` values.
+- Avoid repeated substring/key copies; intern or pool stable schema keys only when their lifetime is controlled by the host.
+- Separate parser cost from materialization cost with benchmarks for primitive, nested-object, wide-object, general-array, and packed-array cases. Report mean, p95, and managed allocation after warm-up.
+
+The exact gain depends on the map's field count, nesting, value kinds, and whether the destination objects can be reused. Do not compare a single `Stopwatch` run across machines; use the benchmark project and keep the input and runtime fixed.
+
+## Strong-Typing Path and Allocation
+
+The compiler keeps stable numeric locals, Boolean conditions, integer loop variables, and known packed-array references in native CIL representations. Values that escape through a dynamic property, a general object, an unknown host callback, or a mixed-kind assignment fall back to `ScriptDatum`. Keep hot locals single-kind, cache `length`, and keep packed arrays in locals to preserve the fast path. This is an optimization boundary, not a mandatory static type annotation system.
 
 ## Recorded Hot-path Results
 

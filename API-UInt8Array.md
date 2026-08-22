@@ -4,6 +4,8 @@ Fixed-length packed array of unsigned 8-bit integers.
 
 [Script API Reference](API-Script-Reference)
 
+`new UInt8Array(length)` creates contiguous `byte` storage initialized to zero. It is useful for raw bytes, protocol buffers, palettes, and lookup tables. The length is read-only and `push`/`pop` are unavailable; update elements through indexes or `fill`.
+
 ## Overview
 
 `UInt8Array` is a primitive-backed array for compact unsigned byte data such as buffers, palettes, and byte-oriented lookup tables. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`.

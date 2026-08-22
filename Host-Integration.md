@@ -1,21 +1,10 @@
 # Host Integration
 
-Configure the engine, resolve source, isolate domains, expose globals, and register CLR types safely.
+Configure the engine, resolve script sources, isolate execution domains, inject globals, and register CLR types safely.
 
 Applies to **4.0.0**.
 
 [Home](Home) · [.NET Host API Reference](API-Host-Reference)
-
-<details>
-<summary>On this page</summary>
-
-- [Configuring the Engine and Source Resolver](#configuring-the-engine-and-source-resolver)
-- [Creating Domains, State, and Globals](#creating-domains-state-and-globals)
-- [CLR Interop](#clr-interop)
-- [Lifetime and Concurrency](#lifetime-and-concurrency)
-- [Next steps](#next-steps)
-
-</details>
 
 ## Configuring the Engine and Source Resolver
 
@@ -120,3 +109,4 @@ Related pages: [AuroraEngine](API-Host-AuroraEngine), [ScriptDomain](API-Host-Sc
 
 - [.NET Host API Reference](API-Host-Reference) for complete host types and members.
 - [Troubleshooting and Security](Troubleshooting-and-Security) for isolation and failure diagnosis.
+

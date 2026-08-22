@@ -1,8 +1,10 @@
 # Float64Array
 
-Fixed-length packed array of 64-bit floating-point numbers.
+Fixed-length packed array of 64-bit floating-point values.
 
 [Script API Reference](API-Script-Reference)
+
+`new Float64Array(length)` uses contiguous native `double` storage and supports fractions, `NaN`, and positive or negative infinity. The length is fixed; it is suited to numeric computation and allocation-sensitive floating-point loops, while `push` and `pop` are unavailable.
 
 ## Overview
 
