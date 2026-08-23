@@ -285,7 +285,7 @@ Searches the structured script runtime API index.
 **Parameters:**
 
 - `query`  
-  Required. Name or text such as `String.trim`, `HashMap`, or `appendLine`.
+  Required. Name or text such as `String.trim`, `fs.readText`, `http.get`, or `appendLine`.
 - `limit`  
   Optional. Maximum result count; defaults to `20`.
 
@@ -294,7 +294,7 @@ Searches the structured script runtime API index.
 Matching runtime API entries.
 
 ```json
-{ "name": "aurora_search_runtime_api", "arguments": { "query": "StringBuffer", "limit": 10 } }
+{ "name": "aurora_search_runtime_api", "arguments": { "query": "http", "limit": 20 } }
 ```
 
 ### `aurora_get_runtime_api`
@@ -304,14 +304,14 @@ Reads one structured runtime entry by API path.
 **Parameters:**
 
 - `path`  
-  Required. Runtime API path such as `Math`, `Array.push`, `String.trim`, or `HashMap.get`.
+  Required. Runtime API path such as `Math`, `Array.push`, `fs.readText`, or `http.getAsync`.
 
 **Returns**
 
 The API entry with its signatures, parameters, and documentation.
 
 ```json
-{ "name": "aurora_get_runtime_api", "arguments": { "path": "Array.push" } }
+{ "name": "aurora_get_runtime_api", "arguments": { "path": "fs.size" } }
 ```
 
 ### `aurora_list_examples`

@@ -1,6 +1,6 @@
 # EngineOptions
 
-Immutable root configuration for compiler, runtime, optimization, and output behavior.
+Immutable root configuration for compiler, runtime, optimization, output, and opt-in native modules.
 
 Namespace: `AuroraScript`. Kind: record.
 
@@ -10,7 +10,7 @@ Namespace: `AuroraScript`. Kind: record.
 
 `EngineOptions` is an immutable record. Start from `Default` and call the `With...` methods; each callback modifies only its builder and returns new options without changing the original.
 
-Read the frozen child records through `Runtime`, `Compiler`, `Optimization`, and `Output`.
+Read the frozen child records through `Runtime`, `Compiler`, `Optimization`, and `Output`. Native capabilities are held separately in `BuiltIns` and are empty by default.
 
 ## Quick Reference
 
@@ -127,6 +127,22 @@ Returns [OutputOptions](API-Host-OutputOptions).
 var output = EngineOptions.Default.Output;
 ```
 
+### `BuiltIns`
+
+```csharp
+IReadOnlyList<BuiltInModuleDefinition> BuiltIns
+```
+
+Immutable snapshot of native modules enabled for this engine. [EngineOptions.Default](#default) contains an empty list.
+
+**Returns**
+
+Returns a read-only list of [BuiltInModuleDefinition](API-Host-BuiltInModuleDefinition).
+
+```csharp
+var hasNativeCapabilities = EngineOptions.Default.BuiltIns.Count != 0; // false
+```
+
 ## Methods
 
 Each `With...` method returns a new `EngineOptions`; the original instance is unchanged.
@@ -222,3 +238,33 @@ Returns a new `EngineOptions`.
 var options = EngineOptions.Default.WithOutput(builder =>
     builder.AssemblyFile = "generated/AuroraScripts.dll");
 ```
+
+### `WithBuiltIns`
+
+```csharp
+EngineOptions WithBuiltIns(Action<BuiltInModulesBuilder> configure)
+```
+
+Returns new options with the selected native modules. Existing selections are copied into the builder, so subsequent calls add to the previous immutable snapshot unless `Clear()` is used.
+
+**Parameters**
+
+| Name | Type | Required | Description |
+|---|---|---:|---|
+| `configure` | `Action<BuiltInModulesBuilder>` | Yes | Callback receiving a [BuiltInModulesBuilder](API-Host-BuiltInModulesBuilder). |
+
+**Returns**
+
+Returns a new `EngineOptions`.
+
+```csharp
+using AuroraScript.Runtime.Package;
+
+var options = EngineOptions.Default.WithBuiltIns(builtIns =>
+{
+    builtIns.Add(BuiltInModules.FileSystem);
+    builtIns.Add(BuiltInModules.HttpClient);
+});
+```
+
+Finalize the collection before constructing [AuroraEngine](API-Host-AuroraEngine). The engine uses the same snapshot for source resolution and runtime module registration.

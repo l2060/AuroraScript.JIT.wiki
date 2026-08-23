@@ -19,6 +19,7 @@ This page is the entry point for AuroraScript's public contracts. The reference 
 
 - Look up a script object, method, or operator: [Script API Reference](API-Script-Reference).
 - Configure compilation, optimization, or output: [.NET Host API Reference](API-Host-Reference#engine-and-configuration).
+- Enable native file-system or HTTP capabilities: [BuiltInModules](API-Host-BuiltInModules), [fs](API-fs), and [http](API-http).
 - Load scripts from files, memory, or a custom source: [.NET Host API Reference](API-Host-Reference#sources-and-resolution).
 - Exchange values between scripts and C#: [.NET Host API Reference](API-Host-Reference#script-values-and-runtime-objects).
 - Expose CLR types or callbacks to scripts: [.NET Host API Reference](API-Host-Reference#clr-interop-and-callbacks).

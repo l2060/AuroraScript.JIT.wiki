@@ -25,6 +25,12 @@ Engine entry points:
 - [AuroraEngine](API-Host-AuroraEngine)
 - [EngineOptions](API-Host-EngineOptions)
 
+Opt-in native modules:
+
+- [BuiltInModules](API-Host-BuiltInModules)
+- [BuiltInModuleDefinition](API-Host-BuiltInModuleDefinition)
+- [BuiltInModulesBuilder](API-Host-BuiltInModulesBuilder)
+
 Option objects:
 
 - [RuntimeOptions](API-Host-RuntimeOptions)
@@ -77,6 +83,8 @@ Built-in resolvers:
 - [ScriptModule](API-Host-ScriptModule)
 - [ClosureFunction](API-Host-ClosureFunction)
 - [HotPatchType](API-Host-HotPatchType)
+
+Script-facing shipped modules are documented separately as [fs](API-fs) and [http](API-http).
 
 ## Script Values and Runtime Objects
 

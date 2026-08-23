@@ -13,6 +13,7 @@ Every entry below links to a dedicated page for one object. Each page documents 
 - [Collections, Text, and Paths](#collections-text-and-paths)
 - [Serialization and Typed Documents](#serialization-and-typed-documents)
 - [Runtime and Utilities](#runtime-and-utilities)
+- [Opt-In Native Modules](#opt-in-native-modules)
 
 ## Core Values and Objects
 
@@ -84,8 +85,20 @@ The runtime currently provides `Float64Array` but not `Float32Array` or another 
 | [global](API-global) | Global execution object for the current `ScriptDomain`. |
 | [Special Values](API-Special-Values) | The `null` literal plus compiler-provided context values rather than constructors. |
 
+## Opt-In Native Modules
+
+These APIs are imported modules rather than global objects. The host must explicitly enable each capability through `EngineOptions.BuiltIns`; the default collection is empty.
+
+| Module | Import | Purpose |
+| --- | --- | --- |
+| [fs](API-fs) | `import fs from "fs";` | Text, byte, path inspection, directory, copy, move, and delete operations. |
+| [http](API-http) | `import http from "http";` | Buffered synchronous HTTP and asynchronous error-first callback requests. |
+
+Relative imports such as `./fs` remain project modules even when the native `fs` module is enabled.
+
 ## Notes
 
 - Type names, member names, and code identifiers must use the spelling exposed by the runtime; the examples are copy-ready.
 - AuroraScript is not an ECMAScript implementation. Regardless of what another JavaScript engine provides, only the members listed here are guaranteed.
 - Hosts may add or restrict global values; see [Host Integration](Host-Integration) for global injection.
+- Native file-system and HTTP APIs are host-selected capabilities; an import alone cannot enable them at runtime.

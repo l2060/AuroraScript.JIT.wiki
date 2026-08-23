@@ -33,7 +33,7 @@ var result = domain.Execute("MAIN", "main");
 AuroraEngine(EngineOptions options)
 ```
 
-Creates an engine with immutable compiler, runtime, optimization, and output options.
+Creates an engine with immutable compiler, runtime, optimization, output, and native-module options.
 
 **Parameters**
 
@@ -48,6 +48,8 @@ A new `AuroraEngine` instance.
 **Exceptions**
 
 A null configuration throws [AuroraException](API-Host-AuroraException).
+
+Enabled [BuiltInModules](API-Host-BuiltInModules) are indexed during construction. The engine composes their bare import namespace with `Compiler.SourceResolver` and registers fresh module instances on its global environment; change the options before constructing the engine, not afterward.
 
 ```csharp
 var engine = new AuroraEngine(EngineOptions.Default);
@@ -162,10 +164,12 @@ A `Task` that completes when compilation finishes.
 - `BuildAsync()` enumerates all sources from `Compiler.SourceResolver.GetAllSourcesAsync`.
 - Before module analysis, the compiler scans resolver-visible project `.as` files and loads standalone `@global()` declaration files when they exist.
 - `@global()` declarations are optional compile-time contracts for host globals and do not depend on `import` or `include`.
+- Enabled built-in bare paths resolve before project sources, while `./name` and `../name` remain project-relative imports.
+- Native module sources are dependencies and are not added to parameterless source enumeration.
 
 **Exceptions**
 
-Compilation failures throw [AuroraCompilationException](API-Host-AuroraCompilationException) with one diagnostic per problem.
+Compilation failures throw [AuroraCompilationException](API-Host-AuroraCompilationException) with one diagnostic per problem. A resolver-visible project module whose module name collides with an enabled built-in module fails during linking.
 
 ```csharp
 await engine.BuildAsync("main.as");

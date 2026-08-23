@@ -30,11 +30,12 @@ Build the VSIX from source.
 ## Features
 
 - Syntax coloring: open an `.as` file.
-- IntelliSense: type `Array.`, `Path.`, or a declared global.
+- IntelliSense: type `Array.`, `Path.`, a declared global, or an imported built-in module alias such as `fs.` / `http.`.
 - Diagnostics: edit or save a script and inspect Error List.
 - Hover: hover an API name.
 - Definition, references, and rename: use the editor's standard commands.
 - Built-in API navigation: invoke Go To Definition on a built-in object or member.
+- Opt-in module metadata: `import files from "fs";` and `import web from "http";` provide alias-aware completion, hover, signatures, and built-in declaration navigation. Runtime availability still depends on host `EngineOptions.BuiltIns`.
 - Script debugging: use `Persistence` with Debug optimization for source-level debugging.
 
 ## Common Questions

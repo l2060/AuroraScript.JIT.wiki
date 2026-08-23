@@ -20,6 +20,8 @@
 - [API Reference](API-Reference)
 - [Script API Reference](API-Script-Reference)
 - [.NET Host API Reference](API-Host-Reference)
+- [fs Native Module](API-fs)
+- [http Native Module](API-http)
 
 ### Tooling
 
