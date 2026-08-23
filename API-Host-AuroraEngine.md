@@ -166,10 +166,13 @@ A `Task` that completes when compilation finishes.
 - `@global()` declarations are optional compile-time contracts for host globals and do not depend on `import` or `include`.
 - Enabled built-in bare paths resolve before project sources, while `./name` and `../name` remain project-relative imports.
 - Native module sources are dependencies and are not added to parameterless source enumeration.
+- A resolved source's normalized `ScriptSourceReference.FullPath` is its graph and runtime identity.
+- Omitting `@module` leaves a source anonymous; no filename- or path-derived default name is created.
+- Only explicit `@module` names participate in name-conflict checks.
 
 **Exceptions**
 
-Compilation failures throw [AuroraCompilationException](API-Host-AuroraCompilationException) with one diagnostic per problem. A resolver-visible project module whose module name collides with an enabled built-in module fails during linking.
+Compilation failures throw [AuroraCompilationException](API-Host-AuroraCompilationException) with one diagnostic per problem. Duplicate explicit project names, or an explicit project name that collides with an enabled built-in module, fail during linking. Anonymous modules do not conflict by filename.
 
 ```csharp
 await engine.BuildAsync("main.as");

@@ -82,7 +82,7 @@ The runtime currently provides `Float64Array` but not `Float32Array` or another 
 | [console](API-console) | Output and named timing. |
 | [Proxy](API-Proxy) | Dynamic object-access interception. |
 | [HotPatch](API-HotPatch) | Runtime module updates. |
-| [global](API-global) | Global execution object for the current `ScriptDomain`. |
+| [global](API-global) | Global execution object with explicit-name module lookup and the path-keyed module registry. |
 | [Special Values](API-Special-Values) | The `null` literal plus compiler-provided context values rather than constructors. |
 
 ## Opt-In Native Modules

@@ -29,6 +29,16 @@ await engine.BuildAsync("main.as");
 
 `BuildAsync()` compiles every resolver-visible source; `BuildAsync("main.as")` builds from the entry point and its `import` / `include` dependencies. A custom resolver must preserve importer context so relative paths resolve from the importing file.
 
+## Module Identity And Host Lookup
+
+`@module(NAME);` is optional explicit-name metadata. `ScriptDomain.Execute`, `GetMethod`, `GetModule`, and script `global.getModule` can address only modules that explicitly declare the requested name. A source without `@module` remains anonymous; no default name is derived from its filename or path.
+
+Imports and includes do not use that explicit name. The Source Resolver resolves their path relative to the importer, and the normalized absolute or virtual `ScriptSourceReference.FullPath` becomes the module identity used by compilation and runtime registration. Only explicit names are checked for conflicts, so path-imported helper files can normally remain anonymous even when different directories contain identical filenames.
+
+At runtime, `ScriptModule.Name` is the optional explicit name and `ScriptModule.Source` contains the resolver reference. Use `Source.FullPath` for identity; `Source.ModulePath` is resolver-relative source information rather than a name or registry key.
+
+The script-visible `global.modules` registry stores each module once under `Source.FullPath`; it does not duplicate the module object under its explicit name or resolver-relative path. Host name APIs and `global.getModule(name)` scan for the explicit name without adding another registry key. `global.getModule` returns `null` when the explicitly named module is not loaded and does not import source code; static dependencies should continue to use `import`.
+
 ## Enabling Native Modules
 
 File-system and HTTP support are explicit host capabilities. `EngineOptions.Default.BuiltIns` is empty, so add only the modules the application intends to grant before constructing the engine.
@@ -119,6 +129,21 @@ export func add() {
     var calculator = new Calculator(5);
     return calculator.Add(37);
 }
+```
+
+## Hot Patching By Source Path
+
+Hot patches target a loaded module by its exact resolved full path, never by `@module` name. Host string overloads therefore require an absolute file path or virtual full path under the configured Source Resolver. Script-side `HotPatch.replace` and `HotPatch.incremental` may omit the path to patch the current module, or resolve a relative path from the current module's `Source.FullPath` directory.
+
+An explicit name in patch source must match the name already loaded at that path. Reusing a loaded name from a different path is a conflict rather than a way to select that module. A same-path patch may omit `@module`; the existing module object and its explicit name are then preserved.
+
+If the resolved path has no loaded module, the patch creates one. It remains anonymous when the patch omits `@module`; an explicit name is accepted only when no module at another path already uses it.
+
+```csharp
+var mainPath = Path.GetFullPath(Path.Combine("./scripts", "main.as"));
+await domain.ReplacePatchAsync(
+    mainPath,
+    "@module(MAIN); export func run() { return 43; }");
 ```
 
 ## Lifetime and Concurrency

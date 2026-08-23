@@ -39,12 +39,10 @@ Use `var` and `const` for bindings; `let`, `class`, and JavaScript-only syntax a
 
 ## Modules and Dependencies
 
-A full module commonly begins with `@module(NAME);`. `import` consumes module exports and `include` combines source; paths are resolved by the host's Source Resolver rather than by scripts reading the file system directly.
+A module needs `@module(NAME);` only when host APIs or script `global.getModule` must retrieve it by name. `import` consumes module exports and `include` combines source; paths are resolved by the host's Source Resolver rather than by scripts reading the file system directly.
 
 ```aurorascript
 // math.as
-@module(MATH);
-
 export func add(left, right) {
     return left + right;
 }
@@ -60,9 +58,13 @@ export func run() {
 }
 ```
 
-`@module(NAME);` should be the first effective statement (comments and blank lines may precede it). When the metadata is omitted, the compiler derives a module name from the source path; declaring it explicitly makes host calls and imports stable.
+`@module(NAME);` should be the first effective statement (comments and blank lines may precede it). When the metadata is omitted, the module is anonymous. The compiler does not derive a default name from the filename or path. Anonymous modules are imported by path normally, but only explicitly named modules can be found through host `Execute`, `GetMethod`, or `GetModule` calls or script `global.getModule`.
 
-`import` binds one local name to the exported module object. The imported name is not the dependency's file name, and only exported declarations are visible. `include` is different: it combines another source file into the current module instead of creating a module object.
+The explicit name is a lookup label, not module identity. After Source Resolver resolution, the normalized absolute file path or virtual `ScriptSourceReference.FullPath` identifies the module for graph linking, initialization, imports, and runtime registration. Only explicit names participate in name-conflict checks, so two anonymous files such as `first/shared.as` and `second/shared.as` can coexist.
+
+`global.getModule("NAME")` returns an already loaded module by its explicit name or `null` when no named module matches. It does not import a source. The underlying `global.modules` registry remains keyed only by resolved `FullPath`, so ordinary dependencies should continue to use `import`.
+
+`import` binds one local alias to the exported module object. The alias is not the dependency's filename or `@module` name, and only exported declarations are visible. `include` is different: it combines another source file into the current module instead of creating a module object.
 
 The current syntax does not provide named-import braces, default exports, or wildcard imports. Use the imported module object and its exported members explicitly.
 

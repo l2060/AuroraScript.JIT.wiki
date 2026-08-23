@@ -4,7 +4,9 @@
 
 ## Overview
 
-`ScriptSource` represents source text and path identity; `MemorySource` is a string-backed implementation; `ScriptSourceReference` is the stable identity produced by resolution. Resolvers usually create these types, while application code usually uses `ScriptSources`.
+`ScriptSource` represents source text and path identity; `MemorySource` is a string-backed implementation; `ScriptSourceReference` is the resolved reference produced by Source Resolver lookup. Resolvers usually create these types, while application code usually uses `ScriptSources`.
+
+`FullPath` is the compiled and runtime module identity. `SourcePath` is resolver-relative source information; neither `SourcePath` nor the filename creates an `@module` name.
 
 ## Properties
 
@@ -28,7 +30,7 @@ Console.WriteLine(source.Code);
 
 ### `SourcePath`
 
-Module-relative path used by the compiler and runtime.
+Source path relative to the resolver root. It is not a module name or module identity.
 
 ```csharp
 string SourcePath

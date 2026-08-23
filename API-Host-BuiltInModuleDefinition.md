@@ -21,7 +21,7 @@ BuiltInModuleDefinition(string name, string modulePath, Action<ScriptModule> con
 
 | Name | Type | Required | Description |
 | --- | --- | ---: | --- |
-| `name` | `string` | Yes | Runtime module name. Must be a non-keyword AuroraScript identifier. |
+| `name` | `string` | Yes | Explicit lookup name used by host module APIs and script `global.getModule`. Must be a non-keyword AuroraScript identifier. |
 | `modulePath` | `string` | Yes | Bare import path. Backslashes are normalized to `/`; rooted paths, empty segments, trailing `/`, `.` and `..` segments are rejected. |
 | `configure` | `Action<ScriptModule>` | Yes | Callback that defines each newly created module instance. |
 
@@ -51,7 +51,7 @@ import metrics from "metrics";
 string Name
 ```
 
-Runtime module name used for module registration and conflict detection.
+Explicit lookup name used by host module APIs, script `global.getModule`, and name-conflict detection. Runtime storage identity remains the built-in source `FullPath`.
 
 ### `ModulePath`
 
@@ -68,4 +68,3 @@ Normalized bare import path used by `import Alias from "path";`.
 - Enabled built-in module names and paths must be unique.
 - A resolver-visible project module whose `@module` name collides with an enabled native module causes a linking error.
 - Bare paths may contain `/`, but module names are single AuroraScript identifiers.
-

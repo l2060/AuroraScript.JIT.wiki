@@ -6,7 +6,7 @@ Isolated script execution environment
 
 ## Overview
 
-`ScriptDomain` is bound to a compiled `AuroraEngine`, but owns an independent `Global`, module registry, and optional `UserState`. It implements `IDisposable` and must be disposed when no longer needed.
+`ScriptDomain` is bound to a compiled `AuroraEngine`, but owns an independent `Global`, module registry, and optional `UserState`. Runtime modules are registered by resolved source `FullPath`; the public name-based methods below expose only modules that explicitly declare `@module(NAME);`. It implements `IDisposable` and must be disposed when no longer needed.
 
 ## Properties
 
@@ -59,7 +59,7 @@ Returns `ScriptObject`.
 
 ### `Execute`
 
-Executes an exported module method.
+Executes an exported method in a module with an explicit `@module` name.
 
 ```csharp
 ScriptDatum Execute(string moduleName, string methodName)
@@ -85,7 +85,7 @@ ScriptDatum Execute(string moduleName, string methodName, ScriptObject userState
 
 | Name | Type | Required | Description |
 |---|---|---:|---|
-| `moduleName` | `string` | Yes | `@module` name. |
+| `moduleName` | `string` | Yes | Explicit `@module` name. No filename- or path-derived fallback is used. |
 | `methodName` | `string` | Yes | Exported function name. |
 | `arguments` | `ScriptObject[] / ScriptDatum[]` | Varies | Arguments passed to the exported method; the accepted element type depends on the selected overload. |
 | `userState` | `ScriptObject` | Varies | Per-call host state used by overloads that explicitly accept it; overloads without it use the domain context. |
@@ -93,6 +93,8 @@ ScriptDatum Execute(string moduleName, string methodName, ScriptObject userState
 **Returns**
 
 `ScriptDatum` result.
+
+Anonymous modules cannot be executed through this API. They remain available to other scripts through path-based imports.
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -115,12 +117,12 @@ ClosureFunction GetMethod(string moduleName, string methodName)
 
 | Name | Type | Required | Description |
 |---|---|---:|---|
-| `moduleName` | `string` | Yes | Module name. |
+| `moduleName` | `string` | Yes | Explicit `@module` name. Anonymous modules are not searched. |
 | `methodName` | `string` | Yes | Exported function name. |
 
 **Returns**
 
-`ClosureFunction` for advanced invocation.
+`ClosureFunction` for advanced invocation, or `null` when the explicit module name or method is not found.
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
@@ -140,11 +142,11 @@ ScriptObject GetModule(string moduleName)
 
 | Name | Type | Required | Description |
 |---|---|---:|---|
-| `moduleName` | `string` | Yes | Module name. |
+| `moduleName` | `string` | Yes | Explicit `@module` name. Anonymous modules are not searched. |
 
 **Returns**
 
-Module object.
+Module object, or `ScriptObject.Null` when no explicitly named module matches.
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
@@ -169,7 +171,7 @@ void DynamicPatch(string modulePath, string script, HotPatchType patchType)
 |---|---|---:|---|
 | `source` | `ScriptSource` | Varies | Patch source supplied to the `ScriptSource` overload. |
 | `patchType` | `HotPatchType` | Yes | `HotPatchType` flags. |
-| `modulePath` | `string` | Varies | Absolute file path or virtual full path used by the string overload. |
+| `modulePath` | `string` | Varies | Exact absolute file path or virtual full path used by the string overload. |
 | `script` | `string` | Varies | Patch source text. |
 
 **Returns**
@@ -179,7 +181,7 @@ None.
 ```csharp
 // Given an initialized ScriptDomain named domain:
 domain.DynamicPatch(
-    "scripts/main.as",
+    Path.GetFullPath("scripts/main.as"),
     "@module(MAIN); export func run() { return 42; }",
     HotPatchType.Replace);
 ```
@@ -187,7 +189,7 @@ domain.DynamicPatch(
 #### Behavior and exceptions
 
 > [!NOTE]
-> The string overload requires an absolute file path or virtual full path under the current SourceResolver root. Composite resolvers choose the longest matching root.
+> The string overload requires an absolute file path or virtual full path under the current SourceResolver root. Composite resolvers choose the longest matching root. The resolved full path selects the target; `@module` name never does. An explicit patch name cannot rename a module already loaded at that path, while omitting `@module` preserves its existing explicit name. A new path creates a new named or anonymous module, subject to explicit-name conflict checks.
 
 ### `DynamicPatchAsync`
 
@@ -208,7 +210,7 @@ Task DynamicPatchAsync(string modulePath, string script, HotPatchType patchType,
 | `source` | `ScriptSource` | Varies | Patch source supplied to the `ScriptSource` overload. |
 | `patchType` | `HotPatchType` | Yes | Patch operation and dependency behavior. |
 | `cancellationToken` | `CancellationToken` | No | Token used to cancel the asynchronous patch operation. |
-| `modulePath` | `string` | Varies | Absolute file path or virtual full path used by the string overload. |
+| `modulePath` | `string` | Varies | Exact absolute file path or virtual full path used by the string overload. |
 | `script` | `string` | Varies | Replacement or incremental script source used by the string overload. |
 
 **Returns**
@@ -218,10 +220,12 @@ Task DynamicPatchAsync(string modulePath, string script, HotPatchType patchType,
 ```csharp
 // Given an initialized ScriptDomain named domain:
 await domain.DynamicPatchAsync(
-    "scripts/main.as",
+    Path.GetFullPath("scripts/main.as"),
     "export func added() { return 1; }",
     HotPatchType.Incremental);
 ```
+
+The `ScriptSource` overload likewise selects its target through `source.FullPath`, not through a declared name.
 
 ### `ReplacePatch`
 
@@ -235,7 +239,7 @@ void ReplacePatch(string modulePath, string script, bool ignoreDepends = false)
 
 | Name | Type | Required | Description |
 |---|---|---:|---|
-| `modulePath` | `string` | Yes | Target path. |
+| `modulePath` | `string` | Yes | Exact absolute file path or virtual full path of the loaded target. |
 | `script` | `string` | Yes | Replacement or incremental source. |
 | `ignoreDepends` | `bool` | No | Whether to skip dependency updates. |
 
@@ -245,14 +249,15 @@ None.
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
-domain.ReplacePatch("scripts/main.as", "@module(MAIN); export func run() { return 42; }");
-domain.IncrementalPatch("scripts/main.as", "export func added() { return 1; }");
+var mainPath = Path.GetFullPath("scripts/main.as");
+domain.ReplacePatch(mainPath, "@module(MAIN); export func run() { return 42; }");
+domain.IncrementalPatch(mainPath, "export func added() { return 1; }");
 ```
 
 #### Behavior and exceptions
 
 > [!NOTE]
-> modulePath must be an absolute file path or virtual full path under the current SourceResolver root.
+> `modulePath` must be an absolute file path or virtual full path under the current SourceResolver root. It identifies the target independently of `@module`; an explicit patch name must match the loaded module, while an anonymous patch preserves the loaded name.
 
 ### `ReplacePatchAsync`
 
@@ -275,9 +280,12 @@ Task ReplacePatchAsync(string modulePath, string script, bool ignoreDepends = fa
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
-await domain.ReplacePatchAsync("scripts/main.as", "@module(MAIN); export func run() { return 42; }");
-await domain.IncrementalPatchAsync("scripts/main.as", "export func added() { return 1; }");
+var mainPath = Path.GetFullPath("scripts/main.as");
+await domain.ReplacePatchAsync(mainPath, "@module(MAIN); export func run() { return 42; }");
+await domain.IncrementalPatchAsync(mainPath, "export func added() { return 1; }");
 ```
+
+Both calls target `mainPath`. The second source is anonymous but retains the loaded module's `MAIN` name because the source identity is unchanged.
 
 ### `Dispose`
 
@@ -324,7 +332,7 @@ None.
 #### Behavior and exceptions
 
 > [!NOTE]
-> modulePath must be an absolute file path or virtual full path under the current SourceResolver root.
+> `modulePath` must be an absolute file path or virtual full path under the current SourceResolver root. It identifies the target independently of `@module`; an explicit patch name must match the loaded module, while an anonymous patch preserves the loaded name.
 
 ### `IncrementalPatchAsync`
 
@@ -348,4 +356,4 @@ Returns `Task`.
 #### Behavior and exceptions
 
 > [!NOTE]
-> modulePath must be an absolute file path or virtual full path under the current SourceResolver root.
+> `modulePath` must be an absolute file path or virtual full path under the current SourceResolver root. It identifies the target independently of `@module`; an explicit patch name must match the loaded module, while an anonymous patch preserves the loaded name.

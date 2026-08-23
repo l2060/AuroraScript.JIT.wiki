@@ -13,7 +13,11 @@ The two methods differ in how they treat the target module:
 - `replace` clears the existing members of the target module, then applies the new source.
 - `incremental` keeps the existing members and adds or overwrites only what the patch declares.
 
-Both methods accept the target module either implicitly (the current module) or explicitly by path.
+Both methods accept the target module either implicitly (the current module) or explicitly by path. The resolved `Source.FullPath` selects the target; an `@module` name is never used for target lookup.
+
+A patch at an existing path cannot declare a different explicit name. It may omit `@module`, in which case the loaded module object and its existing explicit name are preserved. Reusing the same explicit name at another path is a conflict rather than a way to redirect the patch.
+
+When no module exists at the resolved path, the patch creates a new module. The new module is anonymous if the patch omits `@module`; otherwise its explicit name must not already be used at another path.
 
 > [!CAUTION]
 > Top-level code in the patch executes while the patch is applied. Use `HotPatch` only with trusted script sources and a validated module graph.
@@ -33,7 +37,7 @@ HotPatch.replace(modulePath: string, script: string, ignoreDepends?: boolean)
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `modulePath` | `string` | No | Target module path. Omitting it patches the current module. A relative value resolves from the current module `FullPath` directory. |
+| `modulePath` | `string` | No | Target module path. Omitting it patches the current module. A relative value resolves from the current module `Source.FullPath` directory. |
 | `script` | `string` | Yes | Complete replacement source for the target module. |
 | `ignoreDepends` | `boolean` | No | Whether dependency updates are ignored. |
 
@@ -43,7 +47,7 @@ HotPatch.replace(modulePath: string, script: string, ignoreDepends?: boolean)
 
 **Behavior**
 
-Existing members of the target module are cleared before the new source is applied, so anything the patch omits disappears.
+Existing members of the target module are cleared before the new source is applied, so anything the patch omits disappears. Omitting `@module` from a same-path replacement does not remove the loaded module's explicit name.
 
 **Example**
 
@@ -73,7 +77,7 @@ HotPatch.incremental(modulePath: string, script: string, ignoreDepends?: boolean
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
-| `modulePath` | `string` | No | Target module path. Omitting it patches the current module. A relative value resolves from the current module `FullPath` directory. |
+| `modulePath` | `string` | No | Target module path. Omitting it patches the current module. A relative value resolves from the current module `Source.FullPath` directory. |
 | `script` | `string` | Yes | Incremental patch source. |
 | `ignoreDepends` | `boolean` | No | Whether dependency updates are ignored. |
 

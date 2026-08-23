@@ -1,6 +1,6 @@
 # ScriptSourceReference
 
-Stable identity returned by a resolver after an import/include path is resolved.
+Resolved source reference whose normalized `FullPath` is the compiler and runtime module identity.
 
 Namespace: `AuroraScript.Core`. Kind: struct.
 
@@ -8,7 +8,7 @@ Namespace: `AuroraScript.Core`. Kind: struct.
 
 ## Overview
 
-Stable identity returned by a resolver after an import/include path is resolved.
+The Source Resolver returns this value after resolving an entry, import, or include. `FullPath` identifies the source throughout compilation and runtime registration; `ModulePath` is resolver-relative display/source information and is not an `@module` name.
 
 ## Quick Reference
 
@@ -57,7 +57,7 @@ ScriptSourceReference(string baseDirectory, string fullPath, string modulePath)
 |---|---|---:|---|
 | `baseDirectory` | `string` | Yes | Resolver root associated with the source reference. |
 | `fullPath` | `string` | Yes | Normalized absolute path or virtual source identifier. |
-| `modulePath` | `string` | Yes | Module-relative path used by compiler and runtime names. |
+| `modulePath` | `string` | Yes | Resolver-relative source path used for display and source-relative behavior. It is not a module name or identity. |
 
 **Returns**
 
@@ -99,7 +99,7 @@ Returns `string`.
 
 ### `ModulePath`
 
-Module-relative path used by compiler/runtime names.
+Resolver-relative source path used for display and source-relative behavior. It is not a module name or registry identity.
 
 ```csharp
 string ModulePath

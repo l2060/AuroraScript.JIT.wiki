@@ -58,7 +58,7 @@ enabled = true
 1. Read `aurora://docs/script-best-practices` and `aurora://schema/runtime-api` first.
 2. Use `aurora_search_runtime_api` or `aurora_get_runtime_api` instead of guessing API names.
 3. Check generated code with `aurora_check_script` or `aurora_check_file`.
-4. Use a run tool only when a result, stdout, or stderr is needed.
+4. Use a run tool only when a result, stdout, or stderr is needed. In module mode, the compiled graph must contain an explicit `@module` name matching the tool's `moduleName`; normally this is the entry module.
 5. Use `aurora_validate_best_practices` to find common poor patterns in AI-authored scripts.
 
 ## Resources
@@ -77,6 +77,8 @@ The server embeds the following stable URIs:
 - `aurora://examples/manifest`
 
 Discover resources through MCP `resources/list` and read their contents through `resources/read`.
+
+The `aurora://schema/runtime-api` resource documents `global.getModule(moduleName)`. It returns an already loaded, explicitly named module or `null`; `global.modules` remains keyed only by resolved source `FullPath`.
 
 ## Tool Reference
 
@@ -134,7 +136,7 @@ JSON text for the `features` schema.
 
 ### `aurora_check_script`
 
-Compile-checks in-memory source as a full module or a `CompileBlock` body without executing it.
+Compile-checks in-memory source as a named or anonymous full module, or as a `CompileBlock` body, without executing it. Module checking does not require `@module`; no default name is derived from `sourceName`.
 
 **Parameters:**
 
@@ -157,7 +159,7 @@ Compilation success and a diagnostic collection.
 {
   "name": "aurora_check_script",
   "arguments": {
-    "source": "@module(TEST); export func run() { return 42; }",
+    "source": "export func value() { return 42; }",
     "sourceName": "main.as"
   }
 }
@@ -165,7 +167,7 @@ Compilation success and a diagnostic collection.
 
 ### `aurora_run_script`
 
-Compiles and runs in-memory source, suitable for a single module, module dependencies, or a `CompileBlock`.
+Compiles and runs in-memory source, suitable for a host-addressable module, path-imported dependencies, or a `CompileBlock`. Modules not selected for execution may be anonymous, but module mode must find the requested explicit name somewhere in the compiled graph.
 
 **Parameters:**
 
@@ -176,7 +178,7 @@ Compiles and runs in-memory source, suitable for a single module, module depende
 - `sourceName`  
   Optional. Virtual filename.
 - `moduleName`  
-  Optional in module mode. Module name to execute; defaults to `TEST`.
+  Optional in module mode. Explicit `@module` name to execute; defaults to `TEST`. The compiled graph must contain the same name.
 - `methodName`  
   Optional in module mode. Exported function to invoke; defaults to `run`.
 - `parameters`  
@@ -189,6 +191,24 @@ Compiles and runs in-memory source, suitable for a single module, module depende
 **Returns**
 
 Result, stdout, stderr, diagnostics, and runtime errors.
+
+Module mode example:
+
+```json
+{
+  "name": "aurora_run_script",
+  "arguments": {
+    "source": "@module(TEST); import util from './util'; export func run() { return util.value(); }",
+    "sources": {
+      "util.as": "export func value() { return 42; }"
+    }
+  }
+}
+```
+
+The entry is explicitly named because MCP executes it through the host module-name API. `util.as` remains anonymous and is resolved by path.
+
+Block mode example:
 
 ```json
 {
@@ -204,7 +224,7 @@ Result, stdout, stderr, diagnostics, and runtime errors.
 
 ### `aurora_check_file`
 
-Checks a file-system entry script and its dependency graph without executing it.
+Checks a file-system entry script and its named or anonymous dependency graph without executing it. Neither the entry nor its dependencies need `@module` for compile checking.
 
 **Parameters:**
 
@@ -227,7 +247,7 @@ Compilation result and diagnostics.
 
 ### `aurora_run_file`
 
-Compiles and runs a file-system entry script and its dependency graph.
+Compiles a file-system entry script and its dependency graph, then executes an explicitly named module from that graph.
 
 **Parameters:**
 
@@ -236,7 +256,7 @@ Compiles and runs a file-system entry script and its dependency graph.
 - `entryPath`  
   Required. Entry script path.
 - `moduleName`  
-  Required. Exported module name to execute.
+  Required. Explicit `@module` name to execute. Anonymous modules cannot be selected by this host name-based tool.
 - `methodName`  
   Optional. Exported function name; defaults to `run`.
 - `arguments`  

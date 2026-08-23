@@ -86,6 +86,8 @@ Built-in resolvers:
 
 Script-facing shipped modules are documented separately as [fs](API-fs) and [http](API-http).
 
+Resolved `ScriptSourceReference.FullPath` is module identity. `@module(NAME);` adds only the explicit label used by `ScriptDomain.Execute`, `GetMethod`, `GetModule`, and script `global.getModule`; anonymous modules remain importable by path.
+
 ## Script Values and Runtime Objects
 
 Value model:

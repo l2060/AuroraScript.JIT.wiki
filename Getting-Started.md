@@ -18,7 +18,7 @@ The package targets `net8.0`, `net9.0`, and `net10.0`. `Dynamic` and `OnlyRun` w
 
 ## Your First Module
 
-First create `scripts/main.as`. `@module` must be the first effective statement.
+First create `scripts/main.as`. This entry declares `@module(MAIN);` because the host will execute it by name; when present, `@module` must be the first effective statement.
 
 ```aurorascript
 @module(MAIN);
@@ -52,6 +52,8 @@ Console.WriteLine(result); // 42
 
 `AuroraEngine` owns configuration and compilation; `ScriptDomain` is an isolated execution environment with its own global object and module instances.
 
+Files used only through `import` or `include` may omit `@module`. They remain anonymous and are identified by their resolved full source path; AuroraScript does not derive a default module name from the filename. A script can dynamically query an already loaded, explicitly named module with `global.getModule("NAME")`; static dependencies should still use `import`.
+
 ## Next steps
 
 - Learn modules, functions, closures, and syntax: [Language Guide](Language-Guide).
@@ -59,4 +61,3 @@ Console.WriteLine(result); // 42
 - Look up objects, methods, and parameters: [Script API Reference](API-Script-Reference).
 - Choose compilation modes and optimize hot paths: [Performance and Benchmarks](Performance-and-Benchmarks).
 - Use MCP, LSP, or the VSIX: [Tooling](Tooling).
-

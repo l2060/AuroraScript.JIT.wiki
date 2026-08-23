@@ -8,6 +8,8 @@ Global object for one domain
 
 `ScriptGlobal` is the main entry point for exposing values, delegates, and objects to scripts. `Define` sets writability and enumerability; `SetPropertyValue` updates existing or dynamic global members.
 
+Every runtime global also exposes the intrinsic script method `global.getModule(moduleName)`, documented in [the script global API](API-global). It searches already loaded modules by explicit `@module` name without adding name keys to the path-keyed registry. This intrinsic does not add a public CLR method to `ScriptGlobal`; host code should continue to use `ScriptDomain.GetModule`.
+
 ## Properties
 
 ### `Engine`

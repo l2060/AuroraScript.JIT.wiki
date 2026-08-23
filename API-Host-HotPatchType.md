@@ -14,10 +14,12 @@ Namespace: `AuroraScript.Core`. Kind: enum.
 
 ```csharp
 domain.DynamicPatch(
-    "scripts/main.as",
+    Path.GetFullPath("scripts/main.as"),
     "@module(MAIN); export func run() { return 42; }",
     HotPatchType.Replace);
 ```
+
+The resolved full path selects the target module. `@module` names are checked for consistency but are not patch identifiers.
 
 ## Values
 

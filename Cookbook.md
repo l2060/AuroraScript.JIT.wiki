@@ -53,8 +53,6 @@ Let each module export explicit functions or constants and import by relative pa
 
 ```aurorascript
 // lib/format.as
-@module(FORMAT);
-
 export func label(name) {
     return "[" + name.trim() + "]";
 }
@@ -69,6 +67,8 @@ export func run(name) {
     return format.label(name);
 }
 ```
+
+`lib/format.as` is intentionally anonymous. `main.as` imports it by resolved path, while only the host-called entry needs `@module(MAIN);`.
 
 ## Safely Handling JSON
 
@@ -109,4 +109,3 @@ var result = domain.Execute("MAIN", "run");
 
 - [Host Integration](Host-Integration) for production host configuration.
 - [Script API Reference](API-Script-Reference) for complete member semantics.
-

@@ -100,5 +100,7 @@ Returns the same `MemorySourceResolver`, so calls can be chained.
 ```csharp
 var resolver = new MemorySourceResolver("mem://app/")
     .Add("main.as", "@module(MAIN); export func run() { return 42; }")
-    .Add("lib/util.as", "@module(UTIL); export func id(value) { return value; }");
+    .Add("lib/util.as", "export func id(value) { return value; }");
 ```
+
+The host-addressable entry is explicitly named. The helper can remain anonymous because imports resolve it by path.

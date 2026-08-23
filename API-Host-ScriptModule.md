@@ -6,7 +6,9 @@ Runtime metadata for a compiled module
 
 ## Overview
 
-`ScriptModule` is the module object, usually obtained from `ScriptDomain.GetModule` or function metadata. It is primarily for diagnostics, path handling, and advanced host integration.
+`ScriptModule` is the runtime object for one resolved script source. A named module can be obtained from `ScriptDomain.GetModule`; anonymous modules are reached through script imports or function metadata rather than host name lookup.
+
+Runtime identity is `Source.FullPath`. `Name` is only the optional explicit lookup label used by host APIs and script `global.getModule`.
 
 ## Properties
 
@@ -18,46 +20,29 @@ string Name
 
 **Returns**
 
-Module name declared by `@module`.
+Module name declared by `@module`, or `null` for an anonymous module. The runtime never derives this value from a filename or path.
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
-var module = domain.GetModule("MAIN");
+var module = (ScriptModule)domain.GetModule("MAIN");
 Console.WriteLine(module.Name); // MAIN
 ```
 
-### `ModulePath`
+### `Source`
 
-Resolver-relative module path.
+Resolved source reference that identifies the module.
 
 ```csharp
-string ModulePath
+ScriptSourceReference Source
 ```
 
 **Returns**
 
-Resolver-relative module path.
+The resolver root, resolver-relative path, and normalized absolute or virtual path. `Source.FullPath` identifies the module; `Source.ModulePath` is resolver-relative source information and is not a module name or registry key.
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
-var module = domain.GetModule("MAIN");
-Console.WriteLine(module.ModulePath);
-```
-
-### `FullPath`
-
-Normalized absolute file path or virtual full path of the module source.
-
-```csharp
-string FullPath
-```
-
-**Returns**
-
-Absolute or virtual full path of the source.
-
-```csharp
-// Given an initialized ScriptDomain named domain:
-var module = domain.GetModule("MAIN");
-Console.WriteLine(module.FullPath);
+var module = (ScriptModule)domain.GetModule("MAIN");
+Console.WriteLine(module.Source.ModulePath);
+Console.WriteLine(module.Source.FullPath);
 ```
