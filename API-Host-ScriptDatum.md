@@ -6,7 +6,7 @@ Represents a tagged AuroraScript value at the host boundary.
 
 ## Overview
 
-Primary host-visible runtime value. Use factories or ClrMarshaller to create values and Kind/TryGet helpers to inspect them.
+Primary host-visible runtime value. Use factories or ClrMarshaller to create values and Kind/TryGet helpers to inspect them. `Kind` is the storage tag; `TypeOf` / `GetTypeName` match the script `typeof` operator, including constructor names such as `"Int8Array"` and `"StringBuffer"` when `Kind` is `Object`.
 
 ## Quick Reference
 
@@ -86,7 +86,7 @@ Returns `ScriptDatum`.
 
 ### `Kind`
 
-The tag that identifies the active payload.
+The storage tag that identifies the active payload. Packed arrays and other native objects stay `Object`; use `TypeOf` for the script type name.
 
 ```csharp
 ValueKind Kind
@@ -420,7 +420,7 @@ Returns `bool`.
 
 ### `GetTypeName`
 
-Returns the runtime type name.
+Returns the script `typeof` string, including constructor names for native objects stored as `ValueKind.Object`.
 
 ```csharp
 static string GetTypeName(ScriptDatum d)
@@ -438,7 +438,7 @@ Returns `string`.
 
 ### `TypeOf`
 
-Returns the script `typeof` result.
+Returns the interned script `typeof` name as a string datum. Native objects such as `Int8Array` report their constructor name rather than `"object"`.
 
 ```csharp
 static ScriptDatum TypeOf(ScriptDatum d)

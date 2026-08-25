@@ -29,7 +29,7 @@ Every entry below links to a dedicated page for one object. Each page documents 
 
 ## Typed Arrays
 
-Typed arrays are fixed-length, packed arrays whose element type is chosen at construction. They trade the flexibility of [Array](API-Array) for compact storage and predictable numeric behavior.
+Typed arrays are fixed-length, packed arrays whose element type is chosen at construction. They trade the flexibility of [Array](API-Array) for compact storage and predictable numeric behavior. `typeof` returns the constructor name (`"Int8Array"`, `"UInt8Array"`, …), not `"object"` or `"array"`.
 
 Signed integer elements:
 

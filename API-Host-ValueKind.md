@@ -1,6 +1,6 @@
 # ValueKind
 
-Tagged value kind used by ScriptDatum.
+Storage and hot-path dispatch tags for ScriptDatum.
 
 Namespace: `AuroraScript.Runtime`. Kind: enum.
 
@@ -8,7 +8,9 @@ Namespace: `AuroraScript.Runtime`. Kind: enum.
 
 ## Overview
 
-Tagged value kind used by ScriptDatum.
+`ValueKind` identifies how a [ScriptDatum](API-Host-ScriptDatum) is stored. It is **not** the script type-name registry.
+
+Packed arrays (`Int8Array`, `UInt8Array`, …), `StringBuffer`, `Path`, and `HashMap` remain `ValueKind.Object`. Use `ScriptDatum.TypeOf` or `GetTypeName` (the same names as the script `typeof` operator) for identity. Do not add enum members for new native types; remaining flag bits are reserved for privileged storage shapes.
 
 ## Values
 
@@ -46,7 +48,7 @@ var value = ValueKind.String;
 
 ### `ValueKind.Object`
 
-Base object value.
+Base object-backed value, including packed arrays, `StringBuffer`, `Path`, `HashMap`, and plain objects.
 
 ```csharp
 var value = ValueKind.Object;

@@ -6,7 +6,7 @@ Protocol-aware path value with static text helpers and mutable instance methods.
 
 ## Overview
 
-`Path` manipulates path text only. It normalizes separators, dot segments, and protocol paths such as `mem://app/main.as`, but it never touches the file system, so no method checks whether a path exists.
+`Path` manipulates path text only. It normalizes separators, dot segments, and protocol paths such as `mem://app/main.as`, but it never touches the file system, so no method checks whether a path exists. `typeof` returns `"Path"`; host `ScriptDatum.Kind` remains `Object`. `Path.isPath(value)` remains the predicate helper.
 
 The two halves of the API behave differently:
 

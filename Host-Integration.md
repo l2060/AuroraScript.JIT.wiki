@@ -131,6 +131,10 @@ export func add() {
 }
 ```
 
+## Inspecting Script Values
+
+`ScriptDatum.Kind` is the storage tag. Packed arrays, `StringBuffer`, `Path`, and `HashMap` stay `ValueKind.Object`. Call `ScriptDatum.TypeOf` or `GetTypeName` for the script `typeof` string (`"Int8Array"`, `"StringBuffer"`, …). See [ValueKind](API-Host-ValueKind) and [ScriptDatum](API-Host-ScriptDatum).
+
 ## Hot Patching By Source Path
 
 Hot patches target a loaded module by its exact resolved full path, never by `@module` name. Host string overloads therefore require an absolute file path or virtual full path under the configured Source Resolver. Script-side `HotPatch.replace` and `HotPatch.incremental` may omit the path to patch the current module, or resolve a relative path from the current module's `Source.FullPath` directory.

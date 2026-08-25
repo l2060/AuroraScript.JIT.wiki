@@ -6,7 +6,7 @@ Mutable buffer for high-volume incremental string building.
 
 ## Overview
 
-`StringBuffer` is for building substantial text, typically inside a loop, without allocating an intermediate string per concatenation. Read the result with `toString` to keep the buffer usable, or with `stringAndRelease` to take the text and release the buffer deterministically.
+`StringBuffer` is for building substantial text, typically inside a loop, without allocating an intermediate string per concatenation. Read the result with `toString` to keep the buffer usable, or with `stringAndRelease` to take the text and release the buffer deterministically. `typeof` returns `"StringBuffer"`; host `ScriptDatum.Kind` remains `Object`.
 
 > [!WARNING]
 > Do not keep using an instance after `release` or `stringAndRelease`. The buffer resources are gone at that point.

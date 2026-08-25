@@ -6,7 +6,7 @@ Key-value collection built for frequent keyed lookup.
 
 ## Overview
 
-`HashMap` is a key-oriented collection. Primitive keys compare by value and object keys compare by identity. Reading a key that was never set returns `null` rather than raising an error.
+`HashMap` is a key-oriented collection. Primitive keys compare by value and object keys compare by identity. Reading a key that was never set returns `null` rather than raising an error. `typeof` returns `"HashMap"`; host `ScriptDatum.Kind` remains `Object`.
 
 > [!NOTE]
 > Key iteration order is not guaranteed. Do not rely on the order of `keys` or `values` between runs or after mutation.

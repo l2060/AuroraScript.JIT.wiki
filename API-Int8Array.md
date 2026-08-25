@@ -8,7 +8,7 @@ Fixed-length packed array of signed 8-bit integers.
 
 ## Overview
 
-`Int8Array` is a primitive-backed array for compact signed-byte data such as small-range state, tile data, or flag tables. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`.
+`Int8Array` is a primitive-backed array for compact signed-byte data such as small-range state, tile data, or flag tables. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`. `typeof` returns `"Int8Array"`; host `ScriptDatum.Kind` remains `Object`.
 
 The length is fixed at construction. `push`, `pop`, and element deletion are unavailable; elements are read and written through numeric indexes.
 

@@ -244,20 +244,24 @@ The core runtime kinds are:
 
 There is no separate `Unit` or `void` value type. A bare `return;` produces the runtime absence value (`null`) rather than a distinct unit object. The current runtime exposes `Float64Array` for floating-point packed storage; `Float32Array` and other `Float*` constructors are not available.
 
-Use `typeof` for a coarse runtime check:
+Use `typeof` for a runtime type-name check. Primitive and privileged kinds stay lowercase; native objects that share object storage report their constructor name:
 
 ```aurorascript
 return [
-    typeof 1,       // "number"
-    typeof "text",  // "string"
-    typeof true,    // "boolean"
-    typeof null,    // "null"
-    typeof [],      // "array"
-    typeof {},      // "object"
+    typeof 1,                      // "number"
+    typeof "text",                 // "string"
+    typeof true,                   // "boolean"
+    typeof null,                   // "null"
+    typeof [],                     // "array"
+    typeof {},                     // "object"
+    typeof new Int8Array(2),       // "Int8Array"
+    typeof new StringBuffer(""),   // "StringBuffer"
+    typeof new HashMap(),          // "HashMap"
+    typeof new Path("mem://app"),  // "Path"
 ];
 ```
 
-`typeof` is not a static declaration. For type-specific checks use the relevant API, such as `Array.isArray(value)`, `Path.isPath(value)`, `Number.isInteger(value)`, or `Number.isNaN(value)`.
+`typeof` is not a static declaration and is not JavaScript `typeof` (a packed array is not `"object"`). Host code should call `ScriptDatum.TypeOf` / `GetTypeName` for the same strings; `ValueKind` is only the datum storage tag. Exact assertions such as `check Int8Array bytes` remain available for the typed backend. Helper APIs such as `Array.isArray(value)`, `Path.isPath(value)`, `Number.isInteger(value)`, and `Number.isNaN(value)` are still useful when you need a predicate rather than a name.
 
 ### Packed array constructors
 

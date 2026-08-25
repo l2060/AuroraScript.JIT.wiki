@@ -95,6 +95,8 @@ for (var i = 0; i < 3; i++) {
 return buffer.toString();
 ```
 
+`typeof buffer` is `"StringBuffer"`, not `"object"` or `"string"`.
+
 ## Pre-execution Checks
 
 In generated, hot-patched, or user-edited script flows, compile-check first and only then create or replace a running domain. MCP clients can use `aurora_check_script` or `aurora_check_file` for the same preflight.

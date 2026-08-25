@@ -56,7 +56,7 @@ To reduce time and allocation for a large map:
 
 - Keep the reader streaming and bind directly into the final `ScriptObject`/`HashMap`; do not parse to a temporary generic tree first.
 - Pre-size maps when the field count is known, and reuse a serializer/reader instance and scratch buffers when the API permits it.
-- Use packed arrays (`Int32Array`, `UInt8Array`, `Float64Array`, and the other typed arrays) for homogeneous bulk data instead of a general array of `ScriptDatum` values.
+- Use packed arrays (`Int32Array`, `UInt8Array`, `Float64Array`, and the other typed arrays) for homogeneous bulk data instead of a general array of `ScriptDatum` values. `typeof` reports the constructor name; the datum `Kind` stays `Object`.
 - Avoid repeated substring/key copies; intern or pool stable schema keys only when their lifetime is controlled by the host.
 - Separate parser cost from materialization cost with benchmarks for primitive, nested-object, wide-object, general-array, and packed-array cases. Report mean, p95, and managed allocation after warm-up.
 

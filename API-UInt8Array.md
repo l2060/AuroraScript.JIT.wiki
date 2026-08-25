@@ -8,7 +8,7 @@ Fixed-length packed array of unsigned 8-bit integers.
 
 ## Overview
 
-`UInt8Array` is a primitive-backed array for compact unsigned byte data such as buffers, palettes, and byte-oriented lookup tables. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`.
+`UInt8Array` is a primitive-backed array for compact unsigned byte data such as buffers, palettes, and byte-oriented lookup tables. Elements live in contiguous native storage, so the array avoids the per-element object allocation of a general `Array`. `typeof` returns `"UInt8Array"`; host `ScriptDatum.Kind` remains `Object`.
 
 The length is fixed at construction. `push`, `pop`, and element deletion are unavailable; elements are read and written through numeric indexes.
 
