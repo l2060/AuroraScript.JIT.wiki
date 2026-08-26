@@ -35,6 +35,7 @@ AuroraScript 是面向 .NET 宿主的轻量级脚本引擎：脚本会编译为 
 - [API 参考](API-Reference) — 所有公开契约的入口。
 - [脚本 API 参考](API-Script-Reference) — 脚本全局对象、构造函数、静态与实例成员。
 - [.NET 宿主 API 参考](API-Host-Reference) — 宿主类型、选项、运行时值与诊断。
+- [fs 原生模块](API-fs) · [http 原生模块](API-http) — 宿主可选启用的文件系统与 HTTP 客户端。
 
 ## 工具链
 
