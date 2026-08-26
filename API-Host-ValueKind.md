@@ -1,20 +1,22 @@
 # ValueKind
 
-`ScriptDatum` 使用的带标签值种类。
+`ScriptDatum` 的存储与热路径分派标签。
 
-命名空间：`AuroraScript.Runtime`。种类：enum。
+命名空间：`AuroraScript.Runtime`。类型：enum。
 
-[返回 .NET Host API 参考](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
 ## 概述
 
-`ScriptDatum` 使用的带标签值种类。
+`ValueKind` 标识 [ScriptDatum](API-Host-ScriptDatum) 的存储方式。它**不是**脚本类型名称注册表。
+
+打包数组（`Int8Array`、`UInt8Array`、…）、`StringBuffer`、`Path` 和 `HashMap` 仍为 `ValueKind.Object`。使用 `ScriptDatum.TypeOf` 或 `GetTypeName`（与脚本 `typeof` 运算符同名）获取类型标识。不要为新原生类型添加枚举成员；剩余标志位保留给特权存储形态。
 
 ## 值
 
 ### `ValueKind.Null`
 
-Null 值。
+空值。
 
 ```csharp
 var value = ValueKind.Null;
@@ -30,7 +32,7 @@ var value = ValueKind.Boolean;
 
 ### `ValueKind.Number`
 
-双精度数字。
+双精度数。
 
 ```csharp
 var value = ValueKind.Number;
@@ -46,7 +48,7 @@ var value = ValueKind.String;
 
 ### `ValueKind.Object`
 
-基础对象值。
+基于对象的基础值，包括打包数组、`StringBuffer`、`Path`、`HashMap` 以及普通对象。
 
 ```csharp
 var value = ValueKind.Object;
@@ -86,7 +88,7 @@ var value = ValueKind.Function;
 
 ### `ValueKind.Type`
 
-脚本可见的 CLR 类型包装器。
+面向脚本的 CLR 类型包装器。
 
 ```csharp
 var value = ValueKind.Type;

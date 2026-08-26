@@ -1,82 +1,111 @@
 # Array
 
-可增长的通用数组，提供静态工厂辅助方法及标准集合方法。
+可增长的通用数组，含静态工厂辅助方法与集合方法。
 
 [脚本 API 参考](API-Script-Reference)
 
+## 脚本语法
+
+当元素类型可能不同或集合必须增长时使用通用 array：
+
+```aurorascript
+var values = [1, "two", null];
+values.push(3);
+var copy = [...values];
+var slots = new Array(3);       // 3 个 null 槽位
+var reserved = Array.withCapacity(100); // length 仍为 0
+return [values.length, copy.length, slots[0], reserved.length];
+```
+
+Array 字面量支持省略元素（变为 `null`）与 `...` 展开。对已知长度、同构数值或布尔集合，请使用[紧凑数组](API-Int32Array)：固定长度且连续原生存储，而通用 `Array` 支持 `push`、`pop` 与混合值。
+
 ## 概述
 
-`Array` 存储异构元素，支持动态属性与增长。当元素类型不一致或集合大小事先未知时，应使用它。
+`Array` 存储异构元素，支持动态属性与增长。元素类型变化或集合大小事先未知时使用。
 
-对于固定大小的数值或布尔工作负载，优先选用紧凑数组，例如 [Int8Array](API-Int8Array)、[UInt8Array](API-UInt8Array)、[Int16Array](API-Int16Array)、[UInt16Array](API-UInt16Array)、[Int32Array](API-Int32Array)、[UInt32Array](API-UInt32Array)、[Int64Array](API-Int64Array)、[UInt64Array](API-UInt64Array)、[Float64Array](API-Float64Array) 或 [BooleanArray](API-BooleanArray)。这些类型将元素存储在连续的本地存储中，避免逐元素分配。
+对固定大小的数值或布尔工作负载，优先使用 [Int8Array](API-Int8Array)、[UInt8Array](API-UInt8Array)、[Int16Array](API-Int16Array)、[UInt16Array](API-UInt16Array)、[Int32Array](API-Int32Array)、[UInt32Array](API-UInt32Array)、[Int64Array](API-Int64Array)、[UInt64Array](API-UInt64Array)、[Float64Array](API-Float64Array) 或 [BooleanArray](API-BooleanArray) 等紧凑数组。这些类型将元素存放在连续原生存储中，避免逐元素分配。
 
 > [!NOTE]
-> `Array.isArray` 仅对通用 `Array` 返回 `true`。紧凑数组返回 `false`。
+> `Array.isArray` 仅对通用 `Array` 报告 `true`。紧凑数组返回 `false`。
+
+## Array 字面量语法
+
+方括号创建可增长的通用 `Array`。元素可以是任意 AuroraScript 值，展开元素将现有 array 展开到新 array 中。
+
+```aurorascript
+var values = [1, , 3, ...[4, 5]];
+return values; // [1, null, 3, 4, 5]
+```
+
+省略的元素变为 `null`。`new Array(length)` 创建该数量的 `null` 槽位，而 `Array.withCapacity(capacity)` 预留存储但不改变 length。仅当需要为后续 `push` 预留空间时使用后者。
+
+> [!NOTE]
+> `[...]` 字面量始终创建通用 `Array`。紧凑数组没有元素列表字面量；请显式构造，例如 `new Int32Array(length)`，再赋值索引。
 
 ## 快速参考
 
 | Member | Returns | 摘要 |
 | --- | --- | --- |
-| `new Array([capacity])` | `array` | 创建空数组，可选预留容量。 |
-| `Array.from(iterable, [callback])` | `array` | 从可迭代值创建数组，可选映射每个项。 |
-| `Array.isArray(value)` | `boolean` | 报告值是否为通用数组。 |
-| `Array.of(...items)` | `array` | 根据提供的参数创建数组。 |
-| `Array.withCapacity([capacity])` | `array` | 创建预留容量的空数组。 |
+| `new Array([length])` | `array` | 创建含 `length` 个 null 槽位的 array，省略则为空 array。 |
+| `Array.from(iterable, [callback])` | `array` | 从可迭代值创建 array，可选映射每项。 |
+| `Array.isArray(value)` | `boolean` | 报告值是否为通用 array。 |
+| `Array.of(...items)` | `array` | 从所供参数创建 array。 |
+| `Array.withCapacity([capacity])` | `array` | 创建预留容量的空 array。 |
 | `items.length` | `number` | 当前元素数量。 |
-| `items.has(value)` | `boolean` | 报告数组是否包含某值。 |
+| `items.has(value)` | `boolean` | 报告 array 是否包含某值。 |
 | `items.indexOf(value, [fromIndex])` | `number` | 值的首次索引。 |
 | `items.lastIndexOf(value, [fromIndex])` | `number` | 值的末次索引。 |
-| `items.push(...values)` | `number` | 追加值并返回新长度。 |
+| `items.push(...values)` | `number` | 追加值并返回新 length。 |
 | `items.pop()` | `any` | 移除并返回最后一项。 |
-| `items.unshift(...values)` | `number` | 前置值并返回新长度。 |
+| `items.unshift(...values)` | `number` | 前置值并返回新 length。 |
 | `items.shift()` | `any` | 移除并返回第一项。 |
-| `items.concat(...values)` | `array` | 返回连接后的数组。 |
-| `items.slice(start, [end])` | `array` | 返回浅层切片。 |
-| `items.reverse()` | `array` | 原地反转数组。 |
-| `items.sort()` | `array` | 原地排序数组。 |
-| `items.join([separator])` | `string` | 将项连接为字符串。 |
-| `items.find(callback)` | `any` | 满足谓词的第一项。 |
+| `items.concat(...values)` | `array` | 返回连接后的 array。 |
+| `items.slice(start, [end])` | `array` | 返回浅切片。 |
+| `items.reverse()` | `array` | 原地反转 array。 |
+| `items.sort()` | `array` | 原地排序 array。 |
+| `items.join([separator])` | `string` | 将项连接为 string。 |
+| `items.find(callback)` | `any` | 首个匹配谓词的元素。 |
 | `items.findIndex(callback)` | `number` | 首个匹配索引。 |
-| `items.findLast(callback)` | `any` | 满足谓词的最后一项。 |
+| `items.findLast(callback)` | `any` | 末个匹配谓词的元素。 |
 | `items.findLastIndex(callback)` | `number` | 末个匹配索引。 |
-| `items.map(callback)` | `array` | 将项映射为新数组。 |
-| `items.filter(callback)` | `array` | 返回满足谓词的项。 |
-| `items.some(callback)` | `boolean` | 报告是否有任一项匹配。 |
-| `items.every(callback)` | `boolean` | 报告是否每一项都匹配。 |
-| `items.flat([depth])` | `array` | 扁平化嵌套数组。 |
-| `items.reduce(callback)` | `any` | 使用累加器回调归约项。 |
+| `items.map(callback)` | `array` | 映射为新 array。 |
+| `items.filter(callback)` | `array` | 返回匹配谓词的元素。 |
+| `items.some(callback)` | `boolean` | 报告是否有元素匹配。 |
+| `items.every(callback)` | `boolean` | 报告是否全部元素匹配。 |
+| `items.flat([depth])` | `array` | 扁平化嵌套 array。 |
+| `items.reduce(callback)` | `any` | 用累加器回调归约元素。 |
 
 ## 构造函数
 
-### `new Array([capacity])`
+### `new Array([length])`
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `capacity` | `number` | 否 | 为后续增长预留的容量。 |
+| `length` | `number` | No | 初始 `null` 槽位数量。 |
 
-**返回值**
+**Returns**
 
-`array` — 空数组。
+`array` — 初始槽位含 `null` 的 array。
 
 **行为**
 
-单个数值参数仅预留容量，不会创建 `capacity` 个 null 槽位，因此新数组长度仍为 `0`。
+单个数值参数创建该数量的 `null` 槽位。需要预留存储且初始 length 为 `0` 时使用 `Array.withCapacity`。
 
 **示例**
 
 ```javascript
 var items = new Array(8);
 items.push("first");
-return items.length; // 1
+return [items.length, items[0], items[8]]; // [9, null, "first"]
 ```
 
 ## 属性
 
 ### `items.length`
 
-**返回值**
+**Returns**
 
 `number` — 当前元素数量。
 
@@ -92,14 +121,14 @@ return ["a", "b"].length; // 2
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `iterable` | `object` | 是 | 要复制的可迭代值。 |
-| `callback` | `function` | 否 | 应用于每个项的映射函数，调用形式为 `callback(value, index)`。 |
+| `iterable` | `object` | Yes | 要复制的可迭代值。 |
+| `callback` | `function` | No | 应用于每项的映射函数，调用形式为 `callback(value, index)`。 |
 
-**返回值**
+**Returns**
 
-`array` — 包含复制后（可选映射后）项的新数组。
+`array` — 包含复制后（可选映射后）项的新 array。
 
 **示例**
 
@@ -111,13 +140,13 @@ return Array.from([1, 2, 3], value => value * 2).join(","); // 2,4,6
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | 是 | 要检查的值。 |
+| `value` | `any` | Yes | 要检查的值。 |
 
-**返回值**
+**Returns**
 
-`boolean` — 值是否为通用数组。
+`boolean` — 值是否为通用 array。
 
 **行为**
 
@@ -133,13 +162,13 @@ return Array.isArray([1, 2]); // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `items` | `any` | 否 | 零个或多个元素，以可变参数形式传入。 |
+| `items` | `any` | No | 零个或多个元素，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
-`array` — 包含所提供元素的新数组。
+`array` — 包含所供元素的新 array。
 
 **示例**
 
@@ -151,17 +180,17 @@ return Array.of("a", "b").length; // 2
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `capacity` | `number` | 否 | 为后续增长预留的容量。 |
+| `capacity` | `number` | No | 为后续增长预留的容量。 |
 
-**返回值**
+**Returns**
 
-`array` — 预留容量的空数组。
+`array` — 预留容量的空 array。
 
 **行为**
 
-当后续 `push` 调用次数已知时，可减少重新分配。返回的数组初始长度仍为 `0`。
+当已知后续 `push` 次数时可减少重新分配。返回的 array 仍以 length `0` 开始。
 
 **示例**
 
@@ -175,11 +204,11 @@ return values.length; // 1
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | 是 | 要搜索的值。 |
+| `value` | `any` | Yes | 要搜索的值。 |
 
-**返回值**
+**Returns**
 
 `boolean` — 值是否存在。
 
@@ -193,14 +222,14 @@ return [1, 2, 3].has(2); // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | 是 | 要搜索的值。 |
-| `fromIndex` | `number` | 否 | 正向搜索的起始索引。 |
+| `value` | `any` | Yes | 要搜索的值。 |
+| `fromIndex` | `number` | No | 正向搜索起始索引。 |
 
-**返回值**
+**Returns**
 
-`number` — 首个匹配索引；值不存在时为负值。
+`number` — 首次匹配索引，值缺失时为负值。
 
 **示例**
 
@@ -212,14 +241,14 @@ return [1, 2, 2].indexOf(2); // 1
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | 是 | 要搜索的值。 |
-| `fromIndex` | `number` | 否 | 反向搜索的起始索引。 |
+| `value` | `any` | Yes | 要搜索的值。 |
+| `fromIndex` | `number` | No | 反向搜索起始索引。 |
 
-**返回值**
+**Returns**
 
-`number` — 末个匹配索引；值不存在时为负值。
+`number` — 末次匹配索引，值缺失时为负值。
 
 **示例**
 
@@ -231,17 +260,17 @@ return [1, 2, 2].lastIndexOf(2); // 2
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `values` | `any` | 是 | 要追加的一个或多个元素，以可变参数形式传入。 |
+| `values` | `any` | Yes | 要追加的一个或多个元素，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
-`number` — 新长度。
+`number` — 新 length。
 
 **行为**
 
-原地修改数组。
+原地变更 array。
 
 **示例**
 
@@ -256,9 +285,9 @@ return items.push(2, 3); // 3
 
 无。
 
-**返回值**
+**Returns**
 
-`any` — 被移除的最后一项；空数组时为 `null`。
+`any` — 移除的最后一项，空 array 时为 `null`。
 
 **行为**
 
@@ -275,17 +304,17 @@ return items.pop(); // 2
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `values` | `any` | 是 | 要前置的一个或多个元素，以可变参数形式传入。 |
+| `values` | `any` | Yes | 要前置的一个或多个元素，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
-`number` — 新长度。
+`number` — 新 length。
 
 **行为**
 
-原地移动现有元素，因此成本随数组长度增长。
+原地移动现有元素，因此成本随 array 长度增长。
 
 **示例**
 
@@ -301,13 +330,13 @@ return items.join(","); // 0,1,2
 
 无。
 
-**返回值**
+**Returns**
 
-`any` — 被移除的第一项；空数组时为 `null`。
+`any` — 移除的第一项，空 array 时为 `null`。
 
 **行为**
 
-原地移除第一项并将剩余元素前移。
+原地移除第一项并将剩余元素下移。
 
 **示例**
 
@@ -320,13 +349,13 @@ return items.shift(); // 1
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `values` | `any` | 是 | 要追加的值或数组，以可变参数形式传入。 |
+| `values` | `any` | Yes | 要追加的值或 array，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
-`array` — 新数组；原数组不变。
+`array` — 新 array；原 array 不变。
 
 **示例**
 
@@ -338,14 +367,14 @@ return [1].concat([2, 3], 4).join(","); // 1,2,3,4
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `start` | `number` | 是 | 要复制的首个元素的索引。 |
-| `end` | `number` | 否 | 最后一个要复制元素之后的索引。 |
+| `start` | `number` | Yes | 要复制的首个元素索引。 |
+| `end` | `number` | No | 最后要复制的元素之后的索引。 |
 
-**返回值**
+**Returns**
 
-`array` — 所选范围的浅层副本。
+`array` — 所选范围的浅拷贝。
 
 **示例**
 
@@ -359,9 +388,9 @@ return [0, 1, 2].slice(1).join(","); // 1,2
 
 无。
 
-**返回值**
+**Returns**
 
-`array` — 本数组。
+`array` — 本 array。
 
 **行为**
 
@@ -380,9 +409,9 @@ return items.reverse().join(","); // 3,2,1
 
 无。
 
-**返回值**
+**Returns**
 
-`array` — 本数组。
+`array` — 本 array。
 
 **行为**
 
@@ -399,11 +428,11 @@ return items.sort().join(","); // 1,2,3
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `separator` | `string` | 否 | 插入项之间的文本。 |
+| `separator` | `string` | No | 项之间插入的文本。 |
 
-**返回值**
+**Returns**
 
 `string` — 连接后的文本。
 
@@ -417,13 +446,13 @@ return ["a", "b", "c"].join("-"); // a-b-c
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`；首个真值结果选中该项。 |
+| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`；首个真值结果选中该项。 |
 
-**返回值**
+**Returns**
 
-`any` — 首个匹配值；无匹配时为 `null`。
+`any` — 首个匹配值，无匹配时为 `null`。
 
 **示例**
 
@@ -435,13 +464,13 @@ return [1, 4, 7].find(value => value > 3); // 4
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
-**返回值**
+**Returns**
 
-`number` — 首个匹配索引；无匹配时为负值。
+`number` — 首个匹配索引，无匹配时为负值。
 
 **示例**
 
@@ -453,13 +482,13 @@ return [1, 4, 7].findIndex(value => value > 3); // 1
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
-**返回值**
+**Returns**
 
-`any` — 末个匹配值；无匹配时为 `null`。
+`any` — 末个匹配值，无匹配时为 `null`。
 
 **示例**
 
@@ -471,13 +500,13 @@ return [1, 4, 7].findLast(value => value > 3); // 7
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
-**返回值**
+**Returns**
 
-`number` — 末个匹配索引；无匹配时为负值。
+`number` — 末个匹配索引，无匹配时为负值。
 
 **示例**
 
@@ -489,13 +518,13 @@ return [1, 4, 7].findLastIndex(value => value > 3); // 2
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | 是 | 映射函数，调用形式为 `callback(value, index)`。 |
+| `callback` | `function` | Yes | 映射函数，调用形式为 `callback(value, index)`。 |
 
-**返回值**
+**Returns**
 
-`array` — 映射结果的新数组。
+`array` — 映射结果的新 array。
 
 **示例**
 
@@ -507,13 +536,13 @@ return [1, 2].map(value => value * 10).join(","); // 10,20
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
-**返回值**
+**Returns**
 
-`array` — 包含匹配项的新数组。
+`array` — 包含匹配项的新 array。
 
 **示例**
 
@@ -525,13 +554,13 @@ return [1, 2, 3].filter(value => value % 2 == 1).join(","); // 1,3
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
-**返回值**
+**Returns**
 
-`boolean` — 是否有任一项匹配。
+`boolean` — 是否有元素匹配。
 
 **示例**
 
@@ -543,13 +572,13 @@ return [1, 2, 3].some(value => value > 2); // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
-**返回值**
+**Returns**
 
-`boolean` — 是否每一项都匹配。
+`boolean` — 是否全部元素匹配。
 
 **示例**
 
@@ -561,13 +590,13 @@ return [1, 2, 3].every(value => value > 0); // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `depth` | `number` | 否 | 要扁平化的嵌套层数。默认为 `1`。 |
+| `depth` | `number` | No | 要扁平化的嵌套层数。默认为 `1`。 |
 
-**返回值**
+**Returns**
 
-`array` — 扁平化后的新数组。
+`array` — 扁平化后的新 array。
 
 **示例**
 
@@ -579,13 +608,13 @@ return [1, [2, [3]]].flat(2).join(","); // 1,2,3
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | 是 | 累加器函数，调用形式为 `callback(accumulator, value, index)`。 |
+| `callback` | `function` | Yes | 累加器函数，调用形式为 `callback(accumulator, value, index)`。 |
 
-**返回值**
+**Returns**
 
-`any` — 累加结果；空数组时为 `null`。
+`any` — 累加结果，空 array 时为 `null`。
 
 **行为**
 

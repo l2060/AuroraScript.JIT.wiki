@@ -6,7 +6,7 @@
 
 ## 概述
 
-`StringBuffer` 用于构建大量文本，通常在循环中，避免每次拼接都分配中间字符串。用 `toString` 读取结果可继续使用缓冲区；用 `stringAndRelease` 可取出文本并确定性地释放缓冲区。
+`StringBuffer` 用于构建大量文本，通常在循环内，避免每次拼接分配中间字符串。用 `toString` 读取结果以保持缓冲区可用，或用 `stringAndRelease` 取走文本并确定性地释放缓冲区。`typeof` 返回 `"StringBuffer"`；宿主 `ScriptDatum.Kind` 仍为 `Object`。
 
 > [!WARNING]
 > 在 `release` 或 `stringAndRelease` 之后请勿继续使用实例。此时缓冲区资源已释放。
@@ -17,12 +17,12 @@
 | --- | --- | --- |
 | `new StringBuffer([initialValue])` | `StringBuffer` | 创建缓冲区，可选以文本初始化。 |
 | `buffer.append(...values)` | `null` | 追加值。 |
-| `buffer.appendLine(...values)` | `null` | 追加值并换行。 |
-| `buffer.insert(index, value)` | `null` | 在指定索引插入文本。 |
+| `buffer.appendLine(...values)` | `null` | 追加值后换行。 |
+| `buffer.insert(index, value)` | `null` | 在索引处插入文本。 |
 | `buffer.clear()` | `null` | 清空缓冲区内容。 |
 | `buffer.toString()` | `string` | 返回当前内容。 |
 | `buffer.release()` | `null` | 释放缓冲区资源。 |
-| `buffer.stringAndRelease()` | `string` | 返回内容并释放缓冲区。 |
+| `buffer.stringAndRelease()` | `string` | 返回内容后释放缓冲区。 |
 
 ## 构造函数
 
@@ -30,11 +30,11 @@
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `initialValue` | `string` | 否 | 缓冲区初始文本。 |
+| `initialValue` | `string` | No | 缓冲区初始文本。 |
 
-**返回值**
+**Returns**
 
 `StringBuffer` — 新缓冲区。
 
@@ -51,17 +51,17 @@ return buffer.toString(); // "Hello"
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `values` | `any` | 是 | 要追加的一个或多个值，以可变参数形式传入。 |
+| `values` | `any` | Yes | 要追加的一个或多个值，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
 `null`。
 
 **行为**
 
-每个值转换为文本后按顺序追加。
+每个值转换为文本并按顺序追加。
 
 **示例**
 
@@ -75,11 +75,11 @@ return buffer.toString(); // "A1"
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `values` | `any` | 是 | 要追加的一个或多个值，以可变参数形式传入。 |
+| `values` | `any` | Yes | 要追加的一个或多个值，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
 `null`。
 
@@ -100,12 +100,12 @@ return buffer.toString();
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `index` | `number` | 是 | 插入文本的位置。 |
-| `value` | `string` | 是 | 要插入的文本。 |
+| `index` | `number` | Yes | 插入文本的位置。 |
+| `value` | `string` | Yes | 要插入的文本。 |
 
-**返回值**
+**Returns**
 
 `null`。
 
@@ -123,13 +123,13 @@ return buffer.toString(); // "abc"
 
 无。
 
-**返回值**
+**Returns**
 
 `null`。
 
 **行为**
 
-清空内容但保留缓冲区可用，与 `release` 不同。
+清空内容但保持缓冲区可用，与 `release` 不同。
 
 **示例**
 
@@ -145,13 +145,13 @@ return buffer.toString(); // ""
 
 无。
 
-**返回值**
+**Returns**
 
 `string` — 当前内容。
 
 **行为**
 
-不释放缓冲区，之后仍可继续追加。
+不释放缓冲区，因此之后仍可继续追加。
 
 **示例**
 
@@ -166,7 +166,7 @@ return buffer.toString(); // "value"
 
 无。
 
-**返回值**
+**Returns**
 
 `null`。
 
@@ -188,13 +188,13 @@ return 0;
 
 无。
 
-**返回值**
+**Returns**
 
 `string` — 当前内容。
 
 **行为**
 
-一步读取文本并释放缓冲区。通常是缓冲区的最后一次调用。
+一步读取文本并释放缓冲区。通常是缓冲区上的最后一次调用。
 
 **示例**
 

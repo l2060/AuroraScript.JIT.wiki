@@ -1,44 +1,77 @@
 # String
 
-文本转换辅助方法以及不可变字符串实例 API。
+文本转换辅助方法与不可变字符串实例 API。
 
 [脚本 API 参考](API-Script-Reference)
 
 ## 概述
 
-AuroraScript 字符串为不可变值。每个实例方法都返回新文本或计算结果，从不修改原字符串。索引按 .NET UTF-16 代码单元计数。
+AuroraScript 字符串是不可变值。每个实例方法都返回新文本或计算结果，从不修改原字符串。索引按 .NET UTF-16 代码单元计数。
 
-`String` 可调用，因此 `String(value)` 可直接转换值，且始终产生原始字符串而非包装对象。
+`String` 可调用，因此 `String(value)` 可直接转换值，且始终产生原始 string 而非包装对象。
+
+## 脚本语法
+
+在脚本中直接书写原始字符串。选择文本中不含其分隔符的引号形式；当部分结果来自表达式时使用模板字符串。
+
+| 形式 | 示例 | 行为 |
+| --- | --- | --- |
+| 单引号字符串 | `'Aurora'` | 普通不可变字符串。 |
+| 双引号字符串 | `"Aurora"` | 普通不可变字符串。 |
+| 模板字符串 | `` Hello, ${name}! `` | 求值每个 `${expression}` 并将结果拼入字符串。 |
+
+模板插值接受任意 AuroraScript 表达式，包括属性访问、调用、对象字面量与嵌套模板。表达式从左到右求值。
+
+```aurorascript
+var user = { name: "Aurora" };
+var message = `Hello, ${user.name}! total=${20 + 22}`;
+return message; // "Hello, Aurora! total=42"
+```
+
+引号与模板字符串识别标准控制转义 `\\a`、`\\b`、`\\f`、`\\n`、`\\r`、`\\t`、`\\v`、`\\0` 与 `\\\\`。当分隔符出现在其自身引号形式中时需转义。在模板中，`\\${` 写入字面量 `${` 而非开始插值。
+
+### 块字符串
+
+块字符串以 `|> ` 开始（标记后必须有一个空格）。每个续行可缩进，但必须以相同标记开头：
+
+```aurorascript
+var notice =
+    |> first line
+    |> second line
+    ;
+```
+
+`|> ` 标记与续行标记前的缩进不是值的一部分；物理换行会保留。块字符串是普通字符串，不是模板：`${name}` 是字面文本，`\\n` 等转义不会被解码。
 
 ## 快速参考
 
 | Member | Returns | 摘要 |
 | --- | --- | --- |
-| `String([value])` | `string` | 将值转换为字符串。 |
-| `String.valueOf(value)` | `string` | 将值转换为字符串。 |
-| `String.fromCharCode(charCode)` | `string` | 根据字符码创建单字符字符串。 |
-| `String.compare(left, right)` | `number` | 比较两个字符串并返回排序结果。 |
+| `String([value])` | `string` | 将值转换为 string。 |
+| `String.valueOf(value)` | `string` | 将值转换为 string。 |
+| `String.fromCharCode(charCode)` | `string` | 由字符码创建单字符 string。 |
+| `String.compare(left, right)` | `number` | 比较两个 string 并返回顺序。 |
 | `text.length` | `number` | UTF-16 代码单元数量。 |
-| `text.contains(value)` | `boolean` | 报告是否包含子字符串。 |
-| `text.indexOf(value)` | `number` | 子字符串的首次索引。 |
-| `text.lastIndexOf(value)` | `number` | 子字符串的末次索引。 |
-| `text.startsWith(value)` | `boolean` | 报告字符串是否以前缀开头。 |
-| `text.endsWith(value)` | `boolean` | 报告字符串是否以后缀结尾。 |
-| `text.substring(start, [end])` | `string` | 提取子字符串。 |
+| `text.contains(value)` | `boolean` | 报告是否包含子串。 |
+| `text.indexOf(value)` | `number` | 子串首次出现的索引。 |
+| `text.lastIndexOf(value)` | `number` | 子串最后出现的索引。 |
+| `text.startsWith(value)` | `boolean` | 报告是否以前缀开头。 |
+| `text.endsWith(value)` | `boolean` | 报告是否以后缀结尾。 |
+| `text.substring(start, [end])` | `string` | 提取子串。 |
 | `text.slice(start, [end])` | `string` | 提取切片。 |
-| `text.split([separator])` | `array` | 将字符串拆分为数组。 |
-| `text.match(pattern)` | `any` | 与正则或模式匹配。 |
-| `text.matchAll(pattern)` | `array` | 返回所有匹配。 |
+| `text.split([separator])` | `array` | 将 string 拆分为 array。 |
+| `text.match(pattern)` | `any` | 与 regex 或 pattern 匹配。 |
+| `text.matchAll(pattern)` | `array` | 返回全部匹配。 |
 | `text.replace(pattern, replacement)` | `string` | 替换匹配文本。 |
-| `text.padLeft(width, padding)` | `string` | 在左侧填充字符串。 |
-| `text.padRight(width, padding)` | `string` | 在右侧填充字符串。 |
+| `text.padLeft(width, padding)` | `string` | 左侧填充 string。 |
+| `text.padRight(width, padding)` | `string` | 右侧填充 string。 |
 | `text.trim()` | `string` | 修剪两端。 |
 | `text.trimLeft()` | `string` | 修剪左端。 |
 | `text.trimRight()` | `string` | 修剪右端。 |
-| `text.charCodeAt(index)` | `number` | 指定索引处的字符码。 |
+| `text.charCodeAt(index)` | `number` | 索引处的字符码。 |
 | `text.toLowerCase()` | `string` | 小写副本。 |
 | `text.toUpperCase()` | `string` | 大写副本。 |
-| `text.toString()` | `string` | 返回相同的字符串值。 |
+| `text.toString()` | `string` | 返回同一 string 值。 |
 
 ## 构造函数
 
@@ -46,17 +79,17 @@ AuroraScript 字符串为不可变值。每个实例方法都返回新文本或�
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | 否 | 要转换的值。 |
+| `value` | `any` | No | 要转换的值。 |
 
-**返回值**
+**Returns**
 
 `string` — 转换后的文本。
 
 **行为**
 
-缺失或无法转换为字符串的输入会产生空字符串。
+缺失或无法转换为 string 的输入产生空 string。
 
 **示例**
 
@@ -68,9 +101,9 @@ return String(42); // "42"
 
 ### `text.length`
 
-**返回值**
+**Returns**
 
-`number` — 以 UTF-16 代码单元计的字符串长度。
+`number` — 以 UTF-16 代码单元计的 string 长度。
 
 **示例**
 
@@ -84,11 +117,11 @@ return "Aurora".length; // 6
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | 是 | 要转换的值。 |
+| `value` | `any` | Yes | 要转换的值。 |
 
-**返回值**
+**Returns**
 
 `string` — 转换后的文本。
 
@@ -102,13 +135,13 @@ return String.valueOf(true); // "true"
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `charCode` | `number` | 是 | UTF-16 字符码。 |
+| `charCode` | `number` | Yes | UTF-16 字符码。 |
 
-**返回值**
+**Returns**
 
-`string` — 单字符字符串。
+`string` — 单字符 string。
 
 **示例**
 
@@ -120,14 +153,14 @@ return String.fromCharCode(65); // "A"
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `left` | `string` | 是 | 比较中的第一个字符串。 |
-| `right` | `string` | 是 | 比较中的第二个字符串。 |
+| `left` | `string` | Yes | 比较的第一个 string。 |
+| `right` | `string` | Yes | 比较的第二个 string。 |
 
-**返回值**
+**Returns**
 
-`number` — `left` 排在前面时为负，字符串相等时为 0，`right` 排在前面时为正。
+`number` — `left` 排在前面时为负，相等为零，`right` 排在前面时为正。
 
 **示例**
 
@@ -139,13 +172,13 @@ return String.compare("a", "b") < 0; // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | 是 | 要搜索的子字符串。 |
+| `value` | `string` | Yes | 要搜索的子串。 |
 
-**返回值**
+**Returns**
 
-`boolean` — 是否包含该子字符串。
+`boolean` — 是否包含该子串。
 
 **示例**
 
@@ -157,13 +190,13 @@ return "AuroraScript".contains("Script"); // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | 是 | 要搜索的子字符串。 |
+| `value` | `string` | Yes | 要搜索的子串。 |
 
-**返回值**
+**Returns**
 
-`number` — 首次匹配的索引；子字符串不存在时为 `-1`。
+`number` — 首次匹配的索引，子串缺失时为 `-1`。
 
 **示例**
 
@@ -175,13 +208,13 @@ return "a-b-a".indexOf("a"); // 0
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | 是 | 要搜索的子字符串。 |
+| `value` | `string` | Yes | 要搜索的子串。 |
 
-**返回值**
+**Returns**
 
-`number` — 末次匹配的索引；子字符串不存在时为 `-1`。
+`number` — 最后匹配的索引，子串缺失时为 `-1`。
 
 **示例**
 
@@ -193,13 +226,13 @@ return "a-b-a".lastIndexOf("a"); // 4
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | 是 | 要测试的前缀。 |
+| `value` | `string` | Yes | 要测试的前缀。 |
 
-**返回值**
+**Returns**
 
-`boolean` — 字符串是否以前缀开头。
+`boolean` — 是否以前缀开头。
 
 **示例**
 
@@ -211,13 +244,13 @@ return "AuroraScript".startsWith("Aurora"); // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | 是 | 要测试的后缀。 |
+| `value` | `string` | Yes | 要测试的后缀。 |
 
-**返回值**
+**Returns**
 
-`boolean` — 字符串是否以后缀结尾。
+`boolean` — 是否以后缀结尾。
 
 **示例**
 
@@ -229,18 +262,18 @@ return "AuroraScript".endsWith("Script"); // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `start` | `number` | 是 | 要复制的首个代码单元的索引。 |
-| `end` | `number` | 否 | 最后一个要复制代码单元之后的索引。 |
+| `start` | `number` | Yes | 要复制的首个代码单元索引。 |
+| `end` | `number` | No | 最后要复制的代码单元之后的索引。 |
 
-**返回值**
+**Returns**
 
-`string` — 提取的子字符串。
+`string` — 提取的子串。
 
 **行为**
 
-索引会被限制在字符串的有效范围内；当 `start > end` 时，运行时会交换 `start` 与 `end`。
+索引被钳制到 string 的有效范围；当 `start > end` 时运行时会交换两者。
 
 **示例**
 
@@ -252,12 +285,12 @@ return "Aurora".substring(0, 3); // "Aur"
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `start` | `number` | 是 | 要复制的首个代码单元的索引。 |
-| `end` | `number` | 否 | 最后一个要复制代码单元之后的索引。 |
+| `start` | `number` | Yes | 要复制的首个代码单元索引。 |
+| `end` | `number` | No | 最后要复制的代码单元之后的索引。 |
 
-**返回值**
+**Returns**
 
 `string` — 提取的切片。
 
@@ -271,17 +304,17 @@ return "Aurora".slice(3); // "ora"
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `separator` | `string` | 否 | 分隔各段的定界符。 |
+| `separator` | `string` | No | 分隔各段的分隔符。 |
 
-**返回值**
+**Returns**
 
 `array` — 得到的段。
 
 **行为**
 
-省略分隔符时，返回仅包含原文本作为唯一元素的数组。
+省略分隔符时返回仅含原文本一个元素的 array。
 
 **示例**
 
@@ -293,13 +326,13 @@ return "a,b,c".split(",").length; // 3
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `pattern` | `regex` or `string` | 是 | [Regex](API-Regex) 实例或模式字符串。 |
+| `pattern` | `regex` or `string` | Yes | [Regex](API-Regex) 实例或模式 string。 |
 
-**返回值**
+**Returns**
 
-`any` — 匹配结果；无匹配时为 `null`。
+`any` — 匹配结果，无匹配时为 `null`。
 
 **示例**
 
@@ -311,16 +344,16 @@ return "v42".match(new Regex("[0-9]+"));
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `pattern` | `regex` or `string` | 是 | [Regex](API-Regex) 实例或模式字符串。 |
+| `pattern` | `regex` or `string` | Yes | [Regex](API-Regex) 实例或模式 string。 |
 
-**返回值**
+**Returns**
 
-`array` — 字符串中的全部匹配。
+`array` — string 中找到的全部匹配。
 
 > [!IMPORTANT]
-> 收集所有匹配需要全局正则。请传入 `g` 标志，例如 `new Regex("[0-9]", "g")`。
+> 收集全部匹配需要全局 regex。请传入 `g` 标志，例如 `new Regex("[0-9]", "g")`。
 
 **示例**
 
@@ -332,18 +365,18 @@ return "a1b2".matchAll(new Regex("[0-9]", "g")).length; // 2
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `pattern` | `string` or `regex` | 是 | 要匹配的文本字面量或 [Regex](API-Regex) 实例。 |
-| `replacement` | `string` or `function` | 是 | 替换文本，或为每次匹配生成替换内容的回调。 |
+| `pattern` | `string` or `regex` | Yes | 要匹配的字面文本或 [Regex](API-Regex) 实例。 |
+| `replacement` | `string` or `function` | Yes | 替换文本，或为每次匹配产生替换的回调。 |
 
-**返回值**
+**Returns**
 
-`string` — 匹配已替换的新文本。
+`string` — 匹配被替换后的新文本。
 
 **行为**
 
-全局正则会替换所有匹配。字符串模式使用字面量文本匹配替换语义。
+全局 regex 替换全部匹配。string 模式使用字面文本匹配替换语义。
 
 **示例**
 
@@ -355,12 +388,12 @@ return "a-b".replace("-", ":"); // "a:b"
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `width` | `number` | 是 | 目标总长度。 |
-| `padding` | `string` | 是 | 填充文本；使用其首个字符。 |
+| `width` | `number` | Yes | 目标总长度。 |
+| `padding` | `string` | Yes | 填充文本；使用其首个字符。 |
 
-**返回值**
+**Returns**
 
 `string` — 填充后的文本。
 
@@ -374,12 +407,12 @@ return "7".padLeft(3, "0"); // "007"
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `width` | `number` | 是 | 目标总长度。 |
-| `padding` | `string` | 是 | 填充文本；使用其首个字符。 |
+| `width` | `number` | Yes | 目标总长度。 |
+| `padding` | `string` | Yes | 填充文本；使用其首个字符。 |
 
-**返回值**
+**Returns**
 
 `string` — 填充后的文本。
 
@@ -395,7 +428,7 @@ return "7".padRight(3, "_"); // "7__"
 
 无。
 
-**返回值**
+**Returns**
 
 `string` — 去除首尾空白后的新文本。
 
@@ -411,9 +444,9 @@ return "  Aurora  ".trim(); // "Aurora"
 
 无。
 
-**返回值**
+**Returns**
 
-`string` — 去除首部空白后的新文本。
+`string` — 去除左侧空白后的新文本。
 
 **示例**
 
@@ -427,7 +460,7 @@ return "  Aurora".trimLeft(); // "Aurora"
 
 无。
 
-**返回值**
+**Returns**
 
 `string` — 去除尾部空白后的新文本。
 
@@ -441,17 +474,17 @@ return "Aurora  ".trimRight(); // "Aurora"
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `index` | `number` | 是 | 从零开始的代码单元索引。 |
+| `index` | `number` | Yes | 从零开始的代码单元索引。 |
 
-**返回值**
+**Returns**
 
 `number` — 该索引处的 UTF-16 代码单元。
 
 **行为**
 
-索引超出字符串范围时返回 `NaN`，不会抛出错误。
+索引超出 string 范围时返回 `NaN` 而非抛出错误。
 
 **示例**
 
@@ -465,7 +498,7 @@ return "A".charCodeAt(0); // 65
 
 无。
 
-**返回值**
+**Returns**
 
 `string` — 小写副本。
 
@@ -481,7 +514,7 @@ return "Aurora".toLowerCase(); // "aurora"
 
 无。
 
-**返回值**
+**Returns**
 
 `string` — 大写副本。
 
@@ -497,9 +530,9 @@ return "Aurora".toUpperCase(); // "AURORA"
 
 无。
 
-**返回值**
+**Returns**
 
-`string` — 相同的字符串值。
+`string` — 同一 string 值。
 
 **示例**
 

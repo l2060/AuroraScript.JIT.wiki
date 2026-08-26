@@ -6,17 +6,21 @@
 
 ## 概述
 
-`HotPatch` 是静态对象，可在域运行时向模块应用新脚本源码。仅当宿主启用热重载时可用。
+`HotPatch` 是在域运行时向模块应用新脚本源的静态对象。仅当宿主启用热重载时可用。
 
 两种方法对目标模块的处理方式不同：
 
-- `replace` 清除目标模块的现有成员，然后应用新源码。
-- `incremental` 保留现有成员，仅添加或覆盖补丁中声明的内容。
+- `replace` 清除目标模块的现有成员，然后应用新源。
+- `incremental` 保留现有成员，仅添加或覆盖补丁声明的内容。
 
-两种方法均可隐式指定目标模块（当前模块），或显式通过路径指定。
+两种方法均可隐式（当前模块）或显式（按路径）指定目标模块。解析后的 `Source.FullPath` 选择目标；从不使用 `@module` 名称进行目标查找。
+
+现有路径上的补丁不能声明不同的显式名称。可省略 `@module`，此时保留已加载模块对象及其现有显式名称。在另一路径复用相同显式名称属于冲突，而非重定向补丁的方式。
+
+当解析路径不存在模块时，补丁会创建新模块。补丁省略 `@module` 时新模块为匿名；否则其显式名称不得在另一路径已被使用。
 
 > [!CAUTION]
-> 补丁中的顶层代码会在应用补丁时执行。请仅对受信任的脚本源与已验证的模块图使用 `HotPatch`。
+> 补丁中的顶层代码在应用补丁时执行。仅对受信任的脚本源与已验证的模块图使用 `HotPatch`。
 
 ## 方法
 
@@ -31,19 +35,19 @@ HotPatch.replace(modulePath: string, script: string, ignoreDepends?: boolean)
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `modulePath` | `string` | 否 | 目标模块路径。省略则补丁当前模块。相对值从当前模块 `FullPath` 目录解析。 |
-| `script` | `string` | 是 | 目标模块的完整替换源码。 |
-| `ignoreDepends` | `boolean` | 否 | 是否忽略依赖更新。 |
+| `modulePath` | `string` | No | 目标模块路径。省略则补丁当前模块。相对值从当前模块 `Source.FullPath` 目录解析。 |
+| `script` | `string` | Yes | 目标模块的完整替换源。 |
+| `ignoreDepends` | `boolean` | No | 是否忽略依赖更新。 |
 
-**返回值**
+**Returns**
 
 `null`。
 
 **行为**
 
-应用新源码前会清除目标模块的现有成员，因此补丁未包含的内容会消失。
+应用新源前会清除目标模块的现有成员，因此补丁省略的内容会消失。同路径替换省略 `@module` 不会移除已加载模块的显式名称。
 
 **示例**
 
@@ -71,19 +75,19 @@ HotPatch.incremental(modulePath: string, script: string, ignoreDepends?: boolean
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `modulePath` | `string` | 否 | 目标模块路径。省略则补丁当前模块。相对值从当前模块 `FullPath` 目录解析。 |
-| `script` | `string` | 是 | 增量补丁源码。 |
-| `ignoreDepends` | `boolean` | 否 | 是否忽略依赖更新。 |
+| `modulePath` | `string` | No | 目标模块路径。省略则补丁当前模块。相对值从当前模块 `Source.FullPath` 目录解析。 |
+| `script` | `string` | Yes | 增量补丁源。 |
+| `ignoreDepends` | `boolean` | No | 是否忽略依赖更新。 |
 
-**返回值**
+**Returns**
 
 `null`。
 
 **行为**
 
-保留现有成员。补丁中的声明会被添加；已存在的声明会被覆盖。
+保留现有成员。补丁中的声明会被添加，已存在的声明会被覆盖。
 
 **示例**
 

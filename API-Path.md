@@ -1,20 +1,20 @@
 # Path
 
-支持协议的路径值，提供静态文本辅助方法及可变实例方法。
+支持协议的路径值，含静态文本辅助方法与可变实例方法。
 
 [脚本 API 参考](API-Script-Reference)
 
 ## 概述
 
-`Path` 仅操作路径文本。它规范化分隔符、点段以及 `mem://app/main.as` 等协议路径，但从不访问文件系统，因此没有任何方法会检查路径是否存在。
+`Path` 仅操作路径文本。它规范化分隔符、点段以及 `mem://app/main.as` 这类协议路径，但从不访问文件系统，因此没有任何方法检查路径是否存在。`typeof` 返回 `"Path"`；宿主 `ScriptDatum.Kind` 仍为 `Object`。`Path.isPath(value)` 仍是谓词辅助方法。
 
 API 的两部分行为不同：
 
-- 静态方法接受路径文本或 `Path`，大多返回规范化后的 `string`。
-- 实例方法原地修改接收者并返回同一个 `Path`，因此可以链式调用。
+- 静态方法接受路径文本或 `Path`，大多返回规范化的 `string`。
+- 实例方法原地变更接收者并返回同一 `Path`，因此可链式调用。
 
 > [!NOTE]
-> `Path.baseModule`、`Path.currentFile` 和 `Path.currentDirectory` 需要模块上下文。在模块外调用时返回 `null`。
+> `Path.baseModule`、`Path.currentFile` 与 `Path.currentDirectory` 需要模块上下文。在模块外调用时返回 `null`。
 
 ## 快速参考
 
@@ -25,25 +25,25 @@ API 的两部分行为不同：
 | `Path.isPath(value)` | `boolean` | 报告值是否为 `Path`。 |
 | `Path.join(root, ...segments)` | `string` | 连接并规范化段。 |
 | `Path.baseModule(...segments)` | `string` | 将段连接到当前模块目录。 |
-| `Path.normalize(path)` | `string` | 规范化分隔符和点段。 |
+| `Path.normalize(path)` | `string` | 规范化分隔符与点段。 |
 | `Path.directoryName(path)` | `string` | 路径的父目录。 |
-| `Path.fileName(path)` | `string` | 路径的最后一段。 |
-| `Path.extName(path)` | `string` | 路径的扩展名（含点）。 |
+| `Path.fileName(path)` | `string` | 路径的最终段。 |
+| `Path.extName(path)` | `string` | 路径的扩展名，含点。 |
 | `Path.protocol(path)` | `string` | 路径的协议方案。 |
 | `Path.changeExt(path, extension)` | `string` | 更改或添加扩展名。 |
-| `Path.isRooted(path)` | `boolean` | 报告路径是否为根路径或带协议。 |
-| `Path.isUnderRoot(root, path)` | `boolean` | 报告路径是否位于根路径之下。 |
+| `Path.isRooted(path)` | `boolean` | 报告路径是否已根化或带协议。 |
+| `Path.isUnderRoot(root, path)` | `boolean` | 报告路径是否在根之下。 |
 | `Path.currentFile()` | `string` | 当前模块的完整路径。 |
 | `Path.currentDirectory()` | `string` | 当前模块的目录。 |
 | `path.append(...segments)` | `Path` | 原地追加段。 |
 | `path.reset(root, ...segments)` | `Path` | 原地替换当前路径。 |
 | `path.changeExt(extension)` | `Path` | 原地更改扩展名。 |
 | `path.directoryName()` | `string` | 当前路径的父目录。 |
-| `path.fileName()` | `string` | 当前路径的最后一段。 |
+| `path.fileName()` | `string` | 当前路径的最终段。 |
 | `path.extName()` | `string` | 当前路径的扩展名。 |
 | `path.protocol()` | `string` | 当前路径的协议方案。 |
 | `path.clone()` | `Path` | 将路径复制到新的 `Path`。 |
-| `path.toString()` | `string` | 规范化后的路径文本。 |
+| `path.toString()` | `string` | 规范化的路径文本。 |
 
 ## 构造函数
 
@@ -51,12 +51,12 @@ API 的两部分行为不同：
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `root` | `string` or `Path` | 否 | 结果路径的起始根路径。 |
-| `segments` | `string` or `Path` | 否 | 附加段，以可变参数形式传入。 |
+| `root` | `string` or `Path` | No | 结果起始的根路径。 |
+| `segments` | `string` or `Path` | No | 额外段，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
 `Path` — 可变、已规范化的路径。
 
@@ -73,18 +73,18 @@ return path.toString(); // mem://app/main.as
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `root` | `string` or `Path` | 是 | 结果路径的起始根路径。 |
-| `segments` | `string` or `Path` | 否 | 附加段，以可变参数形式传入。 |
+| `root` | `string` or `Path` | Yes | 结果起始的根路径。 |
+| `segments` | `string` or `Path` | No | 额外段，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
 `Path` — 可变、已规范化的路径。
 
 **行为**
 
-与构造函数等价，在表达式中通常更易读。
+与构造函数等价，在表达式内通常更易读。
 
 **示例**
 
@@ -96,17 +96,17 @@ return Path.of("assets", "ui", "icon.png").toString(); // assets/ui/icon.png
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | 是 | 要检查的值。 |
+| `value` | `any` | Yes | 要检查的值。 |
 
-**返回值**
+**Returns**
 
 `boolean` — 值是否为 `Path` 对象。
 
 **行为**
 
-路径文本本身是 `string`，因此 `Path.isPath("assets")` 为 `false`。
+仅路径文本是 `string`，因此 `Path.isPath("assets")` 为 `false`。
 
 **示例**
 
@@ -118,12 +118,12 @@ return Path.isPath(new Path("scripts")); // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `root` | `string` or `Path` | 是 | 起始路径。 |
-| `segments` | `string` or `Path` | 否 | 要连接的段，以可变参数形式传入。 |
+| `root` | `string` or `Path` | Yes | 起始路径。 |
+| `segments` | `string` or `Path` | No | 要连接的段，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
 `string` — 连接并规范化后的路径文本。
 
@@ -141,13 +141,13 @@ return Path.join("scripts", "shared", "main.as"); // scripts/shared/main.as
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `segments` | `string` or `Path` | 否 | 相对于当前模块源目录的段。 |
+| `segments` | `string` or `Path` | No | 相对于当前模块源目录的段。 |
 
-**返回值**
+**Returns**
 
-`string` — 规范化后的路径；模块上下文外为 `null`。
+`string` — 规范化的路径，模块上下文外为 `null`。
 
 **示例**
 
@@ -163,11 +163,11 @@ export func assetPath() {
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `path` | `string` or `Path` | 是 | 要规范化的路径文本或 `Path`。 |
+| `path` | `string` or `Path` | Yes | 要规范化的路径文本或 `Path`。 |
 
-**返回值**
+**Returns**
 
 `string` — 分隔符已规范化且点段已解析的文本。
 
@@ -181,11 +181,11 @@ return Path.normalize("assets/../scripts/main.as"); // scripts/main.as
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `path` | `string` or `Path` | 是 | 路径文本或 `Path`。 |
+| `path` | `string` or `Path` | Yes | 路径文本或 `Path`。 |
 
-**返回值**
+**Returns**
 
 `string` — 父目录路径。
 
@@ -199,13 +199,13 @@ return Path.directoryName("assets/ui/icon.png"); // assets/ui
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `path` | `string` or `Path` | 是 | 路径文本或 `Path`。 |
+| `path` | `string` or `Path` | Yes | 路径文本或 `Path`。 |
 
-**返回值**
+**Returns**
 
-`string` — 最后一段路径。
+`string` — 最终路径段。
 
 **示例**
 
@@ -217,13 +217,13 @@ return Path.fileName("assets/ui/icon.png"); // icon.png
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `path` | `string` or `Path` | 是 | 路径文本或 `Path`。 |
+| `path` | `string` or `Path` | Yes | 路径文本或 `Path`。 |
 
-**返回值**
+**Returns**
 
-`string` — 最后一段的扩展名（含前导点）；无扩展名时为空字符串。
+`string` — 最终段的扩展名，含前导点；无扩展名时为空字符串。
 
 **示例**
 
@@ -235,11 +235,11 @@ return Path.extName("assets/ui/icon.png"); // .png
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `path` | `string` or `Path` | 是 | 路径文本或 `Path`。 |
+| `path` | `string` or `Path` | Yes | 路径文本或 `Path`。 |
 
-**返回值**
+**Returns**
 
 `string` — 不含尾随分隔符的协议方案；非协议路径为空字符串。
 
@@ -253,12 +253,12 @@ return Path.protocol("mem://app/main.as"); // mem
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `path` | `string` or `Path` | 是 | 原始路径。 |
-| `extension` | `string` or `Path` | 是 | 新扩展名，可带或不带前导点。 |
+| `path` | `string` or `Path` | Yes | 原始路径。 |
+| `extension` | `string` or `Path` | Yes | 新扩展名，可带或不带前导点。 |
 
-**返回值**
+**Returns**
 
 `string` — 扩展名已更改或添加的规范化路径文本。
 
@@ -272,13 +272,13 @@ return Path.changeExt("scripts/main", "as"); // scripts/main.as
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `path` | `string` or `Path` | 是 | 路径文本或 `Path`。 |
+| `path` | `string` or `Path` | Yes | 路径文本或 `Path`。 |
 
-**返回值**
+**Returns**
 
-`boolean` — 路径是否为根路径或带有协议方案。
+`boolean` — 路径是否已根化或带有协议方案。
 
 **示例**
 
@@ -290,18 +290,18 @@ return Path.isRooted("mem://app/main.as"); // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `root` | `string` or `Path` | 是 | 根路径。 |
-| `path` | `string` or `Path` | 是 | 要检查的路径。 |
+| `root` | `string` or `Path` | Yes | 根路径。 |
+| `path` | `string` or `Path` | Yes | 要检查的路径。 |
 
-**返回值**
+**Returns**
 
-`boolean` — 规范化后的路径是否位于规范化后的根路径之下。
+`boolean` — 规范化后的路径是否位于规范化后的根之下。
 
 **行为**
 
-两个参数都会先规范化，因此无法使用 `..` 段在未被检测的情况下逃逸根路径。这对宿主提供的路径做 containment 检查很有用。
+两个参数都会先规范化，因此无法用 `..` 段在未被检测的情况下逃出根。这对宿主提供的路径做包含性检查很有用。
 
 **示例**
 
@@ -315,9 +315,9 @@ return Path.isUnderRoot("scripts", "scripts/shared/main.as"); // true
 
 无。
 
-**返回值**
+**Returns**
 
-`string` — 当前模块的完整路径；模块上下文外为 `null`。
+`string` — 当前模块的完整路径，模块上下文外为 `null`。
 
 **示例**
 
@@ -335,9 +335,9 @@ export func location() {
 
 无。
 
-**返回值**
+**Returns**
 
-`string` — 当前模块的目录；模块上下文外为 `null`。
+`string` — 当前模块的目录，模块上下文外为 `null`。
 
 **示例**
 
@@ -353,17 +353,17 @@ export func directory() {
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `segments` | `string` or `Path` | 否 | 要追加的段，以可变参数形式传入。 |
+| `segments` | `string` or `Path` | No | 要追加的段，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
 `Path` — 本路径。
 
 **行为**
 
-原地修改接收者，然后规范化结果。
+原地变更接收者，然后规范化结果。
 
 **示例**
 
@@ -376,18 +376,18 @@ return path.append("ui", "icon.png").toString(); // assets/ui/icon.png
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `root` | `string` or `Path` | 是 | 新的根路径。 |
-| `segments` | `string` or `Path` | 否 | 附加段，以可变参数形式传入。 |
+| `root` | `string` or `Path` | Yes | 新根路径。 |
+| `segments` | `string` or `Path` | No | 额外段，以可变参数传入。 |
 
-**返回值**
+**Returns**
 
 `Path` — 本路径。
 
 **行为**
 
-丢弃当前文本并原地替换，从而可在循环中复用同一个 `Path` 实例。
+丢弃当前文本并原地替换，因此可在循环中复用同一 `Path` 实例。
 
 **示例**
 
@@ -400,11 +400,11 @@ return path.reset("new", "main.as").toString(); // new/main.as
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `extension` | `string` or `Path` | 是 | 新扩展名，可带或不带前导点。 |
+| `extension` | `string` or `Path` | Yes | 新扩展名，可带或不带前导点。 |
 
-**返回值**
+**Returns**
 
 `Path` — 本路径。
 
@@ -425,7 +425,7 @@ return path.changeExt("as").toString(); // scripts/main.as
 
 无。
 
-**返回值**
+**Returns**
 
 `string` — 当前路径的父目录。
 
@@ -441,9 +441,9 @@ return new Path("mem://app/main.as").directoryName(); // mem://app
 
 无。
 
-**返回值**
+**Returns**
 
-`string` — 当前路径的最后一段。
+`string` — 当前路径的最终段。
 
 **示例**
 
@@ -457,9 +457,9 @@ return new Path("mem://app/main.as").fileName(); // main.as
 
 无。
 
-**返回值**
+**Returns**
 
-`string` — 当前路径的扩展名（含前导点）；无扩展名时为空字符串。
+`string` — 当前路径的扩展名，含前导点；无扩展名时为空字符串。
 
 **示例**
 
@@ -473,7 +473,7 @@ return new Path("mem://app/main.as").extName(); // .as
 
 无。
 
-**返回值**
+**Returns**
 
 `string` — 当前路径不含尾随分隔符的协议方案；非协议路径为空字符串。
 
@@ -489,13 +489,13 @@ return new Path("mem://app/main.as").protocol(); // mem
 
 无。
 
-**返回值**
+**Returns**
 
 `Path` — 持有相同文本的新 `Path`。
 
 **行为**
 
-由于实例方法会原地修改，在将路径交给可能修改它的代码之前应先 clone。
+实例方法会原地变更，因此交给可能修改路径的代码前先 clone。
 
 **示例**
 
@@ -512,9 +512,9 @@ return original.toString(); // scripts/main.as
 
 无。
 
-**返回值**
+**Returns**
 
-`string` — 规范化后的路径文本。
+`string` — 规范化的路径文本。
 
 **示例**
 

@@ -1,23 +1,10 @@
-# Cookbook
+# 实用手册
 
-针对常见模块加载、宿主状态、数据与执行工作流，改编以下聚焦示例。
+可直接复制的示例：模块加载、宿主状态、数据处理和执行工作流。
 
 适用于 **4.0.0**。
 
 [首页](Home) · [语言指南](Language-Guide) · [宿主集成](Host-Integration)
-
-<details>
-<summary>本页目录</summary>
-
-- [从内存加载模块](#loading-modules-from-memory)
-- [传递宿主状态](#passing-host-state)
-- [组合模块](#composing-modules)
-- [安全处理 JSON](#safely-handling-json)
-- [构建长文本](#building-long-text)
-- [执行前检查](#pre-execution-checks)
-- [后续步骤](#next-steps)
-
-</details>
 
 ## 从内存加载模块
 
@@ -62,12 +49,10 @@ export func tenantMessage() {
 
 ## 组合模块
 
-让每个模块导出明确的函数或常量，并按相对路径导入。最终路径解析由 Source Resolver 控制。
+让每个模块导出明确的函数或常量，并通过相对路径导入。最终路径解析由 Source Resolver 控制。
 
 ```aurorascript
 // lib/format.as
-@module(FORMAT);
-
 export func label(name) {
     return "[" + name.trim() + "]";
 }
@@ -82,6 +67,8 @@ export func run(name) {
     return format.label(name);
 }
 ```
+
+`lib/format.as` 有意保持匿名。`main.as` 通过解析后的路径导入它，而只有宿主调用的入口需要 `@module(MAIN);`。
 
 ## 安全处理 JSON
 
@@ -108,9 +95,11 @@ for (var i = 0; i < 3; i++) {
 return buffer.toString();
 ```
 
+`typeof buffer` 为 `"StringBuffer"`，而非 `"object"` 或 `"string"`。
+
 ## 执行前检查
 
-在生成、热更新或用户编辑的脚本流程中，先进行编译检查，再创建或替换运行中的域。MCP 客户端可使用 `aurora_check_script` 或 `aurora_check_file` 执行相同预检。
+在生成、热补丁或用户编辑的脚本流程中，先进行编译检查，再创建或替换运行中的 domain。MCP 客户端可使用 `aurora_check_script` 或 `aurora_check_file` 进行同样的预检。
 
 ```csharp
 await engine.BuildAsync("main.as");
@@ -120,5 +109,5 @@ var result = domain.Execute("MAIN", "run");
 
 ## 后续步骤
 
-- [宿主集成](Host-Integration) 了解生产宿主配置。
-- [脚本 API 参考](API-Script-Reference) 了解完整成员语义。
+- [宿主集成](Host-Integration) — 生产环境宿主配置。
+- [脚本 API 参考](API-Script-Reference) — 完整成员语义。

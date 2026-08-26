@@ -6,10 +6,10 @@
 
 ## 概述
 
-`HashMap` 是面向键的集合。原始类型键按值比较，对象键按身份比较。读取从未设置的键返回 `null`，而非抛出错误。
+`HashMap` 是面向键的集合。原始类型键按值比较，对象键按身份比较。读取从未设置的键返回 `null` 而非抛出错误。`typeof` 返回 `"HashMap"`；宿主 `ScriptDatum.Kind` 仍为 `Object`。
 
 > [!NOTE]
-> 键的迭代顺序不保证。变更后或多次运行之间，请勿依赖 `keys` 或 `values` 的顺序。
+> 键迭代顺序不受保证。请勿依赖 `keys` 或 `values` 在运行之间或变更后的顺序。
 
 ## 快速参考
 
@@ -20,9 +20,9 @@
 | `map.values` | `array` | 当前值的快照数组。 |
 | `map.size` | `number` | 当前条目数量。 |
 | `map.has(key)` | `boolean` | 报告键是否存在。 |
-| `map.set(key, value)` | `null` | 添加或替换键对应的值。 |
-| `map.get(key)` | `any` | 读取键对应的值。 |
-| `map.getOrInsert(key, value)` | `any` | 读取值；键不存在时插入默认值。 |
+| `map.set(key, value)` | `null` | 添加或替换键的值。 |
+| `map.get(key)` | `any` | 读取键的值。 |
+| `map.getOrInsert(key, value)` | `any` | 读取值，键缺失时插入默认值。 |
 | `map.delete(key)` | `null` | 删除键。 |
 | `map.clear()` | `null` | 删除全部条目。 |
 
@@ -32,11 +32,11 @@
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `capacity` | `number` | 否 | 预留的初始容量。 |
+| `capacity` | `number` | No | 要预留的初始容量。 |
 
-**返回值**
+**Returns**
 
 `HashMap` — 空映射。
 
@@ -55,13 +55,13 @@ return cache.size; // 0
 
 ### `map.keys`
 
-**返回值**
+**Returns**
 
 `array` — 包含当前键的新数组。
 
 **行为**
 
-每次读取都会构建新的快照数组。之后对映射的变更不会反映到已捕获的数组中。
+每次读取都会构建新的快照数组。后续对映射的变更不会反映到已捕获的数组中。
 
 **示例**
 
@@ -73,7 +73,7 @@ return map.keys[0]; // "left"
 
 ### `map.values`
 
-**返回值**
+**Returns**
 
 `array` — 包含当前值的新数组。
 
@@ -91,7 +91,7 @@ return map.values[0]; // 1
 
 ### `map.size`
 
-**返回值**
+**Returns**
 
 `number` — 当前条目数量。
 
@@ -110,17 +110,17 @@ return map.size; // 2
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `key` | `any` | 是 | 要检测的键。 |
+| `key` | `any` | Yes | 要检测的键。 |
 
-**返回值**
+**Returns**
 
 `boolean` — 键是否存在。
 
 **行为**
 
-当 `null` 是合法存储值时，请用 `has` 而非将 `get` 与 `null` 比较。
+当 `null` 是有效存储值时，请使用 `has` 而非将 `get` 与 `null` 比较。
 
 **示例**
 
@@ -134,18 +134,18 @@ return map.has("ready"); // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `key` | `any` | 是 | 查找键。 |
-| `value` | `any` | 是 | 要存储的值。 |
+| `key` | `any` | Yes | 查找键。 |
+| `value` | `any` | Yes | 要存储的值。 |
 
-**返回值**
+**Returns**
 
 `null`。
 
 **行为**
 
-添加条目；键已存在时替换其值。
+添加条目，或键已存在时替换值。
 
 **示例**
 
@@ -159,13 +159,13 @@ return map.get("theme"); // "dark"
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `key` | `any` | 是 | 要读取的键。 |
+| `key` | `any` | Yes | 要读取的键。 |
 
-**返回值**
+**Returns**
 
-`any` — 存储的值；键不存在时返回 `null`。
+`any` — 存储的值，键缺失时为 `null`。
 
 **示例**
 
@@ -179,18 +179,18 @@ return map.get("count"); // 3
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `key` | `any` | 是 | 查找键。 |
-| `value` | `any` | 是 | 键不存在时要插入的值，或接收键并产生值的回调。 |
+| `key` | `any` | Yes | 查找键。 |
+| `value` | `any` | Yes | 键缺失时要插入的值，或接收键并产生值的回调。 |
 
-**返回值**
+**Returns**
 
-`any` — 已有值，或新插入的值。
+`any` — 已有值或新插入的值。
 
 **行为**
 
-传入回调可延迟构建默认值，适合默认值开销较大的场景。
+传入回调可延迟构建默认值，适用于默认值构建成本较高的情况。
 
 **示例**
 
@@ -204,11 +204,11 @@ return value; // 42
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `key` | `any` | 是 | 要删除的键。 |
+| `key` | `any` | Yes | 要删除的键。 |
 
-**返回值**
+**Returns**
 
 `null`。
 
@@ -231,7 +231,7 @@ return map.has("temporary"); // false
 
 无。
 
-**返回值**
+**Returns**
 
 `null`。
 

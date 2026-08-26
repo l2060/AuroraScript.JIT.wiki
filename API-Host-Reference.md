@@ -4,19 +4,19 @@
 
 [API 参考](API-Reference) · [宿主集成](Host-Integration)
 
-本目录列出当前 `host-api.json` 中记录的每个公共宿主类型。每种类型都有独立页面，包含简单用法示例：核心集成类型提供可直接使用的 C# 示例，而较低级别的运行时类型还列出其完整的公共签名、参数、返回值和调用形状。
+本目录列出当前 `host-api.json` 中记录的所有公开宿主类型。每种类型都有独立页面，并附带简明用法示例：核心集成类型提供可直接使用的 C# 示例，而较低层的运行时类型还会列出完整的公开签名、参数、返回值及调用形式。
 
-新集成通常只需要 [AuroraEngine](API-Host-AuroraEngine)、[EngineOptions](API-Host-EngineOptions)、[ScriptSources](API-Host-ScriptSources)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptGlobal](API-Host-ScriptGlobal) 和 [ScriptDatum](API-Host-ScriptDatum)。
+新的集成通常只需要 [AuroraEngine](API-Host-AuroraEngine)、[EngineOptions](API-Host-EngineOptions)、[ScriptSources](API-Host-ScriptSources)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptGlobal](API-Host-ScriptGlobal) 和 [ScriptDatum](API-Host-ScriptDatum)。
 
 ## 本页目录
 
-- [引擎与配置](#引擎与配置)
-- [源与解析](#源与解析)
-- [执行、模块与热补丁](#执行模块与热补丁)
-- [脚本值与运行时对象](#脚本值与运行时对象)
-- [CLR 互操作与回调](#clr-互操作与回调)
-- [序列化、诊断与异常](#序列化诊断与异常)
-- [使用边界](#使用边界)
+- [引擎与配置](#engine-and-configuration)
+- [源与解析](#sources-and-resolution)
+- [执行、模块与热补丁](#execution-modules-and-hot-patching)
+- [脚本值与运行时对象](#script-values-and-runtime-objects)
+- [CLR 互操作与回调](#clr-interop-and-callbacks)
+- [序列化、诊断与异常](#serialization-diagnostics-and-exceptions)
+- [使用边界](#usage-boundaries)
 
 ## 引擎与配置
 
@@ -24,6 +24,12 @@
 
 - [AuroraEngine](API-Host-AuroraEngine)
 - [EngineOptions](API-Host-EngineOptions)
+
+可选原生模块：
+
+- [BuiltInModules](API-Host-BuiltInModules)
+- [BuiltInModuleDefinition](API-Host-BuiltInModuleDefinition)
+- [BuiltInModulesBuilder](API-Host-BuiltInModulesBuilder)
 
 选项对象：
 
@@ -78,6 +84,10 @@
 - [ClosureFunction](API-Host-ClosureFunction)
 - [HotPatchType](API-Host-HotPatchType)
 
+面向脚本的内置模块单独记录在 [fs](API-fs) 和 [http](API-http) 中。
+
+已解析的 `ScriptSourceReference.FullPath` 即模块标识。`@module(NAME);` 仅添加 `ScriptDomain.Execute`、`GetMethod`、`GetModule` 以及脚本 `global.getModule` 使用的显式标签；匿名模块仍可通过路径导入。
+
 ## 脚本值与运行时对象
 
 值模型：
@@ -94,7 +104,7 @@
 - [ScriptHashMap](API-Host-ScriptHashMap)
 - [ScriptEnumerator](API-Host-ScriptEnumerator)
 
-原始值与文本值：
+基本类型与文本值：
 
 - [StringValue](API-Host-StringValue)
 - [NumberValue](API-Host-NumberValue)
@@ -128,7 +138,7 @@
 - [ScriptFunctionDelegate](API-Host-ScriptFunctionDelegate)
 - [ScriptMethodDelegate](API-Host-ScriptMethodDelegate)
 
-扩展辅助：
+扩展辅助方法：
 
 - [Extended](API-Host-Extended)
 
@@ -159,6 +169,6 @@ JSON 与调试器序列化：
 
 ## 使用边界
 
-- 大多数宿主集成可以完全使用 `AuroraEngine`、`EngineOptions`、`ScriptDomain`、`ScriptSources`、`ScriptGlobal` 和 `ScriptDatum` 构建。
-- `Runtime.Types`、原始委托和解析器实现类型面向高级集成。使用它们时，宿主负责线程安全、对象生命周期和兼容性验证。
-- 有关将这些类型组合在一起的端到端示例，参见 [宿主集成](Host-Integration)；有关编译模式权衡，参见 [性能与基准测试](Performance-and-Benchmarks)。
+- 大多数宿主集成可以完全基于 `AuroraEngine`、`EngineOptions`、`ScriptDomain`、`ScriptSources`、`ScriptGlobal` 和 `ScriptDatum` 构建。
+- `Runtime.Types`、原始委托以及解析器实现类型面向高级集成。使用它们时，宿主需自行负责线程安全、对象生命周期以及兼容性验证。
+- 关于如何将这些类型串联成完整流程的示例，请参阅[宿主集成](Host-Integration)；关于编译模式权衡，请参阅[性能与基准测试](Performance-and-Benchmarks)。

@@ -4,11 +4,13 @@
 
 [脚本 API 参考](API-Script-Reference)
 
+`new BooleanArray(length)` 使用连续的原生 `bool` 存储，初始值为 `false`。适用于访问标记集、特性标志与占用表。长度固定；请通过索引或 `fill` 更新元素，因为 `push` 与 `pop` 不可用。
+
 ## 概述
 
-`BooleanArray` 是用于紧凑布尔状态的原始类型支持数组，例如访问标记集合、功能开关与占用表。元素存储在连续的本地内存中，初始值为 `false`。
+`BooleanArray` 是用于紧凑布尔状态（如访问标记集、特性标志与占用表）的原生支持数组。元素位于连续原生存储中，初始为 `false`。
 
-长度在构造时固定。不可用 `push`、`pop` 或删除元素；只能通过数值索引读写元素。
+长度在构造时固定。`push`、`pop` 与元素删除不可用；通过数值索引读写元素。
 
 ```javascript
 var visited = new BooleanArray(2);
@@ -17,9 +19,9 @@ return visited[0]; // true
 ```
 
 > [!WARNING]
-> 在 `0` 到 `length - 1` 范围外索引会触发运行时错误。读写前请验证计算出的索引。
+> 在 `0` 到 `length - 1` 之外索引会引发运行时错误。读写前请验证计算出的索引。
 
-当元素类型必须可变或集合需要增长时，请改用 `Array`。
+当元素类型必须变化或集合需要增长时，请改用 `Array`。
 
 ## 构造函数
 
@@ -27,11 +29,11 @@ return visited[0]; // true
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `length` | `number` | 否 | 非负元素数量。省略则创建空数组。 |
+| `length` | `number` | No | 非负元素数量。省略则创建空数组。 |
 
-**返回值**
+**Returns**
 
 `BooleanArray` — 固定长度数组，元素初始为 `false`。
 
@@ -46,13 +48,13 @@ return flags[3]; // false
 
 ### `values.length`
 
-**返回值**
+**Returns**
 
-`number` — 固定的元素数量。
+`number` — 固定元素数量。
 
 **行为**
 
-只读。对给定实例，该值永不改变。
+只读。对给定实例该值永不改变。
 
 **示例**
 
@@ -66,17 +68,17 @@ return new BooleanArray(6).length; // 6
 
 **参数**
 
-| 名称 | Type | 必填 | 说明 |
+| Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `value` | `boolean` | 否 | 写入每个元素的值。默认为 `false`。 |
+| `value` | `boolean` | No | 写入每个元素的值。默认为 `false`。 |
 
-**返回值**
+**Returns**
 
 `BooleanArray` — 本数组，可链式调用。
 
 **行为**
 
-每个元素都会被就地覆盖为经 AuroraScript 真值规则转换后的布尔值。
+每个元素会被原地覆盖为经 AuroraScript 真值规则转换后的布尔值。
 
 **示例**
 

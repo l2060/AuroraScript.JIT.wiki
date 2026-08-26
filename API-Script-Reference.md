@@ -4,15 +4,16 @@
 
 [API 参考](API-Reference) · [语言指南](Language-Guide)
 
-以下每个条目都链接到单个对象的专用页面，而非指向摘要文章的某一节。每个页面都会记录该对象的构造函数、静态成员和实例成员，包括参数、返回值、边界行为以及一个最小的 AuroraScript 示例。
+下方每个条目均链接到对应对象的专用页面。各页面记录构造函数、静态成员、实例成员、参数、返回值、边界行为以及最小 AuroraScript 示例。请先阅读[语言指南](Language-Guide#literals-and-type-construction)中的字面量拼写与类型构造说明。
 
-## 本页目录
+## 本页内容
 
-- [核心值与对象](#core-values-and-objects)
-- [类型化数组](#typed-arrays)
-- [集合、文本与路径](#collections-text-and-paths)
-- [序列化与类型化文档](#serialization-and-typed-documents)
-- [运行时与实用工具](#runtime-and-utilities)
+- [核心值与对象](#核心值与对象)
+- [类型化数组](#类型化数组)
+- [集合、文本与路径](#集合文本与路径)
+- [序列化与类型化文档](#序列化与类型化文档)
+- [运行时与工具](#运行时与工具)
+- [可选原生模块](#可选原生模块)
 
 ## 核心值与对象
 
@@ -28,7 +29,7 @@
 
 ## 类型化数组
 
-类型化数组是固定长度、紧凑存储的数组，元素类型在构造时确定。它们以牺牲 [Array](API-Array) 的灵活性为代价，换取紧凑存储与可预测的数值行为。
+类型化数组是固定长度、紧凑存储的数组，元素类型在构造时确定。它们以 [Array](API-Array) 的灵活性换取紧凑存储与可预测的数值行为。`typeof` 返回构造函数名称（`"Int8Array"`、`"UInt8Array"` 等），而非 `"object"` 或 `"array"`。
 
 有符号整数元素：
 
@@ -55,12 +56,14 @@
 | [Float64Array](API-Float64Array) | 双精度浮点数。 |
 | [BooleanArray](API-BooleanArray) | 布尔值。 |
 
+运行时目前提供 `Float64Array`，但不提供 `Float32Array` 或其他 `Float*` 构造函数。脚本语言没有单独的 `Unit` 或 `void` 值；仅含 `return;` 的函数会返回正常的缺失值。
+
 ## 集合、文本与路径
 
 | 对象 | 用途 |
 | --- | --- |
 | [HashMap](API-HashMap) | 键值集合。 |
-| [StringBuffer](API-StringBuffer) | 增量式字符串构建。 |
+| [StringBuffer](API-StringBuffer) | 增量字符串构建。 |
 | [Regex](API-Regex) | 正则表达式值。 |
 | [Path](API-Path) | 支持协议的路径值。 |
 
@@ -69,9 +72,9 @@
 | 对象 | 用途 |
 | --- | --- |
 | [JSON](API-JSON) | JSON 解析与序列化。 |
-| [TDoc](API-TDoc) | 类型化文档的读取与写入；文本语法请参阅 [TDoc 格式](Typed-Document)。 |
+| [TDoc](API-TDoc) | 类型化文档读写；文本语法见 [TDoc 格式](Typed-Document)。 |
 
-## 运行时与实用工具
+## 运行时与工具
 
 | 对象 | 用途 |
 | --- | --- |
@@ -79,11 +82,23 @@
 | [console](API-console) | 输出与命名计时。 |
 | [Proxy](API-Proxy) | 动态对象访问拦截。 |
 | [HotPatch](API-HotPatch) | 运行时模块更新。 |
-| [global](API-global) | 当前 `ScriptDomain` 的全局执行对象。 |
-| [$state 与 $args](API-Special-Values) | 编译器提供的上下文值，而非构造函数。 |
+| [global](API-global) | 全局执行对象，提供显式名称模块查找与按路径键控的模块注册表。 |
+| [Special Values](API-Special-Values) | `null` 字面量以及编译器提供的上下文值，而非构造函数。 |
+
+## 可选原生模块
+
+这些 API 是导入模块，而非全局对象。宿主必须通过 `EngineOptions.BuiltIns` 显式启用各项能力；默认集合为空。
+
+| 模块 | 导入 | 用途 |
+| --- | --- | --- |
+| [fs](API-fs) | `import fs from "fs";` | 文本、字节、路径检查、目录、复制、移动与删除操作。 |
+| [http](API-http) | `import http from "http";` | 缓冲式同步 HTTP 与异步 error-first 回调请求。 |
+
+即使启用了原生 `fs` 模块，像 `./fs` 这样的相对导入仍属于项目模块。
 
 ## 说明
 
-- 类型名、成员名与代码标识符均按运行时暴露的形式书写，因此示例可直接复制使用，无需修改。
-- AuroraScript 并非 ECMAScript 实现：无论 JavaScript 引擎会提供什么，此处文档化的成员才是保证存在的。
-- 宿主可添加或限制全局对象；全局对象的填充方式请参阅 [宿主集成](Host-Integration)。
+- 类型名、成员名与代码标识符必须使用运行时暴露的拼写；示例可直接复制使用。
+- AuroraScript 不是 ECMAScript 实现。无论其他 JavaScript 引擎提供什么，此处列出的成员才是受保证的。
+- 宿主可添加或限制全局值；全局注入见[宿主集成](Host-Integration)。
+- 原生文件系统与 HTTP API 是宿主选择的能力；仅导入无法在运行时启用它们。
