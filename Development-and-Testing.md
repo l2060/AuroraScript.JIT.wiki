@@ -9,11 +9,11 @@
 <details>
 <summary>本页目录</summary>
 
-- [本地构建](#local-build)
-- [测试](#testing)
-- [文档与 Schema](#documentation-and-schema)
-- [提交前检查](#pre-commit-checks)
-- [后续步骤](#next-steps)
+- [本地构建](#本地构建)
+- [测试](#测试)
+- [文档与 Schema](#文档与-schema)
+- [提交前检查](#提交前检查)
+- [后续步骤](#后续步骤)
 
 </details>
 

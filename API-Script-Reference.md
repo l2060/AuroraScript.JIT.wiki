@@ -4,7 +4,7 @@
 
 [API 参考](API-Reference) · [语言指南](Language-Guide)
 
-下方每个条目均链接到对应对象的专用页面。各页面记录构造函数、静态成员、实例成员、参数、返回值、边界行为以及最小 AuroraScript 示例。请先阅读[语言指南](Language-Guide#literals-and-type-construction)中的字面量拼写与类型构造说明。
+下方每个条目均链接到对应对象的专用页面。各页面记录构造函数、静态成员、实例成员、参数、返回值、边界行为以及最小 AuroraScript 示例。请先阅读[语言指南](Language-Guide#字面量与类型构造)中的字面量拼写与类型构造说明。
 
 ## 本页内容
 

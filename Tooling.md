@@ -9,9 +9,9 @@
 <details>
 <summary>本页目录</summary>
 
-- [工具目录](#tool-directory)
-- [安全说明](#security-note)
-- [后续步骤](#next-steps)
+- [工具目录](#工具目录)
+- [安全说明](#安全说明)
+- [后续步骤](#后续步骤)
 
 </details>
 
