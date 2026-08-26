@@ -423,6 +423,7 @@ Compile block 不支持 `@module`、`@global();`、`import`、`include`、`expor
 
 ## 后续步骤
 
+- [类型与强类型](Types-and-Strong-Typing) · [Native 函数](Native-Functions) — 优化路径与 ABI。
 - 各字面量类型的完整语法与成员参考：[String](API-String)、[Number](API-Number)、[Array](API-Array)、[Object](API-Object)、[Regex](API-Regex)。
 - [宿主集成](Host-Integration)：配置 resolver、domain、state 和 CLR 互操作。
 - [实用手册](Cookbook)：常见任务的完整小示例。

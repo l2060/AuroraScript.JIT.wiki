@@ -97,6 +97,24 @@ func distance(models.Point p) Number {
 ```
 
 - 嵌套字段（如 `rect.origin.x`）继续推导，运行时仍是普通对象。
+- **环形 shape**（自引用或相互引用）同样允许；编译器仍不在运行时校验自定义 shape 的字段完整性。
+
+```aurorascript
+export type Node {
+    Number value;
+    Node next;
+}
+
+export func tailValue(Node node) Number {
+    return node.next.value;
+}
+```
+
+```aurorascript
+export type Left { Number value; Right other; }
+export type Right { Number value; Left other; }
+```
+
 - `models.Point` 是 **compile-time 限定符**，不能作为值（`return models.Point` 编译失败）。
 - `models.add`、`models.originX` 等普通导出仍正常访问。
 
@@ -179,7 +197,6 @@ func sum(values) {
 
 | 限制 | 说明 |
 | --- | --- |
-| 无递归 shape | `export type Node { Node next; }` 及相互引用形状被拒绝 |
 | 类型非值 | 不能把 `models.Point` 当作运行时对象或构造函数 |
 | 非导出不可导入 | 跨模块须使用 `export type` |
 | 非静态类型系统 | 错误 shape 的对象不会在运行时因「不是 Point」而拒绝 |
@@ -233,6 +250,20 @@ native func sumPoint(Point p) Number {
 
 export func run() Number {
     return sumPoint({ x: 2, y: 3 });
+}
+```
+
+### 环形 shape（链表）
+
+```aurorascript
+export type Node {
+    Number value;
+    Node next;
+}
+
+export func walk(Number total, Node node) Number {
+    if (node == null) return total;
+    return walk(total + node.value, node.next);
 }
 ```
 
