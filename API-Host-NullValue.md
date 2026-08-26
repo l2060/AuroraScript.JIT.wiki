@@ -1,18 +1,18 @@
 # NullValue
 
-Singleton script null object.
+脚本 null 单例对象。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Singleton script null object.
+脚本 null 单例对象。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `NullValue`.
+`NullValue` 的最小用法。
 
 ```csharp
 var missing = NullValue.Instance;
@@ -20,7 +20,7 @@ var missing = NullValue.Instance;
 Console.WriteLine(ReferenceEquals(missing, NullValue.Instance)); // True
 ```
 
-## Properties
+## 属性
 
 ### `Instance`
 
@@ -28,13 +28,13 @@ Console.WriteLine(ReferenceEquals(missing, NullValue.Instance)); // True
 static readonly NullValue Instance
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `NullValue`.
+返回 `NullValue`。
 
 ```csharp
 var nullObject = NullValue.Instance;

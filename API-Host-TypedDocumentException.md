@@ -1,18 +1,18 @@
 # TypedDocumentException
 
-TDoc diagnostic exception
+TDoc 诊断异常
 
-Namespace: `AuroraScript.Runtime.Serialization`. Kind: sealed class inheriting `AuroraException`. Applies to **4.0.0**.
+命名空间：`AuroraScript.Runtime.Serialization`。种类：sealed class，继承 `AuroraException`。适用于 **4.0.0**。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`TypedDocumentException` represents TDoc syntax, type-binding, value-range, or a host writing-configuration error that cannot safely continue. Beyond the normal `Message`, it provides source, line/column, and data-path information for configuration UIs and logs.
+`TypedDocumentException` 表示 TDoc 语法、类型绑定、值范围或 host 写入配置错误，无法安全继续。除常规 `Message` 外，还提供源名称、行/列和数据路径信息，供配置 UI 和日志使用。
 
-This exception is thrown by `TypedDocumentSerializer` and `AuroraTypedDocument`; `TDoc.parse` and `TDoc.stringify` convert it to `AuroraRuntimeException` on the script side.
+此异常由 `TypedDocumentSerializer` 和 `AuroraTypedDocument` 抛出；脚本侧的 `TDoc.parse` 和 `TDoc.stringify` 会将其转换为 `AuroraRuntimeException`。
 
-## Quick Reference
+## 快速参考
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -31,7 +31,7 @@ catch (TypedDocumentException error)
 }
 ```
 
-## Properties
+## 属性
 
 ### `SourceName`
 
@@ -39,17 +39,17 @@ catch (TypedDocumentException error)
 string SourceName
 ```
 
-Returns the diagnostic source name. The direct text API defaults to `"<tdoc>"`; `ReadFile` automatically uses the file path as its source.
+返回诊断源名称。直接文本 API 默认为 `"<tdoc>"`；`ReadFile` 自动使用文件路径作为源。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Source name.
+源名称。
 
-**Simple Example**
+**简单示例**
 
 ```csharp
 Console.WriteLine(error.SourceName); // <tdoc>
@@ -61,17 +61,17 @@ Console.WriteLine(error.SourceName); // <tdoc>
 int Line
 ```
 
-Returns a one-based line number. It is greater than zero for syntax or binding errors from text; it can be `0` for an error discovered only while writing configuration.
+返回从 1 开始的行号。文本产生的语法或绑定错误大于零；仅在写入配置时发现的错误可能为 `0`。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-One-based line number, or `0`.
+从 1 开始的行号，或 `0`。
 
-**Simple Example**
+**简单示例**
 
 ```csharp
 if (error.Line > 0)
@@ -86,17 +86,17 @@ if (error.Line > 0)
 int Column
 ```
 
-Returns a one-based column number. Its behavior matches `Line`: writing-configuration errors can report `0`.
+返回从 1 开始的列号。行为与 `Line` 相同：写入配置错误可能报告 `0`。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-One-based column number, or `0`.
+从 1 开始的列号，或 `0`。
 
-**Simple Example**
+**简单示例**
 
 ```csharp
 Console.WriteLine($"Column {error.Column}");
@@ -108,17 +108,17 @@ Console.WriteLine($"Column {error.Column}");
 string DataPath
 ```
 
-Returns a data path relative to the root value. The root is `$`, object properties use `.name`, and array elements use `[index]`.
+返回相对于根值的数据路径。根为 `$`，对象属性使用 `.name`，数组元素使用 `[index]`。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-TDoc data path.
+TDoc 数据路径。
 
-**Simple Example**
+**简单示例**
 
 ```csharp
 if (error.DataPath == "$.bytes[1]")
@@ -127,13 +127,13 @@ if (error.DataPath == "$.bytes[1]")
 }
 ```
 
-## Error-handling Guidance
+## 错误处理指南
 
-Preserve `SourceName`, `Line`, `Column`, and `DataPath` when displaying `Message`, rather than showing only underlying exception text.
-Do not retry CLR/CIL types through reflection or an alternate alias after catching this error; fix the host registration or document contract.
-File, permission, encoding, and stream errors are not this type and should be handled as their corresponding .NET I/O exceptions.
+显示 `Message` 时保留 `SourceName`、`Line`、`Column` 和 `DataPath`，而不是仅显示底层异常文本。
+捕获此错误后，不要通过反射或备用别名重试 CLR/CIL 类型；应修复 host 注册或文档契约。
+文件、权限、编码和流错误不属于此类型，应作为相应的 .NET I/O 异常处理。
 
-## Related APIs
+## 相关 API
 
 - [TypedDocumentSerializer](API-Host-TypedDocumentSerializer)
 - [AuroraTypedDocument](API-Host-AuroraTypedDocument)

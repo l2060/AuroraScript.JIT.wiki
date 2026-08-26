@@ -1,14 +1,14 @@
 # ScriptDatum
 
-Represents a tagged AuroraScript value at the host boundary.
+表示 host 边界处的带标签 AuroraScript 值。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Primary host-visible runtime value. Use factories or ClrMarshaller to create values and Kind/TryGet helpers to inspect them.
+主要的 host 可见运行时值。使用工厂方法或 `ClrMarshaller` 创建值，使用 `Kind`/`TryGet` 辅助方法检查值。
 
-## Quick Reference
+## 快速参考
 
 ```csharp
 var datum = ScriptDatum.FromNumber(42);
@@ -18,721 +18,721 @@ if (datum.Kind == ValueKind.Number)
 }
 ```
 
-## Properties
+## 属性
 
 ### `Null`
 
-The script null value.
+脚本 null 值。
 
 ```csharp
 static readonly ScriptDatum Null
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `NaN`
 
-The script not-a-number value.
+脚本非数字（NaN）值。
 
 ```csharp
 static readonly ScriptDatum NaN
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `True`
 
-The script true value.
+脚本 true 值。
 
 ```csharp
 static readonly ScriptDatum True
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `False`
 
-The script false value.
+脚本 false 值。
 
 ```csharp
 static readonly ScriptDatum False
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `Kind`
 
-The tag that identifies the active payload.
+标识有效载荷的标签。
 
 ```csharp
 ValueKind Kind
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ValueKind`.
+返回 `ValueKind`。
 
 ### `Number`
 
-The numeric payload; inspect it when `Kind` is `Number`.
+数值载荷；当 `Kind` 为 `Number` 时检查此属性。
 
 ```csharp
 double Number
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `double`.
+返回 `double`。
 
 ### `Boolean`
 
-The Boolean payload; inspect it when `Kind` is `Boolean`.
+布尔载荷；当 `Kind` 为 `Boolean` 时检查此属性。
 
 ```csharp
 bool Boolean
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `Object`
 
-The object payload for object-backed kinds.
+对象支持类型的对象载荷。
 
 ```csharp
 ScriptObject Object
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptObject`.
+返回 `ScriptObject`。
 
 ### `String`
 
-The string payload; inspect it when `Kind` is `String`.
+字符串载荷；当 `Kind` 为 `String` 时检查此属性。
 
 ```csharp
 StringValue String
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `StringValue`.
+返回 `StringValue`。
 
-## Methods
+## 方法
 
 ### `FromBoolean`
 
-Creates a datum containing a Boolean.
+创建包含布尔值的 datum。
 
 ```csharp
 static ScriptDatum FromBoolean(bool value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `bool` | Yes | Source value to wrap. |
+| `value` | `bool` | 是 | 要包装的源值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `FromNumber`
 
-Creates a datum containing a number.
+创建包含数字的 datum。
 
 ```csharp
 static ScriptDatum FromNumber(double value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `double` | Yes | Source value to wrap. |
+| `value` | `double` | 是 | 要包装的源值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `FromString`
 
-Creates a datum containing a string.
+创建包含字符串的 datum。
 
 ```csharp
 static ScriptDatum FromString(string value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `string` | Yes | Source value to wrap. |
+| `value` | `string` | 是 | 要包装的源值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `FromString`
 
-Creates a datum containing a string.
+创建包含字符串的 datum。
 
 ```csharp
 static ScriptDatum FromString(StringValue value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `StringValue` | Yes | Source value to wrap. |
+| `value` | `StringValue` | 是 | 要包装的源值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `FromArray`
 
-Creates a datum containing a script array.
+创建包含脚本数组的 datum。
 
 ```csharp
 static ScriptDatum FromArray(ScriptArray value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `ScriptArray` | Yes | Source value to wrap. |
+| `value` | `ScriptArray` | 是 | 要包装的源值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `FromDate`
 
-Creates a datum containing a date.
+创建包含日期的 datum。
 
 ```csharp
 static ScriptDatum FromDate(DateTime date)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `date` | `DateTime` | Yes | Source date to wrap. |
+| `date` | `DateTime` | 是 | 要包装的源日期。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `FromDate`
 
-Creates a datum containing a date.
+创建包含日期的 datum。
 
 ```csharp
 static ScriptDatum FromDate(DateTimeOffset date)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `date` | `DateTimeOffset` | Yes | Source date to wrap. |
+| `date` | `DateTimeOffset` | 是 | 要包装的源日期。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `FromRegex`
 
-Creates a datum containing a regular expression.
+创建包含正则表达式的 datum。
 
 ```csharp
 static ScriptDatum FromRegex(ScriptRegex value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `ScriptRegex` | Yes | Source value to wrap. |
+| `value` | `ScriptRegex` | 是 | 要包装的源值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `FromObject`
 
-Creates a datum containing a script object.
+创建包含脚本对象的 datum。
 
 ```csharp
 static ScriptDatum FromObject(ScriptObject value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `ScriptObject` | Yes | Source value to wrap. |
+| `value` | `ScriptObject` | 是 | 要包装的源值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `FromError`
 
-Creates a datum containing a script error.
+创建包含脚本错误的 datum。
 
 ```csharp
 static ScriptDatum FromError(ScriptError value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `ScriptError` | Yes | Source value to wrap. |
+| `value` | `ScriptError` | 是 | 要包装的源值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `FromBonding`
 
-Creates a datum containing a raw host callback.
+创建包含原始 host 回调的 datum。
 
 ```csharp
 static ScriptDatum FromBonding(ClrDatumDelegate value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `ClrDatumDelegate` | Yes | Source value to wrap. |
+| `value` | `ClrDatumDelegate` | 是 | 要包装的源值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `ToObject`
 
-Returns the object representation of a datum.
+返回 datum 的对象表示。
 
 ```csharp
 static ScriptObject ToObject(ScriptDatum d)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+| `d` | `ScriptDatum` | 是 | 要检查或转换的 datum。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptObject`.
+返回 `ScriptObject`。
 
 ### `IsTrue`
 
-Tests script truthiness.
+测试脚本真值性。
 
 ```csharp
 static bool IsTrue(ScriptDatum d)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+| `d` | `ScriptDatum` | 是 | 要检查或转换的 datum。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `IsFalse`
 
-Tests script falsiness.
+测试脚本假值性。
 
 ```csharp
 static bool IsFalse(ScriptDatum d)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+| `d` | `ScriptDatum` | 是 | 要检查或转换的 datum。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `GetTypeName`
 
-Returns the runtime type name.
+返回运行时类型名称。
 
 ```csharp
 static string GetTypeName(ScriptDatum d)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+| `d` | `ScriptDatum` | 是 | 要检查或转换的 datum。 |
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ### `TypeOf`
 
-Returns the script `typeof` result.
+返回脚本 `typeof` 结果。
 
 ```csharp
 static ScriptDatum TypeOf(ScriptDatum d)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+| `d` | `ScriptDatum` | 是 | 要检查或转换的 datum。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `ToString`
 
-Returns the script string representation.
+返回脚本字符串表示。
 
 ```csharp
 static string ToString(ScriptDatum d)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `ScriptDatum` | Yes | Datum to inspect or convert. |
+| `d` | `ScriptDatum` | 是 | 要检查或转换的 datum。 |
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ### `TryToNumber`
 
-Attempts numeric conversion without throwing for a conversion failure.
+尝试数值转换，转换失败时不抛出异常。
 
 ```csharp
 static bool TryToNumber(in ScriptDatum d, out double value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `value` | `out double` | Yes | Receives the converted or extracted value when the method returns `true`. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `value` | `out double` | 是 | 方法返回 `true` 时接收转换或提取的值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `TryToInteger`
 
-Attempts integer conversion without throwing for a conversion failure.
+尝试整数转换，转换失败时不抛出异常。
 
 ```csharp
 static bool TryToInteger(in ScriptDatum d, out long value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `value` | `out long` | Yes | Receives the converted or extracted value when the method returns `true`. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `value` | `out long` | 是 | 方法返回 `true` 时接收转换或提取的值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `TryGetAnyObject`
 
-Attempts to read any object-backed payload.
+尝试读取任意对象支持的载荷。
 
 ```csharp
 static bool TryGetAnyObject(in ScriptDatum d, out ScriptObject value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `value` | `out ScriptObject` | Yes | Receives the converted or extracted value when the method returns `true`. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `value` | `out ScriptObject` | 是 | 方法返回 `true` 时接收转换或提取的值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `TryGetObject`
 
-Attempts to read an object payload.
+尝试读取对象载荷。
 
 ```csharp
 static bool TryGetObject(in ScriptDatum d, out ScriptObject value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `value` | `out ScriptObject` | Yes | Receives the converted or extracted value when the method returns `true`. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `value` | `out ScriptObject` | 是 | 方法返回 `true` 时接收转换或提取的值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `TryGetArray`
 
-Attempts to read an array payload.
+尝试读取数组载荷。
 
 ```csharp
 static bool TryGetArray(in ScriptDatum d, out ScriptArray value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `value` | `out ScriptArray` | Yes | Receives the converted or extracted value when the method returns `true`. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `value` | `out ScriptArray` | 是 | 方法返回 `true` 时接收转换或提取的值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `TryGetString`
 
-Attempts to read a string payload.
+尝试读取字符串载荷。
 
 ```csharp
 static bool TryGetString(in ScriptDatum d, out StringValue value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `value` | `out StringValue` | Yes | Receives the converted or extracted value when the method returns `true`. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `value` | `out StringValue` | 是 | 方法返回 `true` 时接收转换或提取的值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `TryGetDate`
 
-Attempts to read a date payload.
+尝试读取日期载荷。
 
 ```csharp
 static bool TryGetDate(in ScriptDatum d, out ScriptDate value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `value` | `out ScriptDate` | Yes | Receives the converted or extracted value when the method returns `true`. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `value` | `out ScriptDate` | 是 | 方法返回 `true` 时接收转换或提取的值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `TryGetRegex`
 
-Attempts to read a regular-expression payload.
+尝试读取正则表达式载荷。
 
 ```csharp
 static bool TryGetRegex(in ScriptDatum d, out ScriptRegex value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `value` | `out ScriptRegex` | Yes | Receives the converted or extracted value when the method returns `true`. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `value` | `out ScriptRegex` | 是 | 方法返回 `true` 时接收转换或提取的值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `TryGetFunction`
 
-Attempts to read a closure payload.
+尝试读取闭包载荷。
 
 ```csharp
 static bool TryGetFunction(in ScriptDatum d, out ClosureFunction value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `value` | `out ClosureFunction` | Yes | Receives the converted or extracted value when the method returns `true`. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `value` | `out ClosureFunction` | 是 | 方法返回 `true` 时接收转换或提取的值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `TryGetError`
 
-Attempts to read an error payload.
+尝试读取错误载荷。
 
 ```csharp
 static bool TryGetError(in ScriptDatum d, out ScriptError value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `value` | `out ScriptError` | Yes | Receives the converted or extracted value when the method returns `true`. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `value` | `out ScriptError` | 是 | 方法返回 `true` 时接收转换或提取的值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `Clone`
 
-Clones a datum; optionally deep-clones object-backed content.
+克隆 datum；可选地深克隆对象支持的内容。
 
 ```csharp
 static ScriptDatum Clone(in ScriptDatum d, bool deepth = false)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `d` | `in ScriptDatum` | Yes | Datum to inspect or convert. |
-| `deepth` | `bool` | No | `true` to request a deep clone; otherwise performs the default clone. |
+| `d` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `deepth` | `bool` | 否 | `true` 表示请求深克隆；否则执行默认克隆。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
-## Conversions
+## 转换
 
 ### `bool to ScriptDatum`
 
-Implicitly converts `bool` values to `ScriptDatum`.
+将 `bool` 值隐式转换为 `ScriptDatum`。
 
 ```text
 bool -> ScriptDatum
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| source | `bool` | Yes | CLR value to convert. |
+| source | `bool` | 是 | 要转换的 CLR 值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `string to ScriptDatum`
 
-Implicitly converts `string` values to `ScriptDatum`.
+将 `string` 值隐式转换为 `ScriptDatum`。
 
 ```text
 string -> ScriptDatum
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| source | `string` | Yes | CLR value to convert. |
+| source | `string` | 是 | 要转换的 CLR 值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `int/long/float/double and related numeric types to ScriptDatum`
 
-Implicitly converts `int/long/float/double and related numeric types` values to `ScriptDatum`.
+将 `int/long/float/double and related numeric types` 值隐式转换为 `ScriptDatum`。
 
 ```text
 int/long/float/double and related numeric types -> ScriptDatum
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| source | `int/long/float/double and related numeric types` | Yes | CLR value to convert. |
+| source | `int/long/float/double and related numeric types` | 是 | 要转换的 CLR 值。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。

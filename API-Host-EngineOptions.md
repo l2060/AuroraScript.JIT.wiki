@@ -1,20 +1,20 @@
 # EngineOptions
 
-Immutable root configuration for compiler, runtime, optimization, and output behavior.
+编译器、运行时、优化和输出行为的不可变根配置。
 
-Namespace: `AuroraScript`. Kind: record.
+命名空间：`AuroraScript`。类型：record。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`EngineOptions` is an immutable record. Start from `Default` and call the `With...` methods; each callback modifies only its builder and returns new options without changing the original.
+`EngineOptions` 是不可变 record。从 `Default` 开始并调用 `With...` 方法；每个回调仅修改其构建器并返回新选项，而不更改原始实例。
 
-Read the frozen child records through `Runtime`, `Compiler`, `Optimization`, and `Output`.
+通过 `Runtime`、`Compiler`、`Optimization` 和 `Output` 读取冻结的子 record。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `EngineOptions`.
+`EngineOptions` 的最小用法。
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(builder =>
@@ -23,7 +23,7 @@ var options = EngineOptions.Default.WithCompiler(builder =>
 var engine = new AuroraEngine(options);
 ```
 
-## Fields
+## 字段
 
 ### `Default`
 
@@ -31,21 +31,21 @@ var engine = new AuroraEngine(options);
 static readonly EngineOptions Default
 ```
 
-Default root configuration.
+默认根配置。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `EngineOptions`.
+返回 `EngineOptions`。
 
 ```csharp
 var options = EngineOptions.Default;
 ```
 
-## Properties
+## 属性
 
 ### `Runtime`
 
@@ -53,15 +53,15 @@ var options = EngineOptions.Default;
 RuntimeOptions Runtime
 ```
 
-Frozen runtime configuration.
+冻结的运行时配置。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns [RuntimeOptions](API-Host-RuntimeOptions).
+返回 [RuntimeOptions](API-Host-RuntimeOptions)。
 
 ```csharp
 var hotReload = EngineOptions.Default.Runtime.EnableHotReload;
@@ -73,15 +73,15 @@ var hotReload = EngineOptions.Default.Runtime.EnableHotReload;
 CompilerOptions Compiler
 ```
 
-Frozen compiler configuration.
+冻结的编译器配置。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns [CompilerOptions](API-Host-CompilerOptions).
+返回 [CompilerOptions](API-Host-CompilerOptions)。
 
 ```csharp
 var mode = EngineOptions.Default.Compiler.Mode;
@@ -93,15 +93,15 @@ var mode = EngineOptions.Default.Compiler.Mode;
 OptimizationOptions Optimization
 ```
 
-Frozen optimization configuration.
+冻结的优化配置。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns [OptimizationOptions](API-Host-OptimizationOptions).
+返回 [OptimizationOptions](API-Host-OptimizationOptions)。
 
 ```csharp
 var optimization = EngineOptions.Default.Optimization;
@@ -113,23 +113,23 @@ var optimization = EngineOptions.Default.Optimization;
 OutputOptions Output
 ```
 
-Frozen output configuration.
+冻结的输出配置。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns [OutputOptions](API-Host-OutputOptions).
+返回 [OutputOptions](API-Host-OutputOptions)。
 
 ```csharp
 var output = EngineOptions.Default.Output;
 ```
 
-## Methods
+## 方法
 
-Each `With...` method returns a new `EngineOptions`; the original instance is unchanged.
+每个 `With...` 方法返回新的 `EngineOptions`；原始实例不变。
 
 ### `WithCompiler`
 
@@ -137,17 +137,17 @@ Each `With...` method returns a new `EngineOptions`; the original instance is un
 EngineOptions WithCompiler(Action<CompilerOptionsBuilder> configure)
 ```
 
-Returns new options with compiler settings applied.
+返回应用了编译器设置的新选项。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `configure` | `Action<CompilerOptionsBuilder>` | Yes | Callback receiving a [CompilerOptionsBuilder](API-Host-CompilerOptionsBuilder). |
+| `configure` | `Action<CompilerOptionsBuilder>` | 是 | 接收 [CompilerOptionsBuilder](API-Host-CompilerOptionsBuilder) 的回调。 |
 
-**Returns**
+**返回值**
 
-Returns a new `EngineOptions`.
+返回新的 `EngineOptions`。
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(builder =>
@@ -160,17 +160,17 @@ var options = EngineOptions.Default.WithCompiler(builder =>
 EngineOptions WithRuntime(Action<RuntimeOptionsBuilder> configure)
 ```
 
-Returns new options with runtime settings applied.
+返回应用了运行时设置的新选项。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `configure` | `Action<RuntimeOptionsBuilder>` | Yes | Callback receiving a [RuntimeOptionsBuilder](API-Host-RuntimeOptionsBuilder). |
+| `configure` | `Action<RuntimeOptionsBuilder>` | 是 | 接收 [RuntimeOptionsBuilder](API-Host-RuntimeOptionsBuilder) 的回调。 |
 
-**Returns**
+**返回值**
 
-Returns a new `EngineOptions`.
+返回新的 `EngineOptions`。
 
 ```csharp
 var options = EngineOptions.Default.WithRuntime(builder =>
@@ -183,17 +183,17 @@ var options = EngineOptions.Default.WithRuntime(builder =>
 EngineOptions WithOptimization(Action<OptimizationOptionsBuilder> configure)
 ```
 
-Returns new options with optimization settings applied.
+返回应用了优化设置的新选项。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `configure` | `Action<OptimizationOptionsBuilder>` | Yes | Callback receiving an [OptimizationOptionsBuilder](API-Host-OptimizationOptionsBuilder). |
+| `configure` | `Action<OptimizationOptionsBuilder>` | 是 | 接收 [OptimizationOptionsBuilder](API-Host-OptimizationOptionsBuilder) 的回调。 |
 
-**Returns**
+**返回值**
 
-Returns a new `EngineOptions`.
+返回新的 `EngineOptions`。
 
 ```csharp
 var options = EngineOptions.Default.WithOptimization(builder =>
@@ -206,17 +206,17 @@ var options = EngineOptions.Default.WithOptimization(builder =>
 EngineOptions WithOutput(Action<OutputOptionsBuilder> configure)
 ```
 
-Returns new options with output settings applied.
+返回应用了输出设置的新选项。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `configure` | `Action<OutputOptionsBuilder>` | Yes | Callback receiving an [OutputOptionsBuilder](API-Host-OutputOptionsBuilder). |
+| `configure` | `Action<OutputOptionsBuilder>` | 是 | 接收 [OutputOptionsBuilder](API-Host-OutputOptionsBuilder) 的回调。 |
 
-**Returns**
+**返回值**
 
-Returns a new `EngineOptions`.
+返回新的 `EngineOptions`。
 
 ```csharp
 var options = EngineOptions.Default.WithOutput(builder =>

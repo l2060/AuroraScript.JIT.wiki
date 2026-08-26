@@ -1,18 +1,18 @@
 # ScriptSourceReference
 
-Stable identity returned by a resolver after an import/include path is resolved.
+解析 import/include 路径后解析器返回的稳定标识。
 
-Namespace: `AuroraScript.Core`. Kind: struct.
+命名空间：`AuroraScript.Core`。种类：struct。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Stable identity returned by a resolver after an import/include path is resolved.
+解析 import/include 路径后解析器返回的稳定标识。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptSourceReference`.
+`ScriptSourceReference` 的最小用法。
 
 ```csharp
 var reference = new ScriptSourceReference(
@@ -22,93 +22,93 @@ var reference = new ScriptSourceReference(
 Console.WriteLine(reference.FullPath); // mem://app/main.as
 ```
 
-## Constructors
+## 构造函数
 
 ### `ScriptSourceReference(string baseDirectory, string fullPath)`
 
-Creates a `ScriptSourceReference` instance.
+创建 `ScriptSourceReference` 实例。
 
 ```csharp
 ScriptSourceReference(string baseDirectory, string fullPath)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `baseDirectory` | `string` | Yes | Resolver root associated with the source reference. |
-| `fullPath` | `string` | Yes | Normalized absolute path or virtual source identifier. |
+| `baseDirectory` | `string` | 是 | 与源引用关联的解析器根目录。 |
+| `fullPath` | `string` | 是 | 标准化的绝对路径或虚拟源标识符。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptSourceReference` instance.
+新的 `ScriptSourceReference` 实例。
 
 ### `ScriptSourceReference(string baseDirectory, string fullPath, string modulePath)`
 
-Creates a `ScriptSourceReference` instance.
+创建 `ScriptSourceReference` 实例。
 
 ```csharp
 ScriptSourceReference(string baseDirectory, string fullPath, string modulePath)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `baseDirectory` | `string` | Yes | Resolver root associated with the source reference. |
-| `fullPath` | `string` | Yes | Normalized absolute path or virtual source identifier. |
-| `modulePath` | `string` | Yes | Module-relative path used by compiler and runtime names. |
+| `baseDirectory` | `string` | 是 | 与源引用关联的解析器根目录。 |
+| `fullPath` | `string` | 是 | 标准化的绝对路径或虚拟源标识符。 |
+| `modulePath` | `string` | 是 | 编译器和运行时名称使用的模块相对路径。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptSourceReference` instance.
+新的 `ScriptSourceReference` 实例。
 
-## Properties
+## 属性
 
 ### `BaseDirectory`
 
-Resolver root that should read this reference.
+应读取此引用的解析器根目录。
 
 ```csharp
 string BaseDirectory
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ### `FullPath`
 
-Normalized absolute file path or virtual source identifier.
+标准化的绝对文件路径或虚拟源标识符。
 
 ```csharp
 string FullPath
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ### `ModulePath`
 
-Module-relative path used by compiler/runtime names.
+编译器/运行时名称使用的模块相对路径。
 
 ```csharp
 string ModulePath
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。

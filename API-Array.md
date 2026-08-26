@@ -1,70 +1,70 @@
 # Array
 
-Growable general-purpose array with static factory helpers and the standard collection methods.
+可增长的通用数组，提供静态工厂辅助方法及标准集合方法。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`Array` stores heterogeneous elements and supports dynamic properties and growth. Use it when element types vary or when the collection size is not known in advance.
+`Array` 存储异构元素，支持动态属性与增长。当元素类型不一致或集合大小事先未知时，应使用它。
 
-For fixed-size numeric or Boolean workloads, prefer a packed array such as [Int8Array](API-Int8Array), [UInt8Array](API-UInt8Array), [Int16Array](API-Int16Array), [UInt16Array](API-UInt16Array), [Int32Array](API-Int32Array), [UInt32Array](API-UInt32Array), [Int64Array](API-Int64Array), [UInt64Array](API-UInt64Array), [Float64Array](API-Float64Array), or [BooleanArray](API-BooleanArray). Those types store elements in contiguous native storage and avoid per-element allocation.
+对于固定大小的数值或布尔工作负载，优先选用紧凑数组，例如 [Int8Array](API-Int8Array)、[UInt8Array](API-UInt8Array)、[Int16Array](API-Int16Array)、[UInt16Array](API-UInt16Array)、[Int32Array](API-Int32Array)、[UInt32Array](API-UInt32Array)、[Int64Array](API-Int64Array)、[UInt64Array](API-UInt64Array)、[Float64Array](API-Float64Array) 或 [BooleanArray](API-BooleanArray)。这些类型将元素存储在连续的本地存储中，避免逐元素分配。
 
 > [!NOTE]
-> `Array.isArray` reports `true` only for a general `Array`. Packed arrays return `false`.
+> `Array.isArray` 仅对通用 `Array` 返回 `true`。紧凑数组返回 `false`。
 
-## Quick Reference
+## 快速参考
 
-| Member | Returns | Summary |
+| Member | Returns | 摘要 |
 | --- | --- | --- |
-| `new Array([capacity])` | `array` | Creates an empty array, optionally reserving capacity. |
-| `Array.from(iterable, [callback])` | `array` | Creates an array from an iterable value, optionally mapping each item. |
-| `Array.isArray(value)` | `boolean` | Reports whether the value is a general array. |
-| `Array.of(...items)` | `array` | Creates an array from the supplied arguments. |
-| `Array.withCapacity([capacity])` | `array` | Creates an empty array with reserved capacity. |
-| `items.length` | `number` | Current element count. |
-| `items.has(value)` | `boolean` | Reports whether the array contains a value. |
-| `items.indexOf(value, [fromIndex])` | `number` | First index of a value. |
-| `items.lastIndexOf(value, [fromIndex])` | `number` | Last index of a value. |
-| `items.push(...values)` | `number` | Appends values and returns the new length. |
-| `items.pop()` | `any` | Removes and returns the last item. |
-| `items.unshift(...values)` | `number` | Prepends values and returns the new length. |
-| `items.shift()` | `any` | Removes and returns the first item. |
-| `items.concat(...values)` | `array` | Returns a concatenated array. |
-| `items.slice(start, [end])` | `array` | Returns a shallow slice. |
-| `items.reverse()` | `array` | Reverses the array in place. |
-| `items.sort()` | `array` | Sorts the array in place. |
-| `items.join([separator])` | `string` | Joins items into a string. |
-| `items.find(callback)` | `any` | First item matching a predicate. |
-| `items.findIndex(callback)` | `number` | First matching index. |
-| `items.findLast(callback)` | `any` | Last item matching a predicate. |
-| `items.findLastIndex(callback)` | `number` | Last matching index. |
-| `items.map(callback)` | `array` | Maps items into a new array. |
-| `items.filter(callback)` | `array` | Returns items matching a predicate. |
-| `items.some(callback)` | `boolean` | Reports whether any item matches. |
-| `items.every(callback)` | `boolean` | Reports whether every item matches. |
-| `items.flat([depth])` | `array` | Flattens nested arrays. |
-| `items.reduce(callback)` | `any` | Reduces items with an accumulator callback. |
+| `new Array([capacity])` | `array` | 创建空数组，可选预留容量。 |
+| `Array.from(iterable, [callback])` | `array` | 从可迭代值创建数组，可选映射每个项。 |
+| `Array.isArray(value)` | `boolean` | 报告值是否为通用数组。 |
+| `Array.of(...items)` | `array` | 根据提供的参数创建数组。 |
+| `Array.withCapacity([capacity])` | `array` | 创建预留容量的空数组。 |
+| `items.length` | `number` | 当前元素数量。 |
+| `items.has(value)` | `boolean` | 报告数组是否包含某值。 |
+| `items.indexOf(value, [fromIndex])` | `number` | 值的首次索引。 |
+| `items.lastIndexOf(value, [fromIndex])` | `number` | 值的末次索引。 |
+| `items.push(...values)` | `number` | 追加值并返回新长度。 |
+| `items.pop()` | `any` | 移除并返回最后一项。 |
+| `items.unshift(...values)` | `number` | 前置值并返回新长度。 |
+| `items.shift()` | `any` | 移除并返回第一项。 |
+| `items.concat(...values)` | `array` | 返回连接后的数组。 |
+| `items.slice(start, [end])` | `array` | 返回浅层切片。 |
+| `items.reverse()` | `array` | 原地反转数组。 |
+| `items.sort()` | `array` | 原地排序数组。 |
+| `items.join([separator])` | `string` | 将项连接为字符串。 |
+| `items.find(callback)` | `any` | 满足谓词的第一项。 |
+| `items.findIndex(callback)` | `number` | 首个匹配索引。 |
+| `items.findLast(callback)` | `any` | 满足谓词的最后一项。 |
+| `items.findLastIndex(callback)` | `number` | 末个匹配索引。 |
+| `items.map(callback)` | `array` | 将项映射为新数组。 |
+| `items.filter(callback)` | `array` | 返回满足谓词的项。 |
+| `items.some(callback)` | `boolean` | 报告是否有任一项匹配。 |
+| `items.every(callback)` | `boolean` | 报告是否每一项都匹配。 |
+| `items.flat([depth])` | `array` | 扁平化嵌套数组。 |
+| `items.reduce(callback)` | `any` | 使用累加器回调归约项。 |
 
-## Constructors
+## 构造函数
 
 ### `new Array([capacity])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `capacity` | `number` | No | Reserved capacity for later growth. |
+| `capacity` | `number` | 否 | 为后续增长预留的容量。 |
 
-**Returns**
+**返回值**
 
-`array` — an empty array.
+`array` — 空数组。
 
-**Behavior**
+**行为**
 
-A single numeric argument reserves capacity only. It does not create `capacity` null slots, so the new array still has a length of `0`.
+单个数值参数仅预留容量，不会创建 `capacity` 个 null 槽位，因此新数组长度仍为 `0`。
 
-**Example**
+**示例**
 
 ```javascript
 var items = new Array(8);
@@ -72,36 +72,36 @@ items.push("first");
 return items.length; // 1
 ```
 
-## Properties
+## 属性
 
 ### `items.length`
 
-**Returns**
+**返回值**
 
-`number` — the current element count.
+`number` — 当前元素数量。
 
-**Example**
+**示例**
 
 ```javascript
 return ["a", "b"].length; // 2
 ```
 
-## Methods
+## 方法
 
 ### `Array.from(iterable, [callback])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `iterable` | `object` | Yes | Iterable value to copy from. |
-| `callback` | `function` | No | Mapping function applied to each item, called as `callback(value, index)`. |
+| `iterable` | `object` | 是 | 要复制的可迭代值。 |
+| `callback` | `function` | 否 | 应用于每个项的映射函数，调用形式为 `callback(value, index)`。 |
 
-**Returns**
+**返回值**
 
-`array` — a new array containing the copied, optionally mapped items.
+`array` — 包含复制后（可选映射后）项的新数组。
 
-**Example**
+**示例**
 
 ```javascript
 return Array.from([1, 2, 3], value => value * 2).join(","); // 2,4,6
@@ -109,21 +109,21 @@ return Array.from([1, 2, 3], value => value * 2).join(","); // 2,4,6
 
 ### `Array.isArray(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | Yes | Value to inspect. |
+| `value` | `any` | 是 | 要检查的值。 |
 
-**Returns**
+**返回值**
 
-`boolean` — whether the value is a general array.
+`boolean` — 值是否为通用数组。
 
-**Behavior**
+**行为**
 
-Packed arrays return `false`; only a general `Array` returns `true`.
+紧凑数组返回 `false`；仅通用 `Array` 返回 `true`。
 
-**Example**
+**示例**
 
 ```javascript
 return Array.isArray([1, 2]); // true
@@ -131,17 +131,17 @@ return Array.isArray([1, 2]); // true
 
 ### `Array.of(...items)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `items` | `any` | No | Zero or more elements, passed as variadic arguments. |
+| `items` | `any` | 否 | 零个或多个元素，以可变参数形式传入。 |
 
-**Returns**
+**返回值**
 
-`array` — a new array containing the supplied elements.
+`array` — 包含所提供元素的新数组。
 
-**Example**
+**示例**
 
 ```javascript
 return Array.of("a", "b").length; // 2
@@ -149,21 +149,21 @@ return Array.of("a", "b").length; // 2
 
 ### `Array.withCapacity([capacity])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `capacity` | `number` | No | Reserved capacity for later growth. |
+| `capacity` | `number` | 否 | 为后续增长预留的容量。 |
 
-**Returns**
+**返回值**
 
-`array` — an empty array with reserved capacity.
+`array` — 预留容量的空数组。
 
-**Behavior**
+**行为**
 
-Reduces reallocation when the number of later `push` calls is known in advance. The returned array still starts with a length of `0`.
+当后续 `push` 调用次数已知时，可减少重新分配。返回的数组初始长度仍为 `0`。
 
-**Example**
+**示例**
 
 ```javascript
 var values = Array.withCapacity(100);
@@ -173,17 +173,17 @@ return values.length; // 1
 
 ### `items.has(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | Yes | Value to search for. |
+| `value` | `any` | 是 | 要搜索的值。 |
 
-**Returns**
+**返回值**
 
-`boolean` — whether the value is present.
+`boolean` — 值是否存在。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 2, 3].has(2); // true
@@ -191,18 +191,18 @@ return [1, 2, 3].has(2); // true
 
 ### `items.indexOf(value, [fromIndex])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | Yes | Value to search for. |
-| `fromIndex` | `number` | No | Index at which the forward search starts. |
+| `value` | `any` | 是 | 要搜索的值。 |
+| `fromIndex` | `number` | 否 | 正向搜索的起始索引。 |
 
-**Returns**
+**返回值**
 
-`number` — the first matching index, or a negative value when the value is missing.
+`number` — 首个匹配索引；值不存在时为负值。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 2, 2].indexOf(2); // 1
@@ -210,18 +210,18 @@ return [1, 2, 2].indexOf(2); // 1
 
 ### `items.lastIndexOf(value, [fromIndex])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | Yes | Value to search for. |
-| `fromIndex` | `number` | No | Index at which the reverse search starts. |
+| `value` | `any` | 是 | 要搜索的值。 |
+| `fromIndex` | `number` | 否 | 反向搜索的起始索引。 |
 
-**Returns**
+**返回值**
 
-`number` — the last matching index, or a negative value when the value is missing.
+`number` — 末个匹配索引；值不存在时为负值。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 2, 2].lastIndexOf(2); // 2
@@ -229,21 +229,21 @@ return [1, 2, 2].lastIndexOf(2); // 2
 
 ### `items.push(...values)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `values` | `any` | Yes | One or more elements to append, passed as variadic arguments. |
+| `values` | `any` | 是 | 要追加的一个或多个元素，以可变参数形式传入。 |
 
-**Returns**
+**返回值**
 
-`number` — the new length.
+`number` — 新长度。
 
-**Behavior**
+**行为**
 
-Mutates the array in place.
+原地修改数组。
 
-**Example**
+**示例**
 
 ```javascript
 var items = [1];
@@ -252,19 +252,19 @@ return items.push(2, 3); // 3
 
 ### `items.pop()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`any` — the removed last item, or `null` for an empty array.
+`any` — 被移除的最后一项；空数组时为 `null`。
 
-**Behavior**
+**行为**
 
-Removes the last item in place.
+原地移除最后一项。
 
-**Example**
+**示例**
 
 ```javascript
 var items = [1, 2];
@@ -273,21 +273,21 @@ return items.pop(); // 2
 
 ### `items.unshift(...values)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `values` | `any` | Yes | One or more elements to prepend, passed as variadic arguments. |
+| `values` | `any` | 是 | 要前置的一个或多个元素，以可变参数形式传入。 |
 
-**Returns**
+**返回值**
 
-`number` — the new length.
+`number` — 新长度。
 
-**Behavior**
+**行为**
 
-Shifts existing elements in place, so the cost grows with the array length.
+原地移动现有元素，因此成本随数组长度增长。
 
-**Example**
+**示例**
 
 ```javascript
 var items = [2];
@@ -297,19 +297,19 @@ return items.join(","); // 0,1,2
 
 ### `items.shift()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`any` — the removed first item, or `null` for an empty array.
+`any` — 被移除的第一项；空数组时为 `null`。
 
-**Behavior**
+**行为**
 
-Removes the first item in place and shifts the remaining elements down.
+原地移除第一项并将剩余元素前移。
 
-**Example**
+**示例**
 
 ```javascript
 var items = [1, 2];
@@ -318,17 +318,17 @@ return items.shift(); // 1
 
 ### `items.concat(...values)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `values` | `any` | Yes | Values or arrays to append, passed as variadic arguments. |
+| `values` | `any` | 是 | 要追加的值或数组，以可变参数形式传入。 |
 
-**Returns**
+**返回值**
 
-`array` — a new array; the original array is unchanged.
+`array` — 新数组；原数组不变。
 
-**Example**
+**示例**
 
 ```javascript
 return [1].concat([2, 3], 4).join(","); // 1,2,3,4
@@ -336,18 +336,18 @@ return [1].concat([2, 3], 4).join(","); // 1,2,3,4
 
 ### `items.slice(start, [end])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `start` | `number` | Yes | Index of the first element to copy. |
-| `end` | `number` | No | Index after the last element to copy. |
+| `start` | `number` | 是 | 要复制的首个元素的索引。 |
+| `end` | `number` | 否 | 最后一个要复制元素之后的索引。 |
 
-**Returns**
+**返回值**
 
-`array` — a shallow copy of the selected range.
+`array` — 所选范围的浅层副本。
 
-**Example**
+**示例**
 
 ```javascript
 return [0, 1, 2].slice(1).join(","); // 1,2
@@ -355,19 +355,19 @@ return [0, 1, 2].slice(1).join(","); // 1,2
 
 ### `items.reverse()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`array` — this array.
+`array` — 本数组。
 
-**Behavior**
+**行为**
 
-Reverses the elements in place.
+原地反转元素。
 
-**Example**
+**示例**
 
 ```javascript
 var items = [1, 2, 3];
@@ -376,19 +376,19 @@ return items.reverse().join(","); // 3,2,1
 
 ### `items.sort()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`array` — this array.
+`array` — 本数组。
 
-**Behavior**
+**行为**
 
-Sorts in place using the runtime default comparer. A custom comparison function is not supported.
+使用运行时默认比较器原地排序。不支持自定义比较函数。
 
-**Example**
+**示例**
 
 ```javascript
 var items = [3, 1, 2];
@@ -397,17 +397,17 @@ return items.sort().join(","); // 1,2,3
 
 ### `items.join([separator])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `separator` | `string` | No | Text inserted between items. |
+| `separator` | `string` | 否 | 插入项之间的文本。 |
 
-**Returns**
+**返回值**
 
-`string` — the joined text.
+`string` — 连接后的文本。
 
-**Example**
+**示例**
 
 ```javascript
 return ["a", "b", "c"].join("-"); // a-b-c
@@ -415,17 +415,17 @@ return ["a", "b", "c"].join("-"); // a-b-c
 
 ### `items.find(callback)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | Predicate called as `callback(value, index)`; the first truthy result selects the item. |
+| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`；首个真值结果选中该项。 |
 
-**Returns**
+**返回值**
 
-`any` — the first matching value, or `null` when nothing matches.
+`any` — 首个匹配值；无匹配时为 `null`。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 4, 7].find(value => value > 3); // 4
@@ -433,17 +433,17 @@ return [1, 4, 7].find(value => value > 3); // 4
 
 ### `items.findIndex(callback)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | Predicate called as `callback(value, index)`. |
+| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
 
-**Returns**
+**返回值**
 
-`number` — the first matching index, or a negative value when nothing matches.
+`number` — 首个匹配索引；无匹配时为负值。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 4, 7].findIndex(value => value > 3); // 1
@@ -451,17 +451,17 @@ return [1, 4, 7].findIndex(value => value > 3); // 1
 
 ### `items.findLast(callback)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | Predicate called as `callback(value, index)`. |
+| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
 
-**Returns**
+**返回值**
 
-`any` — the last matching value, or `null` when nothing matches.
+`any` — 末个匹配值；无匹配时为 `null`。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 4, 7].findLast(value => value > 3); // 7
@@ -469,17 +469,17 @@ return [1, 4, 7].findLast(value => value > 3); // 7
 
 ### `items.findLastIndex(callback)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | Predicate called as `callback(value, index)`. |
+| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
 
-**Returns**
+**返回值**
 
-`number` — the last matching index, or a negative value when nothing matches.
+`number` — 末个匹配索引；无匹配时为负值。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 4, 7].findLastIndex(value => value > 3); // 2
@@ -487,17 +487,17 @@ return [1, 4, 7].findLastIndex(value => value > 3); // 2
 
 ### `items.map(callback)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | Mapping function called as `callback(value, index)`. |
+| `callback` | `function` | 是 | 映射函数，调用形式为 `callback(value, index)`。 |
 
-**Returns**
+**返回值**
 
-`array` — a new array of mapped results.
+`array` — 映射结果的新数组。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 2].map(value => value * 10).join(","); // 10,20
@@ -505,17 +505,17 @@ return [1, 2].map(value => value * 10).join(","); // 10,20
 
 ### `items.filter(callback)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | Predicate called as `callback(value, index)`. |
+| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
 
-**Returns**
+**返回值**
 
-`array` — a new array containing the matching items.
+`array` — 包含匹配项的新数组。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 2, 3].filter(value => value % 2 == 1).join(","); // 1,3
@@ -523,17 +523,17 @@ return [1, 2, 3].filter(value => value % 2 == 1).join(","); // 1,3
 
 ### `items.some(callback)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | Predicate called as `callback(value, index)`. |
+| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
 
-**Returns**
+**返回值**
 
-`boolean` — whether any item matches.
+`boolean` — 是否有任一项匹配。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 2, 3].some(value => value > 2); // true
@@ -541,17 +541,17 @@ return [1, 2, 3].some(value => value > 2); // true
 
 ### `items.every(callback)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | Predicate called as `callback(value, index)`. |
+| `callback` | `function` | 是 | 谓词，调用形式为 `callback(value, index)`。 |
 
-**Returns**
+**返回值**
 
-`boolean` — whether every item matches.
+`boolean` — 是否每一项都匹配。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 2, 3].every(value => value > 0); // true
@@ -559,17 +559,17 @@ return [1, 2, 3].every(value => value > 0); // true
 
 ### `items.flat([depth])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `depth` | `number` | No | Number of nesting levels to flatten. Defaults to `1`. |
+| `depth` | `number` | 否 | 要扁平化的嵌套层数。默认为 `1`。 |
 
-**Returns**
+**返回值**
 
-`array` — a new flattened array.
+`array` — 扁平化后的新数组。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, [2, [3]]].flat(2).join(","); // 1,2,3
@@ -577,21 +577,21 @@ return [1, [2, [3]]].flat(2).join(","); // 1,2,3
 
 ### `items.reduce(callback)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | Accumulator function called as `callback(accumulator, value, index)`. |
+| `callback` | `function` | 是 | 累加器函数，调用形式为 `callback(accumulator, value, index)`。 |
 
-**Returns**
+**返回值**
 
-`any` — the accumulated result, or `null` for an empty array.
+`any` — 累加结果；空数组时为 `null`。
 
-**Behavior**
+**行为**
 
-There is no seed argument. The first element becomes the initial accumulator, and the callback starts at the second element.
+没有种子参数。第一个元素成为初始累加器，回调从第二个元素开始。
 
-**Example**
+**示例**
 
 ```javascript
 return [1, 2, 3].reduce((sum, value) => sum + value); // 6

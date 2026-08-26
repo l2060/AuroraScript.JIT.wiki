@@ -1,14 +1,14 @@
 # Int32Array
 
-Fixed-length packed array of signed 32-bit integers.
+固定长度的有符号 32 位整数紧凑数组。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`Int32Array` is a primitive-backed array for allocation-efficient numeric workloads such as indexes, distances, counters, and tight numeric loops. Elements live in contiguous native `int` storage, so the array avoids the per-element object allocation of a general `Array`.
+`Int32Array` 是用于分配高效数值工作负载的原始类型支持数组，例如索引、距离、计数器与紧凑数值循环。元素存储在连续的本地 `int` 内存中，因此避免了通用 `Array` 的逐元素对象分配。
 
-The length is fixed at construction. `push`, `pop`, and element deletion are unavailable; elements are read and written through numeric indexes.
+长度在构造时固定。不可用 `push`、`pop` 或删除元素；只能通过数值索引读写元素。
 
 ```javascript
 var scores = new Int32Array(3);
@@ -17,68 +17,68 @@ return scores[0]; // 42
 ```
 
 > [!WARNING]
-> Indexing outside `0` to `length - 1` raises a runtime error. Validate computed indexes before reading or writing.
+> 在 `0` 到 `length - 1` 范围外索引会触发运行时错误。读写前请验证计算出的索引。
 
-Use `Array` instead when the element type must vary or when the collection has to grow.
+当元素类型必须可变或集合需要增长时，请改用 `Array`。
 
-## Constructors
+## 构造函数
 
 ### `new Int32Array([length])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `length` | `number` | No | Non-negative element count. Omitting it creates an empty array. |
+| `length` | `number` | 否 | 非负元素数量。省略则创建空数组。 |
 
-**Returns**
+**返回值**
 
-`Int32Array` — a fixed-length array whose elements start at `0`.
+`Int32Array` — 固定长度数组，元素初始为 `0`。
 
-**Example**
+**示例**
 
 ```javascript
 var counters = new Int32Array(4);
 return counters[3]; // 0
 ```
 
-## Properties
+## 属性
 
 ### `values.length`
 
-**Returns**
+**返回值**
 
-`number` — the fixed element count.
+`number` — 固定的元素数量。
 
-**Behavior**
+**行为**
 
-Read-only. The value never changes for a given instance.
+只读。对给定实例，该值永不改变。
 
-**Example**
+**示例**
 
 ```javascript
 return new Int32Array(4).length; // 4
 ```
 
-## Methods
+## 方法
 
 ### `values.fill([value])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | No | Value written to every element. Defaults to `0`. |
+| `value` | `number` | 否 | 写入每个元素的值。默认为 `0`。 |
 
-**Returns**
+**返回值**
 
-`Int32Array` — this array, so calls can be chained.
+`Int32Array` — 本数组，可链式调用。
 
-**Behavior**
+**行为**
 
-The value is converted to a signed 32-bit integer before it is stored, and every element is overwritten in place.
+存储前将值转换为有符号 32 位整数，并就地覆盖每个元素。
 
-**Example**
+**示例**
 
 ```javascript
 var slots = new Int32Array(3);

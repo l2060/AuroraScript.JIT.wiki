@@ -1,18 +1,18 @@
 # StringBuffer
 
-Runtime string builder object that hosts may receive from scripts or create directly.
+host 可从脚本接收或直接创建的运行时字符串构建器对象。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Runtime string builder object that hosts may receive from scripts or create directly.
+host 可从脚本接收或直接创建的运行时字符串构建器对象。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `StringBuffer`.
+`StringBuffer` 的最小用法。
 
 ```csharp
 var buffer = new StringBuffer("Aurora");
@@ -21,43 +21,43 @@ Console.WriteLine(buffer.Length); // 6
 buffer.Release();
 ```
 
-## Constructors
+## 构造函数
 
 ### `StringBuffer()`
 
-Creates a `StringBuffer` instance.
+创建 `StringBuffer` 实例。
 
 ```csharp
 StringBuffer()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-A new `StringBuffer` instance.
+新的 `StringBuffer` 实例。
 
 ### `StringBuffer(string initialValue)`
 
-Creates a `StringBuffer` instance.
+创建 `StringBuffer` 实例。
 
 ```csharp
 StringBuffer(string initialValue)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `initialValue` | `string` | Yes | Initial buffer content. |
+| `initialValue` | `string` | 是 | 初始缓冲区内容。 |
 
-**Returns**
+**返回值**
 
-A new `StringBuffer` instance.
+新的 `StringBuffer` 实例。
 
-## Properties
+## 属性
 
 ### `Length`
 
@@ -65,15 +65,15 @@ A new `StringBuffer` instance.
 int Length
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
-## Methods
+## 方法
 
 ### `Release`
 
@@ -81,13 +81,13 @@ Returns `int`.
 void Release()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `ToString`
 
@@ -95,10 +95,10 @@ None.
 string ToString()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。

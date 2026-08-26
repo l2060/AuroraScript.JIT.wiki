@@ -1,20 +1,20 @@
 # StringPoolingStrategy
 
-Controls how CLR strings are wrapped as runtime StringValue objects.
+控制 CLR 字符串如何包装为运行时 `StringValue` 对象。
 
-Namespace: `AuroraScript`. Kind: enum.
+命名空间：`AuroraScript`。种类：enum。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Controls how CLR strings are wrapped as runtime StringValue objects.
+控制 CLR 字符串如何包装为运行时 `StringValue` 对象。
 
-## Values
+## 值
 
 ### `StringPoolingStrategy.None`
 
-Always creates a new StringValue wrapper.
+始终创建新的 `StringValue` 包装器。
 
 ```csharp
 var value = StringPoolingStrategy.None;
@@ -22,7 +22,7 @@ var value = StringPoolingStrategy.None;
 
 ### `StringPoolingStrategy.Intern`
 
-Uses the runtime string pool with weak references to reuse wrappers.
+使用带弱引用的运行时字符串池以复用包装器。
 
 ```csharp
 var value = StringPoolingStrategy.Intern;

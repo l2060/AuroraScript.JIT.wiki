@@ -1,20 +1,20 @@
 # ObjectFlags
 
-Flags controlling ScriptObject mutability.
+控制 `ScriptObject` 可变性的标志。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: enum.
+命名空间：`AuroraScript.Runtime.Types`。种类：enum。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Flags controlling ScriptObject mutability.
+控制 `ScriptObject` 可变性的标志。
 
-## Values
+## 值
 
 ### `ObjectFlags.None`
 
-Sets no flags.
+不设置任何标志。
 
 ```csharp
 var value = ObjectFlags.None;
@@ -22,7 +22,7 @@ var value = ObjectFlags.None;
 
 ### `ObjectFlags.Frozen`
 
-The object is frozen and can no longer be modified.
+对象已冻结，不能再修改。
 
 ```csharp
 var value = ObjectFlags.Frozen;
@@ -30,7 +30,7 @@ var value = ObjectFlags.Frozen;
 
 ### `ObjectFlags.Immutable`
 
-The object is immutable, typically for built-in constants.
+对象不可变，通常用于内置常量。
 
 ```csharp
 var value = ObjectFlags.Immutable;

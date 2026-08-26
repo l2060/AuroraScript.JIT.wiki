@@ -1,20 +1,20 @@
 # AuroraCompilationDiagnostic
 
-Single script compilation diagnostic exposed to hosts.
+面向宿主暴露的单个脚本编译诊断信息。
 
-Namespace: `AuroraScript`. Kind: class.
+命名空间：`AuroraScript`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`AuroraCompilationDiagnostic` carries one compilation problem reported by the compiler: a message and the source location it belongs to. Hosts normally reach diagnostics through [AuroraCompilationException](API-Host-AuroraCompilationException), which exposes the full list plus the first entry.
+`AuroraCompilationDiagnostic` 承载编译器报告的一个编译问题：一条消息及其对应的源代码位置。宿主通常通过 [AuroraCompilationException](API-Host-AuroraCompilationException) 访问诊断信息，该异常暴露完整列表以及第一条记录。
 
-`Location` is the authoritative range; `FileName`, `LineNumber`, and `ColumnNumber` are display-friendly projections of it.
+`Location` 是权威的范围；`FileName`、`LineNumber` 和 `ColumnNumber` 是其便于显示的投影。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `AuroraCompilationDiagnostic`.
+`AuroraCompilationDiagnostic` 的最小用法。
 
 ```csharp
 try
@@ -28,7 +28,7 @@ catch (AuroraCompilationException ex)
 }
 ```
 
-## Properties
+## 属性
 
 ### `Message`
 
@@ -36,15 +36,15 @@ catch (AuroraCompilationException ex)
 string Message
 ```
 
-Diagnostic text describing the compilation problem.
+描述编译问题的诊断文本。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.Error.WriteLine(diagnostic.Message);
@@ -56,19 +56,19 @@ Console.Error.WriteLine(diagnostic.Message);
 SourceSpan Location
 ```
 
-Source range the diagnostic points at.
+诊断所指向的源代码范围。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `SourceSpan`.
+返回 `SourceSpan`。
 
-**Behavior**
+**行为**
 
-`Location` is a [SourceSpan](API-Host-SourceSpan) and can be `SourceSpan.None` when the compiler has no usable range.
+`Location` 是一个 [SourceSpan](API-Host-SourceSpan)，当编译器没有可用范围时可以为 `SourceSpan.None`。
 
 ```csharp
 var span = diagnostic.Location;
@@ -81,15 +81,15 @@ Console.Error.WriteLine($"{span.StartLine}:{span.StartColumn}");
 string FileName
 ```
 
-Source file name reported for the diagnostic.
+诊断所报告的源文件名。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.Error.WriteLine(diagnostic.FileName);
@@ -101,15 +101,15 @@ Console.Error.WriteLine(diagnostic.FileName);
 int LineNumber
 ```
 
-Line the diagnostic points at.
+诊断所指向的行号。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ```csharp
 Console.Error.WriteLine(diagnostic.LineNumber);
@@ -121,21 +121,21 @@ Console.Error.WriteLine(diagnostic.LineNumber);
 int ColumnNumber
 ```
 
-Column the diagnostic points at.
+诊断所指向的列号。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ```csharp
 Console.Error.WriteLine(diagnostic.ColumnNumber);
 ```
 
-## Methods
+## 方法
 
 ### `ToString`
 
@@ -143,15 +143,15 @@ Console.Error.WriteLine(diagnostic.ColumnNumber);
 string ToString()
 ```
 
-Formats the diagnostic as displayable text.
+将诊断格式化为可显示的文本。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.Error.WriteLine(diagnostic.ToString());

@@ -1,175 +1,175 @@
 # OptimizationOptionsBuilder
 
-Mutable builder used by EngineOptions.WithOptimization.
+`EngineOptions.WithOptimization` 使用的可变构建器。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Mutable builder used by `EngineOptions.WithOptimization`.
+`EngineOptions.WithOptimization` 使用的可变构建器。
 
-## Quick Reference
+## 快速参考
 
 ```csharp
 var options = EngineOptions.Default.WithOptimization(builder => builder.WithLevel(OptimizeOptions.Release).WithStackTrace(true));
 ```
 
-## Constructors
+## 构造函数
 
 ### `OptimizationOptionsBuilder(OptimizationOptions options)`
 
-Initializes the builder from existing immutable options.
+从现有不可变选项初始化构建器。
 
 ```csharp
 OptimizationOptionsBuilder(OptimizationOptions options)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `options` | `OptimizationOptions` | Yes | Options copied into the mutable builder. |
+| `options` | `OptimizationOptions` | 是 | 复制到可变构建器中的选项。 |
 
-**Returns**
+**返回值**
 
-A new builder instance.
+新的构建器实例。
 
-## Properties
+## 属性
 
 ### `Level`
 
-Gets or sets the optimization level.
+获取或设置优化级别。
 
 ```csharp
 OptimizeOptions Level
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `OptimizeOptions`.
+返回 `OptimizeOptions`。
 
 ### `AutoModuleDirectCall`
 
-Gets or sets automatic direct calls between modules.
+获取或设置模块间自动直接调用。
 
 ```csharp
 bool AutoModuleDirectCall
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `ModuleConstInlining`
 
-Gets or sets module-constant inlining.
+获取或设置模块常量内联。
 
 ```csharp
 bool ModuleConstInlining
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `StackTrace`
 
-Gets or sets stack-trace generation.
+获取或设置堆栈跟踪生成。
 
 ```csharp
 bool StackTrace
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
-## Methods
+## 方法
 
 ### `WithLevel`
 
-Sets `Level` and returns this builder for chaining.
+设置 `Level` 并返回此构建器以支持链式调用。
 
 ```csharp
 OptimizationOptionsBuilder WithLevel(OptimizeOptions value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `OptimizeOptions` | Yes | New value for the optimization level. |
+| `value` | `OptimizeOptions` | 是 | 优化级别的新值。 |
 
-**Returns**
+**返回值**
 
-Returns `OptimizationOptionsBuilder`.
+返回 `OptimizationOptionsBuilder`。
 
 ### `WithAutoModuleDirectCall`
 
-Sets `AutoModuleDirectCall` and returns this builder for chaining.
+设置 `AutoModuleDirectCall` 并返回此构建器以支持链式调用。
 
 ```csharp
 OptimizationOptionsBuilder WithAutoModuleDirectCall(bool value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `bool` | Yes | New value for automatic direct calls between modules. |
+| `value` | `bool` | 是 | 模块间自动直接调用的新值。 |
 
-**Returns**
+**返回值**
 
-Returns `OptimizationOptionsBuilder`.
+返回 `OptimizationOptionsBuilder`。
 
 ### `WithModuleConstInlining`
 
-Sets `ModuleConstInlining` and returns this builder for chaining.
+设置 `ModuleConstInlining` 并返回此构建器以支持链式调用。
 
 ```csharp
 OptimizationOptionsBuilder WithModuleConstInlining(bool value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `bool` | Yes | New value for module-constant inlining. |
+| `value` | `bool` | 是 | 模块常量内联的新值。 |
 
-**Returns**
+**返回值**
 
-Returns `OptimizationOptionsBuilder`.
+返回 `OptimizationOptionsBuilder`。
 
 ### `WithStackTrace`
 
-Sets `StackTrace` and returns this builder for chaining.
+设置 `StackTrace` 并返回此构建器以支持链式调用。
 
 ```csharp
 OptimizationOptionsBuilder WithStackTrace(bool value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `bool` | Yes | New value for stack-trace generation. |
+| `value` | `bool` | 是 | 堆栈跟踪生成的新值。 |
 
-**Returns**
+**返回值**
 
-Returns `OptimizationOptionsBuilder`.
+返回 `OptimizationOptionsBuilder`。

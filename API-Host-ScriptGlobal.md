@@ -1,14 +1,14 @@
 # ScriptGlobal
 
-Global object for one domain
+单个域的全局对象
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`ScriptGlobal` is the main entry point for exposing values, delegates, and objects to scripts. `Define` sets writability and enumerability; `SetPropertyValue` updates existing or dynamic global members.
+`ScriptGlobal` 是向脚本暴露值、委托和对象的主要入口点。`Define` 设置可写性和可枚举性；`SetPropertyValue` 更新现有或动态的全局成员。
 
-## Properties
+## 属性
 
 ### `Engine`
 
@@ -16,9 +16,9 @@ Global object for one domain
 AuroraEngine Engine
 ```
 
-**Returns**
+**返回值**
 
-Owning `AuroraEngine`.
+所属的 `AuroraEngine`。
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -26,11 +26,11 @@ var global = engine.NewEnvironment();
 Console.WriteLine(ReferenceEquals(global.Engine, engine));
 ```
 
-## Methods
+## 方法
 
 ### `Define`
 
-Defines a host value, ScriptDatum, ScriptObject, or delegate on the global object.
+在全局对象上定义 host 值、`ScriptDatum`、`ScriptObject` 或委托。
 
 ```csharp
 void Define(string key, object value, bool writeable = true, bool enumerable = true)
@@ -44,18 +44,18 @@ void Define(string key, ScriptDatum value, bool writeable = true, bool enumerabl
 void Define(string key, ScriptObject value, bool writeable = true, bool enumerable = true)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `string` | Yes | Script name. |
-| `value` | `object / ScriptDatum / ScriptObject` | Yes | CLR object, `ScriptObject`, or `ScriptDatum`. |
-| `writeable` | `bool` | No | Whether scripts may write it. |
-| `enumerable` | `bool` | No | Whether it participates in enumeration. |
+| `key` | `string` | 是 | 脚本名称。 |
+| `value` | `object / ScriptDatum / ScriptObject` | 是 | CLR 对象、`ScriptObject` 或 `ScriptDatum`。 |
+| `writeable` | `bool` | 否 | 脚本是否可写入。 |
+| `enumerable` | `bool` | 否 | 是否参与枚举。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -74,16 +74,16 @@ void SetPropertyValue(string key, object value)
 void SetPropertyValue(string key, ScriptObject value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `string` | Yes | Global name to update. |
-| `value` | `object / ScriptObject` | Yes | CLR object or `ScriptObject`. |
+| `key` | `string` | 是 | 要更新的全局名称。 |
+| `value` | `object / ScriptObject` | 是 | CLR 对象或 `ScriptObject`。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -91,4 +91,4 @@ var global = engine.NewEnvironment();
 global.SetPropertyValue("REQUEST_ID", "r-42");
 ```
 
-when scripts need static diagnostics and completion, create a `@global();` declaration file rather than redefining host globals in script.
+当脚本需要静态诊断和补全时，应创建 `@global();` 声明文件，而不是在脚本中重新定义 host 全局变量。

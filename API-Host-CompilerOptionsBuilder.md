@@ -1,18 +1,18 @@
 # CompilerOptionsBuilder
 
-Mutable builder used by `EngineOptions.WithCompiler`.
+`EngineOptions.WithCompiler` 使用的可变构建器。
 
-Namespace: `AuroraScript`. Kind: class.
+命名空间：`AuroraScript`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`CompilerOptionsBuilder` is the mutable view of [CompilerOptions](API-Host-CompilerOptions) handed to the `EngineOptions.WithCompiler` callback. Either assign the properties directly or chain the `With...` methods; both produce the same frozen options record when the callback returns.
+`CompilerOptionsBuilder` 是传递给 `EngineOptions.WithCompiler` 回调的 [CompilerOptions](API-Host-CompilerOptions) 的可变视图。可以直接赋值属性或链式调用 `With...` 方法；两者在回调返回时产生相同的冻结选项 record。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `CompilerOptionsBuilder`.
+`CompilerOptionsBuilder` 的最小用法。
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(builder =>
@@ -22,7 +22,7 @@ var options = EngineOptions.Default.WithCompiler(builder =>
 });
 ```
 
-## Constructors
+## 构造函数
 
 ### `CompilerOptionsBuilder`
 
@@ -30,23 +30,23 @@ var options = EngineOptions.Default.WithCompiler(builder =>
 CompilerOptionsBuilder(CompilerOptions options)
 ```
 
-Creates a builder seeded from existing compiler options.
+从现有编译器选项创建构建器。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `options` | `CompilerOptions` | Yes | Options the builder starts from. |
+| `options` | `CompilerOptions` | 是 | 构建器起始的选项。 |
 
-**Returns**
+**返回值**
 
-A new `CompilerOptionsBuilder` instance.
+新的 `CompilerOptionsBuilder` 实例。
 
 ```csharp
 var builder = new CompilerOptionsBuilder(CompilerOptions.Default);
 ```
 
-## Properties
+## 属性
 
 ### `Mode`
 
@@ -54,15 +54,15 @@ var builder = new CompilerOptionsBuilder(CompilerOptions.Default);
 CompilationMode Mode
 ```
 
-Emit strategy for compiled scripts.
+已编译脚本的发出策略。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns [CompilationMode](API-Host-CompilationMode).
+返回 [CompilationMode](API-Host-CompilationMode)。
 
 ```csharp
 builder.Mode = CompilationMode.Dynamic;
@@ -74,15 +74,15 @@ builder.Mode = CompilationMode.Dynamic;
 string ExtName
 ```
 
-Script extension enumerated by the resolver.
+解析器枚举的脚本扩展名。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 builder.ExtName = ".as";
@@ -94,15 +94,15 @@ builder.ExtName = ".as";
 int MaxDegreeOfParallelism
 ```
 
-Module compilation parallelism.
+模块编译并行度。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ```csharp
 builder.MaxDegreeOfParallelism = 4;
@@ -114,23 +114,23 @@ builder.MaxDegreeOfParallelism = 4;
 IScriptSourceResolver SourceResolver
 ```
 
-Resolver used to locate and load entry, import, and include sources.
+用于定位和加载入口、import 和 include 源的解析器。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns [IScriptSourceResolver](API-Host-IScriptSourceResolver).
+返回 [IScriptSourceResolver](API-Host-IScriptSourceResolver)。
 
 ```csharp
 builder.SourceResolver = ScriptSources.FileSystem("scripts");
 ```
 
-## Methods
+## 方法
 
-Every `With...` method returns the same builder, so calls can be chained.
+每个 `With...` 方法返回同一构建器，因此可以链式调用。
 
 ### `WithMode`
 
@@ -138,17 +138,17 @@ Every `With...` method returns the same builder, so calls can be chained.
 CompilerOptionsBuilder WithMode(CompilationMode value)
 ```
 
-Sets the emit strategy.
+设置发出策略。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `value` | `CompilationMode` | Yes | Emit strategy to use. |
+| `value` | `CompilationMode` | 是 | 要使用的发出策略。 |
 
-**Returns**
+**返回值**
 
-Returns the same `CompilerOptionsBuilder`.
+返回同一 `CompilerOptionsBuilder`。
 
 ```csharp
 builder.WithMode(CompilationMode.Dynamic);
@@ -160,17 +160,17 @@ builder.WithMode(CompilationMode.Dynamic);
 CompilerOptionsBuilder WithExtName(string value)
 ```
 
-Sets the script extension to enumerate.
+设置要枚举的脚本扩展名。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `value` | `string` | Yes | Script extension, such as `.as`. |
+| `value` | `string` | 是 | 脚本扩展名，例如 `.as`。 |
 
-**Returns**
+**返回值**
 
-Returns the same `CompilerOptionsBuilder`.
+返回同一 `CompilerOptionsBuilder`。
 
 ```csharp
 builder.WithExtName(".as");
@@ -182,17 +182,17 @@ builder.WithExtName(".as");
 CompilerOptionsBuilder WithMaxDegreeOfParallelism(int value)
 ```
 
-Sets module compilation parallelism.
+设置模块编译并行度。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `value` | `int` | Yes | Positive degree of parallelism. |
+| `value` | `int` | 是 | 正的并行度。 |
 
-**Returns**
+**返回值**
 
-Returns the same `CompilerOptionsBuilder`.
+返回同一 `CompilerOptionsBuilder`。
 
 ```csharp
 builder.WithMaxDegreeOfParallelism(4);
@@ -204,17 +204,17 @@ builder.WithMaxDegreeOfParallelism(4);
 CompilerOptionsBuilder WithSourceResolver(IScriptSourceResolver value)
 ```
 
-Sets the resolver used for entry, import, and include sources.
+设置用于入口、import 和 include 源的解析器。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `value` | `IScriptSourceResolver` | Yes | Resolver to use. |
+| `value` | `IScriptSourceResolver` | 是 | 要使用的解析器。 |
 
-**Returns**
+**返回值**
 
-Returns the same `CompilerOptionsBuilder`.
+返回同一 `CompilerOptionsBuilder`。
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(builder => builder

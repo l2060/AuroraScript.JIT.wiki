@@ -1,21 +1,21 @@
 # ClrType
 
-Script-visible wrapper for a registered CLR type.
+已注册 CLR 类型的脚本可见包装器。
 
-Namespace: `AuroraScript.Runtime.Interop`. Kind: class.
+命名空间：`AuroraScript.Runtime.Interop`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`ClrType` is the descriptor a script sees after a CLR type has been registered under an alias. It carries the access policy chosen at registration time, so construction and static-member access follow the [TypeAccess](API-Host-TypeAccess) value the host supplied.
+`ClrType` 是 CLR 类型在别名下注册后脚本看到的描述符。它携带注册时选择的访问策略，因此构造和静态成员访问遵循宿主提供的 [TypeAccess](API-Host-TypeAccess) 值。
 
 > [!NOTE]
-> Hosts normally obtain this through `AuroraEngine.RegisterType` or [ClrTypeRegistry](API-Host-ClrTypeRegistry).`TryGetClrType`.
+> 宿主通常通过 `AuroraEngine.RegisterType` 或 [ClrTypeRegistry](API-Host-ClrTypeRegistry).`TryGetClrType` 获得此类型。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ClrType`.
+`ClrType` 的最小用法。
 
 ```csharp
 engine.RegisterType<DateTime>("HostDate", TypeAccess.Constructor);
@@ -26,7 +26,7 @@ if (engine.ClrRegistry.TryGetClrType("HostDate", out var type))
 }
 ```
 
-## Methods
+## 方法
 
 ### `Construct`
 
@@ -34,23 +34,23 @@ if (engine.ClrRegistry.TryGetClrType("HostDate", out var type))
 void Construct(ScriptContext ctx, Span<ScriptDatum> args, ref ScriptDatum result)
 ```
 
-Constructs a CLR instance when constructor access is allowed.
+在允许构造函数访问时构造 CLR 实例。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `ctx` | `ScriptContext` | Yes | Active script execution context. |
-| `args` | `Span<ScriptDatum>` | Yes | Constructor arguments. |
-| `result` | `ref ScriptDatum` | Yes | Slot receiving the constructed instance. |
+| `ctx` | `ScriptContext` | 是 | 活动的脚本执行上下文。 |
+| `args` | `Span<ScriptDatum>` | 是 | 构造函数参数。 |
+| `result` | `ref ScriptDatum` | 是 | 接收构造实例的槽。 |
 
-**Returns**
+**返回值**
 
-None. The constructed instance is written to `result`.
+无。构造的实例写入 `result`。
 
-**Behavior**
+**行为**
 
-Construction requires `TypeAccess.Constructor` or `TypeAccess.All` at registration; the runtime normally calls this on `new` in script code.
+构造需要在注册时使用 `TypeAccess.Constructor` 或 `TypeAccess.All`；运行时通常在脚本代码中的 `new` 时调用此方法。
 
 ```csharp
 engine.RegisterType<HostCalculator>("Calculator", TypeAccess.Constructor);

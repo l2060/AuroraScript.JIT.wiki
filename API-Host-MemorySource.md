@@ -1,18 +1,18 @@
 # MemorySource
 
-Script source backed by an in-memory string.
+由内存字符串支持的脚本源。
 
-Namespace: `AuroraScript.Source`. Kind: class.
+命名空间：`AuroraScript.Source`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`MemorySource` is the [ScriptSource](API-Host-ScriptSource) implementation for text a host already holds: generated code, an unsaved editor buffer, or a record loaded from a database. A custom resolver typically returns instances of this type from `GetSourceAsync` and `GetAllSourcesAsync`.
+`MemorySource` 是宿主已持有文本的 [ScriptSource](API-Host-ScriptSource) 实现：生成的代码、未保存的编辑器缓冲区或从数据库加载的记录。自定义解析器通常从 `GetSourceAsync` 和 `GetAllSourcesAsync` 返回此类型的实例。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `MemorySource`.
+`MemorySource` 的最小用法。
 
 ```csharp
 var source = new MemorySource(
@@ -23,7 +23,7 @@ var source = new MemorySource(
 Console.WriteLine(source.SourcePath); // main.as
 ```
 
-## Constructors
+## 构造函数
 
 ### `MemorySource`
 
@@ -31,25 +31,25 @@ Console.WriteLine(source.SourcePath); // main.as
 MemorySource(string baseDirectory, string fullPath, string text)
 ```
 
-Creates a source over an in-memory string.
+在内存字符串上创建源。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `baseDirectory` | `string` | Yes | Resolver root that owns the source. |
-| `fullPath` | `string` | Yes | Normalized full path or virtual source identifier. |
-| `text` | `string` | Yes | Script text. |
+| `baseDirectory` | `string` | 是 | 拥有该源的解析器根。 |
+| `fullPath` | `string` | 是 | 规范化的完整路径或虚拟源标识符。 |
+| `text` | `string` | 是 | 脚本文本。 |
 
-**Returns**
+**返回值**
 
-A new `MemorySource` instance.
+新的 `MemorySource` 实例。
 
 ```csharp
 var source = new MemorySource("mem://app/", "main.as", "@module(MAIN);");
 ```
 
-## Properties
+## 属性
 
 ### `BaseDirectory`
 
@@ -57,15 +57,15 @@ var source = new MemorySource("mem://app/", "main.as", "@module(MAIN);");
 string BaseDirectory
 ```
 
-Resolver root used for module-relative paths and source read routing.
+用于模块相对路径和源读取路由的解析器根。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(source.BaseDirectory); // mem://app/
@@ -77,15 +77,15 @@ Console.WriteLine(source.BaseDirectory); // mem://app/
 string SourcePath
 ```
 
-Module-relative path used by the compiler and runtime.
+编译器和运行时使用的模块相对路径。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(source.SourcePath); // main.as
@@ -97,15 +97,15 @@ Console.WriteLine(source.SourcePath); // main.as
 string FullPath
 ```
 
-Absolute file path or virtual source identifier.
+绝对文件路径或虚拟源标识符。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(source.FullPath);
@@ -117,21 +117,21 @@ Console.WriteLine(source.FullPath);
 string Code
 ```
 
-Script text held by this source.
+此源持有的脚本文本。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(source.Code);
 ```
 
-## Methods
+## 方法
 
 ### `ReadSource`
 
@@ -139,19 +139,19 @@ Console.WriteLine(source.Code);
 string ReadSource()
 ```
 
-Returns the script text.
+返回脚本文本。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
-**Behavior**
+**行为**
 
-The text is already in memory, so the read does not touch the file system.
+文本已在内存中，因此读取不会触及文件系统。
 
 ```csharp
 var code = source.ReadSource();

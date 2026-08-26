@@ -1,21 +1,21 @@
 # BooleanValue
 
-Immutable script boolean wrapper.
+不可变的脚本布尔值包装器。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`BooleanValue` is the runtime object form of a script boolean. Because the type is immutable, the two canonical instances `True` and `False` are reused; `Of` returns one of them rather than allocating.
+`BooleanValue` 是脚本布尔值的运行时对象形式。由于该类型不可变，两个规范实例 `True` 和 `False` 会被复用；`Of` 返回其中之一而非分配新对象。
 
 > [!TIP]
-> When an API already accepts [ScriptDatum](API-Host-ScriptDatum), prefer `ScriptDatum.True`, `ScriptDatum.False`, or `ScriptDatum.FromBoolean` and avoid the object wrapper entirely.
+> 当 API 已接受 [ScriptDatum](API-Host-ScriptDatum) 时，优先使用 `ScriptDatum.True`、`ScriptDatum.False` 或 `ScriptDatum.FromBoolean`，完全避免对象包装器。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `BooleanValue`.
+`BooleanValue` 的最小用法。
 
 ```csharp
 var enabled = BooleanValue.Of(true);
@@ -23,7 +23,7 @@ var enabled = BooleanValue.Of(true);
 Console.WriteLine(enabled.Value); // True
 ```
 
-## Fields
+## 字段
 
 ### `True`
 
@@ -31,15 +31,15 @@ Console.WriteLine(enabled.Value); // True
 static readonly BooleanValue True
 ```
 
-Canonical script `true` instance.
+规范的脚本 `true` 实例。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `BooleanValue`.
+返回 `BooleanValue`。
 
 ```csharp
 var current = BooleanValue.True;
@@ -51,15 +51,15 @@ var current = BooleanValue.True;
 static readonly BooleanValue False
 ```
 
-Canonical script `false` instance.
+规范的脚本 `false` 实例。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `BooleanValue`.
+返回 `BooleanValue`。
 
 ```csharp
 var current = BooleanValue.False;
@@ -71,15 +71,15 @@ var current = BooleanValue.False;
 bool Value
 ```
 
-Underlying CLR boolean.
+底层 CLR 布尔值。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ```csharp
 Console.WriteLine(enabled.Value); // True
@@ -91,15 +91,15 @@ Console.WriteLine(enabled.Value); // True
 int IntValue
 ```
 
-Numeric projection of the boolean.
+布尔值的数值投影。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ```csharp
 Console.WriteLine(enabled.IntValue);
@@ -111,21 +111,21 @@ Console.WriteLine(enabled.IntValue);
 StringValue StrValue
 ```
 
-String projection of the boolean.
+布尔值的字符串投影。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `StringValue`.
+返回 `StringValue`。
 
 ```csharp
 Console.WriteLine(enabled.StrValue);
 ```
 
-## Methods
+## 方法
 
 ### `Of`
 
@@ -133,21 +133,21 @@ Console.WriteLine(enabled.StrValue);
 static BooleanValue Of(bool value)
 ```
 
-Returns the canonical instance for a CLR boolean.
+返回 CLR 布尔值对应的规范实例。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `value` | `bool` | Yes | Value to wrap. |
+| `value` | `bool` | 是 | 要包装的值。 |
 
-**Returns**
+**返回值**
 
-Returns `BooleanValue`.
+返回 `BooleanValue`。
 
-**Behavior**
+**行为**
 
-`Of` returns `True` or `False`, so results can be compared by reference.
+`Of` 返回 `True` 或 `False`，因此结果可以通过引用比较。
 
 ```csharp
 var enabled = BooleanValue.Of(true);

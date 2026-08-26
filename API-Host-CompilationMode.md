@@ -1,33 +1,33 @@
 # CompilationMode
 
-Controls how generated code is emitted and loaded.
+控制生成代码的发出和加载方式。
 
-Namespace: `AuroraScript`. Kind: enum.
+命名空间：`AuroraScript`。类型：enum。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`CompilationMode` selects the emit strategy for compiled scripts. Set it through `EngineOptions.WithCompiler`, either as `builder.Mode` or `builder.WithMode(...)`.
+`CompilationMode` 选择已编译脚本的发出策略。通过 `EngineOptions.WithCompiler` 设置，可使用 `builder.Mode` 或 `builder.WithMode(...)`。
 
-## Quick Reference
+## 快速参考
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(builder =>
     builder.Mode = CompilationMode.Dynamic);
 ```
 
-## Values
+## 值
 
-| Value | Description |
+| 值 | 说明 |
 |---|---|
-| `Persistence` | Persists compiled assembly output to a file or stream and can save DLL/PDB. |
-| `OnlyRun` | Compiles and runs in memory only and does not provide standard PDB debugging. |
-| `Dynamic` | Compiles to a dynamic method for ordinary high-performance execution. |
+| `Persistence` | 将已编译程序集输出持久化到文件或流，并可保存 DLL/PDB。 |
+| `OnlyRun` | 仅在内存中编译并运行，不提供标准 PDB 调试。 |
+| `Dynamic` | 编译为动态方法，用于常规高性能执行。 |
 
 ### `CompilationMode.Persistence`
 
-Persists compiled assembly output to a file or stream and can save DLL/PDB.
+将已编译程序集输出持久化到文件或流，并可保存 DLL/PDB。
 
 ```csharp
 var value = CompilationMode.Persistence;
@@ -35,7 +35,7 @@ var value = CompilationMode.Persistence;
 
 ### `CompilationMode.OnlyRun`
 
-Compiles and runs in memory only and does not provide standard PDB debugging.
+仅在内存中编译并运行，不提供标准 PDB 调试。
 
 ```csharp
 var value = CompilationMode.OnlyRun;
@@ -43,7 +43,7 @@ var value = CompilationMode.OnlyRun;
 
 ### `CompilationMode.Dynamic`
 
-Compiles to a dynamic method for ordinary high-performance execution.
+编译为动态方法，用于常规高性能执行。
 
 ```csharp
 var value = CompilationMode.Dynamic;

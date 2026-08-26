@@ -1,18 +1,18 @@
 # AuroraStackTrace
 
-Single script stack frame.
+单个脚本堆栈帧。
 
-Namespace: `AuroraScript.Runtime`. Kind: class.
+命名空间：`AuroraScript.Runtime`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`AuroraStackTrace` describes one frame of a script-level call stack: the script file, the method, and the line. Hosts normally read frames from [AuroraRuntimeException](API-Host-AuroraRuntimeException).`StackTrace` rather than constructing them, but the constructor is public so a host can synthesize frames for its own error reporting.
+`AuroraStackTrace` 描述脚本级调用堆栈的一帧：脚本文件、方法和行号。宿主通常从 [AuroraRuntimeException](API-Host-AuroraRuntimeException).`StackTrace` 读取帧，而非自行构造；但构造函数是公共的，宿主可以合成帧用于自己的错误报告。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `AuroraStackTrace`.
+`AuroraStackTrace` 的最小用法。
 
 ```csharp
 var frame = new AuroraStackTrace(
@@ -23,7 +23,7 @@ var frame = new AuroraStackTrace(
 Console.WriteLine(frame);
 ```
 
-## Constructors
+## 构造函数
 
 ### `AuroraStackTrace`
 
@@ -31,25 +31,25 @@ Console.WriteLine(frame);
 AuroraStackTrace(string path, string method, int line)
 ```
 
-Creates a script stack frame.
+创建脚本堆栈帧。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `path` | `string` | Yes | Script path the frame belongs to. |
-| `method` | `string` | Yes | Script method name. |
-| `line` | `int` | Yes | Script line number. |
+| `path` | `string` | 是 | 帧所属的脚本路径。 |
+| `method` | `string` | 是 | 脚本方法名称。 |
+| `line` | `int` | 是 | 脚本行号。 |
 
-**Returns**
+**返回值**
 
-A new `AuroraStackTrace` instance.
+新的 `AuroraStackTrace` 实例。
 
 ```csharp
 var frame = new AuroraStackTrace("scripts/main.as", "run", 12);
 ```
 
-## Fields
+## 字段
 
 ### `FileName`
 
@@ -57,15 +57,15 @@ var frame = new AuroraStackTrace("scripts/main.as", "run", 12);
 string FileName
 ```
 
-File name portion of the frame path.
+帧路径的文件名部分。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(frame.FileName);
@@ -77,15 +77,15 @@ Console.WriteLine(frame.FileName);
 string FullPath
 ```
 
-Full script path of the frame.
+帧的完整脚本路径。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(frame.FullPath);
@@ -97,15 +97,15 @@ Console.WriteLine(frame.FullPath);
 string Method
 ```
 
-Script method name of the frame.
+帧的脚本方法名称。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(frame.Method);
@@ -117,21 +117,21 @@ Console.WriteLine(frame.Method);
 int Line
 ```
 
-Script line number of the frame.
+帧的脚本行号。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ```csharp
 Console.WriteLine($"{frame.FileName}:{frame.Line}");
 ```
 
-## Methods
+## 方法
 
 ### `ToString`
 
@@ -139,15 +139,15 @@ Console.WriteLine($"{frame.FileName}:{frame.Line}");
 string ToString()
 ```
 
-Formats the frame as a displayable stack line.
+将帧格式化为可显示的堆栈行。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 foreach (var frame in ex.StackTrace)

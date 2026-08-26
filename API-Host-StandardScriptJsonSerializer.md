@@ -1,18 +1,18 @@
 # StandardScriptJsonSerializer
 
-Default JSON serializer matching JSON.stringify-style behavior for functions and circular references.
+默认 JSON 序列化器，对函数和循环引用采用与 JSON.stringify 类似的行为。
 
-Namespace: `AuroraScript.Runtime.Serialization`. Kind: class.
+命名空间：`AuroraScript.Runtime.Serialization`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Default JSON serializer matching JSON.stringify-style behavior for functions and circular references.
+默认 JSON 序列化器，对函数和循环引用采用与 JSON.stringify 类似的行为。
 
-## Quick Reference
+## 快速参考
 
-This type has no additional listed public members; use it through its base-type API or a host configuration point.
+此类型没有额外列出的公共成员；通过其基类 API 或 host 配置点使用。
 
 ```csharp
 ScriptJsonSerializer serializer = new StandardScriptJsonSerializer();

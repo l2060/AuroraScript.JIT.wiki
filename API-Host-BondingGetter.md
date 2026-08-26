@@ -1,18 +1,18 @@
 # BondingGetter
 
-Script object wrapper for a `ClrGetterDelegate`.
+`ClrGetterDelegate` 的脚本对象包装器。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`BondingGetter` exposes a host-computed value as a script property. Each read calls the wrapped [ClrGetterDelegate](API-Host-ClrGetterDelegate), which writes into the `ref` result slot, so the value can be produced on demand instead of stored.
+`BondingGetter` 将宿主计算的值暴露为脚本属性。每次读取都会调用包装的 [ClrGetterDelegate](API-Host-ClrGetterDelegate)，该委托写入 `ref` 结果槽，因此值可以按需生成，而非预先存储。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `BondingGetter`.
+`BondingGetter` 的最小用法。
 
 ```csharp
 ClrGetterDelegate answer = (
@@ -25,7 +25,7 @@ ClrGetterDelegate answer = (
 var getter = new BondingGetter(answer);
 ```
 
-## Constructors
+## 构造函数
 
 ### `BondingGetter`
 
@@ -33,23 +33,23 @@ var getter = new BondingGetter(answer);
 BondingGetter(ClrGetterDelegate callback)
 ```
 
-Wraps a host getter delegate as a script-readable value.
+将宿主 getter 委托包装为脚本可读的值。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `callback` | `ClrGetterDelegate` | Yes | Callback invoked by the runtime on each read. |
+| `callback` | `ClrGetterDelegate` | 是 | 每次读取时由运行时调用的回调。 |
 
-**Returns**
+**返回值**
 
-A new `BondingGetter` instance.
+新的 `BondingGetter` 实例。
 
 ```csharp
 var getter = new BondingGetter(answer);
 ```
 
-## Fields
+## 字段
 
 ### `Name`
 
@@ -57,21 +57,21 @@ var getter = new BondingGetter(answer);
 string Name
 ```
 
-Getter name reported to scripts.
+向脚本报告的 getter 名称。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(getter.Name);
 ```
 
-## Methods
+## 方法
 
 ### `Invoke`
 
@@ -79,22 +79,22 @@ Console.WriteLine(getter.Name);
 void Invoke(ScriptObject @object, ref ScriptDatum result)
 ```
 
-Invokes the wrapped getter for the supplied object.
+为所提供对象调用包装的 getter。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `object` | `ScriptObject` | Yes | Object the property is read from. |
-| `result` | `ref ScriptDatum` | Yes | Slot receiving the read value. |
+| `object` | `ScriptObject` | 是 | 读取属性的对象。 |
+| `result` | `ref ScriptDatum` | 是 | 接收读取值的槽。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
-**Behavior**
+**行为**
 
-The runtime normally calls `Invoke` on property access; a host calls it directly only when reading the value outside script execution.
+运行时通常在属性访问时调用 `Invoke`；宿主仅在脚本执行之外读取值时才直接调用它。
 
 ```csharp
 var result = ScriptDatum.Null;

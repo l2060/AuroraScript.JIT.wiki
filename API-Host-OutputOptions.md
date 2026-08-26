@@ -1,14 +1,14 @@
 # OutputOptions
 
-Persistence-output settings
+持久化输出设置
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`OutputOptions` is used when a persistable assembly or output-level settings are required. Configure it through `EngineOptions.WithOutput`; `Persistence` requires `net9.0` or later.
+`OutputOptions` 在需要可持久化程序集或输出级设置时使用。通过 `EngineOptions.WithOutput` 进行配置；`Persistence` 需要 `net9.0` 或更高版本。
 
-## Properties
+## 属性
 
 ### `Default`
 
@@ -16,9 +16,9 @@ Persistence-output settings
 static readonly OutputOptions Default
 ```
 
-**Returns**
+**返回值**
 
-Default output settings.
+默认输出设置。
 
 ```csharp
 var output = OutputOptions.Default;
@@ -26,17 +26,17 @@ var output = OutputOptions.Default;
 
 ### `AssemblyFile`
 
-Target path for the generated script assembly when using Persistence mode.
+在 Persistence 模式下生成的脚本程序集的目标路径。
 
 ```csharp
 string AssemblyFile
 ```
 
-Target path for the generated assembly in `Persistence` mode.
+`Persistence` 模式下生成程序集的目标路径。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 var options = EngineOptions.Default.WithOutput(builder =>
@@ -49,11 +49,11 @@ var options = EngineOptions.Default.WithOutput(builder =>
 bool EnableConfused
 ```
 
-Controls the output-confusion-related switch.
+控制输出混淆相关开关。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ```csharp
 var options = EngineOptions.Default.WithOutput(builder =>

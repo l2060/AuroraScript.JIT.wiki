@@ -1,63 +1,63 @@
 # Boolean
 
-Boolean conversion plus the `true` and `false` constants.
+布尔转换以及 `true` 与 `false` 常量。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`Boolean` converts values using AuroraScript truthiness. It is not a mutable wrapper object; the result is always the primitive Boolean `true` or `false`.
+`Boolean` 使用 AuroraScript 的真值规则转换值。它不是可变包装对象；结果始终是原始布尔值 `true` 或 `false`。
 
-`Boolean` is callable, so `Boolean(value)` converts a value directly.
+`Boolean` 可调用，因此 `Boolean(value)` 可直接转换值。
 
-## Constructors
+## 构造函数
 
 ### `Boolean([value])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | No | Value to convert. |
+| `value` | `any` | 否 | 要转换的值。 |
 
-**Returns**
+**返回值**
 
-`boolean` — the truthiness of the value.
+`boolean` — 该值的真值结果。
 
-**Example**
+**示例**
 
 ```javascript
 return Boolean("text"); // true
 ```
 
-## Constants
+## 常量
 
-| Constant | Type | Description |
+| 常量 | Type | 说明 |
 | --- | --- | --- |
-| `Boolean.true` | `boolean` | Boolean true constant. |
-| `Boolean.false` | `boolean` | Boolean false constant. |
+| `Boolean.true` | `boolean` | 布尔真常量。 |
+| `Boolean.false` | `boolean` | 布尔假常量。 |
 
-**Example**
+**示例**
 
 ```javascript
 return Boolean.true && !Boolean.false; // true
 ```
 
-## Methods
+## 方法
 
 ### `Boolean.valueOf(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | Yes | Value to convert. |
+| `value` | `any` | 是 | 要转换的值。 |
 
-**Returns**
+**返回值**
 
-`boolean` — the truthiness of the value.
+`boolean` — 该值的真值结果。
 
-**Example**
+**示例**
 
 ```javascript
 return Boolean.valueOf(0); // false
@@ -65,15 +65,15 @@ return Boolean.valueOf(0); // false
 
 ### `value.toString()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`string` — `"true"` or `"false"`.
+`string` — `"true"` 或 `"false"`。
 
-**Example**
+**示例**
 
 ```javascript
 return Boolean(true).toString(); // "true"

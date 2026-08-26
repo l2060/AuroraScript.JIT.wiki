@@ -1,28 +1,28 @@
 # FileScriptSourceResolver
 
-Backward-compatible alias for the default file-system resolver.
+默认文件系统解析器的向后兼容别名。
 
-Namespace: `AuroraScript.Source`. Kind: class.
+命名空间：`AuroraScript.Source`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`FileScriptSourceResolver` exists so existing host code keeps compiling. It exposes a single shared `Instance` over the default file-system behavior described in [FileSystemScriptSourceResolver](API-Host-FileSystemScriptSourceResolver).
+`FileScriptSourceResolver` 的存在是为了让现有宿主代码继续编译。它在 [FileSystemScriptSourceResolver](API-Host-FileSystemScriptSourceResolver) 中描述的默认文件系统行为之上暴露单个共享 `Instance`。
 
 > [!TIP]
-> Prefer `ScriptSources.FileSystem(root)` or [FileSystemScriptSourceResolver](API-Host-FileSystemScriptSourceResolver) for new host code, because both let the host choose the root explicitly.
+> 对于新宿主代码，优先使用 `ScriptSources.FileSystem(root)` 或 [FileSystemScriptSourceResolver](API-Host-FileSystemScriptSourceResolver)，因为两者都允许宿主显式选择根目录。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `FileScriptSourceResolver`.
+`FileScriptSourceResolver` 的最小用法。
 
 ```csharp
 // Kept for existing code; new code should use ScriptSources.FileSystem.
 var resolver = FileScriptSourceResolver.Instance;
 ```
 
-## Fields
+## 字段
 
 ### `Instance`
 
@@ -30,15 +30,15 @@ var resolver = FileScriptSourceResolver.Instance;
 static readonly FileScriptSourceResolver Instance
 ```
 
-Shared resolver instance.
+共享解析器实例。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `FileScriptSourceResolver`.
+返回 `FileScriptSourceResolver`。
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(builder =>

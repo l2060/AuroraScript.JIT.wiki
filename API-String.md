@@ -1,98 +1,98 @@
 # String
 
-Text conversion helpers and the immutable string instance API.
+文本转换辅助方法以及不可变字符串实例 API。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-AuroraScript strings are immutable values. Every instance method returns new text or a computed result and never mutates the original string. Indexes count .NET UTF-16 code units.
+AuroraScript 字符串为不可变值。每个实例方法都返回新文本或计算结果，从不修改原字符串。索引按 .NET UTF-16 代码单元计数。
 
-`String` is callable, so `String(value)` converts a value directly and always produces a primitive string rather than a wrapper object.
+`String` 可调用，因此 `String(value)` 可直接转换值，且始终产生原始字符串而非包装对象。
 
-## Quick Reference
+## 快速参考
 
-| Member | Returns | Summary |
+| Member | Returns | 摘要 |
 | --- | --- | --- |
-| `String([value])` | `string` | Converts a value to a string. |
-| `String.valueOf(value)` | `string` | Converts a value to a string. |
-| `String.fromCharCode(charCode)` | `string` | Creates a one-character string from a character code. |
-| `String.compare(left, right)` | `number` | Compares two strings and returns their ordering. |
-| `text.length` | `number` | Number of UTF-16 code units. |
-| `text.contains(value)` | `boolean` | Reports whether a substring occurs. |
-| `text.indexOf(value)` | `number` | First index of a substring. |
-| `text.lastIndexOf(value)` | `number` | Last index of a substring. |
-| `text.startsWith(value)` | `boolean` | Reports whether the string starts with a prefix. |
-| `text.endsWith(value)` | `boolean` | Reports whether the string ends with a suffix. |
-| `text.substring(start, [end])` | `string` | Extracts a substring. |
-| `text.slice(start, [end])` | `string` | Extracts a slice. |
-| `text.split([separator])` | `array` | Splits the string into an array. |
-| `text.match(pattern)` | `any` | Matches against a regex or pattern. |
-| `text.matchAll(pattern)` | `array` | Returns all matches. |
-| `text.replace(pattern, replacement)` | `string` | Replaces matched text. |
-| `text.padLeft(width, padding)` | `string` | Pads the string on the left. |
-| `text.padRight(width, padding)` | `string` | Pads the string on the right. |
-| `text.trim()` | `string` | Trims both ends. |
-| `text.trimLeft()` | `string` | Trims the left end. |
-| `text.trimRight()` | `string` | Trims the right end. |
-| `text.charCodeAt(index)` | `number` | Character code at an index. |
-| `text.toLowerCase()` | `string` | Lowercase copy. |
-| `text.toUpperCase()` | `string` | Uppercase copy. |
-| `text.toString()` | `string` | Returns the same string value. |
+| `String([value])` | `string` | 将值转换为字符串。 |
+| `String.valueOf(value)` | `string` | 将值转换为字符串。 |
+| `String.fromCharCode(charCode)` | `string` | 根据字符码创建单字符字符串。 |
+| `String.compare(left, right)` | `number` | 比较两个字符串并返回排序结果。 |
+| `text.length` | `number` | UTF-16 代码单元数量。 |
+| `text.contains(value)` | `boolean` | 报告是否包含子字符串。 |
+| `text.indexOf(value)` | `number` | 子字符串的首次索引。 |
+| `text.lastIndexOf(value)` | `number` | 子字符串的末次索引。 |
+| `text.startsWith(value)` | `boolean` | 报告字符串是否以前缀开头。 |
+| `text.endsWith(value)` | `boolean` | 报告字符串是否以后缀结尾。 |
+| `text.substring(start, [end])` | `string` | 提取子字符串。 |
+| `text.slice(start, [end])` | `string` | 提取切片。 |
+| `text.split([separator])` | `array` | 将字符串拆分为数组。 |
+| `text.match(pattern)` | `any` | 与正则或模式匹配。 |
+| `text.matchAll(pattern)` | `array` | 返回所有匹配。 |
+| `text.replace(pattern, replacement)` | `string` | 替换匹配文本。 |
+| `text.padLeft(width, padding)` | `string` | 在左侧填充字符串。 |
+| `text.padRight(width, padding)` | `string` | 在右侧填充字符串。 |
+| `text.trim()` | `string` | 修剪两端。 |
+| `text.trimLeft()` | `string` | 修剪左端。 |
+| `text.trimRight()` | `string` | 修剪右端。 |
+| `text.charCodeAt(index)` | `number` | 指定索引处的字符码。 |
+| `text.toLowerCase()` | `string` | 小写副本。 |
+| `text.toUpperCase()` | `string` | 大写副本。 |
+| `text.toString()` | `string` | 返回相同的字符串值。 |
 
-## Constructors
+## 构造函数
 
 ### `String([value])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | No | Value to convert. |
+| `value` | `any` | 否 | 要转换的值。 |
 
-**Returns**
+**返回值**
 
-`string` — the converted text.
+`string` — 转换后的文本。
 
-**Behavior**
+**行为**
 
-Missing or non-string-convertible input produces an empty string.
+缺失或无法转换为字符串的输入会产生空字符串。
 
-**Example**
+**示例**
 
 ```javascript
 return String(42); // "42"
 ```
 
-## Properties
+## 属性
 
 ### `text.length`
 
-**Returns**
+**返回值**
 
-`number` — the string length in UTF-16 code units.
+`number` — 以 UTF-16 代码单元计的字符串长度。
 
-**Example**
+**示例**
 
 ```javascript
 return "Aurora".length; // 6
 ```
 
-## Methods
+## 方法
 
 ### `String.valueOf(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | Yes | Value to convert. |
+| `value` | `any` | 是 | 要转换的值。 |
 
-**Returns**
+**返回值**
 
-`string` — the converted text.
+`string` — 转换后的文本。
 
-**Example**
+**示例**
 
 ```javascript
 return String.valueOf(true); // "true"
@@ -100,17 +100,17 @@ return String.valueOf(true); // "true"
 
 ### `String.fromCharCode(charCode)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `charCode` | `number` | Yes | UTF-16 character code. |
+| `charCode` | `number` | 是 | UTF-16 字符码。 |
 
-**Returns**
+**返回值**
 
-`string` — a one-character string.
+`string` — 单字符字符串。
 
-**Example**
+**示例**
 
 ```javascript
 return String.fromCharCode(65); // "A"
@@ -118,18 +118,18 @@ return String.fromCharCode(65); // "A"
 
 ### `String.compare(left, right)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `left` | `string` | Yes | First string in the comparison. |
-| `right` | `string` | Yes | Second string in the comparison. |
+| `left` | `string` | 是 | 比较中的第一个字符串。 |
+| `right` | `string` | 是 | 比较中的第二个字符串。 |
 
-**Returns**
+**返回值**
 
-`number` — negative when `left` sorts first, zero when the strings are equal, positive when `right` sorts first.
+`number` — `left` 排在前面时为负，字符串相等时为 0，`right` 排在前面时为正。
 
-**Example**
+**示例**
 
 ```javascript
 return String.compare("a", "b") < 0; // true
@@ -137,17 +137,17 @@ return String.compare("a", "b") < 0; // true
 
 ### `text.contains(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | Yes | Substring to search for. |
+| `value` | `string` | 是 | 要搜索的子字符串。 |
 
-**Returns**
+**返回值**
 
-`boolean` — whether the substring occurs.
+`boolean` — 是否包含该子字符串。
 
-**Example**
+**示例**
 
 ```javascript
 return "AuroraScript".contains("Script"); // true
@@ -155,17 +155,17 @@ return "AuroraScript".contains("Script"); // true
 
 ### `text.indexOf(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | Yes | Substring to search for. |
+| `value` | `string` | 是 | 要搜索的子字符串。 |
 
-**Returns**
+**返回值**
 
-`number` — the first match index, or `-1` when the substring is missing.
+`number` — 首次匹配的索引；子字符串不存在时为 `-1`。
 
-**Example**
+**示例**
 
 ```javascript
 return "a-b-a".indexOf("a"); // 0
@@ -173,17 +173,17 @@ return "a-b-a".indexOf("a"); // 0
 
 ### `text.lastIndexOf(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | Yes | Substring to search for. |
+| `value` | `string` | 是 | 要搜索的子字符串。 |
 
-**Returns**
+**返回值**
 
-`number` — the last match index, or `-1` when the substring is missing.
+`number` — 末次匹配的索引；子字符串不存在时为 `-1`。
 
-**Example**
+**示例**
 
 ```javascript
 return "a-b-a".lastIndexOf("a"); // 4
@@ -191,17 +191,17 @@ return "a-b-a".lastIndexOf("a"); // 4
 
 ### `text.startsWith(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | Yes | Prefix to test. |
+| `value` | `string` | 是 | 要测试的前缀。 |
 
-**Returns**
+**返回值**
 
-`boolean` — whether the string starts with the prefix.
+`boolean` — 字符串是否以前缀开头。
 
-**Example**
+**示例**
 
 ```javascript
 return "AuroraScript".startsWith("Aurora"); // true
@@ -209,17 +209,17 @@ return "AuroraScript".startsWith("Aurora"); // true
 
 ### `text.endsWith(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | Yes | Suffix to test. |
+| `value` | `string` | 是 | 要测试的后缀。 |
 
-**Returns**
+**返回值**
 
-`boolean` — whether the string ends with the suffix.
+`boolean` — 字符串是否以后缀结尾。
 
-**Example**
+**示例**
 
 ```javascript
 return "AuroraScript".endsWith("Script"); // true
@@ -227,22 +227,22 @@ return "AuroraScript".endsWith("Script"); // true
 
 ### `text.substring(start, [end])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `start` | `number` | Yes | Index of the first code unit to copy. |
-| `end` | `number` | No | Index after the last code unit to copy. |
+| `start` | `number` | 是 | 要复制的首个代码单元的索引。 |
+| `end` | `number` | 否 | 最后一个要复制代码单元之后的索引。 |
 
-**Returns**
+**返回值**
 
-`string` — the extracted substring.
+`string` — 提取的子字符串。
 
-**Behavior**
+**行为**
 
-Indexes are clamped to the valid bounds of the string, and the runtime swaps `start` and `end` when `start > end`.
+索引会被限制在字符串的有效范围内；当 `start > end` 时，运行时会交换 `start` 与 `end`。
 
-**Example**
+**示例**
 
 ```javascript
 return "Aurora".substring(0, 3); // "Aur"
@@ -250,18 +250,18 @@ return "Aurora".substring(0, 3); // "Aur"
 
 ### `text.slice(start, [end])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `start` | `number` | Yes | Index of the first code unit to copy. |
-| `end` | `number` | No | Index after the last code unit to copy. |
+| `start` | `number` | 是 | 要复制的首个代码单元的索引。 |
+| `end` | `number` | 否 | 最后一个要复制代码单元之后的索引。 |
 
-**Returns**
+**返回值**
 
-`string` — the extracted slice.
+`string` — 提取的切片。
 
-**Example**
+**示例**
 
 ```javascript
 return "Aurora".slice(3); // "ora"
@@ -269,21 +269,21 @@ return "Aurora".slice(3); // "ora"
 
 ### `text.split([separator])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `separator` | `string` | No | Delimiter that separates the segments. |
+| `separator` | `string` | 否 | 分隔各段的定界符。 |
 
-**Returns**
+**返回值**
 
-`array` — the resulting segments.
+`array` — 得到的段。
 
-**Behavior**
+**行为**
 
-Omitting the separator returns an array containing the original text as its only element.
+省略分隔符时，返回仅包含原文本作为唯一元素的数组。
 
-**Example**
+**示例**
 
 ```javascript
 return "a,b,c".split(",").length; // 3
@@ -291,17 +291,17 @@ return "a,b,c".split(",").length; // 3
 
 ### `text.match(pattern)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `pattern` | `regex` or `string` | Yes | A [Regex](API-Regex) instance or a pattern string. |
+| `pattern` | `regex` or `string` | 是 | [Regex](API-Regex) 实例或模式字符串。 |
 
-**Returns**
+**返回值**
 
-`any` — the match result, or `null` when there is no match.
+`any` — 匹配结果；无匹配时为 `null`。
 
-**Example**
+**示例**
 
 ```javascript
 return "v42".match(new Regex("[0-9]+"));
@@ -309,20 +309,20 @@ return "v42".match(new Regex("[0-9]+"));
 
 ### `text.matchAll(pattern)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `pattern` | `regex` or `string` | Yes | A [Regex](API-Regex) instance or a pattern string. |
+| `pattern` | `regex` or `string` | 是 | [Regex](API-Regex) 实例或模式字符串。 |
 
-**Returns**
+**返回值**
 
-`array` — every match found in the string.
+`array` — 字符串中的全部匹配。
 
 > [!IMPORTANT]
-> Collecting all matches requires a global regex. Pass the `g` flag, as in `new Regex("[0-9]", "g")`.
+> 收集所有匹配需要全局正则。请传入 `g` 标志，例如 `new Regex("[0-9]", "g")`。
 
-**Example**
+**示例**
 
 ```javascript
 return "a1b2".matchAll(new Regex("[0-9]", "g")).length; // 2
@@ -330,22 +330,22 @@ return "a1b2".matchAll(new Regex("[0-9]", "g")).length; // 2
 
 ### `text.replace(pattern, replacement)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `pattern` | `string` or `regex` | Yes | Literal text or a [Regex](API-Regex) instance to match. |
-| `replacement` | `string` or `function` | Yes | Replacement text, or a callback that produces the replacement for each match. |
+| `pattern` | `string` or `regex` | 是 | 要匹配的文本字面量或 [Regex](API-Regex) 实例。 |
+| `replacement` | `string` or `function` | 是 | 替换文本，或为每次匹配生成替换内容的回调。 |
 
-**Returns**
+**返回值**
 
-`string` — new text with the matches replaced.
+`string` — 匹配已替换的新文本。
 
-**Behavior**
+**行为**
 
-A global regex replaces every match. A string pattern uses literal text-match replacement semantics.
+全局正则会替换所有匹配。字符串模式使用字面量文本匹配替换语义。
 
-**Example**
+**示例**
 
 ```javascript
 return "a-b".replace("-", ":"); // "a:b"
@@ -353,18 +353,18 @@ return "a-b".replace("-", ":"); // "a:b"
 
 ### `text.padLeft(width, padding)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `width` | `number` | Yes | Target total length. |
-| `padding` | `string` | Yes | Padding text; its first character is used. |
+| `width` | `number` | 是 | 目标总长度。 |
+| `padding` | `string` | 是 | 填充文本；使用其首个字符。 |
 
-**Returns**
+**返回值**
 
-`string` — the padded text.
+`string` — 填充后的文本。
 
-**Example**
+**示例**
 
 ```javascript
 return "7".padLeft(3, "0"); // "007"
@@ -372,18 +372,18 @@ return "7".padLeft(3, "0"); // "007"
 
 ### `text.padRight(width, padding)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `width` | `number` | Yes | Target total length. |
-| `padding` | `string` | Yes | Padding text; its first character is used. |
+| `width` | `number` | 是 | 目标总长度。 |
+| `padding` | `string` | 是 | 填充文本；使用其首个字符。 |
 
-**Returns**
+**返回值**
 
-`string` — the padded text.
+`string` — 填充后的文本。
 
-**Example**
+**示例**
 
 ```javascript
 return "7".padRight(3, "_"); // "7__"
@@ -391,15 +391,15 @@ return "7".padRight(3, "_"); // "7__"
 
 ### `text.trim()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`string` — new text with leading and trailing whitespace removed.
+`string` — 去除首尾空白后的新文本。
 
-**Example**
+**示例**
 
 ```javascript
 return "  Aurora  ".trim(); // "Aurora"
@@ -407,15 +407,15 @@ return "  Aurora  ".trim(); // "Aurora"
 
 ### `text.trimLeft()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`string` — new text with leading whitespace removed.
+`string` — 去除首部空白后的新文本。
 
-**Example**
+**示例**
 
 ```javascript
 return "  Aurora".trimLeft(); // "Aurora"
@@ -423,15 +423,15 @@ return "  Aurora".trimLeft(); // "Aurora"
 
 ### `text.trimRight()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`string` — new text with trailing whitespace removed.
+`string` — 去除尾部空白后的新文本。
 
-**Example**
+**示例**
 
 ```javascript
 return "Aurora  ".trimRight(); // "Aurora"
@@ -439,21 +439,21 @@ return "Aurora  ".trimRight(); // "Aurora"
 
 ### `text.charCodeAt(index)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `index` | `number` | Yes | Zero-based code-unit index. |
+| `index` | `number` | 是 | 从零开始的代码单元索引。 |
 
-**Returns**
+**返回值**
 
-`number` — the UTF-16 code unit at the index.
+`number` — 该索引处的 UTF-16 代码单元。
 
-**Behavior**
+**行为**
 
-An index outside the string returns `NaN` rather than raising an error.
+索引超出字符串范围时返回 `NaN`，不会抛出错误。
 
-**Example**
+**示例**
 
 ```javascript
 return "A".charCodeAt(0); // 65
@@ -461,15 +461,15 @@ return "A".charCodeAt(0); // 65
 
 ### `text.toLowerCase()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`string` — a lowercase copy.
+`string` — 小写副本。
 
-**Example**
+**示例**
 
 ```javascript
 return "Aurora".toLowerCase(); // "aurora"
@@ -477,15 +477,15 @@ return "Aurora".toLowerCase(); // "aurora"
 
 ### `text.toUpperCase()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`string` — an uppercase copy.
+`string` — 大写副本。
 
-**Example**
+**示例**
 
 ```javascript
 return "Aurora".toUpperCase(); // "AURORA"
@@ -493,15 +493,15 @@ return "Aurora".toUpperCase(); // "AURORA"
 
 ### `text.toString()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`string` — the same string value.
+`string` — 相同的字符串值。
 
-**Example**
+**示例**
 
 ```javascript
 return "Aurora".toString(); // "Aurora"

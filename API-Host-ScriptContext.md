@@ -1,20 +1,20 @@
 # ScriptContext
 
-Execution context passed to advanced host callbacks and compiled block invocations.
+传递给高级 host 回调和已编译块调用的执行上下文。
 
-Namespace: `AuroraScript.Runtime`. Kind: class.
+命名空间：`AuroraScript.Runtime`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Execution context passed to advanced host callbacks and compiled block invocations.
+传递给高级 host 回调和已编译块调用的执行上下文。
 
-Use this type mainly for custom CLR callbacks and advanced closure invocation.
+此类型主要用于自定义 CLR 回调和高级闭包调用。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptContext`.
+`ScriptContext` 的最小用法。
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -24,46 +24,46 @@ var context = new ScriptContext(domain);
 Console.WriteLine(context.Domain == domain); // True
 ```
 
-## Constructors
+## 构造函数
 
 ### `ScriptContext(ScriptDomain domain)`
 
-Creates a `ScriptContext` instance.
+创建 `ScriptContext` 实例。
 
 ```csharp
 ScriptContext(ScriptDomain domain)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `domain` | `ScriptDomain` | Yes | Execution domain associated with the context. |
+| `domain` | `ScriptDomain` | 是 | 与上下文关联的执行域。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptContext` instance.
+新的 `ScriptContext` 实例。
 
 ### `ScriptContext(ScriptDomain domain, ScriptObject userState)`
 
-Creates a `ScriptContext` instance.
+创建 `ScriptContext` 实例。
 
 ```csharp
 ScriptContext(ScriptDomain domain, ScriptObject userState)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `domain` | `ScriptDomain` | Yes | Execution domain associated with the context. |
-| `userState` | `ScriptObject` | Yes | Optional host state available during execution. |
+| `domain` | `ScriptDomain` | 是 | 与上下文关联的执行域。 |
+| `userState` | `ScriptObject` | 是 | 执行期间可用的可选 host 状态。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptContext` instance.
+新的 `ScriptContext` 实例。
 
-## Properties
+## 属性
 
 ### `Domain`
 
@@ -71,13 +71,13 @@ A new `ScriptContext` instance.
 ScriptDomain Domain
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptDomain`.
+返回 `ScriptDomain`。
 
 ### `Engine`
 
@@ -85,13 +85,13 @@ Returns `ScriptDomain`.
 AuroraEngine Engine
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `AuroraEngine`.
+返回 `AuroraEngine`。
 
 ### `Global`
 
@@ -99,13 +99,13 @@ Returns `AuroraEngine`.
 ScriptGlobal Global
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptGlobal`.
+返回 `ScriptGlobal`。
 
 ### `Module`
 
@@ -113,13 +113,13 @@ Returns `ScriptGlobal`.
 ScriptModule Module
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptModule`.
+返回 `ScriptModule`。
 
 ### `UserState`
 
@@ -127,13 +127,13 @@ Returns `ScriptModule`.
 ScriptObject UserState
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptObject`.
+返回 `ScriptObject`。
 
 ### `Target`
 
@@ -141,13 +141,13 @@ Returns `ScriptObject`.
 ClosureFunction Target
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ClosureFunction`.
+返回 `ClosureFunction`。
 
 ### `Location`
 
@@ -155,15 +155,15 @@ Returns `ClosureFunction`.
 long Location
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `long`.
+返回 `long`。
 
-## Methods
+## 方法
 
 ### `With`
 
@@ -183,17 +183,17 @@ ScriptContext With(ScriptModule module, ClosureFunction closure, ScriptObject us
 - `ScriptContext With(ClosureFunction closure)`
 - `ScriptContext With(ScriptModule module, ClosureFunction closure, ScriptObject userState)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `module` | `ScriptModule` | Varies | Script module to associate or execute. |
-| `closure` | `ClosureFunction` | Varies | Closure function to invoke. |
-| `userState` | `ScriptObject` | Varies | User state associated with the execution context. |
+| `module` | `ScriptModule` | 视情况而定 | 要关联或执行的脚本模块。 |
+| `closure` | `ClosureFunction` | 视情况而定 | 要调用的闭包函数。 |
+| `userState` | `ScriptObject` | 视情况而定 | 与执行上下文关联的用户状态。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptContext`.
+返回 `ScriptContext`。
 
 ### `CallStack`
 
@@ -201,13 +201,13 @@ Returns `ScriptContext`.
 AuroraStackTrace[] CallStack()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `AuroraStackTrace[]`.
+返回 `AuroraStackTrace[]`。
 
 ### `StackTrace`
 
@@ -215,10 +215,10 @@ Returns `AuroraStackTrace[]`.
 List<AuroraStackTrace> StackTrace()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `List<AuroraStackTrace>`.
+返回 `List<AuroraStackTrace>`。

@@ -1,47 +1,47 @@
 # Object
 
-Object creation plus comparison, copying, enumeration, and freezing utilities.
+对象创建以及比较、复制、枚举和冻结工具。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`Object` creates ordinary objects and provides the utility helpers used to compare, copy, enumerate, and freeze them. Use the `{}` literal for ordinary objects; use the constructor when an object must be derived from an existing prototype.
+`Object` 创建普通对象，并提供用于比较、复制、枚举和冻结对象的实用辅助方法。普通对象请使用 `{}` 字面量；当对象必须从现有原型派生时，使用构造函数。
 
-`Object` is callable, so `Object(prototype)` and `new Object(prototype)` both produce an object.
+`Object` 可调用，因此 `Object(prototype)` 与 `new Object(prototype)` 均会生成对象。
 
-## Quick Reference
+## 快速参考
 
-| Member | Returns | Summary |
+| Member | Returns | 摘要 |
 | --- | --- | --- |
-| `Object([prototype])` | `object` | Creates an empty object, or one derived from the supplied object. |
-| `Object.equal$(left, right)` | `boolean` | Strict object equality. |
-| `Object.equal(left, right)` | `boolean` | Value equality for supported values. |
-| `Object.deepEqual(left, right)` | `boolean` | Deep structural equality. |
-| `Object.assign(target, ...sources)` | `object` | Copies enumerable properties into a target object. |
-| `Object.keys(value)` | `string[]` | Enumerable property names. |
-| `Object.clone(value)` | `any` | Shallow clone. |
-| `Object.deepClone(value)` | `any` | Deep clone. |
-| `Object.extends(prototype)` | `null` | Creates an object that extends a prototype. Not recommended. |
-| `Object.freeze(value)` | `null` | Freezes an object to prevent mutation. |
-| `object.length` | `number` | Number of enumerable members. |
-| `object.toString()` | `string` | String representation. |
+| `Object([prototype])` | `object` | 创建空对象，或从所提供对象派生的对象。 |
+| `Object.equal$(left, right)` | `boolean` | 严格对象相等。 |
+| `Object.equal(left, right)` | `boolean` | 受支持值的值相等。 |
+| `Object.deepEqual(left, right)` | `boolean` | 深度结构相等。 |
+| `Object.assign(target, ...sources)` | `object` | 将可枚举属性复制到目标对象。 |
+| `Object.keys(value)` | `string[]` | 可枚举属性名。 |
+| `Object.clone(value)` | `any` | 浅层克隆。 |
+| `Object.deepClone(value)` | `any` | 深度克隆。 |
+| `Object.extends(prototype)` | `null` | 创建扩展原型的对象。不推荐。 |
+| `Object.freeze(value)` | `null` | 冻结对象以防止修改。 |
+| `object.length` | `number` | 可枚举成员数量。 |
+| `object.toString()` | `string` | 字符串表示。 |
 
-## Constructors
+## 构造函数
 
 ### `Object([prototype])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `prototype` | `object` | No | Object to derive from. |
+| `prototype` | `object` | 否 | 要派生自的对象。 |
 
-**Returns**
+**返回值**
 
-`object` — an empty object, or an object derived from the supplied object.
+`object` — 空对象，或从所提供对象派生的对象。
 
-**Example**
+**示例**
 
 ```javascript
 var base = { kind: "base" };
@@ -49,36 +49,36 @@ var item = new Object(base);
 return item.kind; // "base"
 ```
 
-## Properties
+## 属性
 
 ### `object.length`
 
-**Returns**
+**返回值**
 
-`number` — the number of enumerable members.
+`number` — 可枚举成员数量。
 
-**Example**
+**示例**
 
 ```javascript
 return ({ first: 1, second: 2 }).length; // 2
 ```
 
-## Methods
+## 方法
 
 ### `Object.equal$(left, right)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `left` | `any` | Yes | First value in the comparison. |
-| `right` | `any` | Yes | Second value in the comparison. |
+| `left` | `any` | 是 | 比较中的第一个值。 |
+| `right` | `any` | 是 | 比较中的第二个值。 |
 
-**Returns**
+**返回值**
 
-`boolean` — the strict object equality result.
+`boolean` — 严格对象相等的结果。
 
-**Example**
+**示例**
 
 ```javascript
 var value = {};
@@ -87,18 +87,18 @@ return Object.equal$(value, value); // true
 
 ### `Object.equal(left, right)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `left` | `any` | Yes | First value in the comparison. |
-| `right` | `any` | Yes | Second value in the comparison. |
+| `left` | `any` | 是 | 比较中的第一个值。 |
+| `right` | `any` | 是 | 比较中的第二个值。 |
 
-**Returns**
+**返回值**
 
-`boolean` — the value equality result for supported values.
+`boolean` — 受支持值的值相等结果。
 
-**Example**
+**示例**
 
 ```javascript
 return Object.equal("aurora", "aurora"); // true
@@ -106,18 +106,18 @@ return Object.equal("aurora", "aurora"); // true
 
 ### `Object.deepEqual(left, right)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `left` | `any` | Yes | First value in the comparison. |
-| `right` | `any` | Yes | Second value in the comparison. |
+| `left` | `any` | 是 | 比较中的第一个值。 |
+| `right` | `any` | 是 | 比较中的第二个值。 |
 
-**Returns**
+**返回值**
 
-`boolean` — the deep structural equality result.
+`boolean` — 深度结构相等的结果。
 
-**Example**
+**示例**
 
 ```javascript
 return Object.deepEqual({ id: 1 }, { id: 1 }); // true
@@ -125,22 +125,22 @@ return Object.deepEqual({ id: 1 }, { id: 1 }); // true
 
 ### `Object.assign(target, ...sources)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `target` | `object` | Yes | Object that receives the copied properties. |
-| `sources` | `object` | Yes | One or more source objects, passed as variadic arguments. |
+| `target` | `object` | 是 | 接收复制属性的对象。 |
+| `sources` | `object` | 是 | 一个或多个源对象，以可变参数形式传入。 |
 
-**Returns**
+**返回值**
 
-`object` — the same `target`.
+`object` — 同一个 `target`。
 
-**Behavior**
+**行为**
 
-Copies enumerable properties from each source in order, so a later source overwrites an earlier one. `target` is mutated in place.
+按顺序从每个源复制可枚举属性，因此后一个源会覆盖前一个源。`target` 被原地修改。
 
-**Example**
+**示例**
 
 ```javascript
 var target = { a: 1 };
@@ -150,17 +150,17 @@ return target.b; // 2
 
 ### `Object.keys(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `object` | Yes | Object to enumerate. |
+| `value` | `object` | 是 | 要枚举的对象。 |
 
-**Returns**
+**返回值**
 
-`string[]` — the enumerable property names.
+`string[]` — 可枚举属性名。
 
-**Example**
+**示例**
 
 ```javascript
 return Object.keys({ left: 1, right: 2 }).length; // 2
@@ -168,21 +168,21 @@ return Object.keys({ left: 1, right: 2 }).length; // 2
 
 ### `Object.clone(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | Yes | Value to shallow-clone. |
+| `value` | `any` | 是 | 要浅层克隆的值。 |
 
-**Returns**
+**返回值**
 
-`any` — a copy of the top level.
+`any` — 顶层的副本。
 
-**Behavior**
+**行为**
 
-Nested objects are shared with the original, not copied.
+嵌套对象与原对象共享，不会被复制。
 
-**Example**
+**示例**
 
 ```javascript
 var source = { nested: { value: 1 } };
@@ -192,17 +192,17 @@ return copy.nested == source.nested; // true
 
 ### `Object.deepClone(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | Yes | Value to deep-clone. |
+| `value` | `any` | 是 | 要深度克隆的值。 |
 
-**Returns**
+**返回值**
 
-`any` — an independent deep copy.
+`any` — 独立的深度副本。
 
-**Example**
+**示例**
 
 ```javascript
 var source = { nested: { value: 1 } };
@@ -213,20 +213,20 @@ return source.nested.value; // 1
 
 ### `Object.extends(prototype)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `prototype` | `object` | Yes | Prototype or object to extend. |
+| `prototype` | `object` | 是 | 要扩展的原型或对象。 |
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
 > [!CAUTION]
-> The current implementation does not return a usable derived object. Do not use `Object.extends` in production code; use `Object(prototype)` when an object must be derived from another object.
+> 当前实现不会返回可用的派生对象。请勿在生产代码中使用 `Object.extends`；当对象必须从另一对象派生时，请使用 `Object(prototype)`。
 
-**Example**
+**示例**
 
 ```javascript
 var result = Object.extends({ kind: "base" });
@@ -235,21 +235,21 @@ return result; // do not rely on this result
 
 ### `Object.freeze(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `object` | Yes | Object to freeze. |
+| `value` | `object` | 是 | 要冻结的对象。 |
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
-**Behavior**
+**行为**
 
-Prevents later mutation of the object. Apply it once shared configuration has been fully initialized.
+阻止对象后续被修改。在共享配置完全初始化后应用它。
 
-**Example**
+**示例**
 
 ```javascript
 var settings = { enabled: true };
@@ -259,15 +259,15 @@ return settings.enabled; // true
 
 ### `object.toString()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`string` — a string representation of the object.
+`string` — 对象的字符串表示。
 
-**Example**
+**示例**
 
 ```javascript
 return ({ name: "Aurora" }).toString();

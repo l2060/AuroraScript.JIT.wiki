@@ -1,18 +1,18 @@
 # SourceSpan
 
-Source location range used by diagnostics.
+诊断使用的源代码位置范围。
 
-Namespace: `AuroraScript.Compiler`. Kind: struct.
+命名空间：`AuroraScript.Compiler`。种类：struct。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Source location range used by diagnostics.
+诊断使用的源代码位置范围。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `SourceSpan`.
+`SourceSpan` 的最小用法。
 
 ```csharp
 var span = new SourceSpan
@@ -27,7 +27,7 @@ var span = new SourceSpan
 Console.WriteLine(span);
 ```
 
-## Properties
+## 属性
 
 ### `None`
 
@@ -35,13 +35,13 @@ Console.WriteLine(span);
 static readonly SourceSpan None
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `SourceSpan`.
+返回 `SourceSpan`。
 
 ```csharp
 var noLocation = SourceSpan.None;
@@ -53,13 +53,13 @@ var noLocation = SourceSpan.None;
 int StartLine
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `StartColumn`
 
@@ -67,13 +67,13 @@ Returns `int`.
 int StartColumn
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `EndLine`
 
@@ -81,13 +81,13 @@ Returns `int`.
 int EndLine
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `EndColumn`
 
@@ -95,13 +95,13 @@ Returns `int`.
 int EndColumn
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `Offset`
 
@@ -109,13 +109,13 @@ Returns `int`.
 int Offset
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `Length`
 
@@ -123,13 +123,13 @@ Returns `int`.
 int Length
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `FileName`
 
@@ -137,15 +137,15 @@ Returns `int`.
 string FileName
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
-## Methods
+## 方法
 
 ### `ToString`
 
@@ -153,10 +153,10 @@ Returns `string`.
 string ToString()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。

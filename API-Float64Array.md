@@ -1,14 +1,14 @@
 # Float64Array
 
-Fixed-length packed array of 64-bit floating-point numbers.
+固定长度的 64 位浮点数紧凑数组。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`Float64Array` is a primitive-backed array for allocation-efficient floating-point workloads. Elements live in contiguous native `double` storage and can hold fractions, general numeric values, `NaN`, and infinities.
+`Float64Array` 是用于分配高效浮点工作负载的原始类型支持数组。元素存储在连续的本地 `double` 内存中，可保存小数、一般数值、`NaN` 与无穷大。
 
-The length is fixed at construction. `push`, `pop`, and element deletion are unavailable; elements are read and written through numeric indexes.
+长度在构造时固定。不可用 `push`、`pop` 或删除元素；只能通过数值索引读写元素。
 
 ```javascript
 var weights = new Float64Array(2);
@@ -17,68 +17,68 @@ return weights[0]; // 1.25
 ```
 
 > [!WARNING]
-> Indexing outside `0` to `length - 1` raises a runtime error. Validate computed indexes before reading or writing.
+> 在 `0` 到 `length - 1` 范围外索引会触发运行时错误。读写前请验证计算出的索引。
 
-Use `Int32Array` when every element is a whole number, or `Array` when the element type must vary or the collection has to grow.
+当每个元素都是整数时使用 `Int32Array`；当元素类型必须可变或集合需要增长时使用 `Array`。
 
-## Constructors
+## 构造函数
 
 ### `new Float64Array([length])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `length` | `number` | No | Non-negative element count. Omitting it creates an empty array. |
+| `length` | `number` | 否 | 非负元素数量。省略则创建空数组。 |
 
-**Returns**
+**返回值**
 
-`Float64Array` — a fixed-length array whose elements start at `0`.
+`Float64Array` — 固定长度数组，元素初始为 `0`。
 
-**Example**
+**示例**
 
 ```javascript
 var rates = new Float64Array(4);
 return rates[3]; // 0
 ```
 
-## Properties
+## 属性
 
 ### `values.length`
 
-**Returns**
+**返回值**
 
-`number` — the fixed element count.
+`number` — 固定的元素数量。
 
-**Behavior**
+**行为**
 
-Read-only. The value never changes for a given instance.
+只读。对给定实例，该值永不改变。
 
-**Example**
+**示例**
 
 ```javascript
 return new Float64Array(5).length; // 5
 ```
 
-## Methods
+## 方法
 
 ### `values.fill([value])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | No | Value written to every element. Defaults to `0`. |
+| `value` | `number` | 否 | 写入每个元素的值。默认为 `0`。 |
 
-**Returns**
+**返回值**
 
-`Float64Array` — this array, so calls can be chained.
+`Float64Array` — 本数组，可链式调用。
 
-**Behavior**
+**行为**
 
-Every element is overwritten in place with the numeric conversion of the value.
+每个元素都会被就地覆盖为经数值转换后的值。
 
-**Example**
+**示例**
 
 ```javascript
 var rates = new Float64Array(3);

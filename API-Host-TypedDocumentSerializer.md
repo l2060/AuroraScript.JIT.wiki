@@ -1,18 +1,18 @@
 # TypedDocumentSerializer
 
-Static TDoc text serializer
+静态 TDoc 文本序列化器
 
-Namespace: `AuroraScript.Runtime.Serialization`. Kind: static class. Applies to **4.0.0**.
+命名空间：`AuroraScript.Runtime.Serialization`。种类：static class。适用于 **4.0.0**。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`TypedDocumentSerializer` is the minimal host text API: given an `AuroraEngine`, a `ScriptDatum`, or text, it directly serializes or deserializes TDoc.
+`TypedDocumentSerializer` 是最小 host 文本 API：给定 `AuroraEngine`、`ScriptDatum` 或文本，直接序列化或反序列化 TDoc。
 
-It suits one-off text conversion. Use [AuroraTypedDocument](API-Host-AuroraTypedDocument) when reusing an engine or reading and writing files or streams.
+适用于一次性文本转换。复用引擎或读写文件/流时，请使用 [AuroraTypedDocument](API-Host-AuroraTypedDocument)。
 
-## Quick Reference
+## 快速参考
 
 ```csharp
 using AuroraScript;
@@ -27,7 +27,7 @@ var value = TypedDocumentSerializer.Deserialize(engine, text);
 Console.WriteLine(value); // Aurora
 ```
 
-## Methods
+## 方法
 
 ### `Serialize`
 
@@ -35,27 +35,27 @@ Console.WriteLine(value); // Aurora
 static string Serialize(AuroraEngine engine, ScriptDatum value, TypedDocumentOptions options = null)
 ```
 
-Writes one AuroraScript value as standalone TDoc text.
+将单个 AuroraScript 值写为独立 TDoc 文本。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `engine` | `AuroraEngine` | Yes | AuroraScript engine used for date formatting and the CLR/CIL type registry. Cannot be `null`. |
-| `value` | `ScriptDatum` | Yes | AuroraScript value to serialize. |
-| `options` | `TypedDocumentOptions` | No | Optional text options; `TypedDocumentOptions.Default` is used when `null`. |
+| `engine` | `AuroraEngine` | 是 | 用于日期格式化和 CLR/CIL 类型注册表的 AuroraScript 引擎。不能为 `null`。 |
+| `value` | `ScriptDatum` | 是 | 要序列化的 AuroraScript 值。 |
+| `options` | `TypedDocumentOptions` | 否 | 可选文本选项；`null` 时使用 `TypedDocumentOptions.Default`。 |
 
-**Returns**
+**返回值**
 
-TDoc text.
+TDoc 文本。
 
-#### Behavior and exceptions
+#### 行为与异常
 
-Text contains no script `tdoc` marker; the default uses four-space indentation, trailing commas, and only type names that cannot be inferred from literals.
-Writing an unrepresentable runtime value does not fail because of that value: object properties are omitted; array elements and unrepresentable keys or values in a `HashMap` entry become `null`; and a root value becomes `null`. This includes functions, proxies, accessor properties, unregistered CLR/CIL objects, non-finite Numbers, and previously seen circular/shared references.
-Enumerable prototype properties of a `ScriptObject` are written as flat visible members; reading does not restore the prototype chain.
+文本不含脚本 `tdoc` 标记；默认使用四空格缩进、尾随逗号，且仅输出无法从字面量推断的类型名称。
+写入不可表示的运行时值不会因该值本身而失败：对象属性被省略；数组元素以及 `HashMap` 中不可表示的键或值条目变为 `null`；根值变为 `null`。这包括函数、代理、访问器属性、未注册的 CLR/CIL 对象、非有限 Number，以及先前见过的循环/共享引用。
+`ScriptObject` 的可枚举原型属性写为扁平可见成员；读取时不恢复原型链。
 
-**Simple Example**
+**简单示例**
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -73,28 +73,28 @@ Console.WriteLine(text); // 42.5
 static ScriptDatum Deserialize(AuroraEngine engine, string text, TypedDocumentOptions options = null)
 ```
 
-Reads standalone TDoc text as `ScriptDatum`. Root primitive values keep their original kind instead of always being wrapped as `ScriptObject`.
+将独立 TDoc 文本读取为 `ScriptDatum`。根基本类型值保持其原始种类，而不是始终包装为 `ScriptObject`。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `engine` | `AuroraEngine` | Yes | AuroraScript engine used for date formatting and the CLR/CIL type registry. Cannot be `null`. |
-| `text` | `string` | Yes | Complete TDoc text to read. Cannot be `null`. |
-| `options` | `TypedDocumentOptions` | No | Optional read and diagnostic options; `TypedDocumentOptions.Default` is used when `null`. |
+| `engine` | `AuroraEngine` | 是 | 用于日期格式化和 CLR/CIL 类型注册表的 AuroraScript 引擎。不能为 `null`。 |
+| `text` | `string` | 是 | 要读取的完整 TDoc 文本。不能为 `null`。 |
+| `options` | `TypedDocumentOptions` | 否 | 可选读取和诊断选项；`null` 时使用 `TypedDocumentOptions.Default`。 |
 
-**Returns**
+**返回值**
 
-Parsed `ScriptDatum`.
+解析后的 `ScriptDatum`。
 
-#### Behavior and exceptions
+#### 行为与异常
 
-Text may contain one root value only; unknown types, invalid type shapes, duplicate properties, or depth-limit violations throw `TypedDocumentException`.
-`Date` strings must match the engine `Runtime.DateTimeFormat`; CLR/CIL aliases must already be registered on the current engine.
+文本只能包含一个根值；未知类型、无效类型形状、重复属性或超出深度限制会抛出 `TypedDocumentException`。
+`Date` 字符串必须匹配引擎 `Runtime.DateTimeFormat`；CLR/CIL 别名必须已在当前引擎上注册。
 
-## Behavior
+## 行为
 
-`EmitTypeNames` defaults to `false`. By default it omits `Object`, `Array`, `String`, `Number`, and `Boolean` when a raw literal uniquely infers them; packed arrays and CLR/CIL types always retain type names. Set it to `true` to force every available type name.
+`EmitTypeNames` 默认为 `false`。默认情况下，当原始字面量能唯一推断时省略 `Object`、`Array`、`String`、`Number` 和 `Boolean`；打包数组和 CLR/CIL 类型始终保留类型名称。设为 `true` 可强制输出所有可用类型名称。
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -106,7 +106,7 @@ var compact = TypedDocumentSerializer.Serialize(
 Console.WriteLine(compact); // String "Aurora"
 ```
 
-## Related APIs
+## 相关 API
 
 - [AuroraTypedDocument](API-Host-AuroraTypedDocument)
 - [TypedDocumentOptions](API-Host-TypedDocumentOptions)

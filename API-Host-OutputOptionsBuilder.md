@@ -1,107 +1,107 @@
 # OutputOptionsBuilder
 
-Mutable builder used by EngineOptions.WithOutput.
+`EngineOptions.WithOutput` 使用的可变构建器。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Mutable builder used by `EngineOptions.WithOutput`.
+`EngineOptions.WithOutput` 使用的可变构建器。
 
-## Quick Reference
+## 快速参考
 
 ```csharp
 var options = EngineOptions.Default.WithOutput(builder => builder.WithAssemblyFile("generated/AuroraScripts.dll").WithConfused(false));
 ```
 
-## Constructors
+## 构造函数
 
 ### `OutputOptionsBuilder(OutputOptions options)`
 
-Initializes the builder from existing immutable options.
+从现有不可变选项初始化构建器。
 
 ```csharp
 OutputOptionsBuilder(OutputOptions options)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `options` | `OutputOptions` | Yes | Options copied into the mutable builder. |
+| `options` | `OutputOptions` | 是 | 复制到可变构建器中的选项。 |
 
-**Returns**
+**返回值**
 
-A new builder instance.
+新的构建器实例。
 
-## Properties
+## 属性
 
 ### `AssemblyFile`
 
-Gets or sets the persistent assembly output path.
+获取或设置持久化程序集输出路径。
 
 ```csharp
 string AssemblyFile
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ### `Confused`
 
-Gets or sets output confusion.
+获取或设置输出混淆。
 
 ```csharp
 bool Confused
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
-## Methods
+## 方法
 
 ### `WithAssemblyFile`
 
-Sets `AssemblyFile` and returns this builder for chaining.
+设置 `AssemblyFile` 并返回此构建器以支持链式调用。
 
 ```csharp
 OutputOptionsBuilder WithAssemblyFile(string value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `string` | Yes | New value for the persistent assembly output path. |
+| `value` | `string` | 是 | 持久化程序集输出路径的新值。 |
 
-**Returns**
+**返回值**
 
-Returns `OutputOptionsBuilder`.
+返回 `OutputOptionsBuilder`。
 
 ### `WithConfused`
 
-Sets `Confused` and returns this builder for chaining.
+设置 `Confused` 并返回此构建器以支持链式调用。
 
 ```csharp
 OutputOptionsBuilder WithConfused(bool value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `bool` | Yes | New value for output confusion. |
+| `value` | `bool` | 是 | 输出混淆的新值。 |
 
-**Returns**
+**返回值**
 
-Returns `OutputOptionsBuilder`.
+返回 `OutputOptionsBuilder`。

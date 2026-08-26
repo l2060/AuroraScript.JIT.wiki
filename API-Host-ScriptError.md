@@ -1,18 +1,18 @@
 # ScriptError
 
-Script-level error object exposed through runtime exceptions and script values.
+通过运行时异常和脚本值暴露的脚本级错误对象。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Script-level error object exposed through runtime exceptions and script values.
+通过运行时异常和脚本值暴露的脚本级错误对象。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptError`.
+`ScriptError` 的最小用法。
 
 ```javascript
 @module(MAIN);
@@ -22,7 +22,7 @@ export func run() {
 }
 ```
 
-## Properties
+## 属性
 
 ### `Message`
 
@@ -30,13 +30,13 @@ export func run() {
 string Message
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ### `StackTrace`
 
@@ -44,10 +44,10 @@ Returns `string`.
 AuroraStackTrace[] StackTrace
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `AuroraStackTrace[]`.
+返回 `AuroraStackTrace[]`。

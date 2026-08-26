@@ -1,18 +1,18 @@
 # ClrGetterDelegate
 
-Advanced delegate shape for host-backed dynamic getters.
+宿主支持的动态 getter 的高级委托形状。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: delegate.
+命名空间：`AuroraScript.Runtime.Types`。类型：delegate。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`ClrGetterDelegate` computes a property value on demand. The runtime passes the object being read and a `ref` result slot, so the host can return live state instead of a value captured earlier. Wrap a delegate in [BondingGetter](API-Host-BondingGetter) to expose it as a script-readable property.
+`ClrGetterDelegate` 按需计算属性值。运行时传递被读取的对象以及 `ref` 结果槽，因此宿主可以返回实时状态，而非先前捕获的值。将委托包装在 [BondingGetter](API-Host-BondingGetter) 中以将其暴露为脚本可读属性。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ClrGetterDelegate`.
+`ClrGetterDelegate` 的最小用法。
 
 ```csharp
 ClrGetterDelegate getAnswer = (
@@ -23,7 +23,7 @@ ClrGetterDelegate getAnswer = (
 };
 ```
 
-## Methods
+## 方法
 
 ### `Invoke`
 
@@ -31,22 +31,22 @@ ClrGetterDelegate getAnswer = (
 void Invoke(ScriptObject @object, ref ScriptDatum result)
 ```
 
-Delegate signature invoked by the runtime on each property read.
+每次属性读取时由运行时调用的委托签名。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `object` | `ScriptObject` | Yes | Object the property is read from. |
-| `result` | `ref ScriptDatum` | Yes | Slot receiving the read value. |
+| `object` | `ScriptObject` | 是 | 读取属性的对象。 |
+| `result` | `ref ScriptDatum` | 是 | 接收读取值的槽。 |
 
-**Returns**
+**返回值**
 
-None. The read value is written to `result`.
+无。读取值写入 `result`。
 
-**Behavior**
+**行为**
 
-The callback runs on every read, so keep it cheap and free of side effects.
+每次读取都会运行回调，因此保持其轻量且无副作用。
 
 ```csharp
 ClrGetterDelegate now = (

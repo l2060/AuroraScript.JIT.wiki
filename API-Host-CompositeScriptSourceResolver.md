@@ -1,24 +1,24 @@
 # CompositeScriptSourceResolver
 
-Ordered resolver composition. Earlier resolvers have higher priority.
+有序解析器组合。靠前的解析器优先级更高。
 
-Namespace: `AuroraScript.Source`. Kind: class.
+命名空间：`AuroraScript.Source`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`CompositeScriptSourceResolver` chains several [IScriptSourceResolver](API-Host-IScriptSourceResolver) instances into one. Order is the priority rule: a memory overlay placed before a file-system resolver can shadow disk files whose resolved target falls under the memory root. Create one with `ScriptSources.Composite(...)` or by calling `Add` repeatedly.
+`CompositeScriptSourceResolver` 将多个 [IScriptSourceResolver](API-Host-IScriptSourceResolver) 实例链接为一个。顺序是优先级规则：放在文件系统解析器之前的内存覆盖层可以遮蔽解析目标落在内存根下的磁盘文件。使用 `ScriptSources.Composite(...)` 创建，或反复调用 `Add`。
 
 > [!NOTE]
-> - `ResolveAsync` tries resolvers in order with the original importer and requested path. The first non-null reference wins.
-> - `GetSourceAsync` routes by exact normalized `ScriptSourceReference.BaseDirectory`, not by scanning target paths.
-> - `GetAllSourcesAsync` de-duplicates by normalized `ScriptSource.FullPath` so earlier sources hide later sources with the same identity.
-> - No `ProviderId` is required; resolver order and `BaseDirectory` identify the selected provider.
+> - `ResolveAsync` 按顺序尝试解析器，使用原始导入器和请求路径。第一个非 null 引用获胜。
+> - `GetSourceAsync` 按精确规范化的 `ScriptSourceReference.BaseDirectory` 路由，而非扫描目标路径。
+> - `GetAllSourcesAsync` 按规范化的 `ScriptSource.FullPath` 去重，因此靠前的源会隐藏具有相同标识的靠后源。
+> - 不需要 `ProviderId`；解析器顺序和 `BaseDirectory` 标识所选提供程序。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `CompositeScriptSourceResolver`.
+`CompositeScriptSourceResolver` 的最小用法。
 
 ```csharp
 var resolver = ScriptSources.Composite(
@@ -27,7 +27,7 @@ var resolver = ScriptSources.Composite(
     ScriptSources.FileSystem("./scripts"));
 ```
 
-## Properties
+## 属性
 
 ### `Root`
 
@@ -35,21 +35,21 @@ var resolver = ScriptSources.Composite(
 string Root
 ```
 
-Normalized root reported by the composition.
+组合报告的规范化根。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(resolver.Root);
 ```
 
-## Methods
+## 方法
 
 ### `Add`
 
@@ -57,21 +57,21 @@ Console.WriteLine(resolver.Root);
 CompositeScriptSourceResolver Add(IScriptSourceResolver resolver)
 ```
 
-Adds a resolver and caches its normalized root for later routing.
+添加解析器并缓存其规范化根以供后续路由。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `resolver` | `IScriptSourceResolver` | Yes | Resolver to append. Later entries have lower priority. |
+| `resolver` | `IScriptSourceResolver` | 是 | 要追加的解析器。靠后的条目优先级更低。 |
 
-**Returns**
+**返回值**
 
-Returns the same `CompositeScriptSourceResolver`, so calls can be chained.
+返回同一 `CompositeScriptSourceResolver`，因此可以链式调用。
 
-**Behavior**
+**行为**
 
-Roots are normalized when the resolver is added, not on every comparison, so add resolvers during host setup rather than during compilation.
+根在添加解析器时规范化，而非在每次比较时，因此在宿主设置期间添加解析器，而非在编译期间。
 
 ```csharp
 var resolver = new CompositeScriptSourceResolver()

@@ -1,35 +1,35 @@
-# Tooling
+# 工具链
 
-Choose the AuroraScript MCP server, language server, or Visual Studio extension for your workflow.
+根据工作流选择 AuroraScript MCP 服务器、语言服务器或 Visual Studio 扩展。
 
-Applies to **4.0.0**.
+适用于 **4.0.0**。
 
-[Home](Home)
+[首页](Home)
 
 <details>
-<summary>On this page</summary>
+<summary>本页目录</summary>
 
-- [Tool Directory](#tool-directory)
-- [Security note](#security-note)
-- [Next steps](#next-steps)
+- [工具目录](#tool-directory)
+- [安全说明](#security-note)
+- [后续步骤](#next-steps)
 
 </details>
 
-## Tool Directory
+## 工具目录
 
-AuroraScript language tooling lives in `language-tools/` in the repository. The tools share parsing, semantic indexing, diagnostics, and definition support; their language materials come from the packaged `documents/` directory.
+AuroraScript 语言工具位于仓库的 `language-tools/`。各工具共享解析、语义索引、诊断与定义支持；语言材料来自打包的 `documents/` 目录。
 
-- [MCP Server](Tooling-MCP): provides documentation, API lookup, validation, and execution capabilities to AI clients.
-- [Language Server](Tooling-Language-Server): provides diagnostics, completion, hover, and navigation to LSP clients.
-- [Visual Studio Extension](Tooling-Visual-Studio): provides script editing, navigation, and debugging integration.
+- [MCP 服务器](Tooling-MCP)：为 AI 客户端提供文档、API 查询、验证与执行能力。
+- [语言服务器](Tooling-Language-Server)：为 LSP 客户端提供诊断、补全、悬停与导航。
+- [Visual Studio 扩展](Tooling-Visual-Studio)：提供脚本编辑、导航与调试集成。
 
-## Security note
+## 安全说明
 
 > [!WARNING]
-> Tools can process scripts and potentially local files. Enable configurations capable of execution or file access only for trusted workspaces.
+> 工具可处理脚本并可能访问本地文件。仅对受信任的工作区启用具备执行或文件访问能力的配置。
 
-## Next steps
+## 后续步骤
 
-- [MCP Server](Tooling-MCP) for AI-assisted documentation, checks, and execution.
-- [Language Server](Tooling-Language-Server) for LSP integration.
-- [AuroraScript for Visual Studio](Tooling-Visual-Studio) for the VSIX workflow.
+- [MCP 服务器](Tooling-MCP) 用于 AI 辅助文档、检查与执行。
+- [语言服务器](Tooling-Language-Server) 用于 LSP 集成。
+- [AuroraScript for Visual Studio](Tooling-Visual-Studio) 用于 VSIX 工作流。

@@ -1,14 +1,14 @@
 # RuntimeOptions
 
-Runtime settings used while scripts execute
+脚本执行时使用的运行时设置
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`RuntimeOptions` is the immutable `EngineOptions.Runtime` snapshot. Configure it through `EngineOptions.WithRuntime` and `RuntimeOptionsBuilder`.
+`RuntimeOptions` 是不可变的 `EngineOptions.Runtime` 快照。通过 `EngineOptions.WithRuntime` 和 `RuntimeOptionsBuilder` 进行配置。
 
-## Properties
+## 属性
 
 ### `Default`
 
@@ -16,15 +16,15 @@ Runtime settings used while scripts execute
 static readonly RuntimeOptions Default
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `RuntimeOptions`.
+返回 `RuntimeOptions`。
 
-**Example**
+**示例**
 
 ```csharp
 var value = RuntimeOptions.Default;
@@ -36,13 +36,13 @@ var value = RuntimeOptions.Default;
 bool EnableHotReload
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `JsonSerializer`
 
@@ -50,13 +50,13 @@ Returns `bool`.
 ScriptJsonSerializer JsonSerializer
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptJsonSerializer`.
+返回 `ScriptJsonSerializer`。
 
 ### `DateTimeFormat`
 
@@ -64,13 +64,13 @@ Returns `ScriptJsonSerializer`.
 string DateTimeFormat
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ### `ConsoleStdOut`
 
@@ -78,13 +78,13 @@ Returns `string`.
 TextWriter ConsoleStdOut
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `TextWriter`.
+返回 `TextWriter`。
 
 ### `ConsoleErrorOut`
 
@@ -92,13 +92,13 @@ Returns `TextWriter`.
 TextWriter ConsoleErrorOut
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `TextWriter`.
+返回 `TextWriter`。
 
 ### `StringPooling`
 
@@ -106,10 +106,10 @@ Returns `TextWriter`.
 StringPoolingStrategy StringPooling
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `StringPoolingStrategy`.
+返回 `StringPoolingStrategy`。

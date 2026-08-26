@@ -1,21 +1,21 @@
 # Extended
 
-Host callback helpers for reading `ScriptDatum` spans and checking runtime value flags.
+用于读取 `ScriptDatum` span 和检查运行时值标志的宿主回调辅助类。
 
-Namespace: `AuroraScript`. Kind: class.
+命名空间：`AuroraScript`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`Extended` is a static class of extension methods. The span readers pull a typed value out of a positional argument span without copying or boxing it, and `Include` tests a [ValueKind](API-Host-ValueKind) flag.
+`Extended` 是扩展方法的静态类。span 读取器从位置参数 span 中提取类型化值，无需复制或装箱；`Include` 测试 [ValueKind](API-Host-ValueKind) 标志。
 
 > [!NOTE]
-> These helpers are mainly useful inside [ClrDatumDelegate](API-Host-ClrDatumDelegate) or other raw `ScriptDatum` host callbacks.
+> 这些辅助方法主要在 [ClrDatumDelegate](API-Host-ClrDatumDelegate) 或其他原始 `ScriptDatum` 宿主回调中有用。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `Extended`.
+`Extended` 的最小用法。
 
 ```csharp
 Span<ScriptDatum> args = [ScriptDatum.FromNumber(42)];
@@ -26,7 +26,7 @@ if (args.TryGetInt32(0, out var value))
 }
 ```
 
-## Methods
+## 方法
 
 ### `Include`
 
@@ -34,18 +34,18 @@ if (args.TryGetInt32(0, out var value))
 static bool Include(this ValueKind valueKind, ValueKind flag)
 ```
 
-Tests whether a value kind contains a flag.
+测试值种类是否包含某个标志。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `valueKind` | `ValueKind` | Yes | Value kind to inspect. |
-| `flag` | `ValueKind` | Yes | Flag to test for. |
+| `valueKind` | `ValueKind` | 是 | 要检查的值种类。 |
+| `flag` | `ValueKind` | 是 | 要测试的标志。 |
 
-**Returns**
+**返回值**
 
-`true` when the flag is set; otherwise `false`.
+标志已设置时返回 `true`；否则返回 `false`。
 
 ```csharp
 if (datum.Kind.Include(ValueKind.String))
@@ -54,7 +54,7 @@ if (datum.Kind.Include(ValueKind.String))
 }
 ```
 
-### Span readers
+### Span 读取器
 
 ```csharp
 static bool TryGetNumber(this Span<ScriptDatum> source, int index, out double value)
@@ -69,25 +69,25 @@ static bool TryGetBoolean(this Span<ScriptDatum> source, int index, out bool val
 static bool TryGetRef(this Span<ScriptDatum> source, int index, ref ScriptDatum value)
 ```
 
-Reads one positional argument as a specific type.
+将单个位置参数读取为特定类型。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `source` | `Span<ScriptDatum>` | Yes | Argument span supplied to the host callback. |
-| `index` | `int` | Yes | Zero-based argument index to read. |
-| `value` | `out` or `ref` parameter | Yes | Receives the read value. Its type depends on the reader. |
+| `source` | `Span<ScriptDatum>` | 是 | 传递给宿主回调的参数 span。 |
+| `index` | `int` | 是 | 要读取的从零开始的参数索引。 |
+| `value` | `out` 或 `ref` 参数 | 是 | 接收读取值。类型取决于读取器。 |
 
-**Returns**
+**返回值**
 
-`true` when the argument exists and matches the requested type; otherwise `false`.
+参数存在且匹配请求类型时返回 `true`；否则返回 `false`。
 
-**Behavior**
+**行为**
 
-- `TryGetNumber` applies script number coercion; `TryGetStrictNumber` accepts number values only.
-- `TryGetRef` takes the target by `ref` so the callback can read and write the same slot.
-- Reading past the end of `source` returns `false` instead of throwing, so a callback can treat missing arguments as optional.
+- `TryGetNumber` 应用脚本数字强制转换；`TryGetStrictNumber` 仅接受数字值。
+- `TryGetRef` 通过 `ref` 接收目标，因此回调可以读写同一槽。
+- 读取超出 `source` 末尾时返回 `false` 而非抛出异常，因此回调可以将缺失参数视为可选。
 
 ```csharp
 ClrDatumDelegate add = (

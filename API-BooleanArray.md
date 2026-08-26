@@ -1,14 +1,14 @@
 # BooleanArray
 
-Fixed-length packed array of Boolean values.
+固定长度的布尔值紧凑数组。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`BooleanArray` is a primitive-backed array for compact Boolean state such as visited sets, feature flags, and occupancy tables. Elements live in contiguous native storage and start as `false`.
+`BooleanArray` 是用于紧凑布尔状态的原始类型支持数组，例如访问标记集合、功能开关与占用表。元素存储在连续的本地内存中，初始值为 `false`。
 
-The length is fixed at construction. `push`, `pop`, and element deletion are unavailable; elements are read and written through numeric indexes.
+长度在构造时固定。不可用 `push`、`pop` 或删除元素；只能通过数值索引读写元素。
 
 ```javascript
 var visited = new BooleanArray(2);
@@ -17,68 +17,68 @@ return visited[0]; // true
 ```
 
 > [!WARNING]
-> Indexing outside `0` to `length - 1` raises a runtime error. Validate computed indexes before reading or writing.
+> 在 `0` 到 `length - 1` 范围外索引会触发运行时错误。读写前请验证计算出的索引。
 
-Use `Array` instead when the element type must vary or when the collection has to grow.
+当元素类型必须可变或集合需要增长时，请改用 `Array`。
 
-## Constructors
+## 构造函数
 
 ### `new BooleanArray([length])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `length` | `number` | No | Non-negative element count. Omitting it creates an empty array. |
+| `length` | `number` | 否 | 非负元素数量。省略则创建空数组。 |
 
-**Returns**
+**返回值**
 
-`BooleanArray` — a fixed-length array whose elements start at `false`.
+`BooleanArray` — 固定长度数组，元素初始为 `false`。
 
-**Example**
+**示例**
 
 ```javascript
 var flags = new BooleanArray(4);
 return flags[3]; // false
 ```
 
-## Properties
+## 属性
 
 ### `values.length`
 
-**Returns**
+**返回值**
 
-`number` — the fixed element count.
+`number` — 固定的元素数量。
 
-**Behavior**
+**行为**
 
-Read-only. The value never changes for a given instance.
+只读。对给定实例，该值永不改变。
 
-**Example**
+**示例**
 
 ```javascript
 return new BooleanArray(6).length; // 6
 ```
 
-## Methods
+## 方法
 
 ### `values.fill([value])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `boolean` | No | Value written to every element. Defaults to `false`. |
+| `value` | `boolean` | 否 | 写入每个元素的值。默认为 `false`。 |
 
-**Returns**
+**返回值**
 
-`BooleanArray` — this array, so calls can be chained.
+`BooleanArray` — 本数组，可链式调用。
 
-**Behavior**
+**行为**
 
-Every element is overwritten in place with the Boolean conversion of the value, using AuroraScript truthiness.
+每个元素都会被就地覆盖为经 AuroraScript 真值规则转换后的布尔值。
 
-**Example**
+**示例**
 
 ```javascript
 var ready = new BooleanArray(3);

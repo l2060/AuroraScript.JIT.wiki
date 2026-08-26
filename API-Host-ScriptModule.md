@@ -1,14 +1,14 @@
 # ScriptModule
 
-Runtime metadata for a compiled module
+已编译模块的运行时元数据
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`ScriptModule` is the module object, usually obtained from `ScriptDomain.GetModule` or function metadata. It is primarily for diagnostics, path handling, and advanced host integration.
+`ScriptModule` 是模块对象，通常从 `ScriptDomain.GetModule` 或函数元数据获取。主要用于诊断、路径处理和高级 host 集成。
 
-## Properties
+## 属性
 
 ### `Name`
 
@@ -16,9 +16,9 @@ Runtime metadata for a compiled module
 string Name
 ```
 
-**Returns**
+**返回值**
 
-Module name declared by `@module`.
+由 `@module` 声明的模块名称。
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
@@ -28,15 +28,15 @@ Console.WriteLine(module.Name); // MAIN
 
 ### `ModulePath`
 
-Resolver-relative module path.
+相对于解析器的模块路径。
 
 ```csharp
 string ModulePath
 ```
 
-**Returns**
+**返回值**
 
-Resolver-relative module path.
+相对于解析器的模块路径。
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
@@ -46,15 +46,15 @@ Console.WriteLine(module.ModulePath);
 
 ### `FullPath`
 
-Normalized absolute file path or virtual full path of the module source.
+模块源的标准化绝对文件路径或虚拟完整路径。
 
 ```csharp
 string FullPath
 ```
 
-**Returns**
+**返回值**
 
-Absolute or virtual full path of the source.
+源的绝对或虚拟完整路径。
 
 ```csharp
 // Given an initialized ScriptDomain named domain:

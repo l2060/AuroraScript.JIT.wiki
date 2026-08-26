@@ -1,20 +1,20 @@
 # ValueKind
 
-Tagged value kind used by ScriptDatum.
+`ScriptDatum` 使用的带标签值种类。
 
-Namespace: `AuroraScript.Runtime`. Kind: enum.
+命名空间：`AuroraScript.Runtime`。种类：enum。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Tagged value kind used by ScriptDatum.
+`ScriptDatum` 使用的带标签值种类。
 
-## Values
+## 值
 
 ### `ValueKind.Null`
 
-Null value.
+Null 值。
 
 ```csharp
 var value = ValueKind.Null;
@@ -22,7 +22,7 @@ var value = ValueKind.Null;
 
 ### `ValueKind.Boolean`
 
-Boolean value.
+布尔值。
 
 ```csharp
 var value = ValueKind.Boolean;
@@ -30,7 +30,7 @@ var value = ValueKind.Boolean;
 
 ### `ValueKind.Number`
 
-Double-precision number.
+双精度数字。
 
 ```csharp
 var value = ValueKind.Number;
@@ -38,7 +38,7 @@ var value = ValueKind.Number;
 
 ### `ValueKind.String`
 
-String value.
+字符串值。
 
 ```csharp
 var value = ValueKind.String;
@@ -46,7 +46,7 @@ var value = ValueKind.String;
 
 ### `ValueKind.Object`
 
-Base object value.
+基础对象值。
 
 ```csharp
 var value = ValueKind.Object;
@@ -54,7 +54,7 @@ var value = ValueKind.Object;
 
 ### `ValueKind.Array`
 
-Script array object.
+脚本数组对象。
 
 ```csharp
 var value = ValueKind.Array;
@@ -62,7 +62,7 @@ var value = ValueKind.Array;
 
 ### `ValueKind.Date`
 
-Date object.
+日期对象。
 
 ```csharp
 var value = ValueKind.Date;
@@ -70,7 +70,7 @@ var value = ValueKind.Date;
 
 ### `ValueKind.Regex`
 
-Regular-expression object.
+正则表达式对象。
 
 ```csharp
 var value = ValueKind.Regex;
@@ -78,7 +78,7 @@ var value = ValueKind.Regex;
 
 ### `ValueKind.Function`
 
-Script closure function.
+脚本闭包函数。
 
 ```csharp
 var value = ValueKind.Function;
@@ -86,7 +86,7 @@ var value = ValueKind.Function;
 
 ### `ValueKind.Type`
 
-CLR type wrapper visible to scripts.
+脚本可见的 CLR 类型包装器。
 
 ```csharp
 var value = ValueKind.Type;
@@ -94,7 +94,7 @@ var value = ValueKind.Type;
 
 ### `ValueKind.ClrFunction`
 
-CLR method wrapper function.
+CLR 方法包装函数。
 
 ```csharp
 var value = ValueKind.ClrFunction;
@@ -102,7 +102,7 @@ var value = ValueKind.ClrFunction;
 
 ### `ValueKind.ClrBonding`
 
-CLR bonding function.
+CLR 绑定函数。
 
 ```csharp
 var value = ValueKind.ClrBonding;
@@ -110,7 +110,7 @@ var value = ValueKind.ClrBonding;
 
 ### `ValueKind.Error`
 
-Script error object.
+脚本错误对象。
 
 ```csharp
 var value = ValueKind.Error;

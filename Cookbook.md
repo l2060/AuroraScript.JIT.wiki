@@ -1,27 +1,27 @@
 # Cookbook
 
-Adapt focused examples for common module-loading, host-state, data, and execution workflows.
+针对常见模块加载、宿主状态、数据与执行工作流，改编以下聚焦示例。
 
-Applies to **4.0.0**.
+适用于 **4.0.0**。
 
-[Home](Home) · [Language Guide](Language-Guide) · [Host Integration](Host-Integration)
+[首页](Home) · [语言指南](Language-Guide) · [宿主集成](Host-Integration)
 
 <details>
-<summary>On this page</summary>
+<summary>本页目录</summary>
 
-- [Loading Modules from Memory](#loading-modules-from-memory)
-- [Passing Host State](#passing-host-state)
-- [Composing Modules](#composing-modules)
-- [Safely Handling JSON](#safely-handling-json)
-- [Building Long Text](#building-long-text)
-- [Pre-execution Checks](#pre-execution-checks)
-- [Next steps](#next-steps)
+- [从内存加载模块](#loading-modules-from-memory)
+- [传递宿主状态](#passing-host-state)
+- [组合模块](#composing-modules)
+- [安全处理 JSON](#safely-handling-json)
+- [构建长文本](#building-long-text)
+- [执行前检查](#pre-execution-checks)
+- [后续步骤](#next-steps)
 
 </details>
 
-## Loading Modules from Memory
+## 从内存加载模块
 
-Use this for tests, rule editors, or cases where scripts should not be written to disk.
+适用于测试、规则编辑器，或脚本不应写入磁盘的场景。
 
 ```csharp
 var resolver = ScriptSources.Memory("mem://rules/")
@@ -42,9 +42,9 @@ using var domain = engine.CreateDomain();
 var score = domain.Execute("RULES", "score", ScriptDatum.FromNumber(21));
 ```
 
-## Passing Host State
+## 传递宿主状态
 
-Put per-run data in a `ScriptObject` and read it through `$state`. Do not write per-request data into the engine-level global prototype.
+将每次运行的数据放入 `ScriptObject`，并通过 `$state` 读取。不要将按请求的数据写入引擎级全局原型。
 
 ```csharp
 var state = new ScriptObject();
@@ -60,9 +60,9 @@ export func tenantMessage() {
 }
 ```
 
-## Composing Modules
+## 组合模块
 
-Let each module export explicit functions or constants and import by relative path. Final path resolution is controlled by the Source Resolver.
+让每个模块导出明确的函数或常量，并按相对路径导入。最终路径解析由 Source Resolver 控制。
 
 ```aurorascript
 // lib/format.as
@@ -83,9 +83,9 @@ export func run(name) {
 }
 ```
 
-## Safely Handling JSON
+## 安全处理 JSON
 
-Call `JSON.parse` only on trusted, well-formed text. For invalid input, return an error at the host boundary or catch and translate it to the project's agreed error result.
+仅对可信、格式良好的文本调用 `JSON.parse`。对于无效输入，在宿主边界返回错误，或捕获并转换为项目约定的错误结果。
 
 ```aurorascript
 func readEnabled(text) {
@@ -96,9 +96,9 @@ func readEnabled(text) {
 return readEnabled('{"enabled":true}');
 ```
 
-## Building Long Text
+## 构建长文本
 
-Use `StringBuffer` in a loop and read the text once at the end.
+在循环中使用 `StringBuffer`，最后一次性读取文本。
 
 ```aurorascript
 var buffer = new StringBuffer();
@@ -108,9 +108,9 @@ for (var i = 0; i < 3; i++) {
 return buffer.toString();
 ```
 
-## Pre-execution Checks
+## 执行前检查
 
-In generated, hot-patched, or user-edited script flows, compile-check first and only then create or replace a running domain. MCP clients can use `aurora_check_script` or `aurora_check_file` for the same preflight.
+在生成、热更新或用户编辑的脚本流程中，先进行编译检查，再创建或替换运行中的域。MCP 客户端可使用 `aurora_check_script` 或 `aurora_check_file` 执行相同预检。
 
 ```csharp
 await engine.BuildAsync("main.as");
@@ -118,7 +118,7 @@ using var domain = engine.CreateDomain();
 var result = domain.Execute("MAIN", "run");
 ```
 
-## Next steps
+## 后续步骤
 
-- [Host Integration](Host-Integration) for production host configuration.
-- [Script API Reference](API-Script-Reference) for complete member semantics.
+- [宿主集成](Host-Integration) 了解生产宿主配置。
+- [脚本 API 参考](API-Script-Reference) 了解完整成员语义。

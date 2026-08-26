@@ -1,23 +1,23 @@
 # MemorySourceResolver
 
-In-memory `IScriptSourceResolver` implementation.
+内存 `IScriptSourceResolver` 实现。
 
-Namespace: `AuroraScript.Source`. Kind: class.
+命名空间：`AuroraScript.Source`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`MemorySourceResolver` serves scripts from a virtual path table instead of disk, which suits generated code, unsaved editor buffers, and tests. Create one directly or through `ScriptSources.Memory(root)`.
+`MemorySourceResolver` 从虚拟路径表而非磁盘提供脚本，适用于生成的代码、未保存的编辑器缓冲区和测试。直接创建或通过 `ScriptSources.Memory(root)` 创建。
 
 > [!NOTE]
-> - `ResolveAsync` only returns sources that fall under `Root` and exist in the memory table.
-> - Place memory before file system in a [CompositeScriptSourceResolver](API-Host-CompositeScriptSourceResolver) to override disk sources whose resolved target falls under the memory root.
-> - A parent memory root can override a child file-system dependency when the resolved target is under the memory root.
+> - `ResolveAsync` 仅返回落在 `Root` 下且存在于内存表中的源。
+> - 在 [CompositeScriptSourceResolver](API-Host-CompositeScriptSourceResolver) 中将内存放在文件系统之前，以覆盖解析目标落在内存根下的磁盘源。
+> - 当解析目标在内存根下时，父内存根可以覆盖子文件系统依赖。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `MemorySourceResolver`.
+`MemorySourceResolver` 的最小用法。
 
 ```csharp
 var resolver = new MemorySourceResolver("mem://app/")
@@ -26,7 +26,7 @@ var resolver = new MemorySourceResolver("mem://app/")
 Console.WriteLine(resolver.Root); // mem://app/
 ```
 
-## Constructors
+## 构造函数
 
 ### `MemorySourceResolver`
 
@@ -34,23 +34,23 @@ Console.WriteLine(resolver.Root); // mem://app/
 MemorySourceResolver(string root = "mem://app/")
 ```
 
-Creates a resolver rooted at a virtual source namespace.
+创建以虚拟源命名空间为根的解析器。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `root` | `string` | No | Virtual root; defaults to `mem://app/`. |
+| `root` | `string` | 否 | 虚拟根；默认为 `mem://app/`。 |
 
-**Returns**
+**返回值**
 
-A new `MemorySourceResolver` instance.
+新的 `MemorySourceResolver` 实例。
 
 ```csharp
 var resolver = new MemorySourceResolver("mem://app/");
 ```
 
-## Properties
+## 属性
 
 ### `Root`
 
@@ -58,21 +58,21 @@ var resolver = new MemorySourceResolver("mem://app/");
 string Root
 ```
 
-Normalized virtual root of this resolver.
+此解析器的规范化虚拟根。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(resolver.Root); // mem://app/
 ```
 
-## Methods
+## 方法
 
 ### `Add`
 
@@ -80,22 +80,22 @@ Console.WriteLine(resolver.Root); // mem://app/
 MemorySourceResolver Add(string path, string source)
 ```
 
-Adds or replaces a virtual memory source.
+添加或替换虚拟内存源。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `path` | `string` | Yes | Absolute path or a path relative to `Root`. |
-| `source` | `string` | Yes | Script text stored for the path. |
+| `path` | `string` | 是 | 绝对路径或相对于 `Root` 的路径。 |
+| `source` | `string` | 是 | 为该路径存储的脚本文本。 |
 
-**Returns**
+**返回值**
 
-Returns the same `MemorySourceResolver`, so calls can be chained.
+返回同一 `MemorySourceResolver`，因此可以链式调用。
 
-**Behavior**
+**行为**
 
-`path` may be absolute or relative to `Root`. It is normalized to a full source path with `/` separators before storage.
+`path` 可以是绝对路径或相对于 `Root` 的路径。存储前会规范化为使用 `/` 分隔符的完整源路径。
 
 ```csharp
 var resolver = new MemorySourceResolver("mem://app/")

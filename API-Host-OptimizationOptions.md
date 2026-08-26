@@ -1,14 +1,14 @@
 # OptimizationOptions
 
-Compile-time optimization switches
+编译时优化开关
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`OptimizationOptions` controls optimization level, same-module direct calls, module-constant inlining, and script stack traces. Set it through `EngineOptions.WithOptimization`.
+`OptimizationOptions` 控制优化级别、同模块直接调用、模块常量内联以及脚本堆栈跟踪。通过 `EngineOptions.WithOptimization` 进行设置。
 
-## Properties
+## 属性
 
 ### `Default`
 
@@ -16,15 +16,15 @@ Compile-time optimization switches
 static readonly OptimizationOptions Default
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `OptimizationOptions`.
+返回 `OptimizationOptions`。
 
-**Example**
+**示例**
 
 ```csharp
 var value = OptimizationOptions.Default;
@@ -36,13 +36,13 @@ var value = OptimizationOptions.Default;
 OptimizeOptions Level
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `OptimizeOptions`.
+返回 `OptimizeOptions`。
 
 ### `EnableAutoModuleDirectCall`
 
@@ -50,13 +50,13 @@ Returns `OptimizeOptions`.
 bool EnableAutoModuleDirectCall
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `EnableModuleConstInlining`
 
@@ -64,13 +64,13 @@ Returns `bool`.
 bool EnableModuleConstInlining
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `StackTrace`
 
@@ -78,10 +78,10 @@ Returns `bool`.
 bool StackTrace
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。

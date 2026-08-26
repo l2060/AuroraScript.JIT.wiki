@@ -1,18 +1,18 @@
 # ScriptSourceQuery
 
-Query options used by GetAllSourcesAsync.
+`GetAllSourcesAsync` 使用的查询选项。
 
-Namespace: `AuroraScript.Source`. Kind: class.
+命名空间：`AuroraScript.Source`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Query options used by GetAllSourcesAsync.
+`GetAllSourcesAsync` 使用的查询选项。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptSourceQuery`.
+`ScriptSourceQuery` 的最小用法。
 
 ```csharp
 var query = new ScriptSourceQuery(".as", Encoding.UTF8);
@@ -20,7 +20,7 @@ var query = new ScriptSourceQuery(".as", Encoding.UTF8);
 Console.WriteLine(query.Extension); // .as
 ```
 
-## Properties
+## 属性
 
 ### `Encoding`
 
@@ -28,13 +28,13 @@ Console.WriteLine(query.Extension); // .as
 Encoding Encoding
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-A new `ScriptSourceQuery` instance.
+新的 `ScriptSourceQuery` 实例。
 
 ### `Extension`
 
@@ -42,31 +42,31 @@ A new `ScriptSourceQuery` instance.
 string Extension
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
-## Constructors
+## 构造函数
 
 ### `ScriptSourceQuery(string extension, Encoding encoding = null)`
 
-Creates a `ScriptSourceQuery` instance.
+创建 `ScriptSourceQuery` 实例。
 
 ```csharp
 ScriptSourceQuery(string extension, Encoding encoding = null)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `extension` | `string` | Yes | Script file extension used by the resolution operation. |
-| `encoding` | `Encoding` | No | Text encoding, or `null` to use the default. |
+| `extension` | `string` | 是 | 解析操作使用的脚本文件扩展名。 |
+| `encoding` | `Encoding` | 否 | 文本编码，或 `null` 使用默认值。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptSourceQuery` instance.
+新的 `ScriptSourceQuery` 实例。

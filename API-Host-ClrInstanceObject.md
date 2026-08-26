@@ -1,21 +1,21 @@
 # ClrInstanceObject
 
-`ScriptObject` wrapper around a CLR object instance.
+围绕 CLR 对象实例的 `ScriptObject` 包装器。
 
-Namespace: `AuroraScript.Runtime.Interop`. Kind: class.
+命名空间：`AuroraScript.Runtime.Interop`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`ClrInstanceObject` is how a live CLR instance appears inside the script runtime. Member access on the script side is routed to the wrapped object, and a host can recover the original instance through `Instance`.
+`ClrInstanceObject` 是实时 CLR 实例在脚本运行时中的呈现方式。脚本端的成员访问会路由到包装的对象，宿主可以通过 `Instance` 恢复原始实例。
 
 > [!NOTE]
-> Hosts commonly receive this when [ClrMarshaller](API-Host-ClrMarshaller) wraps a registered CLR object.
+> 当 [ClrMarshaller](API-Host-ClrMarshaller) 包装已注册的 CLR 对象时，宿主通常会收到此类型。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ClrInstanceObject`.
+`ClrInstanceObject` 的最小用法。
 
 ```csharp
 var result = domain.Execute("MAIN", "create");
@@ -25,7 +25,7 @@ if (result.Object is ClrInstanceObject wrapper)
 }
 ```
 
-## Fields
+## 字段
 
 ### `Instance`
 
@@ -33,19 +33,19 @@ if (result.Object is ClrInstanceObject wrapper)
 object Instance
 ```
 
-Wrapped CLR object.
+包装的 CLR 对象。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `object`.
+返回 `object`。
 
-**Behavior**
+**行为**
 
-Cast `Instance` to the expected host type before use; the wrapper does not validate the target type on the host's behalf.
+使用前将 `Instance` 强制转换为预期的宿主类型；包装器不会代表宿主验证目标类型。
 
 ```csharp
 if (result.Object is ClrInstanceObject wrapper &&

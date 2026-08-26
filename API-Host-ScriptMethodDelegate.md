@@ -1,18 +1,18 @@
 # ScriptMethodDelegate
 
-Delegate shape for host-held callable script methods.
+host 持有的可调用脚本方法的委托形式。
 
-Namespace: `AuroraScript.Runtime`. Kind: delegate.
+命名空间：`AuroraScript.Runtime`。种类：delegate。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Delegate shape for host-held callable script methods.
+host 持有的可调用脚本方法的委托形式。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptMethodDelegate`.
+`ScriptMethodDelegate` 的最小用法。
 
 ```csharp
 ScriptMethodDelegate echo = (userState, arguments) =>
@@ -22,7 +22,7 @@ var echoed = echo(null, ScriptDatum.FromNumber(42));
 Console.WriteLine(echoed.Number); // 42
 ```
 
-## Methods
+## 方法
 
 ### `Invoke`
 
@@ -30,13 +30,13 @@ Console.WriteLine(echoed.Number); // 42
 ScriptDatum Invoke(ScriptObject userState = null, params ScriptDatum[] arguments)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `userState` | `ScriptObject` | No | User state associated with the execution context. |
-| `arguments` | `ScriptDatum[]` | No | Argument array passed to a script or callback. |
+| `userState` | `ScriptObject` | 否 | 与执行上下文关联的用户状态。 |
+| `arguments` | `ScriptDatum[]` | 否 | 传递给脚本或回调的参数数组。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。

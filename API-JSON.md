@@ -1,37 +1,37 @@
 # JSON
 
-JSON parsing and serialization API.
+JSON 解析与序列化 API。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`JSON` converts between AuroraScript values and JSON text. It is a static object with no constructor.
+`JSON` 在 AuroraScript 值与 JSON 文本之间转换。它是静态对象，没有构造函数。
 
-Ordinary objects, general arrays, packed arrays, [HashMap](API-HashMap), and serializable primitive values are supported.
+支持普通对象、通用数组、紧凑数组、[HashMap](API-HashMap) 以及可序列化的原始值。
 
 > [!TIP]
-> `JSON` targets standard interoperability and can reduce runtime types to plain objects, arrays, or strings. Use [TDoc](API-TDoc) when AuroraScript type identity has to survive a round trip.
+> `JSON` 面向标准互操作，可能将运行时类型简化为普通对象、数组或字符串。若需保留 AuroraScript 类型身份，请使用 [TDoc](API-TDoc)。
 
-## Methods
+## 方法
 
 ### `JSON.parse(text)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `text` | `string` | Yes | Valid JSON text. |
+| `text` | `string` | 是 | 有效的 JSON 文本。 |
 
-**Returns**
+**返回值**
 
-`any` — the corresponding AuroraScript value.
+`any` — 对应的 AuroraScript 值。
 
-**Behavior**
+**行为**
 
-Malformed input raises a runtime error.
+格式错误的输入会触发运行时错误。
 
-**Example**
+**示例**
 
 ```javascript
 var config = JSON.parse('{"name":"Aurora","enabled":true}');
@@ -40,21 +40,21 @@ return config.name; // "Aurora"
 
 ### `JSON.stringify(value, [indented])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | Yes | Value to serialize. |
-| `indented` | `boolean` | No | `true` produces indented output. |
+| `value` | `any` | 是 | 要序列化的值。 |
+| `indented` | `boolean` | 否 | `true` 时输出缩进格式。 |
 
-**Returns**
+**返回值**
 
-`string` — the JSON text.
+`string` — JSON 文本。
 
 > [!WARNING]
-> A circular reference cannot be serialized and raises a runtime error. Break the cycle before serializing.
+> 循环引用无法序列化，会触发运行时错误。序列化前请打破循环。
 
-**Example**
+**示例**
 
 ```javascript
 var text = JSON.stringify({ name: "Aurora", values: [1, 2] }, true);

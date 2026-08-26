@@ -1,21 +1,21 @@
 # AuroraRuntimeException
 
-Runtime exception with script-level stack trace information.
+带有脚本级堆栈跟踪信息的运行时异常。
 
-Namespace: `AuroraScript`. Kind: class.
+命名空间：`AuroraScript`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`AuroraRuntimeException` is raised when executing compiled script code fails. Beyond the usual CLR exception data, it exposes the failing module, the script line, and the script-level call stack as [AuroraStackTrace](API-Host-AuroraStackTrace) frames, so a host can report an error in script terms instead of CLR terms.
+执行已编译脚本代码失败时会引发 `AuroraRuntimeException`。除常规 CLR 异常数据外，它还暴露失败模块、脚本行号以及脚本级调用堆栈（以 [AuroraStackTrace](API-Host-AuroraStackTrace) 帧表示），使宿主能够以脚本术语而非 CLR 术语报告错误。
 
 > [!TIP]
-> Catch [AuroraCompilationException](API-Host-AuroraCompilationException) for compile diagnostics and `AuroraRuntimeException` for script stack traces.
+> 捕获 [AuroraCompilationException](API-Host-AuroraCompilationException) 以获取编译诊断；捕获 `AuroraRuntimeException` 以获取脚本堆栈跟踪。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `AuroraRuntimeException`.
+`AuroraRuntimeException` 的最小用法。
 
 ```csharp
 try
@@ -28,7 +28,7 @@ catch (AuroraRuntimeException ex)
 }
 ```
 
-## Constructors
+## 构造函数
 
 ### `AuroraRuntimeException`
 
@@ -38,26 +38,26 @@ AuroraRuntimeException(string message)
 AuroraRuntimeException(ScriptError error)
 ```
 
-Creates a runtime exception from an underlying exception with script frames, a plain message, or a script `ScriptError` value.
+从带有脚本帧的底层异常、纯消息或脚本 `ScriptError` 值创建运行时异常。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `ex` | `Exception` | Yes | Underlying exception to wrap. Required by the first overload. |
-| `stackTrace` | `IReadOnlyList<AuroraStackTrace>` | Yes | Script stack frames captured at failure. Required by the first overload. |
-| `message` | `string` | Yes | Error description. Required by the second overload. |
-| `error` | `ScriptError` | Yes | Script error value. Required by the third overload. |
+| `ex` | `Exception` | 是 | 要包装的底层异常。第一个重载必需。 |
+| `stackTrace` | `IReadOnlyList<AuroraStackTrace>` | 是 | 失败时捕获的脚本堆栈帧。第一个重载必需。 |
+| `message` | `string` | 是 | 错误描述。第二个重载必需。 |
+| `error` | `ScriptError` | 是 | 脚本错误值。第三个重载必需。 |
 
-**Returns**
+**返回值**
 
-A new `AuroraRuntimeException` instance.
+新的 `AuroraRuntimeException` 实例。
 
 ```csharp
 throw new AuroraRuntimeException("Script execution was rejected by the host.");
 ```
 
-## Fields
+## 字段
 
 ### `ModuleName`
 
@@ -65,15 +65,15 @@ throw new AuroraRuntimeException("Script execution was rejected by the host.");
 string ModuleName
 ```
 
-Module the failure was attributed to.
+失败所归属的模块。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.Error.WriteLine(ex.ModuleName);
@@ -85,15 +85,15 @@ Console.Error.WriteLine(ex.ModuleName);
 int LineNumber
 ```
 
-Script line the failure was attributed to.
+失败所归属的脚本行号。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ```csharp
 Console.Error.WriteLine($"{ex.ModuleName}:{ex.LineNumber}");
@@ -105,26 +105,26 @@ Console.Error.WriteLine($"{ex.ModuleName}:{ex.LineNumber}");
 IReadOnlyList<AuroraStackTrace> StackTrace
 ```
 
-Script-level call stack captured when the failure occurred.
+失败发生时捕获的脚本级调用堆栈。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `IReadOnlyList<AuroraStackTrace>`.
+返回 `IReadOnlyList<AuroraStackTrace>`。
 
-**Behavior**
+**行为**
 
-Frames are script frames, not CLR frames; use `ToString()` on each frame for a display line.
+帧是脚本帧，而非 CLR 帧；对每个帧调用 `ToString()` 以获取显示行。
 
 ```csharp
 foreach (var frame in ex.StackTrace)
     Console.Error.WriteLine(frame);
 ```
 
-## Methods
+## 方法
 
 ### `ToString`
 
@@ -132,15 +132,15 @@ foreach (var frame in ex.StackTrace)
 string ToString()
 ```
 
-Formats the exception and its script stack trace as displayable text.
+将异常及其脚本堆栈跟踪格式化为可显示的文本。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.Error.WriteLine(ex.ToString());

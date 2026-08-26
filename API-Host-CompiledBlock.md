@@ -1,27 +1,27 @@
 # CompiledBlock
 
-Disposable compiled function-body block.
+可释放的已编译函数体块。
 
-Namespace: `AuroraScript.Runtime`. Kind: class.
+命名空间：`AuroraScript.Runtime`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`CompiledBlock` is produced by `AuroraEngine.CompileBlock`. It does not enter the module system, does not support `import` or `include`, and does not participate in hot patching; it suits formulas, filters, and small rules.
+`CompiledBlock` 由 `AuroraEngine.CompileBlock` 产生。它不进入模块系统，不支持 `import` 或 `include`，也不参与热补丁；适用于公式、过滤器和小型规则。
 
-The type is disposable because block compilation registers dynamic delegates. Dispose the block when the host stops using it.
+该类型是可释放的，因为块编译会注册动态委托。宿主停止使用时应释放块。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `CompiledBlock`.
+`CompiledBlock` 的最小用法。
 
 ```csharp
 using var block = engine.CompileBlock("return value * 2;", ["value"]);
 var result = block.Invoke(ScriptDatum.FromNumber(21));
 ```
 
-## Methods
+## 方法
 
 ### `Invoke`
 
@@ -34,23 +34,23 @@ ScriptDatum Invoke(ScriptDomain domain, params ScriptObject[] arguments)
 ScriptDatum Invoke(ScriptContext context, ReadOnlySpan<ScriptDatum> arguments)
 ```
 
-Invokes the compiled block.
+调用已编译块。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `arguments` | `ScriptDatum[]` or `ScriptObject[]` | No | Positional arguments matching the block parameter names. |
-| `domain` | `ScriptDomain` | Yes | Domain supplying globals and state for the call. Used by the domain overloads. |
-| `context` | `ScriptContext` | Yes | Explicit script context. Used by the context overload. |
+| `arguments` | `ScriptDatum[]` 或 `ScriptObject[]` | 否 | 与块参数名称匹配的位置参数。 |
+| `domain` | `ScriptDomain` | 是 | 为调用提供全局变量和状态的域。域重载使用。 |
+| `context` | `ScriptContext` | 是 | 显式脚本上下文。上下文重载使用。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
-**Behavior**
+**行为**
 
-Pass a domain or context when the block must observe domain globals or an existing execution context; the parameterless-domain overloads run the block on their own.
+当块必须观察域全局变量或现有执行上下文时，传递域或上下文；无域参数的重载自行运行块。
 
 ```csharp
 using var block = engine.CompileBlock("return value * 2;", ["value"]);
@@ -76,19 +76,19 @@ var result = block.Invoke(new ScriptContext(domain), values);
 void Dispose()
 ```
 
-Releases dynamic delegates registered during block compilation.
+释放块编译期间注册的动态委托。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-None.
+无。
 
-**Behavior**
+**行为**
 
-Disposal is deterministic; do not invoke the block afterward.
+释放是确定性的；之后不要再调用块。
 
 ```csharp
 using (var block = engine.CompileBlock("return 42;", Array.Empty<string>()))

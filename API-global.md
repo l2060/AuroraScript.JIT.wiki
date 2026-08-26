@@ -1,27 +1,27 @@
 # global
 
-Compiler-provided global execution object for the current script domain.
+编译器为当前脚本域提供的全局执行对象。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`global` is the global object the compiler provides for the current script domain. Host-injected variables and functions can be read through it, and it exposes the loaded-module registry.
+`global` 是编译器为当前脚本域提供的全局对象。可通过它读取宿主注入的变量与函数，并暴露已加载模块的注册表。
 
-A script can normally read an unshadowed host global by name directly. Reach for `global` when explicit object access is useful, for example when a local variable shadows the name you need.
+脚本通常可直接按名称读取未被遮蔽的宿主全局对象。当需要显式对象访问时（例如局部变量遮蔽了所需名称）再使用 `global`。
 
-## Properties
+## 属性
 
 ### `global.modules`
 
-**Returns**
+**返回值**
 
-`object` — the registry of modules loaded in the current script domain.
+`object` — 当前脚本域中已加载模块的注册表。
 
 > [!NOTE]
-> The registry is intended for diagnostics and advanced host integration. Its internal layout is not a stable application data structure, so do not build application logic on its shape.
+> 该注册表用于诊断与高级宿主集成。其内部布局并非稳定的应用数据结构，请勿在其结构上构建应用逻辑。
 
-**Example**
+**示例**
 
 ```javascript
 @module(MAIN);

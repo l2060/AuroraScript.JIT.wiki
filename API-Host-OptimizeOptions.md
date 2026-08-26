@@ -1,20 +1,20 @@
 # OptimizeOptions
 
-Controls debug-friendly or optimized code generation.
+控制调试友好或优化代码生成。
 
-Namespace: `AuroraScript`. Kind: enum.
+命名空间：`AuroraScript`。种类：enum。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Controls debug-friendly or optimized code generation.
+控制调试友好或优化代码生成。
 
-## Values
+## 值
 
 ### `OptimizeOptions.Debug`
 
-Disables inlining and JIT optimization; with Persistence it supports full debugging symbols.
+禁用内联和 JIT 优化；配合 Persistence 时支持完整调试符号。
 
 ```csharp
 var value = OptimizeOptions.Debug;
@@ -22,7 +22,7 @@ var value = OptimizeOptions.Debug;
 
 ### `OptimizeOptions.Release`
 
-Enables inlining and JIT optimization for higher runtime performance.
+启用内联和 JIT 优化以获得更高运行时性能。
 
 ```csharp
 var value = OptimizeOptions.Release;

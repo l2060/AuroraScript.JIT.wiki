@@ -1,61 +1,61 @@
-# AuroraScript.JIT Documentation
+# AuroraScript.JIT 文档
 
-AuroraScript is a lightweight scripting engine for .NET hosts: scripts are compiled to CIL and executed by the CLR/JIT.
+AuroraScript 是面向 .NET 宿主的轻量级脚本引擎：脚本会编译为 CIL，并由 CLR/JIT 执行。
 
-Its expressions, objects, arrays, closures, and module syntax are JavaScript-inspired, but AuroraScript is **not an ECMAScript implementation** and does not promise browser or Node.js compatibility.
+其表达式、对象、数组、闭包和模块语法受 JavaScript 启发，但 AuroraScript **并非 ECMAScript 实现**，也不承诺与浏览器或 Node.js 兼容。
 
-Applies to **AuroraScript.JIT 4.0.0** · [GitHub Repository](https://github.com/l2060/AuroraScript.JIT)
+适用于 **AuroraScript.JIT 4.0.0** · [GitHub 仓库](https://github.com/l2060/AuroraScript.JIT)
 
-## Start Here
+## 从这里开始
 
-| If you are | Start with | Then read |
+| 如果你是 | 从这里开始 | 然后阅读 |
 | --- | --- | --- |
-| New to AuroraScript | [Getting Started](Getting-Started) | [Language Guide](Language-Guide) |
-| Writing scripts | [Language Guide](Language-Guide) | [Script API Reference](API-Script-Reference) |
-| Embedding the engine in C# | [Host Integration](Host-Integration) | [.NET Host API Reference](API-Host-Reference) |
-| Storing typed configuration or data | [Typed Document (TDoc)](Typed-Document) | [TDoc Script API](API-TDoc) |
-| Connecting AI clients or editors | [Tooling](Tooling) | [MCP Server](Tooling-MCP) |
-| Upgrading an existing integration | [Migration to 4.0](Migration-to-4.0) | [Troubleshooting and Security Boundaries](Troubleshooting-and-Security) |
+| AuroraScript 新手 | [快速入门](Getting-Started) | [语言指南](Language-Guide) |
+| 编写脚本 | [语言指南](Language-Guide) | [脚本 API 参考](API-Script-Reference) |
+| 在 C# 中嵌入引擎 | [宿主集成](Host-Integration) | [.NET 宿主 API 参考](API-Host-Reference) |
+| 存储类型化配置或数据 | [Typed Document (TDoc)](Typed-Document) | [TDoc 脚本 API](API-TDoc) |
+| 连接 AI 客户端或编辑器 | [工具链](Tooling) | [MCP 服务器](Tooling-MCP) |
+| 升级现有集成 | [迁移至 4.0](Migration-to-4.0) | [故障排查与安全边界](Troubleshooting-and-Security) |
 
-## Learn
+## 学习
 
-- [Getting Started](Getting-Started) — install the package, compile a module, run an exported function.
-- [Language Guide](Language-Guide) — modules, imports, functions, closures, and syntax rules.
-- [Typed Document (TDoc)](Typed-Document) — text format that preserves AuroraScript types.
-- [Cookbook](Cookbook) — short, task-oriented recipes.
+- [快速入门](Getting-Started) — 安装包、编译模块、运行导出函数。
+- [语言指南](Language-Guide) — 模块、导入、函数、闭包与语法规则。
+- [Typed Document (TDoc)](Typed-Document) — 保留 AuroraScript 类型的文本格式。
+- [Cookbook](Cookbook) — 面向任务的简短示例。
 
-## Build
+## 构建
 
-- [Host Integration](Host-Integration) — engine options, domains, globals, state, and CLR interop.
-- [Performance and Benchmarks](Performance-and-Benchmarks) — compilation modes, optimization settings, measured results.
-- [Troubleshooting and Security Boundaries](Troubleshooting-and-Security) — diagnosing failures and understanding sandbox limits.
+- [宿主集成](Host-Integration) — 引擎选项、域、全局对象、状态与 CLR 互操作。
+- [性能与基准测试](Performance-and-Benchmarks) — 编译模式、优化设置与实测结果。
+- [故障排查与安全边界](Troubleshooting-and-Security) — 诊断故障并理解沙箱限制。
 
-## API Reference
+## API 参考
 
-- [API Reference](API-Reference) — entry point for every public contract.
-- [Script API Reference](API-Script-Reference) — script globals, constructors, static and instance members.
-- [.NET Host API Reference](API-Host-Reference) — host types, options, runtime values, and diagnostics.
+- [API 参考](API-Reference) — 所有公开契约的入口。
+- [脚本 API 参考](API-Script-Reference) — 脚本全局对象、构造函数、静态与实例成员。
+- [.NET 宿主 API 参考](API-Host-Reference) — 宿主类型、选项、运行时值与诊断。
 
-## Tooling
+## 工具链
 
-- [Tooling](Tooling) — overview of the language tools shipped with the repository.
-- [MCP Server](Tooling-MCP) — documentation, API lookup, validation, and execution for AI clients.
-- [Language Server](Tooling-Language-Server) — diagnostics, completion, hover, and navigation for LSP clients.
-- [Visual Studio Extension](Tooling-Visual-Studio) — script editing, navigation, and debugging integration.
+- [工具链](Tooling) — 仓库随附语言工具的概览。
+- [MCP 服务器](Tooling-MCP) — 面向 AI 客户端的文档、API 查询、验证与执行。
+- [语言服务器](Tooling-Language-Server) — 面向 LSP 客户端的诊断、补全、悬停与导航。
+- [Visual Studio 扩展](Tooling-Visual-Studio) — 脚本编辑、导航与调试集成。
 
-## Project
+## 项目
 
-- [Development, Testing, and Contribution](Development-and-Testing) — building the solution and running tests.
-- [Migration to 4.0](Migration-to-4.0) — breaking changes and upgrade steps.
+- [开发、测试与贡献](Development-and-Testing) — 构建解决方案并运行测试。
+- [迁移至 4.0](Migration-to-4.0) — 破坏性变更与升级步骤。
 
-## Version Information
+## 版本信息
 
-- This documentation applies to **AuroraScript.JIT 4.0.0**.
-- The package targets `net8.0`, `net9.0`, and `net10.0`.
-- The `Dynamic` and `OnlyRun` compilation modes are available on all three targets; `Persistence` requires `net9.0` or later.
+- 本文档适用于 **AuroraScript.JIT 4.0.0**。
+- 包目标框架为 `net8.0`、`net9.0` 和 `net10.0`。
+- `Dynamic` 与 `OnlyRun` 编译模式在三个目标上均可用；`Persistence` 需要 `net9.0` 或更高版本。
 
 ```bash
 dotnet add package AuroraScript.JIT --version 4.0.0
 ```
 
-Licensed under the [MIT License](https://github.com/l2060/AuroraScript.JIT/blob/master/LICENSE).
+基于 [MIT License](https://github.com/l2060/AuroraScript.JIT/blob/master/LICENSE) 授权。

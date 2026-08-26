@@ -1,89 +1,89 @@
-# Script API Reference
+# 脚本 API 参考
 
-Applies to **AuroraScript.JIT 4.0.0**.
+适用于 **AuroraScript.JIT 4.0.0**。
 
-[API Reference](API-Reference) · [Language Guide](Language-Guide)
+[API 参考](API-Reference) · [语言指南](Language-Guide)
 
-Every entry below links to a dedicated page for a single object rather than to a section of a summary article. Each page documents the object's constructor, static members, and instance members with parameters, return values, boundary behavior, and a minimal AuroraScript example.
+以下每个条目都链接到单个对象的专用页面，而非指向摘要文章的某一节。每个页面都会记录该对象的构造函数、静态成员和实例成员，包括参数、返回值、边界行为以及一个最小的 AuroraScript 示例。
 
-## On This Page
+## 本页目录
 
-- [Core Values and Objects](#core-values-and-objects)
-- [Typed Arrays](#typed-arrays)
-- [Collections, Text, and Paths](#collections-text-and-paths)
-- [Serialization and Typed Documents](#serialization-and-typed-documents)
-- [Runtime and Utilities](#runtime-and-utilities)
+- [核心值与对象](#core-values-and-objects)
+- [类型化数组](#typed-arrays)
+- [集合、文本与路径](#collections-text-and-paths)
+- [序列化与类型化文档](#serialization-and-typed-documents)
+- [运行时与实用工具](#runtime-and-utilities)
 
-## Core Values and Objects
+## 核心值与对象
 
-| Object | Purpose |
+| 对象 | 用途 |
 | --- | --- |
-| [Object](API-Object) | Object creation, comparison, and copying. |
-| [Array](API-Array) | Growable general-purpose array. |
-| [String](API-String) | Text conversion and processing. |
-| [Number](API-Number) | Numeric conversion, constants, and parsing. |
-| [Boolean](API-Boolean) | Boolean conversion and constants. |
-| [Date](API-Date) | Date and time value. |
-| [Error](API-Error) | Script error value. |
+| [Object](API-Object) | 对象创建、比较与复制。 |
+| [Array](API-Array) | 可增长的通用数组。 |
+| [String](API-String) | 文本转换与处理。 |
+| [Number](API-Number) | 数值转换、常量与解析。 |
+| [Boolean](API-Boolean) | 布尔转换与常量。 |
+| [Date](API-Date) | 日期与时间值。 |
+| [Error](API-Error) | 脚本错误值。 |
 
-## Typed Arrays
+## 类型化数组
 
-Typed arrays are fixed-length, packed arrays whose element type is chosen at construction. They trade the flexibility of [Array](API-Array) for compact storage and predictable numeric behavior.
+类型化数组是固定长度、紧凑存储的数组，元素类型在构造时确定。它们以牺牲 [Array](API-Array) 的灵活性为代价，换取紧凑存储与可预测的数值行为。
 
-Signed integer elements:
+有符号整数元素：
 
-| Object | Element type |
+| 对象 | 元素类型 |
 | --- | --- |
-| [Int8Array](API-Int8Array) | Signed 8-bit integer. |
-| [Int16Array](API-Int16Array) | Signed 16-bit integer. |
-| [Int32Array](API-Int32Array) | Signed 32-bit integer. |
-| [Int64Array](API-Int64Array) | Signed 64-bit integer. |
+| [Int8Array](API-Int8Array) | 有符号 8 位整数。 |
+| [Int16Array](API-Int16Array) | 有符号 16 位整数。 |
+| [Int32Array](API-Int32Array) | 有符号 32 位整数。 |
+| [Int64Array](API-Int64Array) | 有符号 64 位整数。 |
 
-Unsigned integer elements:
+无符号整数元素：
 
-| Object | Element type |
+| 对象 | 元素类型 |
 | --- | --- |
-| [UInt8Array](API-UInt8Array) | Unsigned 8-bit integer. |
-| [UInt16Array](API-UInt16Array) | Unsigned 16-bit integer. |
-| [UInt32Array](API-UInt32Array) | Unsigned 32-bit integer. |
-| [UInt64Array](API-UInt64Array) | Unsigned 64-bit integer. |
+| [UInt8Array](API-UInt8Array) | 无符号 8 位整数。 |
+| [UInt16Array](API-UInt16Array) | 无符号 16 位整数。 |
+| [UInt32Array](API-UInt32Array) | 无符号 32 位整数。 |
+| [UInt64Array](API-UInt64Array) | 无符号 64 位整数。 |
 
-Other element types:
+其他元素类型：
 
-| Object | Element type |
+| 对象 | 元素类型 |
 | --- | --- |
-| [Float64Array](API-Float64Array) | Double-precision floating-point number. |
-| [BooleanArray](API-BooleanArray) | Boolean. |
+| [Float64Array](API-Float64Array) | 双精度浮点数。 |
+| [BooleanArray](API-BooleanArray) | 布尔值。 |
 
-## Collections, Text, and Paths
+## 集合、文本与路径
 
-| Object | Purpose |
+| 对象 | 用途 |
 | --- | --- |
-| [HashMap](API-HashMap) | Key-value collection. |
-| [StringBuffer](API-StringBuffer) | Incremental string construction. |
-| [Regex](API-Regex) | Regular-expression value. |
-| [Path](API-Path) | Protocol-aware path value. |
+| [HashMap](API-HashMap) | 键值集合。 |
+| [StringBuffer](API-StringBuffer) | 增量式字符串构建。 |
+| [Regex](API-Regex) | 正则表达式值。 |
+| [Path](API-Path) | 支持协议的路径值。 |
 
-## Serialization and Typed Documents
+## 序列化与类型化文档
 
-| Object | Purpose |
+| 对象 | 用途 |
 | --- | --- |
-| [JSON](API-JSON) | JSON parsing and serialization. |
-| [TDoc](API-TDoc) | Typed document reading and writing; see the [TDoc format](Typed-Document) for the text syntax. |
+| [JSON](API-JSON) | JSON 解析与序列化。 |
+| [TDoc](API-TDoc) | 类型化文档的读取与写入；文本语法请参阅 [TDoc 格式](Typed-Document)。 |
 
-## Runtime and Utilities
+## 运行时与实用工具
 
-| Object | Purpose |
+| 对象 | 用途 |
 | --- | --- |
-| [Math](API-Math) | Mathematical constants and functions. |
-| [console](API-console) | Output and named timing. |
-| [Proxy](API-Proxy) | Dynamic object-access interception. |
-| [HotPatch](API-HotPatch) | Runtime module updates. |
-| [global](API-global) | Global execution object for the current `ScriptDomain`. |
-| [$state and $args](API-Special-Values) | Compiler-provided context values rather than constructors. |
+| [Math](API-Math) | 数学常量与函数。 |
+| [console](API-console) | 输出与命名计时。 |
+| [Proxy](API-Proxy) | 动态对象访问拦截。 |
+| [HotPatch](API-HotPatch) | 运行时模块更新。 |
+| [global](API-global) | 当前 `ScriptDomain` 的全局执行对象。 |
+| [$state 与 $args](API-Special-Values) | 编译器提供的上下文值，而非构造函数。 |
 
-## Notes
+## 说明
 
-- Type names, member names, and code identifiers are written exactly as the runtime exposes them, so examples can be copied without edits.
-- AuroraScript is not an ECMAScript implementation: only the members documented here are guaranteed to exist, regardless of what a JavaScript engine would provide.
-- Hosts can add or restrict globals; see [Host Integration](Host-Integration) for how the global object is populated.
+- 类型名、成员名与代码标识符均按运行时暴露的形式书写，因此示例可直接复制使用，无需修改。
+- AuroraScript 并非 ECMAScript 实现：无论 JavaScript 引擎会提供什么，此处文档化的成员才是保证存在的。
+- 宿主可添加或限制全局对象；全局对象的填充方式请参阅 [宿主集成](Host-Integration)。

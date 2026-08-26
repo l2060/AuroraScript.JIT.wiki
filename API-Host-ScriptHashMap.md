@@ -1,18 +1,18 @@
 # ScriptHashMap
 
-High-performance runtime hash map that hosts may create or inspect.
+host 可创建或检查的高性能运行时哈希映射。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-High-performance runtime hash map that hosts may create or inspect.
+host 可创建或检查的高性能运行时哈希映射。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptHashMap`.
+`ScriptHashMap` 的最小用法。
 
 ```csharp
 var map = new ScriptHashMap();
@@ -22,43 +22,43 @@ map.Put(key, ScriptDatum.FromNumber(42));
 Console.WriteLine(map.Get(key).Number); // 42
 ```
 
-## Constructors
+## 构造函数
 
 ### `ScriptHashMap()`
 
-Creates a `ScriptHashMap` instance.
+创建 `ScriptHashMap` 实例。
 
 ```csharp
 ScriptHashMap()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-A new `ScriptHashMap` instance.
+新的 `ScriptHashMap` 实例。
 
 ### `ScriptHashMap(int capacity)`
 
-Creates a `ScriptHashMap` instance.
+创建 `ScriptHashMap` 实例。
 
 ```csharp
 ScriptHashMap(int capacity)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `capacity` | `int` | Yes | Initial storage capacity. |
+| `capacity` | `int` | 是 | 初始存储容量。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptHashMap` instance.
+新的 `ScriptHashMap` 实例。
 
-## Methods
+## 方法
 
 ### `Put`
 
@@ -66,16 +66,16 @@ A new `ScriptHashMap` instance.
 void Put(ScriptDatum key, ScriptDatum value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `ScriptDatum` | Yes | Key to look up or store. |
-| `value` | `ScriptDatum` | Yes | Map value associated with `key`. |
+| `key` | `ScriptDatum` | 是 | 要查找或存储的键。 |
+| `value` | `ScriptDatum` | 是 | 与 `key` 关联的映射值。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `Get`
 
@@ -83,15 +83,15 @@ None.
 ScriptDatum Get(ScriptDatum key)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `ScriptDatum` | Yes | Key to look up or store. |
+| `key` | `ScriptDatum` | 是 | 要查找或存储的键。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `GetOrInsert`
 
@@ -106,18 +106,18 @@ ScriptDatum GetOrInsert(ScriptContext ctx, ScriptDatum key, ClosureFunction call
 - `ScriptDatum GetOrInsert(ScriptDatum key, ScriptDatum value)`
 - `ScriptDatum GetOrInsert(ScriptContext ctx, ScriptDatum key, ClosureFunction callback)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `ScriptDatum` | Yes | Key to look up or store. |
-| `value` | `ScriptDatum` | Varies | Value inserted when `key` is absent. |
-| `ctx` | `ScriptContext` | Varies | Current script execution context. |
-| `callback` | `ClosureFunction` | Varies | Callback invoked by the runtime. |
+| `key` | `ScriptDatum` | 是 | 要查找或存储的键。 |
+| `value` | `ScriptDatum` | 视情况而定 | `key` 不存在时插入的值。 |
+| `ctx` | `ScriptContext` | 视情况而定 | 当前脚本执行上下文。 |
+| `callback` | `ClosureFunction` | 视情况而定 | 由运行时调用的回调。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `Has`
 
@@ -125,15 +125,15 @@ Returns `ScriptDatum`.
 bool Has(ScriptDatum key)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `ScriptDatum` | Yes | Key to look up or store. |
+| `key` | `ScriptDatum` | 是 | 要查找或存储的键。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `Delete`
 
@@ -141,15 +141,15 @@ Returns `bool`.
 ScriptDatum Delete(ScriptDatum key)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `ScriptDatum` | Yes | Key to look up or store. |
+| `key` | `ScriptDatum` | 是 | 要查找或存储的键。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `Keys`
 
@@ -157,13 +157,13 @@ Returns `ScriptDatum`.
 ScriptDatum[] Keys()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum[]`.
+返回 `ScriptDatum[]`。
 
 ### `Values`
 
@@ -171,13 +171,13 @@ Returns `ScriptDatum[]`.
 ScriptDatum[] Values()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum[]`.
+返回 `ScriptDatum[]`。
 
 ### `Length`
 
@@ -185,13 +185,13 @@ Returns `ScriptDatum[]`.
 int Length()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `Clear`
 
@@ -199,10 +199,10 @@ Returns `int`.
 void Clear()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-None.
+无。

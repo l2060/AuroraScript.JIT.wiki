@@ -1,21 +1,21 @@
 # AuroraCompilationException
 
-Exception containing one or more script compilation diagnostics.
+包含一个或多个脚本编译诊断信息的异常。
 
-Namespace: `AuroraScript`. Kind: class.
+命名空间：`AuroraScript`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`AuroraCompilationException` is thrown when compilation fails. It aggregates every [AuroraCompilationDiagnostic](API-Host-AuroraCompilationDiagnostic) produced by the compiler, and surfaces the first diagnostic's file, line, and column directly on the exception so a host can log a single location without walking the list.
+当编译失败时会抛出 `AuroraCompilationException`。它聚合编译器产生的所有 [AuroraCompilationDiagnostic](API-Host-AuroraCompilationDiagnostic)，并在异常上直接暴露第一条诊断的文件、行号和列号，以便宿主无需遍历列表即可记录单个位置。
 
 > [!TIP]
-> Catch `AuroraCompilationException` for compile diagnostics and [AuroraRuntimeException](API-Host-AuroraRuntimeException) for script stack traces.
+> 捕获 `AuroraCompilationException` 以获取编译诊断；捕获 [AuroraRuntimeException](API-Host-AuroraRuntimeException) 以获取脚本堆栈跟踪。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `AuroraCompilationException`.
+`AuroraCompilationException` 的最小用法。
 
 ```csharp
 try
@@ -29,7 +29,7 @@ catch (AuroraCompilationException ex)
 }
 ```
 
-## Constructors
+## 构造函数
 
 ### `AuroraCompilationException`
 
@@ -37,23 +37,23 @@ catch (AuroraCompilationException ex)
 AuroraCompilationException(IEnumerable<AuroraCompilationDiagnostic> diagnostics)
 ```
 
-Creates a compilation exception from a diagnostic sequence.
+从诊断序列创建编译异常。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `diagnostics` | `IEnumerable<AuroraCompilationDiagnostic>` | Yes | Diagnostics to aggregate on the exception. |
+| `diagnostics` | `IEnumerable<AuroraCompilationDiagnostic>` | 是 | 要聚合到异常上的诊断信息。 |
 
-**Returns**
+**返回值**
 
-A new `AuroraCompilationException` instance.
+新的 `AuroraCompilationException` 实例。
 
 ```csharp
 throw new AuroraCompilationException(diagnostics);
 ```
 
-## Properties
+## 属性
 
 ### `Diagnostics`
 
@@ -61,15 +61,15 @@ throw new AuroraCompilationException(diagnostics);
 IReadOnlyList<AuroraCompilationDiagnostic> Diagnostics
 ```
 
-All diagnostics carried by this exception.
+此异常携带的所有诊断信息。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `IReadOnlyList<AuroraCompilationDiagnostic>`.
+返回 `IReadOnlyList<AuroraCompilationDiagnostic>`。
 
 ```csharp
 foreach (var diagnostic in ex.Diagnostics)
@@ -82,15 +82,15 @@ foreach (var diagnostic in ex.Diagnostics)
 int Count
 ```
 
-Number of diagnostics carried by this exception.
+此异常携带的诊断数量。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ```csharp
 Console.Error.WriteLine($"{ex.Count} compilation error(s)");
@@ -102,15 +102,15 @@ Console.Error.WriteLine($"{ex.Count} compilation error(s)");
 AuroraCompilationDiagnostic FirstDiagnostic
 ```
 
-First diagnostic in the list, useful for a single-line summary.
+列表中的第一条诊断，适用于单行摘要。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `AuroraCompilationDiagnostic`.
+返回 `AuroraCompilationDiagnostic`。
 
 ```csharp
 Console.Error.WriteLine(ex.FirstDiagnostic);
@@ -122,15 +122,15 @@ Console.Error.WriteLine(ex.FirstDiagnostic);
 string FileName
 ```
 
-Source file name reported for the exception.
+异常所报告的源文件名。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.Error.WriteLine(ex.FileName);
@@ -142,15 +142,15 @@ Console.Error.WriteLine(ex.FileName);
 int LineNumber
 ```
 
-Line reported for the exception.
+异常所报告的行号。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ```csharp
 Console.Error.WriteLine(ex.LineNumber);
@@ -162,21 +162,21 @@ Console.Error.WriteLine(ex.LineNumber);
 int ColumnNumber
 ```
 
-Column reported for the exception.
+异常所报告的列号。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ```csharp
 Console.Error.WriteLine($"{ex.FileName}:{ex.LineNumber}:{ex.ColumnNumber}");
 ```
 
-## Methods
+## 方法
 
 ### `ToString`
 
@@ -184,15 +184,15 @@ Console.Error.WriteLine($"{ex.FileName}:{ex.LineNumber}:{ex.ColumnNumber}");
 string ToString()
 ```
 
-Formats the exception and its diagnostics as displayable text.
+将异常及其诊断格式化为可显示的文本。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.Error.WriteLine(ex.ToString());

@@ -1,18 +1,18 @@
 # StringValue
 
-Immutable script string wrapper.
+不可变的脚本字符串包装器。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Immutable script string wrapper.
+不可变的脚本字符串包装器。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `StringValue`.
+`StringValue` 的最小用法。
 
 ```csharp
 var text = StringValue.Of("Aurora");
@@ -20,45 +20,45 @@ var text = StringValue.Of("Aurora");
 Console.WriteLine(text.Value); // Aurora
 ```
 
-## Constructors
+## 构造函数
 
 ### `StringValue(string str)`
 
-Creates a `StringValue` instance.
+创建 `StringValue` 实例。
 
 ```csharp
 StringValue(string str)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `str` | `string` | Yes | Initial string or character. |
+| `str` | `string` | 是 | 初始字符串或字符。 |
 
-**Returns**
+**返回值**
 
-A new `StringValue` instance.
+新的 `StringValue` 实例。
 
 ### `StringValue(char str)`
 
-Creates a `StringValue` instance.
+创建 `StringValue` 实例。
 
 ```csharp
 StringValue(char str)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `str` | `char` | Yes | Initial string or character. |
+| `str` | `char` | 是 | 初始字符串或字符。 |
 
-**Returns**
+**返回值**
 
-A new `StringValue` instance.
+新的 `StringValue` 实例。
 
-## Properties
+## 属性
 
 ### `Value`
 
@@ -66,15 +66,15 @@ A new `StringValue` instance.
 string Value
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
-## Methods
+## 方法
 
 ### `Of`
 
@@ -82,15 +82,15 @@ Returns `string`.
 static StringValue Of(string value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `string` | Yes | CLR string to wrap or intern. |
+| `value` | `string` | 是 | 要包装或驻留的 CLR 字符串。 |
 
-**Returns**
+**返回值**
 
-Returns `StringValue`.
+返回 `StringValue`。
 
 ### `Intern`
 
@@ -98,15 +98,15 @@ Returns `StringValue`.
 static StringValue Intern(string value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `string` | Yes | CLR string to wrap or intern. |
+| `value` | `string` | 是 | 要包装或驻留的 CLR 字符串。 |
 
-**Returns**
+**返回值**
 
-Returns `StringValue`.
+返回 `StringValue`。
 
 ### `IsTrue`
 
@@ -114,10 +114,10 @@ Returns `StringValue`.
 bool IsTrue()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。

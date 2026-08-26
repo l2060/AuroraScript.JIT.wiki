@@ -1,21 +1,21 @@
 # ClosureFunction
 
-Compiled script function object returned by `GetMethod` and function-valued properties.
+由 `GetMethod` 和函数值属性返回的已编译脚本函数对象。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`ClosureFunction` is a handle to a compiled script function together with its captured environment. Hosts obtain one from [ScriptDomain](API-Host-ScriptDomain).`GetMethod` or by reading a function-valued property, then invoke it directly.
+`ClosureFunction` 是已编译脚本函数及其捕获环境的句柄。宿主从 [ScriptDomain](API-Host-ScriptDomain).`GetMethod` 或通过读取函数值属性获得它，然后直接调用。
 
 > [!TIP]
-> Prefer `ScriptDomain.Execute` for ordinary calls. Use `ClosureFunction` when the host needs to control the `ScriptContext` or invoke the same closure repeatedly, for example from a callback stored by the host.
+> 对于普通调用，优先使用 `ScriptDomain.Execute`。当宿主需要控制 `ScriptContext` 或反复调用同一闭包时（例如从宿主存储的回调中）使用 `ClosureFunction`。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ClosureFunction`.
+`ClosureFunction` 的最小用法。
 
 ```csharp
 var run = domain.GetMethod("MAIN", "run");
@@ -26,7 +26,7 @@ if (run is not null)
 }
 ```
 
-## Fields
+## 字段
 
 ### `FuncName`
 
@@ -34,15 +34,15 @@ if (run is not null)
 string FuncName
 ```
 
-Script function name.
+脚本函数名称。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 Console.WriteLine(run.FuncName);
@@ -54,21 +54,21 @@ Console.WriteLine(run.FuncName);
 ScriptModule Module
 ```
 
-Module the function was compiled in.
+函数编译所在的模块。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptModule`.
+返回 `ScriptModule`。
 
 ```csharp
 var module = run.Module;
 ```
 
-## Methods
+## 方法
 
 ### `InvokeClr`
 
@@ -76,22 +76,22 @@ var module = run.Module;
 ScriptDatum InvokeClr(ScriptContext ctx, params ScriptDatum[] args)
 ```
 
-Invokes the closure using an active script context.
+使用活动的脚本上下文调用闭包。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `ctx` | `ScriptContext` | Yes | Active script execution context. |
-| `args` | `ScriptDatum[]` | No | Positional arguments passed to the function. |
+| `ctx` | `ScriptContext` | 是 | 活动的脚本执行上下文。 |
+| `args` | `ScriptDatum[]` | 否 | 传递给函数的位置参数。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
-**Behavior**
+**行为**
 
-Use this overload while already inside script execution, such as from a host callback that received a `ScriptContext`.
+在已处于脚本执行内部时使用此重载，例如从收到 `ScriptContext` 的宿主回调中。
 
 ```csharp
 ClrDatumDelegate invoke = (
@@ -111,22 +111,22 @@ ScriptDatum InvokeClrDetached(params ScriptDatum[] args)
 ScriptDatum InvokeClrDetached(ScriptObject userState, params ScriptDatum[] args)
 ```
 
-Invokes the closure from a new root context; use for deferred or asynchronous host calls.
+从新的根上下文调用闭包；用于延迟或异步宿主调用。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `userState` | `ScriptObject` | Yes | Host state attached to the new root context. Used by the second overload. |
-| `args` | `ScriptDatum[]` | No | Positional arguments passed to the function. |
+| `userState` | `ScriptObject` | 是 | 附加到新根上下文的宿主状态。第二个重载使用。 |
+| `args` | `ScriptDatum[]` | 否 | 传递给函数的位置参数。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
-**Behavior**
+**行为**
 
-The call creates its own root context, so it is safe after the originating `Execute` call has returned.
+调用会创建自己的根上下文，因此在原始 `Execute` 调用返回后仍然安全。
 
 ```csharp
 var result = run.InvokeClrDetached(ScriptDatum.FromNumber(20));

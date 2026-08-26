@@ -1,21 +1,21 @@
 # CompileBlockOptions
 
-Options for compiling a lightweight script block.
+编译轻量级脚本块的选项。
 
-Namespace: `AuroraScript`. Kind: class.
+命名空间：`AuroraScript`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`CompileBlockOptions` defines the positional parameter names of a block and the virtual source name used in diagnostics.
+`CompileBlockOptions` 定义块的位置参数名称以及诊断中使用的虚拟源名称。
 
 > [!IMPORTANT]
-> A block accepts a statement body only; it cannot contain `@module`, `@global()`, `import`, `include`, `export`, or `declare`.
+> 块仅接受语句体；不能包含 `@module`、`@global()`、`import`、`include`、`export` 或 `declare`。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `CompileBlockOptions`.
+`CompileBlockOptions` 的最小用法。
 
 ```csharp
 using var block = engine.CompileBlock("return left + right;", new CompileBlockOptions
@@ -25,7 +25,7 @@ using var block = engine.CompileBlock("return left + right;", new CompileBlockOp
 });
 ```
 
-## Properties
+## 属性
 
 ### `Parameters`
 
@@ -33,19 +33,19 @@ using var block = engine.CompileBlock("return left + right;", new CompileBlockOp
 IReadOnlyList<string> Parameters
 ```
 
-Names of positional arguments exposed as local variables.
+作为局部变量暴露的位置参数名称。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `IReadOnlyList<string>`.
+返回 `IReadOnlyList<string>`。
 
-**Behavior**
+**行为**
 
-Names cannot be empty, duplicate, or use `global`, `$args`, or `$state`.
+名称不能为空、重复，也不能使用 `global`、`$args` 或 `$state`。
 
 ```csharp
 var options = new CompileBlockOptions { Parameters = ["left", "right"] };
@@ -57,15 +57,15 @@ var options = new CompileBlockOptions { Parameters = ["left", "right"] };
 string SourceName
 ```
 
-Virtual source name used in diagnostics.
+诊断中使用的虚拟源名称。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ```csharp
 var options = new CompileBlockOptions { SourceName = "rules/discount.as" };

@@ -1,51 +1,51 @@
 # Math
 
-Mathematical constants and numeric functions.
+数学常量与数值函数。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`Math` is a static object of pure numeric operations. It has no constructor and holds no state. Trigonometric functions take and return angles in radians.
+`Math` 是仅含数值运算的静态对象。它没有构造函数，也不保存状态。三角函数以弧度为输入并返回弧度。
 
 > [!CAUTION]
-> `Math.random` returns a pseudo-random value. Never use it for security tokens, session identifiers, or any cryptographic purpose.
+> `Math.random` 返回伪随机值。切勿将其用于安全令牌、会话标识符或任何加密用途。
 
-## Quick Reference
+## 快速参考
 
-| Member | Returns | Summary |
+| Member | Returns | 摘要 |
 | --- | --- | --- |
-| `Math.PI` | `number` | Circle constant pi. |
-| `Math.E` | `number` | Euler's number. |
-| `Math.Tau` | `number` | Circle constant tau, equal to `2 * PI`. |
-| `Math.DEG_PER_RAD` | `number` | Degrees-per-radian conversion factor. |
-| `Math.abs(value)` | `number` | Absolute value. |
-| `Math.max(...values)` | `number` | Largest argument. |
-| `Math.min(...values)` | `number` | Smallest argument. |
-| `Math.random()` | `number` | Pseudo-random number. |
-| `Math.log(value)` | `number` | Natural logarithm. |
-| `Math.pow(x, y)` | `number` | `x` raised to the power `y`. |
-| `Math.exp(value)` | `number` | `e` raised to the power `value`. |
-| `Math.cos(value)` | `number` | Cosine of an angle in radians. |
-| `Math.sin(value)` | `number` | Sine of an angle in radians. |
-| `Math.tan(value)` | `number` | Tangent of an angle in radians. |
-| `Math.acos(value)` | `number` | Arccosine in radians. |
-| `Math.asin(value)` | `number` | Arcsine in radians. |
-| `Math.atan(value)` | `number` | Arctangent in radians. |
-| `Math.ceil(value)` | `number` | Rounds up to the nearest integer. |
-| `Math.floor(value)` | `number` | Rounds down to the nearest integer. |
-| `Math.round(value)` | `number` | Rounds to the nearest integer. |
+| `Math.PI` | `number` | 圆周率常量 pi。 |
+| `Math.E` | `number` | 欧拉数。 |
+| `Math.Tau` | `number` | 圆周率常量 tau，等于 `2 * PI`。 |
+| `Math.DEG_PER_RAD` | `number` | 度/弧度转换因子。 |
+| `Math.abs(value)` | `number` | 绝对值。 |
+| `Math.max(...values)` | `number` | 最大参数。 |
+| `Math.min(...values)` | `number` | 最小参数。 |
+| `Math.random()` | `number` | 伪随机数。 |
+| `Math.log(value)` | `number` | 自然对数。 |
+| `Math.pow(x, y)` | `number` | `x` 的 `y` 次幂。 |
+| `Math.exp(value)` | `number` | `e` 的 `value` 次幂。 |
+| `Math.cos(value)` | `number` | 弧度角余弦。 |
+| `Math.sin(value)` | `number` | 弧度角正弦。 |
+| `Math.tan(value)` | `number` | 弧度角正切。 |
+| `Math.acos(value)` | `number` | 反余弦（弧度）。 |
+| `Math.asin(value)` | `number` | 反正弦（弧度）。 |
+| `Math.atan(value)` | `number` | 反正切（弧度）。 |
+| `Math.ceil(value)` | `number` | 向上取整到最近整数。 |
+| `Math.floor(value)` | `number` | 向下取整到最近整数。 |
+| `Math.round(value)` | `number` | 四舍五入到最近整数。 |
 
-## Constants
+## 常量
 
-| Constant | Type | Description |
+| 常量 | Type | 说明 |
 | --- | --- | --- |
-| `Math.PI` | `number` | Circle constant pi. |
-| `Math.E` | `number` | Euler's number. |
-| `Math.Tau` | `number` | Circle constant tau, equal to `2 * PI`. |
-| `Math.DEG_PER_RAD` | `number` | Degrees per radian, used to convert radians to degrees. |
+| `Math.PI` | `number` | 圆周率常量 pi。 |
+| `Math.E` | `number` | 欧拉数。 |
+| `Math.Tau` | `number` | 圆周率常量 tau，等于 `2 * PI`。 |
+| `Math.DEG_PER_RAD` | `number` | 每弧度对应的度数，用于将弧度转换为度。 |
 
-**Example**
+**示例**
 
 ```javascript
 var halfTurn = Math.PI * Math.DEG_PER_RAD;
@@ -53,21 +53,21 @@ var fullTurn = Math.Tau * Math.DEG_PER_RAD;
 return Math.round(halfTurn) + ":" + Math.round(fullTurn) + ":" + Math.round(Math.E); // 180:360:3
 ```
 
-## Methods
+## 方法
 
 ### `Math.abs(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Input number. |
+| `value` | `number` | 是 | 输入数值。 |
 
-**Returns**
+**返回值**
 
-`number` — the absolute value.
+`number` — 绝对值。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.abs(-4); // 4
@@ -75,17 +75,17 @@ return Math.abs(-4); // 4
 
 ### `Math.max(...values)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `values` | `number` | Yes | One or more numbers, passed as variadic arguments. |
+| `values` | `number` | 是 | 一个或多个数值，以可变参数形式传入。 |
 
-**Returns**
+**返回值**
 
-`number` — the largest argument.
+`number` — 最大参数。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.max(2, 8, 5); // 8
@@ -93,17 +93,17 @@ return Math.max(2, 8, 5); // 8
 
 ### `Math.min(...values)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `values` | `number` | Yes | One or more numbers, passed as variadic arguments. |
+| `values` | `number` | 是 | 一个或多个数值，以可变参数形式传入。 |
 
-**Returns**
+**返回值**
 
-`number` — the smallest argument.
+`number` — 最小参数。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.min(2, 8, 5); // 2
@@ -111,15 +111,15 @@ return Math.min(2, 8, 5); // 2
 
 ### `Math.random()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`number` — a pseudo-random number.
+`number` — 伪随机数。
 
-**Example**
+**示例**
 
 ```javascript
 var index = Math.floor(Math.random() * 10);
@@ -128,17 +128,17 @@ return index;
 
 ### `Math.log(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Input number. |
+| `value` | `number` | 是 | 输入数值。 |
 
-**Returns**
+**返回值**
 
-`number` — the natural logarithm of the value.
+`number` — 该值的自然对数。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.round(Math.log(Math.E)); // 1
@@ -146,18 +146,18 @@ return Math.round(Math.log(Math.E)); // 1
 
 ### `Math.pow(x, y)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `x` | `number` | Yes | Base. |
-| `y` | `number` | Yes | Exponent. |
+| `x` | `number` | 是 | 底数。 |
+| `y` | `number` | 是 | 指数。 |
 
-**Returns**
+**返回值**
 
-`number` — `x` raised to the power `y`.
+`number` — `x` 的 `y` 次幂。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.pow(2, 3); // 8
@@ -165,17 +165,17 @@ return Math.pow(2, 3); // 8
 
 ### `Math.exp(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Exponent applied to `e`. |
+| `value` | `number` | 是 | 应用于 `e` 的指数。 |
 
-**Returns**
+**返回值**
 
-`number` — `e` raised to the power `value`.
+`number` — `e` 的 `value` 次幂。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.round(Math.exp(Math.log(10))); // 10
@@ -183,17 +183,17 @@ return Math.round(Math.exp(Math.log(10))); // 10
 
 ### `Math.cos(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Angle in radians. |
+| `value` | `number` | 是 | 弧度角。 |
 
-**Returns**
+**返回值**
 
-`number` — the cosine of the angle.
+`number` — 该角的余弦。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.cos(0); // 1
@@ -201,17 +201,17 @@ return Math.cos(0); // 1
 
 ### `Math.sin(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Angle in radians. |
+| `value` | `number` | 是 | 弧度角。 |
 
-**Returns**
+**返回值**
 
-`number` — the sine of the angle.
+`number` — 该角的正弦。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.sin(Math.PI / 2); // 1
@@ -219,17 +219,17 @@ return Math.sin(Math.PI / 2); // 1
 
 ### `Math.tan(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Angle in radians. |
+| `value` | `number` | 是 | 弧度角。 |
 
-**Returns**
+**返回值**
 
-`number` — the tangent of the angle.
+`number` — 该角的正切。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.tan(0); // 0
@@ -237,17 +237,17 @@ return Math.tan(0); // 0
 
 ### `Math.acos(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Input number. |
+| `value` | `number` | 是 | 输入数值。 |
 
-**Returns**
+**返回值**
 
-`number` — the arccosine, in radians.
+`number` — 反余弦（弧度）。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.acos(1); // 0
@@ -255,17 +255,17 @@ return Math.acos(1); // 0
 
 ### `Math.asin(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Input number. |
+| `value` | `number` | 是 | 输入数值。 |
 
-**Returns**
+**返回值**
 
-`number` — the arcsine, in radians.
+`number` — 反正弦（弧度）。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.round(Math.asin(1) * Math.DEG_PER_RAD); // 90
@@ -273,17 +273,17 @@ return Math.round(Math.asin(1) * Math.DEG_PER_RAD); // 90
 
 ### `Math.atan(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Input number. |
+| `value` | `number` | 是 | 输入数值。 |
 
-**Returns**
+**返回值**
 
-`number` — the arctangent, in radians.
+`number` — 反正切（弧度）。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.atan(0); // 0
@@ -291,17 +291,17 @@ return Math.atan(0); // 0
 
 ### `Math.ceil(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Input number. |
+| `value` | `number` | 是 | 输入数值。 |
 
-**Returns**
+**返回值**
 
-`number` — the value rounded up to the nearest integer.
+`number` — 向上取整到最近整数的值。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.ceil(1.2); // 2
@@ -309,17 +309,17 @@ return Math.ceil(1.2); // 2
 
 ### `Math.floor(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Input number. |
+| `value` | `number` | 是 | 输入数值。 |
 
-**Returns**
+**返回值**
 
-`number` — the value rounded down to the nearest integer.
+`number` — 向下取整到最近整数的值。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.floor(1.8); // 1
@@ -327,17 +327,17 @@ return Math.floor(1.8); // 1
 
 ### `Math.round(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `number` | Yes | Input number. |
+| `value` | `number` | 是 | 输入数值。 |
 
-**Returns**
+**返回值**
 
-`number` — the value rounded to the nearest integer.
+`number` — 四舍五入到最近整数的值。
 
-**Example**
+**示例**
 
 ```javascript
 return Math.round(1.4); // 1

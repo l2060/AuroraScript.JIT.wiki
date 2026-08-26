@@ -1,18 +1,18 @@
 # ScriptFunctionDelegate
 
-Low-level compiled function delegate shape used by advanced host callbacks.
+高级 host 回调使用的底层已编译函数委托形式。
 
-Namespace: `AuroraScript.Runtime`. Kind: delegate.
+命名空间：`AuroraScript.Runtime`。种类：delegate。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Low-level compiled function delegate shape used by advanced host callbacks.
+高级 host 回调使用的底层已编译函数委托形式。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptFunctionDelegate`.
+`ScriptFunctionDelegate` 的最小用法。
 
 ```csharp
 ScriptFunctionDelegate countArguments = (ctx, args) =>
@@ -20,7 +20,7 @@ ScriptFunctionDelegate countArguments = (ctx, args) =>
 
 ```
 
-## Methods
+## 方法
 
 ### `Invoke`
 
@@ -28,13 +28,13 @@ ScriptFunctionDelegate countArguments = (ctx, args) =>
 ScriptDatum Invoke(ScriptContext ctx, Span<ScriptDatum> args)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `ctx` | `ScriptContext` | Yes | Current script execution context. |
-| `args` | `Span<ScriptDatum>` | Yes | Argument array passed to a script or callback. |
+| `ctx` | `ScriptContext` | 是 | 当前脚本执行上下文。 |
+| `args` | `Span<ScriptDatum>` | 是 | 传递给脚本或回调的参数数组。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。

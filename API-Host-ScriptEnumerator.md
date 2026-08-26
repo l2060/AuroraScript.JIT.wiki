@@ -1,18 +1,18 @@
 # ScriptEnumerator
 
-Enumerator returned by ScriptObject and ScriptArray enumeration APIs.
+由 `ScriptObject` 和 `ScriptArray` 枚举 API 返回的枚举器。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Enumerator returned by ScriptObject and ScriptArray enumeration APIs.
+由 `ScriptObject` 和 `ScriptArray` 枚举 API 返回的枚举器。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptEnumerator`.
+`ScriptEnumerator` 的最小用法。
 
 ```csharp
 var values = new ScriptArray();
@@ -25,63 +25,63 @@ while (iterator.NextValue(out var item))
 }
 ```
 
-## Constructors
+## 构造函数
 
 ### `ScriptEnumerator(ScriptArray array)`
 
-Creates a `ScriptEnumerator` instance.
+创建 `ScriptEnumerator` 实例。
 
 ```csharp
 ScriptEnumerator(ScriptArray array)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `array` | `ScriptArray` | Yes | Source array or span copied or enumerated by the new instance. |
+| `array` | `ScriptArray` | 是 | 由新实例复制或枚举的源数组或 span。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptEnumerator` instance.
+新的 `ScriptEnumerator` 实例。
 
 ### `ScriptEnumerator(ScriptDatum[] items)`
 
-Creates a `ScriptEnumerator` instance.
+创建 `ScriptEnumerator` 实例。
 
 ```csharp
 ScriptEnumerator(ScriptDatum[] items)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `items` | `ScriptDatum[]` | Yes | Items copied into the enumerator. |
+| `items` | `ScriptDatum[]` | 是 | 复制到枚举器中的项。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptEnumerator` instance.
+新的 `ScriptEnumerator` 实例。
 
 ### `ScriptEnumerator(List<ScriptDatum> items)`
 
-Creates a `ScriptEnumerator` instance.
+创建 `ScriptEnumerator` 实例。
 
 ```csharp
 ScriptEnumerator(List<ScriptDatum> items)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `items` | `List<ScriptDatum>` | Yes | Items copied into the enumerator. |
+| `items` | `List<ScriptDatum>` | 是 | 复制到枚举器中的项。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptEnumerator` instance.
+新的 `ScriptEnumerator` 实例。
 
-## Methods
+## 方法
 
 ### `FromString`
 
@@ -89,15 +89,15 @@ A new `ScriptEnumerator` instance.
 static ScriptEnumerator FromString(string value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `string` | Yes | String whose characters are exposed by the enumerator. |
+| `value` | `string` | 是 | 其字符由枚举器暴露的字符串。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptEnumerator`.
+返回 `ScriptEnumerator`。
 
 ### `Value`
 
@@ -105,13 +105,13 @@ Returns `ScriptEnumerator`.
 ScriptDatum Value()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum`.
+返回 `ScriptDatum`。
 
 ### `NextValue`
 
@@ -119,15 +119,15 @@ Returns `ScriptDatum`.
 bool NextValue(out ScriptDatum data)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `data` | `ScriptDatum` | Yes | The `ScriptDatum` parameter required by the signature. |
+| `data` | `ScriptDatum` | 是 | 签名所需的 `ScriptDatum` 参数。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `HasValue`
 
@@ -135,13 +135,13 @@ Returns `bool`.
 bool HasValue()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `Next`
 
@@ -149,13 +149,13 @@ Returns `bool`.
 void Next()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `Reset`
 
@@ -163,10 +163,10 @@ None.
 void Reset()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-None.
+无。

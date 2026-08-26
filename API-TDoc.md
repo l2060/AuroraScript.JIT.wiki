@@ -1,18 +1,18 @@
 # TDoc
 
-Typed Document parsing and serialization API for AuroraScript values.
+用于 AuroraScript 值的类型化文档（Typed Document）解析与序列化 API。
 
-[Script API Reference](API-Script-Reference) · [TDoc Format](Typed-Document)
+[脚本 API 参考](API-Script-Reference) · [TDoc 格式](Typed-Document)
 
-## Overview
+## 概述
 
-`TDoc` parses and produces TDoc text inside AuroraScript. It preserves the type identities that TDoc supports, whereas [JSON](API-JSON) targets general JSON interoperability and can reduce those types to ordinary objects, arrays, or strings.
+`TDoc` 在 AuroraScript 内解析并生成 TDoc 文本。它保留 TDoc 支持的类型标识，而 [JSON](API-JSON) 面向通用 JSON 互操作，可能将这些类型简化为普通对象、数组或字符串。
 
-`TDoc` is a static object with no constructor. The global is read-only and non-enumerable, and applies to version **4.0.0**.
+`TDoc` 是没有构造函数的静态对象。全局对象为只读且不可枚举，适用于版本 **4.0.0**。
 
-`TDoc` works with strings and script values only. File and `Stream` I/O are provided by the [.NET host API](API-Host-AuroraTypedDocument).
+`TDoc` 仅处理字符串与脚本值。文件和 `Stream` I/O 由 [.NET 宿主 API](API-Host-AuroraTypedDocument) 提供。
 
-## Quick Start
+## 快速入门
 
 ```javascript
 var document = 'Object { String name "Aurora", Int8Array scores [1, 2, 3] }';
@@ -22,15 +22,15 @@ var compact = TDoc.stringify(value, false);
 return compact; // {name "Aurora",Int8Array scores [1,2,3,],}
 ```
 
-The inferable `Object` and `String` type names are omitted from the output, while `Int8Array` always remains explicit.
+可推断的 `Object` 和 `String` 类型名会从输出中省略，而 `Int8Array` 始终显式保留。
 
-## Native `tdoc` Literals
+## 原生 `tdoc` 字面量
 
-`tdoc` is a native expression prefix in an `.as` script for constructing a TDoc value directly. It differs from `TDoc.parse` and `TDoc.stringify`: the literal produces a runtime value in compiled script code, while the methods convert between text and runtime values.
+`tdoc` 是 `.as` 脚本中用于直接构造 TDoc 值的原生表达式前缀。它与 `TDoc.parse` 和 `TDoc.stringify` 不同：字面量在已编译脚本代码中产生运行时值，而这两个方法在文本与运行时值之间转换。
 
-Standalone `.tdoc` documents omit the `tdoc` prefix and start directly with the root value.
+独立的 `.tdoc` 文档省略 `tdoc` 前缀，直接从根值开始。
 
-### Syntax
+### 语法
 
 ```aurorascript
 func createProfile(user) {
@@ -42,16 +42,16 @@ func createProfile(user) {
 }
 ```
 
-### Syntax Rules
+### 语法规则
 
-- `tdoc` is lowercase. The root value may omit its type name or state one explicitly.
-- Object members are space-separated: optional `readonly`, optional type name, property name, then value, as in `readonly String id "u-1"`. The `id: "u-1"` form is not supported.
-- A value may be `null`, a Boolean, a Number, a quoted string, an array, an object, or a supported explicit type.
-- Explicit types in a native script literal are limited to the built-in TDoc types the compiler supports. Registered CLR/CIL instances must be supplied through `$()` and cannot be written as `tdoc User { ... }`.
-- `$()` is allowed only in value positions and contains an ordinary AuroraScript expression. Property names and type names cannot be computed dynamically.
-- The expression returns a normal AuroraScript value; it does not generate TDoc text. Call `TDoc.stringify` when text is required.
+- `tdoc` 为小写。根值可省略类型名，也可显式声明。
+- 对象成员以空格分隔：可选 `readonly`、可选类型名、属性名，然后是值，例如 `readonly String id "u-1"`。不支持 `id: "u-1"` 形式。
+- 值可以是 `null`、Boolean、Number、引号字符串、数组、对象，或受支持的显式类型。
+- 原生脚本字面量中的显式类型限于编译器支持的内置 TDoc 类型。已注册的 CLR/CIL 实例必须通过 `$()` 提供，不能写成 `tdoc User { ... }`。
+- `$()` 仅允许出现在值位置，且包含普通 AuroraScript 表达式。属性名和类型名不能动态计算。
+- 该表达式返回普通 AuroraScript 值；不会生成 TDoc 文本。需要文本时请调用 `TDoc.stringify`。
 
-### Example
+### 示例
 
 ```aurorascript
 func makeSettings(user) {
@@ -64,7 +64,7 @@ func makeSettings(user) {
 }
 ```
 
-### Unsupported Forms
+### 不支持的形式
 
 ```aurorascript
 tdoc Object { $(key) "value" }        // dynamic property name: invalid
@@ -72,34 +72,34 @@ tdoc $(typeName) { enabled true }     // dynamic type name: invalid
 ```
 
 > [!NOTE]
-> `TDoc.parse(text)` and standalone `.tdoc` files do not accept the `tdoc` prefix or `$()`. Native script literals and standalone documents share the TDoc type, `readonly`, and trailing-comma rules, but use different parsing entry points.
+> `TDoc.parse(text)` 和独立的 `.tdoc` 文件不接受 `tdoc` 前缀或 `$()`。原生脚本字面量与独立文档共享 TDoc 类型、`readonly` 和尾随逗号规则，但使用不同的解析入口。
 
-## Methods
+## 方法
 
 ### `TDoc.parse(text)`
 
-Parses a standalone TDoc document into an AuroraScript value. The root may be `null`, a Boolean, Number, String, Array, Object, or any supported explicit type.
+将独立的 TDoc 文档解析为 AuroraScript 值。根值可以是 `null`、Boolean、Number、String、Array、Object，或任何受支持的显式类型。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `text` | `string` | Yes | Complete TDoc text. The document starts with its root value; do not add the script `tdoc` marker. |
+| `text` | `string` | 是 | 完整的 TDoc 文本。文档从其根值开始；不要添加脚本 `tdoc` 标记。 |
 
-**Returns**
+**返回值**
 
-`any` — the corresponding AuroraScript value. For example, an `Int8Array` becomes a packed array, a `Date` becomes a `Date`, and a registered `User` becomes its CLR/CIL instance wrapper.
+`any` — 对应的 AuroraScript 值。例如，`Int8Array` 变为紧凑数组，`Date` 变为 `Date`，已注册的 `User` 变为对应的 CLR/CIL 实例包装。
 
-**Behavior**
+**行为**
 
-- The text may contain only one root value. Trailing content, unknown types, invalid type shapes, and duplicate properties all fail.
-- Date strings must match the host-configured date format.
-- Unregistered CLR/CIL types are never reflected or loaded automatically.
+- 文本只能包含一个根值。尾随内容、未知类型、无效类型形状和重复属性都会导致失败。
+- 日期字符串必须匹配宿主配置的日期格式。
+- 未注册的 CLR/CIL 类型永远不会被反射或自动加载。
 
 > [!WARNING]
-> A parse failure throws `AuroraRuntimeException` with a message beginning `TDoc.parse error:`.
+> 解析失败会抛出 `AuroraRuntimeException`，消息以 `TDoc.parse error:` 开头。
 
-**Example**
+**示例**
 
 ```javascript
 var config = TDoc.parse('Object { readonly String id "u-1", enabled true }');
@@ -108,40 +108,40 @@ return [config.id, config.enabled];
 
 ### `TDoc.stringify(value, [indented], [emitTypes])`
 
-Writes an AuroraScript value as TDoc text. By default the output is normalized and indented, and only type names that cannot be inferred from the literal are emitted.
+将 AuroraScript 值写为 TDoc 文本。默认输出为规范化且缩进，且仅输出无法从字面量推断的类型名。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `any` | Yes | Value to serialize. |
-| `indented` | `boolean` | No | Defaults to `true`. Set it to `false` for compact text. |
-| `emitTypes` | `boolean` | No | Defaults to `false`, which omits the `Object`, `Array`, `String`, `Number`, and `Boolean` type names that their literals uniquely infer. Set it to `true` to force every available type name. |
+| `value` | `any` | 是 | 要序列化的值。 |
+| `indented` | `boolean` | 否 | 默认为 `true`。设为 `false` 可得到紧凑文本。 |
+| `emitTypes` | `boolean` | 否 | 默认为 `false`，会省略其字面量能唯一推断的 `Object`、`Array`、`String`、`Number` 和 `Boolean` 类型名。设为 `true` 可强制输出所有可用类型名。 |
 
-**Returns**
+**返回值**
 
-`string` — the TDoc text.
+`string` — TDoc 文本。
 
-**Behavior**
+**行为**
 
-- `Date`, `Regex`, `Path`, `HashMap`, `StringBuffer`, every packed array, and registered CLR/CIL types keep their type name even with the default `emitTypes = false`.
-- `indented` controls TDoc container whitespace only. Line breaks inside a String value remain as `\r`, `\n`, or `\f` escapes and cannot be compacted this way.
-- Functions, proxies, accessor properties, unregistered CLR/CIL objects, non-finite Numbers, and already-seen circular or shared references are skipped: object properties are omitted, array elements become `null`, and a root value becomes `null`.
-- Enumerable prototype properties of an ordinary `ScriptObject` are flattened into visible properties. Prototype identity is not preserved.
+- `Date`、`Regex`、`Path`、`HashMap`、`StringBuffer`、所有紧凑数组以及已注册的 CLR/CIL 类型，即使在默认 `emitTypes = false` 时也会保留类型名。
+- `indented` 仅控制 TDoc 容器的空白。String 值内的换行仍保持为 `\r`、`\n` 或 `\f` 转义，无法通过此方式压缩。
+- 函数、代理、访问器属性、未注册的 CLR/CIL 对象、非有限 Number，以及已见过的循环或共享引用会被跳过：对象属性被省略，数组元素变为 `null`，根值变为 `null`。
+- 普通 `ScriptObject` 的可枚举原型属性会被扁平化为可见属性。不保留原型标识。
 
 > [!NOTE]
-> `TDoc.stringify error:` reports a host configuration or runtime failure that cannot safely continue, such as an invalid date format. An unrepresentable value on its own does not trigger it.
+> `TDoc.stringify error:` 报告无法安全继续的宿主配置或运行时失败，例如无效的日期格式。单独不可表示的值不会触发它。
 
-**Example**
+**示例**
 
-Default readable output:
+默认可读输出：
 
 ```javascript
 var text = TDoc.stringify({ name: "Aurora", enabled: true });
 return text.contains("\n"); // true
 ```
 
-Compact output:
+紧凑输出：
 
 ```javascript
 var bytes = new Int8Array(2);
@@ -152,23 +152,23 @@ var text = TDoc.stringify({ name: "Aurora", bytes: bytes }, false);
 return text; // {name "Aurora",Int8Array bytes [1,2,],}
 ```
 
-Every type name forced:
+强制输出所有类型名：
 
 ```javascript
 var text = TDoc.stringify({ name: "Aurora", enabled: true }, false, true);
 return text; // Object {String name "Aurora",Boolean enabled true,}
 ```
 
-## Choosing Between TDoc and JSON
+## 在 TDoc 与 JSON 之间选择
 
-| Requirement | Use |
+| 需求 | 使用 |
 | --- | --- |
-| Interoperate with external services, browsers, or standard JSON tooling | `JSON` |
-| Preserve `Date`, packed arrays, `Path`, `HashMap`, or registered CLR/CIL types | `TDoc` |
-| Read or write files and streams | Host `AuroraTypedDocument` |
+| 与外部服务、浏览器或标准 JSON 工具互操作 | `JSON` |
+| 保留 `Date`、紧凑数组、`Path`、`HashMap` 或已注册的 CLR/CIL 类型 | `TDoc` |
+| 读写文件和流 | 宿主 `AuroraTypedDocument` |
 
-## Related APIs
+## 相关 API
 
-- [TDoc format guide](Typed-Document)
+- [TDoc 格式指南](Typed-Document)
 - [JSON](API-JSON)
 - [AuroraTypedDocument](API-Host-AuroraTypedDocument)

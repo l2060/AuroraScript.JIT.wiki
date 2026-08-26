@@ -1,35 +1,35 @@
 # console
 
-Console logging and named timing API.
+控制台日志与命名计时 API。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`console` writes script diagnostics to the host-configured standard output and standard error streams, and provides named timers for coarse measurements. It is a static object with no constructor.
+`console` 将脚本诊断信息写入宿主配置的标准输出与标准错误流，并提供命名计时器用于粗略测量。它是静态对象，没有构造函数。
 
 > [!TIP]
-> Console output goes through the host, so it is comparatively expensive. Keep it out of hot execution paths and use it for diagnostics and development.
+> 控制台输出经由宿主处理，因此相对开销较大。请避免在热路径中使用，仅用于诊断与开发。
 
-## Methods
+## 方法
 
 ### `console.log(...values)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `values` | `any` | No | Zero or more values to write, passed as variadic arguments. |
+| `values` | `any` | 否 | 要写入的零个或多个值，以可变参数形式传入。 |
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
-**Behavior**
+**行为**
 
-Writes the values to standard output.
+将值写入标准输出。
 
-**Example**
+**示例**
 
 ```javascript
 console.log("loaded", 3);
@@ -38,21 +38,21 @@ return 0;
 
 ### `console.error(...values)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `values` | `any` | No | Zero or more values to write, passed as variadic arguments. |
+| `values` | `any` | 否 | 要写入的零个或多个值，以可变参数形式传入。 |
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
-**Behavior**
+**行为**
 
-Writes the values to standard error.
+将值写入标准错误。
 
-**Example**
+**示例**
 
 ```javascript
 console.error("invalid input", 42);
@@ -61,21 +61,21 @@ return 0;
 
 ### `console.time(label)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `label` | `string` | Yes | Timer name. Use the same name with `console.timeEnd`. |
+| `label` | `string` | 是 | 计时器名称。与 `console.timeEnd` 使用相同名称。 |
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
-**Behavior**
+**行为**
 
-Starts a named timer.
+启动命名计时器。
 
-**Example**
+**示例**
 
 ```javascript
 console.time("build");
@@ -84,21 +84,21 @@ return 0;
 
 ### `console.timeEnd(label)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `label` | `string` | Yes | Name of the timer to stop. |
+| `label` | `string` | 是 | 要停止的计时器名称。 |
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
-**Behavior**
+**行为**
 
-Stops the named timer and writes the elapsed time.
+停止命名计时器并写入经过的时间。
 
-**Example**
+**示例**
 
 ```javascript
 console.time("work");

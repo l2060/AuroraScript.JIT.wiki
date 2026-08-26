@@ -1,18 +1,18 @@
 # ScriptDate
 
-Script date wrapper over DateTimeOffset.
+基于 `DateTimeOffset` 的脚本日期包装器。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Script date wrapper over DateTimeOffset.
+基于 `DateTimeOffset` 的脚本日期包装器。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptDate`.
+`ScriptDate` 的最小用法。
 
 ```csharp
 var date = new ScriptDate(
@@ -21,63 +21,63 @@ var date = new ScriptDate(
 Console.WriteLine(date.Format("yyyy-MM-dd")); // 2026-08-19
 ```
 
-## Constructors
+## 构造函数
 
 ### `ScriptDate(DateTime date)`
 
-Creates a `ScriptDate` instance.
+创建 `ScriptDate` 实例。
 
 ```csharp
 ScriptDate(DateTime date)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `date` | `DateTime` | Yes | Date value to wrap. |
+| `date` | `DateTime` | 是 | 要包装的日期值。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptDate` instance.
+新的 `ScriptDate` 实例。
 
 ### `ScriptDate(DateTimeOffset dateTimeOffset)`
 
-Creates a `ScriptDate` instance.
+创建 `ScriptDate` 实例。
 
 ```csharp
 ScriptDate(DateTimeOffset dateTimeOffset)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `dateTimeOffset` | `DateTimeOffset` | Yes | Date and offset to wrap. |
+| `dateTimeOffset` | `DateTimeOffset` | 是 | 要包装的日期与偏移量。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptDate` instance.
+新的 `ScriptDate` 实例。
 
 ### `ScriptDate(long ticks)`
 
-Creates a `ScriptDate` instance.
+创建 `ScriptDate` 实例。
 
 ```csharp
 ScriptDate(long ticks)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `ticks` | `long` | Yes | Date ticks to wrap. |
+| `ticks` | `long` | 是 | 要包装的日期 ticks。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptDate` instance.
+新的 `ScriptDate` 实例。
 
-## Properties
+## 属性
 
 ### `DateTime`
 
@@ -85,175 +85,175 @@ A new `ScriptDate` instance.
 DateTimeOffset DateTime
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `DateTimeOffset`.
+返回 `DateTimeOffset`。
 
 ### `Year`
 
-Calendar year.
+日历年。
 
 ```csharp
 int Year
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `Month`
 
-Calendar month.
+日历月。
 
 ```csharp
 int Month
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `Day`
 
-Day of the month.
+日（月内）。
 
 ```csharp
 int Day
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `Hour`
 
-Hour component.
+小时分量。
 
 ```csharp
 int Hour
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `Minute`
 
-Minute component.
+分钟分量。
 
 ```csharp
 int Minute
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `Second`
 
-Second component.
+秒分量。
 
 ```csharp
 int Second
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `Millisecond`
 
-Millisecond component.
+毫秒分量。
 
 ```csharp
 int Millisecond
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `DayOfWeek`
 
-Day of the week.
+星期几。
 
 ```csharp
 DayOfWeek DayOfWeek
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `DayOfWeek`.
+返回 `DayOfWeek`。
 
 ### `DayOfYear`
 
-One-based day of the year.
+年内第几天（从 1 开始）。
 
 ```csharp
 int DayOfYear
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `Ticks`
 
-Underlying date ticks.
+底层日期 ticks。
 
 ```csharp
 long Ticks
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `long`.
+返回 `long`。
 
-## Methods
+## 方法
 
 ### `Format`
 
@@ -261,12 +261,12 @@ Returns `long`.
 string Format(string format = null)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `format` | `string` | No | The `string` parameter required by the signature. |
+| `format` | `string` | 否 | 签名所需的 `string` 参数。 |
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。

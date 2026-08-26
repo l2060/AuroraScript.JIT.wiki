@@ -1,34 +1,34 @@
 ### AuroraScript.JIT 4.0.0
 
-- [Home](Home)
+- [首页](Home)
 
-### Learn
+### 学习
 
-- [Getting Started](Getting-Started)
-- [Language Guide](Language-Guide)
+- [快速入门](Getting-Started)
+- [语言指南](Language-Guide)
 - [Typed Document (TDoc)](Typed-Document)
 - [Cookbook](Cookbook)
 
-### Build
+### 构建
 
-- [Host Integration](Host-Integration)
-- [Performance and Benchmarks](Performance-and-Benchmarks)
-- [Troubleshooting and Security Boundaries](Troubleshooting-and-Security)
+- [宿主集成](Host-Integration)
+- [性能与基准测试](Performance-and-Benchmarks)
+- [故障排查与安全边界](Troubleshooting-and-Security)
 
 ### API
 
-- [API Reference](API-Reference)
-- [Script API Reference](API-Script-Reference)
-- [.NET Host API Reference](API-Host-Reference)
+- [API 参考](API-Reference)
+- [脚本 API 参考](API-Script-Reference)
+- [.NET 宿主 API 参考](API-Host-Reference)
 
-### Tooling
+### 工具链
 
-- [Tooling](Tooling)
-- [MCP Server](Tooling-MCP)
-- [Language Server](Tooling-Language-Server)
+- [工具链](Tooling)
+- [MCP 服务器](Tooling-MCP)
+- [语言服务器](Tooling-Language-Server)
 - [AuroraScript for Visual Studio](Tooling-Visual-Studio)
 
-### Project
+### 项目
 
-- [Development, Testing, and Contribution](Development-and-Testing)
-- [Migration to 4.0](Migration-to-4.0)
+- [开发、测试与贡献](Development-and-Testing)
+- [迁移至 4.0](Migration-to-4.0)

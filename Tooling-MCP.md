@@ -1,38 +1,38 @@
-# MCP Server
+# MCP 服务器
 
-Connect AI clients to AuroraScript documentation, validation, execution, and diagnostics over MCP.
+通过 MCP 将 AI 客户端连接到 AuroraScript 文档、验证、执行与诊断。
 
-Applies to **4.0.0**.
+适用于 **4.0.0**。
 
-[Home](Home) · [Tooling](Tooling)
+[首页](Home) · [工具链](Tooling)
 
 <details>
-<summary>On this page</summary>
+<summary>本页目录</summary>
 
-- [Installation and Configuration](#installation-and-configuration)
-- [Recommended Workflow](#recommended-workflow)
-- [Resources](#resources)
-- [Tool Reference](#tool-reference)
-- [File-system Overlay Rules](#file-system-overlay-rules)
-- [Next steps](#next-steps)
+- [安装与配置](#installation-and-configuration)
+- [推荐工作流](#recommended-workflow)
+- [资源](#resources)
+- [工具参考](#tool-reference)
+- [文件系统覆盖规则](#file-system-overlay-rules)
+- [后续步骤](#next-steps)
 
 </details>
 
-## Installation and Configuration
+## 安装与配置
 
-Install the global .NET tool:
+安装全局 .NET 工具：
 
 ```bash
 dotnet tool install --global AuroraScript.Mcp --version 4.0.0
 ```
 
-Add the MCP server in Codex:
+在 Codex 中添加 MCP 服务器：
 
 ```bash
 codex mcp add aurora-script -- aurora-mcp
 ```
 
-You can also write the following in Codex configuration. The usual Windows path is `%USERPROFILE%\.codex\config.toml`; the usual macOS/Linux path is `~/.codex/config.toml`.
+也可在 Codex 配置中写入以下内容。Windows 常见路径为 `%USERPROFILE%\.codex\config.toml`；macOS/Linux 常见路径为 `~/.codex/config.toml`。
 
 ```toml
 [mcp_servers.aurora-script]
@@ -43,7 +43,7 @@ tool_timeout_sec = 60
 enabled = true
 ```
 
-A locally published executable should use an absolute path and an explicit `cwd`.
+本地发布的可执行文件应使用绝对路径并显式设置 `cwd`。
 
 ```toml
 [mcp_servers.aurora-script]
@@ -53,17 +53,17 @@ cwd = "D:\\mcp"
 enabled = true
 ```
 
-## Recommended Workflow
+## 推荐工作流
 
-1. Read `aurora://docs/script-best-practices` and `aurora://schema/runtime-api` first.
-2. Use `aurora_search_runtime_api` or `aurora_get_runtime_api` instead of guessing API names.
-3. Check generated code with `aurora_check_script` or `aurora_check_file`.
-4. Use a run tool only when a result, stdout, or stderr is needed.
-5. Use `aurora_validate_best_practices` to find common poor patterns in AI-authored scripts.
+1. 先阅读 `aurora://docs/script-best-practices` 与 `aurora://schema/runtime-api`。
+2. 使用 `aurora_search_runtime_api` 或 `aurora_get_runtime_api`，而非猜测 API 名称。
+3. 使用 `aurora_check_script` 或 `aurora_check_file` 检查生成的代码。
+4. 仅在需要结果、stdout 或 stderr 时使用运行工具。
+5. 使用 `aurora_validate_best_practices` 查找 AI 编写脚本中的常见不良模式。
 
-## Resources
+## 资源
 
-The server embeds the following stable URIs:
+服务器嵌入以下稳定 URI：
 
 - `aurora://docs/ai`
 - `aurora://docs/script-best-practices`
@@ -76,24 +76,24 @@ The server embeds the following stable URIs:
 - `aurora://schema/host-api`
 - `aurora://examples/manifest`
 
-Discover resources through MCP `resources/list` and read their contents through `resources/read`.
+通过 MCP `resources/list` 发现资源，通过 `resources/read` 读取内容。
 
-## Tool Reference
+## 工具参考
 
-Parameter names and descriptions are shown in English.
+参数名称与描述以英文显示。
 
 ### `aurora_get_document`
 
-Reads language material by id or resource-relative path.
+按 id 或资源相对路径读取语言材料。
 
-**Parameters:**
+**参数：**
 
 - `id`  
-  Required. A document id or resource-relative path; discover it with `aurora_list_documents` first.
+  必填。文档 id 或资源相对路径；先用 `aurora_list_documents` 发现。
 
-**Returns**
+**返回值**
 
-Document text and MIME type.
+文档文本与 MIME 类型。
 
 ```json
 { "name": "aurora_get_document", "arguments": { "id": "script-best-practices" } }
@@ -101,16 +101,16 @@ Document text and MIME type.
 
 ### `aurora_list_documents`
 
-Lists embedded documents, schemas, and examples.
+列出嵌入的文档、schema 与示例。
 
-**Parameters:**
+**参数：**
 
 - `prefix`  
-  Optional. Filters by a relative-path prefix such as `docs/`, `schema/`, or `examples/`.
+  可选。按相对路径前缀过滤，如 `docs/`、`schema/` 或 `examples/`。
 
-**Returns**
+**返回值**
 
-A list containing id, URI, path, name, description, and MIME type.
+包含 id、URI、路径、名称、描述与 MIME 类型的列表。
 
 ```json
 { "name": "aurora_list_documents", "arguments": { "prefix": "schema/" } }
@@ -118,15 +118,15 @@ A list containing id, URI, path, name, description, and MIME type.
 
 ### `aurora_list_features`
 
-Returns structured language-feature metadata.
+返回结构化语言特性元数据。
 
-**Parameters:**
+**参数：**
 
-- None.
+- 无。
 
-**Returns**
+**返回值**
 
-JSON text for the `features` schema.
+`features` schema 的 JSON 文本。
 
 ```json
 { "name": "aurora_list_features", "arguments": {} }
@@ -134,24 +134,24 @@ JSON text for the `features` schema.
 
 ### `aurora_check_script`
 
-Compile-checks in-memory source as a full module or a `CompileBlock` body without executing it.
+对内存中的源码进行编译检查（完整模块或 `CompileBlock` 主体），不执行。
 
-**Parameters:**
+**参数：**
 
 - `source`  
-  Required. AuroraScript source to check.
+  必填。待检查的 AuroraScript 源码。
 - `mode`  
-  Optional. `module` or `block`; module mode is the default.
+  可选。`module` 或 `block`；默认为 module 模式。
 - `sourceName`  
-  Optional. Virtual filename shown in diagnostics.
+  可选。诊断中显示的虚拟文件名。
 - `parameters`  
-  Optional. Positional parameter names for `block` mode.
+  可选。`block` 模式的位置参数名。
 - `sources`  
-  Optional. In-memory dependency sources keyed by path for `import` / `include`.
+  可选。用于 `import` / `include` 的内存依赖源码，按路径键控。
 
-**Returns**
+**返回值**
 
-Compilation success and a diagnostic collection.
+编译成功与否及诊断集合。
 
 ```json
 {
@@ -165,30 +165,30 @@ Compilation success and a diagnostic collection.
 
 ### `aurora_run_script`
 
-Compiles and runs in-memory source, suitable for a single module, module dependencies, or a `CompileBlock`.
+编译并运行内存中的源码，适用于单个模块、模块依赖或 `CompileBlock`。
 
-**Parameters:**
+**参数：**
 
 - `source`  
-  Required. Source to compile.
+  必填。待编译源码。
 - `mode`  
-  Optional. `module` or `block`.
+  可选。`module` 或 `block`。
 - `sourceName`  
-  Optional. Virtual filename.
+  可选。虚拟文件名。
 - `moduleName`  
-  Optional in module mode. Module name to execute; defaults to `TEST`.
+  module 模式下可选。要执行的模块名；默认为 `TEST`。
 - `methodName`  
-  Optional in module mode. Exported function to invoke; defaults to `run`.
+  module 模式下可选。要调用的导出函数；默认为 `run`。
 - `parameters`  
-  Optional in block mode. `CompileBlock` parameter names.
+  block 模式下可选。`CompileBlock` 参数名。
 - `arguments`  
-  Optional. Array of JSON values converted to AuroraScript arguments.
+  可选。转换为 AuroraScript 参数的 JSON 值数组。
 - `sources`  
-  Optional. In-memory dependency sources keyed by path.
+  可选。按路径键控的内存依赖源码。
 
-**Returns**
+**返回值**
 
-Result, stdout, stderr, diagnostics, and runtime errors.
+结果、stdout、stderr、诊断与运行时错误。
 
 ```json
 {
@@ -204,22 +204,22 @@ Result, stdout, stderr, diagnostics, and runtime errors.
 
 ### `aurora_check_file`
 
-Checks a file-system entry script and its dependency graph without executing it.
+检查文件系统入口脚本及其依赖图，不执行。
 
-**Parameters:**
+**参数：**
 
 - `rootDirectory`  
-  Required. File-system Resolver root.
+  必填。文件系统 Resolver 根目录。
 - `entryPath`  
-  Required. Entry `.as` path relative to `rootDirectory`, or an absolute path under the root.
+  必填。相对于 `rootDirectory` 的入口 `.as` 路径，或根目录下的绝对路径。
 - `extName`  
-  Optional. Script extension; defaults to `.as`.
+  可选。脚本扩展名；默认为 `.as`。
 - `sources`  
-  Optional. In-memory overlays keyed by root-relative path; use `/`, and overlays win only when the resolved target lies under the root.
+  可选。按根相对路径键控的内存覆盖；使用 `/`，且仅当解析目标仍在根目录下时覆盖才生效。
 
-**Returns**
+**返回值**
 
-Compilation result and diagnostics.
+编译结果与诊断。
 
 ```json
 { "name": "aurora_check_file", "arguments": { "rootDirectory": "scripts", "entryPath": "main.as" } }
@@ -227,28 +227,28 @@ Compilation result and diagnostics.
 
 ### `aurora_run_file`
 
-Compiles and runs a file-system entry script and its dependency graph.
+编译并运行文件系统入口脚本及其依赖图。
 
-**Parameters:**
+**参数：**
 
 - `rootDirectory`  
-  Required. File-system Resolver root.
+  必填。文件系统 Resolver 根目录。
 - `entryPath`  
-  Required. Entry script path.
+  必填。入口脚本路径。
 - `moduleName`  
-  Required. Exported module name to execute.
+  必填。要执行的导出模块名。
 - `methodName`  
-  Optional. Exported function name; defaults to `run`.
+  可选。导出函数名；默认为 `run`。
 - `arguments`  
-  Optional. JSON argument array.
+  可选。JSON 参数数组。
 - `extName`  
-  Optional. Script extension; defaults to `.as`.
+  可选。脚本扩展名；默认为 `.as`。
 - `sources`  
-  Optional. In-memory overlay sources.
+  可选。内存覆盖源码。
 
-**Returns**
+**返回值**
 
-Result, output, diagnostics, and runtime errors.
+结果、输出、诊断与运行时错误。
 
 ```json
 {
@@ -259,20 +259,20 @@ Result, output, diagnostics, and runtime errors.
 
 ### `aurora_build_workspace`
 
-Compiles every Resolver-visible script below a file-system root.
+编译文件系统根目录下 Resolver 可见的所有脚本。
 
-**Parameters:**
+**参数：**
 
 - `rootDirectory`  
-  Required. File-system Resolver root.
+  必填。文件系统 Resolver 根目录。
 - `extName`  
-  Optional. Script extension; defaults to `.as`.
+  可选。脚本扩展名；默认为 `.as`。
 - `sources`  
-  Optional. In-memory overlay sources.
+  可选。内存覆盖源码。
 
-**Returns**
+**返回值**
 
-Workspace compilation result and diagnostics.
+工作区编译结果与诊断。
 
 ```json
 { "name": "aurora_build_workspace", "arguments": { "rootDirectory": "scripts" } }
@@ -280,18 +280,18 @@ Workspace compilation result and diagnostics.
 
 ### `aurora_search_runtime_api`
 
-Searches the structured script runtime API index.
+搜索结构化脚本运行时 API 索引。
 
-**Parameters:**
+**参数：**
 
 - `query`  
-  Required. Name or text such as `String.trim`, `HashMap`, or `appendLine`.
+  必填。名称或文本，如 `String.trim`、`HashMap` 或 `appendLine`。
 - `limit`  
-  Optional. Maximum result count; defaults to `20`.
+  可选。最大结果数；默认为 `20`。
 
-**Returns**
+**返回值**
 
-Matching runtime API entries.
+匹配的运行时 API 条目。
 
 ```json
 { "name": "aurora_search_runtime_api", "arguments": { "query": "StringBuffer", "limit": 10 } }
@@ -299,16 +299,16 @@ Matching runtime API entries.
 
 ### `aurora_get_runtime_api`
 
-Reads one structured runtime entry by API path.
+按 API 路径读取一条结构化运行时条目。
 
-**Parameters:**
+**参数：**
 
 - `path`  
-  Required. Runtime API path such as `Math`, `Array.push`, `String.trim`, or `HashMap.get`.
+  必填。运行时 API 路径，如 `Math`、`Array.push`、`String.trim` 或 `HashMap.get`。
 
-**Returns**
+**返回值**
 
-The API entry with its signatures, parameters, and documentation.
+包含签名、参数与文档的 API 条目。
 
 ```json
 { "name": "aurora_get_runtime_api", "arguments": { "path": "Array.push" } }
@@ -316,16 +316,16 @@ The API entry with its signatures, parameters, and documentation.
 
 ### `aurora_list_examples`
 
-Lists valid, invalid, or all examples from the language-pack manifest.
+从语言包 manifest 列出有效、无效或全部示例。
 
-**Parameters:**
+**参数：**
 
 - `kind`  
-  Optional. `valid`, `invalid`, or `all`.
+  可选。`valid`、`invalid` 或 `all`。
 
-**Returns**
+**返回值**
 
-Example manifest entries.
+示例 manifest 条目。
 
 ```json
 { "name": "aurora_list_examples", "arguments": { "kind": "valid" } }
@@ -333,16 +333,16 @@ Example manifest entries.
 
 ### `aurora_get_example`
 
-Reads an embedded example by manifest path.
+按 manifest 路径读取嵌入示例。
 
-**Parameters:**
+**参数：**
 
 - `path`  
-  Required. Example path such as `valid/templates.as` or `invalid/const-assignment.as`.
+  必填。示例路径，如 `valid/templates.as` 或 `invalid/const-assignment.as`。
 
-**Returns**
+**返回值**
 
-Example source text and MIME type.
+示例源码文本与 MIME 类型。
 
 ```json
 { "name": "aurora_get_example", "arguments": { "path": "valid/templates.as" } }
@@ -350,18 +350,18 @@ Example source text and MIME type.
 
 ### `aurora_validate_best_practices`
 
-Checks AI-authored source for known authoring-pattern issues.
+检查 AI 编写的源码中的已知编写模式问题。
 
-**Parameters:**
+**参数：**
 
 - `source`  
-  Required. Source to check.
+  必填。待检查源码。
 - `mode`  
-  Optional. `module` or `block`.
+  可选。`module` 或 `block`。
 
-**Returns**
+**返回值**
 
-A collection of best-practice warnings.
+最佳实践警告集合。
 
 ```json
 {
@@ -372,26 +372,26 @@ A collection of best-practice warnings.
 
 ### `aurora_explain_diagnostic`
 
-Explains common AuroraScript compiler diagnostics and likely fixes.
+解释常见 AuroraScript 编译器诊断及可能的修复。
 
-**Parameters:**
+**参数：**
 
 - `message`  
-  Required. Compiler diagnostic message.
+  必填。编译器诊断消息。
 
-**Returns**
+**返回值**
 
-Diagnostic meaning and suggested fixes.
+诊断含义与建议修复。
 
 ```json
 { "name": "aurora_explain_diagnostic", "arguments": { "message": "Cannot assign to const value." } }
 ```
 
-## File-system Overlay Rules
+## 文件系统覆盖规则
 
-`aurora_check_file`, `aurora_run_file`, and `aurora_build_workspace` place optional in-memory `sources` ahead of the disk Resolver. Keys are normalized with `/` and resolved relative to `rootDirectory`; earlier resolvers win, but an overlay only hits when the resolved target remains under the memory root. Different protocols or non-overlapping roots cannot override one another.
+`aurora_check_file`、`aurora_run_file` 与 `aurora_build_workspace` 将可选的内存 `sources` 置于磁盘 Resolver 之前。键使用 `/` 规范化并相对于 `rootDirectory` 解析；先匹配的 Resolver 优先，但覆盖仅在解析目标仍在内存根目录下时命中。不同协议或不重叠的根目录无法相互覆盖。
 
-## Next steps
+## 后续步骤
 
-- [Tooling](Tooling) to compare the available integrations.
-- [Troubleshooting and Security](Troubleshooting-and-Security) if the server cannot start or communicate.
+- [工具链](Tooling) 对比可用集成。
+- [故障排查与安全](Troubleshooting-and-Security) 处理服务器无法启动或通信失败。

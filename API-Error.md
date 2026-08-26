@@ -1,31 +1,31 @@
 # Error
 
-Throwable script error value with a captured stack.
+可抛出的脚本错误值，附带捕获的调用栈。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`Error` creates values that can be `throw`n. The runtime keeps the message and the script call stack, which makes it the right way to report a condition the caller cannot continue past.
+`Error` 创建可被 `throw` 的值。运行时保留消息与脚本调用栈，因此适合报告调用方无法继续处理的状况。
 
 > [!TIP]
-> Throw only for genuinely unrecoverable conditions. An expected "not found" outcome is usually better expressed as `null` or an agreed sentinel value.
+> 仅对真正不可恢复的情况抛出错误。预期的「未找到」结果通常更适合用 `null` 或约定的哨兵值表示。
 
-## Constructors
+## 构造函数
 
 ### `new Error(message)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `message` | `string` | Yes | Text describing the failure. |
+| `message` | `string` | 是 | 描述失败原因的文本。 |
 
-**Returns**
+**返回值**
 
-`Error` — a throwable error value carrying the message and the captured script stack.
+`Error` — 可抛出的错误值，携带消息与捕获的脚本栈。
 
-**Example**
+**示例**
 
 ```javascript
 func requirePositive(value) {

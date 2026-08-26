@@ -1,32 +1,32 @@
-# Language Server
+# 语言服务器
 
-Add diagnostics, completion, navigation, formatting, and semantic highlighting to LSP clients.
+为 LSP 客户端添加诊断、补全、导航、格式化与语义高亮。
 
-Applies to **4.0.0**.
+适用于 **4.0.0**。
 
-[Home](Home) · [Tooling](Tooling)
+[首页](Home) · [工具链](Tooling)
 
 <details>
-<summary>On this page</summary>
+<summary>本页目录</summary>
 
-- [Starting the Server](#starting-the-server)
-- [Workspace Behavior](#workspace-behavior)
-- [Available Capabilities](#available-capabilities)
-- [Next steps](#next-steps)
+- [启动服务器](#starting-the-server)
+- [工作区行为](#workspace-behavior)
+- [可用能力](#available-capabilities)
+- [后续步骤](#next-steps)
 
 </details>
 
-## Starting the Server
+## 启动服务器
 
-The project currently ships the language server as part of the Visual Studio extension. For custom integration, run the built executable as a stdio server and do not write non-LSP log text to its standard output.
+项目当前将语言服务器作为 Visual Studio 扩展的一部分发布。自定义集成时，将构建的可执行文件作为 stdio 服务器运行，且不要向其标准输出写入非 LSP 日志文本。
 
 ```bash
 dotnet run --project language-tools/AuroraScript.LanguageServer/AuroraScript.LanguageServer.csproj
 ```
 
-## Workspace Behavior
+## 工作区行为
 
-The server indexes open files and workspace `.as` files. `@global();` declaration files supply diagnostics, completion, and navigation for host globals; they are not importable modules.
+服务器索引已打开文件与工作区中的 `.as` 文件。`@global();` 声明文件为宿主全局对象提供诊断、补全与导航；它们不是可导入模块。
 
 ```aurorascript
 @global();
@@ -35,17 +35,17 @@ declare func HOST_ADD(left, right);
 declare const HOST_NAME;
 ```
 
-## Available Capabilities
+## 可用能力
 
-- Diagnostics: open an invalid `.as` file and let the client show diagnostics.
-- Completion: request completion after `Array.`.
-- Hover: hover `Path.join` for its signature and description.
-- Definition: go to definition from an import name or function call.
-- Formatting: invoke the client's Format Document command.
+- 诊断：打开无效的 `.as` 文件，让客户端显示诊断。
+- 补全：在 `Array.` 后请求补全。
+- 悬停：悬停 `Path.join` 查看签名与描述。
+- 定义：从导入名称或函数调用跳转到定义。
+- 格式化：调用客户端的「格式化文档」命令。
 
-Related pages: [Language Guide](Language-Guide), [Script API](API-Script-Reference), and [Visual Studio extension](Tooling-Visual-Studio).
+相关页面：[语言指南](Language-Guide)、[脚本 API](API-Script-Reference) 与 [Visual Studio 扩展](Tooling-Visual-Studio)。
 
-## Next steps
+## 后续步骤
 
-- [Language Guide](Language-Guide) for language semantics.
-- [AuroraScript for Visual Studio](Tooling-Visual-Studio) for the packaged Visual Studio experience.
+- [语言指南](Language-Guide) 了解语言语义。
+- [AuroraScript for Visual Studio](Tooling-Visual-Studio) 了解打包的 Visual Studio 体验。

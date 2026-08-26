@@ -1,14 +1,14 @@
 # ScriptObject
 
-Base dynamic object type used for host-created objects, user state, globals, modules, and runtime objects.
+用于 host 创建的对象、用户状态、全局变量、模块和运行时对象的基础动态对象类型。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`ScriptObject` is the base dynamic object used for host-created values, user state, globals, modules, and runtime objects. Property operations have distinct retrieval, assignment, deletion, definition, and copy semantics.
+`ScriptObject` 是用于 host 创建的值、用户状态、全局变量、模块和运行时对象的基础动态对象。属性操作具有不同的检索、赋值、删除、定义和复制语义。
 
-## Quick Reference
+## 快速参考
 
 ```csharp
 var profile = new ScriptObject();
@@ -16,152 +16,152 @@ profile.Define("name", ScriptDatum.FromString("Aurora"));
 var name = profile.GetPropertyValue("name");
 ```
 
-## Constructors
+## 构造函数
 
 ### `ScriptObject()`
 
-Creates an empty dynamic object.
+创建空的动态对象。
 
 ```csharp
 ScriptObject()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-A new `ScriptObject` instance.
+新的 `ScriptObject` 实例。
 
 
-## Properties
+## 属性
 
 ### `Prototype`
 
-Gets or sets the prototype used for inherited property lookup.
+获取或设置用于继承属性查找的原型。
 
 ```csharp
 ScriptObject Prototype
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptObject`.
+返回 `ScriptObject`。
 
 ### `IsFrozen`
 
-Indicates whether mutation has been disabled by `Frozen()`.
+指示是否已通过 `Frozen()` 禁用变更。
 
 ```csharp
 bool IsFrozen
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `Immutable`
 
-Indicates whether the object is immutable.
+指示对象是否不可变。
 
 ```csharp
 bool Immutable
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 
-## Methods
+## 方法
 
 ### `Frozen`
 
-Prevents subsequent mutation of the object.
+阻止后续对该对象的变更。
 
 ```csharp
 void Frozen()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `GetPropertyValue`
 
-Retrieves the property identified by `key`.
+检索由 `key` 标识的属性。
 
 ```csharp
 ScriptObject GetPropertyValue(string key)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `string` | Yes | Property name to retrieve, assign, delete, or define. |
+| `key` | `string` | 是 | 要检索、赋值、删除或定义的属性名称。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptObject`.
+返回 `ScriptObject`。
 
 ### `SetPropertyValue`
 
-Assigns an object-valued property.
+赋值对象类型的属性。
 
 ```csharp
 void SetPropertyValue(string key, ScriptObject value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `string` | Yes | Property name to retrieve, assign, delete, or define. |
-| `value` | `ScriptObject` | Yes | Property value. |
+| `key` | `string` | 是 | 要检索、赋值、删除或定义的属性名称。 |
+| `value` | `ScriptObject` | 是 | 属性值。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `DeletePropertyValue`
 
-Deletes the property identified by `key`.
+删除由 `key` 标识的属性。
 
 ```csharp
 bool DeletePropertyValue(string key)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `string` | Yes | Property name to retrieve, assign, delete, or define. |
+| `key` | `string` | 是 | 要检索、赋值、删除或定义的属性名称。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `Define`
 
-Defines an own property and its writeability and enumerability.
+定义自有属性及其可写性和可枚举性。
 
 ```csharp
 void Define(string key, ScriptObject value, bool writeable = true, bool enumerable = true)
@@ -171,137 +171,137 @@ void Define(string key, ScriptObject value, bool writeable = true, bool enumerab
 void Define(string key, ScriptDatum value, bool writeable = true, bool enumerable = true)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `key` | `string` | Yes | Property name to retrieve, assign, delete, or define. |
-| `value` | `ScriptObject / ScriptDatum` | Yes | Property value. |
-| `writeable` | `bool` | No | Whether the property may be assigned after definition. |
-| `enumerable` | `bool` | No | Whether the property appears during enumeration. |
+| `key` | `string` | 是 | 要检索、赋值、删除或定义的属性名称。 |
+| `value` | `ScriptObject / ScriptDatum` | 是 | 属性值。 |
+| `writeable` | `bool` | 否 | 定义后是否可赋值。 |
+| `enumerable` | `bool` | 否 | 枚举时是否出现该属性。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `CopyProperties`
 
-Copies properties from this object to `target`.
+将此对象的属性复制到 `target`。
 
 ```csharp
 void CopyProperties(ScriptObject target, bool force = false, bool enumerableOnly = false)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `target` | `ScriptObject` | Yes | Destination object that receives copied properties. |
-| `force` | `bool` | No | Whether existing destination properties may be overwritten. |
-| `enumerableOnly` | `bool` | No | Whether to copy enumerable properties only. |
+| `target` | `ScriptObject` | 是 | 接收复制属性的目标对象。 |
+| `force` | `bool` | 否 | 是否可覆盖目标上已有的属性。 |
+| `enumerableOnly` | `bool` | 否 | 是否仅复制可枚举属性。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `CopyPropertysFrom`
 
-Copies properties from another object into this object.
+将另一对象的属性复制到此对象。
 
 ```csharp
 void CopyPropertysFrom(ScriptObject scriptObject, bool force = false)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `scriptObject` | `ScriptObject` | Yes | Source object whose properties are copied. |
-| `force` | `bool` | No | Whether existing destination properties may be overwritten. |
+| `scriptObject` | `ScriptObject` | 是 | 复制其属性的源对象。 |
+| `force` | `bool` | 否 | 是否可覆盖目标上已有的属性。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `CopyEnumerablePropertysFrom`
 
-Copies enumerable properties from another object into this object.
+将另一对象的可枚举属性复制到此对象。
 
 ```csharp
 void CopyEnumerablePropertysFrom(ScriptObject scriptObject, bool force = false)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `scriptObject` | `ScriptObject` | Yes | Source object whose properties are copied. |
-| `force` | `bool` | No | Whether existing destination properties may be overwritten. |
+| `scriptObject` | `ScriptObject` | 是 | 复制其属性的源对象。 |
+| `force` | `bool` | 否 | 是否可覆盖目标上已有的属性。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `DeepClone`
 
-Creates a deep clone of this object.
+创建此对象的深克隆。
 
 ```csharp
 ScriptObject DeepClone()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptObject`.
+返回 `ScriptObject`。
 
 ### `EnumerationKeys`
 
-Returns enumerable property keys.
+返回可枚举的属性键。
 
 ```csharp
 List<string> EnumerationKeys()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `List<string>`.
+返回 `List<string>`。
 
 ### `GetEnumerator`
 
-Creates an enumerator over this object.
+创建遍历此对象的枚举器。
 
 ```csharp
 ScriptEnumerator GetEnumerator()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptEnumerator`.
+返回 `ScriptEnumerator`。
 
 ### `IsTrue`
 
-Returns the script truthiness of this object.
+返回此对象的脚本真值性。
 
 ```csharp
 bool IsTrue()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。

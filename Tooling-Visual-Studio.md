@@ -1,47 +1,47 @@
 # AuroraScript for Visual Studio
 
-Install AuroraScript language editing and source-level debugging support in Visual Studio.
+在 Visual Studio 中安装 AuroraScript 语言编辑与源码级调试支持。
 
-Applies to **4.0.0**.
+适用于 **4.0.0**。
 
-[Home](Home) · [Tooling](Tooling)
+[首页](Home) · [工具链](Tooling)
 
 <details>
-<summary>On this page</summary>
+<summary>本页目录</summary>
 
-- [Installation](#installation)
-- [Features](#features)
-- [Common Questions](#common-questions)
-- [Next steps](#next-steps)
+- [安装](#installation)
+- [功能](#features)
+- [常见问题](#common-questions)
+- [后续步骤](#next-steps)
 
 </details>
 
-## Installation
+## 安装
 
-Obtain the released `.vsix`, double-click it to install, close running Visual Studio instances, and follow the installer. Reopen an `.as` file after installation.
+获取已发布的 `.vsix`，双击安装，关闭正在运行的 Visual Studio 实例，并按安装程序提示操作。安装后重新打开 `.as` 文件。
 
 ```powershell
-# Build the VSIX from source
+# 从源码构建 VSIX
 dotnet build language-tools/AuroraScript.VisualStudio/AuroraScript.VisualStudio.csproj -c Release
 ```
 
-Build the VSIX from source.
+从源码构建 VSIX。
 
-## Features
+## 功能
 
-- Syntax coloring: open an `.as` file.
-- IntelliSense: type `Array.`, `Path.`, or a declared global.
-- Diagnostics: edit or save a script and inspect Error List.
-- Hover: hover an API name.
-- Definition, references, and rename: use the editor's standard commands.
-- Built-in API navigation: invoke Go To Definition on a built-in object or member.
-- Script debugging: use `Persistence` with Debug optimization for source-level debugging.
+- 语法着色：打开 `.as` 文件。
+- IntelliSense：输入 `Array.`、`Path.` 或已声明的全局对象。
+- 诊断：编辑或保存脚本并查看错误列表。
+- 悬停：悬停 API 名称。
+- 定义、引用与重命名：使用编辑器标准命令。
+- 内置 API 导航：在内置对象或成员上调用「转到定义」。
+- 脚本调试：使用 `Persistence` 与 Debug 优化进行源码级调试。
 
-## Common Questions
+## 常见问题
 
-If coloring works but completion does not, verify that the VSIX version matches Visual Studio and that security software has not isolated the bundled language server. Source-level script debugging requires `CompilationMode.Persistence` and Debug settings; `OnlyRun` does not provide equivalent debug symbols.
+若着色正常但补全不可用，请确认 VSIX 版本与 Visual Studio 匹配，且安全软件未隔离捆绑的语言服务器。源码级脚本调试需要 `CompilationMode.Persistence` 与 Debug 设置；`OnlyRun` 不提供等效的调试符号。
 
-## Next steps
+## 后续步骤
 
-- [Language Server](Tooling-Language-Server) for protocol capabilities.
-- [Troubleshooting and Security](Troubleshooting-and-Security) for completion and debugging issues.
+- [语言服务器](Tooling-Language-Server) 了解协议能力。
+- [故障排查与安全](Troubleshooting-and-Security) 处理补全与调试问题。

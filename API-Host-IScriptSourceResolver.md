@@ -1,36 +1,36 @@
 # IScriptSourceResolver
 
-Host extension point for loading scripts from files, memory, databases, virtual directories, embedded resources, or remote stores.
+从文件、内存、数据库、虚拟目录、嵌入资源或远程存储加载脚本的宿主扩展点。
 
-Namespace: `AuroraScript.Source`. Kind: interface.
+命名空间：`AuroraScript.Source`。类型：interface。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Implement `IScriptSourceResolver` to load scripts from a database, object storage, embedded resources, or virtual directories. Use stable normalized references and retain the `importer` context when resolving relative imports and includes.
+实现 `IScriptSourceResolver` 以从数据库、对象存储、嵌入资源或虚拟目录加载脚本。使用稳定的规范化引用，并在解析相对 import 和 include 时保留 `importer` 上下文。
 
-The build pipeline is: parser raw path, then `ModuleGraph` calls `ResolveAsync`, then `GetSourceAsync`.
+构建流水线为：解析器原始路径，然后 `ModuleGraph` 调用 `ResolveAsync`，再调用 `GetSourceAsync`。
 
 > [!NOTE]
-> - A resolver only defines the compiler source universe. It does not decide whether a source is open in an editor.
-> - A resolver should not hard-code language-server workspace directory filtering; editor and indexing policies belong outside the core resolver.
-> - Use `/` internally for virtual paths and normalized file-system paths.
+> - 解析器仅定义编译器的源宇宙。它不决定源是否在编辑器中打开。
+> - 解析器不应硬编码语言服务器工作区目录过滤；编辑器和索引策略属于核心解析器之外。
+> - 在内部对虚拟路径和规范化的文件系统路径使用 `/`。
 
 > [!IMPORTANT]
-> The examples below show interface shape only. A production resolver must normalize paths, honor cancellation, and route `GetSourceAsync` by `reference.BaseDirectory`.
+> 以下示例仅展示接口形状。生产解析器必须规范化路径、遵守取消，并按 `reference.BaseDirectory` 路由 `GetSourceAsync`。
 
-## Quick Reference
+## 快速参考
 
-Built-in implementations cover the common cases; implement the interface only for a custom store.
+内置实现涵盖常见情况；仅在为自定义存储时才实现接口。
 
-| Need | Use |
+| 需求 | 使用 |
 |---|---|
-| Files on disk | [FileSystemScriptSourceResolver](API-Host-FileSystemScriptSourceResolver) |
-| Generated or unsaved sources | [MemorySourceResolver](API-Host-MemorySourceResolver) |
-| Layered lookup | [CompositeScriptSourceResolver](API-Host-CompositeScriptSourceResolver) |
+| 磁盘上的文件 | [FileSystemScriptSourceResolver](API-Host-FileSystemScriptSourceResolver) |
+| 生成的或未保存的源 | [MemorySourceResolver](API-Host-MemorySourceResolver) |
+| 分层查找 | [CompositeScriptSourceResolver](API-Host-CompositeScriptSourceResolver) |
 
-## Properties
+## 属性
 
 ### `Root`
 
@@ -38,25 +38,25 @@ Built-in implementations cover the common cases; implement the interface only fo
 string Root
 ```
 
-Normalized source root represented by this resolver.
+此解析器表示的规范化源根。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
-**Behavior**
+**行为**
 
-The root is part of resolver identity. `ScriptSourceReference.BaseDirectory` must identify the resolver root that can later read the source.
+根是解析器标识的一部分。`ScriptSourceReference.BaseDirectory` 必须标识可以稍后读取源的解析器根。
 
 ```csharp
 public string Root => "mem://tenant-a/";
 ```
 
-## Methods
+## 方法
 
 ### `ResolveAsync`
 
@@ -64,27 +64,27 @@ public string Root => "mem://tenant-a/";
 ValueTask<ScriptSourceReference?> ResolveAsync(ScriptSourceReference? importer, string requestedPath, ScriptResolveContext context, CancellationToken cancellationToken = default)
 ```
 
-Resolves an entry, import, or include path to a stable source reference.
+将入口、import 或 include 路径解析为稳定的源引用。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `importer` | `ScriptSourceReference?` | Yes | Importing source, or `null` for an entry path. |
-| `requestedPath` | `string` | Yes | Raw path written in the script. The parser does not normalize it. |
-| `context` | `ScriptResolveContext` | Yes | Resolution context carrying extension and encoding. |
-| `cancellationToken` | `CancellationToken` | No | Token that cancels the operation. |
+| `importer` | `ScriptSourceReference?` | 是 | 导入源，或入口路径时为 `null`。 |
+| `requestedPath` | `string` | 是 | 脚本中写入的原始路径。解析器不会规范化它。 |
+| `context` | `ScriptResolveContext` | 是 | 携带扩展名和编码的解析上下文。 |
+| `cancellationToken` | `CancellationToken` | 否 | 可取消操作的令牌。 |
 
-**Returns**
+**返回值**
 
-A stable [ScriptSourceReference](API-Host-ScriptSourceReference), or `null`.
+稳定的 [ScriptSourceReference](API-Host-ScriptSourceReference)，或 `null`。
 
-**Behavior**
+**行为**
 
-- When `importer` is `null`, resolve `requestedPath` from `Root` as an entry path.
-- When `importer` is present, resolve `requestedPath` from the directory of `importer.FullPath`.
-- Return `null` when the source does not exist or the resolved target is not owned by this resolver namespace.
-- Normalize roots and indexed source keys when the resolver is built, not during every comparison.
+- 当 `importer` 为 `null` 时，从 `Root` 将 `requestedPath` 解析为入口路径。
+- 当 `importer` 存在时，从 `importer.FullPath` 的目录解析 `requestedPath`。
+- 当源不存在或解析目标不属于此解析器命名空间时返回 `null`。
+- 在构建解析器时规范化根和索引源键，而非在每次比较时。
 
 ```csharp
 public ValueTask<ScriptSourceReference?> ResolveAsync(
@@ -104,22 +104,22 @@ public ValueTask<ScriptSourceReference?> ResolveAsync(
 ValueTask<ScriptSource> GetSourceAsync(ScriptSourceReference reference, CancellationToken cancellationToken = default)
 ```
 
-Returns source text for a resolved reference.
+返回已解析引用的源文本。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `reference` | `ScriptSourceReference` | Yes | Reference previously produced for this resolver root. |
-| `cancellationToken` | `CancellationToken` | No | Token that cancels the operation. |
+| `reference` | `ScriptSourceReference` | 是 | 先前为此解析器根产生的引用。 |
+| `cancellationToken` | `CancellationToken` | 否 | 可取消操作的令牌。 |
 
-**Returns**
+**返回值**
 
-The matching [ScriptSource](API-Host-ScriptSource).
+匹配的 [ScriptSource](API-Host-ScriptSource)。
 
-**Behavior**
+**行为**
 
-Read only references produced for this resolver root. Composite resolvers route by exact normalized `BaseDirectory` before calling `GetSourceAsync`.
+仅读取为此解析器根产生的引用。组合解析器在调用 `GetSourceAsync` 之前按精确规范化的 `BaseDirectory` 路由。
 
 ```csharp
 public ValueTask<ScriptSource> GetSourceAsync(
@@ -134,23 +134,23 @@ public ValueTask<ScriptSource> GetSourceAsync(
 IAsyncEnumerable<ScriptSource> GetAllSourcesAsync(ScriptSourceQuery query, CancellationToken cancellationToken = default)
 ```
 
-Enumerates sources visible to `BuildAsync()`.
+枚举 `BuildAsync()` 可见的源。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `query` | `ScriptSourceQuery` | Yes | Enumeration filter carrying extension and encoding. |
-| `cancellationToken` | `CancellationToken` | No | Token that cancels enumeration. |
+| `query` | `ScriptSourceQuery` | 是 | 携带扩展名和编码的枚举过滤器。 |
+| `cancellationToken` | `CancellationToken` | 否 | 可取消枚举的令牌。 |
 
-**Returns**
+**返回值**
 
-An async sequence of [ScriptSource](API-Host-ScriptSource) values visible to `BuildAsync()`.
+`BuildAsync()` 可见的 [ScriptSource](API-Host-ScriptSource) 值的异步序列。
 
-**Behavior**
+**行为**
 
-- Returned sources should use normalized `FullPath` values so [CompositeScriptSourceResolver](API-Host-CompositeScriptSourceResolver) can de-duplicate overlays by source identity.
-- The compiler also uses resolver-visible project sources to discover optional `@global()` declaration files before module analysis.
+- 返回的源应使用规范化的 `FullPath` 值，以便 [CompositeScriptSourceResolver](API-Host-CompositeScriptSourceResolver) 可以按源标识去重覆盖层。
+- 编译器还使用解析器可见的项目源在模块分析之前发现可选的 `@global()` 声明文件。
 
 ```csharp
 public async IAsyncEnumerable<ScriptSource> GetAllSourcesAsync(

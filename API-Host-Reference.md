@@ -1,31 +1,31 @@
-# .NET Host API Reference
+# .NET 宿主 API 参考
 
-Applies to **AuroraScript.JIT 4.0.0**.
+适用于 **AuroraScript.JIT 4.0.0**。
 
-[API Reference](API-Reference) · [Host Integration](Host-Integration)
+[API 参考](API-Reference) · [宿主集成](Host-Integration)
 
-This directory lists every public host type recorded in the current `host-api.json`. Each type has its own page with a simple usage sample: core integration types provide directly usable C# examples, while lower-level runtime types also list their complete public signatures, parameters, returns, and call shapes.
+本目录列出当前 `host-api.json` 中记录的每个公共宿主类型。每种类型都有独立页面，包含简单用法示例：核心集成类型提供可直接使用的 C# 示例，而较低级别的运行时类型还列出其完整的公共签名、参数、返回值和调用形状。
 
-New integrations usually need only [AuroraEngine](API-Host-AuroraEngine), [EngineOptions](API-Host-EngineOptions), [ScriptSources](API-Host-ScriptSources), [ScriptDomain](API-Host-ScriptDomain), [ScriptGlobal](API-Host-ScriptGlobal), and [ScriptDatum](API-Host-ScriptDatum).
+新集成通常只需要 [AuroraEngine](API-Host-AuroraEngine)、[EngineOptions](API-Host-EngineOptions)、[ScriptSources](API-Host-ScriptSources)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptGlobal](API-Host-ScriptGlobal) 和 [ScriptDatum](API-Host-ScriptDatum)。
 
-## On This Page
+## 本页目录
 
-- [Engine and Configuration](#engine-and-configuration)
-- [Sources and Resolution](#sources-and-resolution)
-- [Execution, Modules, and Hot Patching](#execution-modules-and-hot-patching)
-- [Script Values and Runtime Objects](#script-values-and-runtime-objects)
-- [CLR Interop and Callbacks](#clr-interop-and-callbacks)
-- [Serialization, Diagnostics, and Exceptions](#serialization-diagnostics-and-exceptions)
-- [Usage Boundaries](#usage-boundaries)
+- [引擎与配置](#引擎与配置)
+- [源与解析](#源与解析)
+- [执行、模块与热补丁](#执行模块与热补丁)
+- [脚本值与运行时对象](#脚本值与运行时对象)
+- [CLR 互操作与回调](#clr-互操作与回调)
+- [序列化、诊断与异常](#序列化诊断与异常)
+- [使用边界](#使用边界)
 
-## Engine and Configuration
+## 引擎与配置
 
-Engine entry points:
+引擎入口点：
 
 - [AuroraEngine](API-Host-AuroraEngine)
 - [EngineOptions](API-Host-EngineOptions)
 
-Option objects:
+选项对象：
 
 - [RuntimeOptions](API-Host-RuntimeOptions)
 - [CompilerOptions](API-Host-CompilerOptions)
@@ -33,28 +33,28 @@ Option objects:
 - [OutputOptions](API-Host-OutputOptions)
 - [CompileBlockOptions](API-Host-CompileBlockOptions)
 
-Option builders:
+选项构建器：
 
 - [RuntimeOptionsBuilder](API-Host-RuntimeOptionsBuilder)
 - [CompilerOptionsBuilder](API-Host-CompilerOptionsBuilder)
 - [OptimizationOptionsBuilder](API-Host-OptimizationOptionsBuilder)
 - [OutputOptionsBuilder](API-Host-OutputOptionsBuilder)
 
-Compilation results and enumerations:
+编译结果与枚举：
 
 - [CompiledBlock](API-Host-CompiledBlock)
 - [CompilationMode](API-Host-CompilationMode)
 - [OptimizeOptions](API-Host-OptimizeOptions)
 - [StringPoolingStrategy](API-Host-StringPoolingStrategy)
 
-## Sources and Resolution
+## 源与解析
 
-Entry points and contracts:
+入口点与契约：
 
 - [ScriptSources](API-Host-ScriptSources)
 - [IScriptSourceResolver](API-Host-IScriptSourceResolver)
 
-Source descriptors and lookup:
+源描述符与查找：
 
 - [ScriptSource](API-Host-ScriptSource)
 - [ScriptSourceReference](API-Host-ScriptSourceReference)
@@ -62,14 +62,14 @@ Source descriptors and lookup:
 - [ScriptResolveContext](API-Host-ScriptResolveContext)
 - [MemorySource](API-Host-MemorySource)
 
-Built-in resolvers:
+内置解析器：
 
 - [MemorySourceResolver](API-Host-MemorySourceResolver)
 - [FileSystemScriptSourceResolver](API-Host-FileSystemScriptSourceResolver)
 - [FileScriptSourceResolver](API-Host-FileScriptSourceResolver)
 - [CompositeScriptSourceResolver](API-Host-CompositeScriptSourceResolver)
 
-## Execution, Modules, and Hot Patching
+## 执行、模块与热补丁
 
 - [ScriptDomain](API-Host-ScriptDomain)
 - [ScriptContext](API-Host-ScriptContext)
@@ -78,15 +78,15 @@ Built-in resolvers:
 - [ClosureFunction](API-Host-ClosureFunction)
 - [HotPatchType](API-Host-HotPatchType)
 
-## Script Values and Runtime Objects
+## 脚本值与运行时对象
 
-Value model:
+值模型：
 
 - [ScriptDatum](API-Host-ScriptDatum)
 - [ValueKind](API-Host-ValueKind)
 - [ScriptType](API-Host-ScriptType)
 
-Objects and collections:
+对象与集合：
 
 - [ScriptObject](API-Host-ScriptObject)
 - [ObjectFlags](API-Host-ObjectFlags)
@@ -94,7 +94,7 @@ Objects and collections:
 - [ScriptHashMap](API-Host-ScriptHashMap)
 - [ScriptEnumerator](API-Host-ScriptEnumerator)
 
-Primitive and text values:
+原始值与文本值：
 
 - [StringValue](API-Host-StringValue)
 - [NumberValue](API-Host-NumberValue)
@@ -102,16 +102,16 @@ Primitive and text values:
 - [NullValue](API-Host-NullValue)
 - [StringBuffer](API-Host-StringBuffer)
 
-Specialized values:
+专用值：
 
 - [ScriptDate](API-Host-ScriptDate)
 - [ScriptRegex](API-Host-ScriptRegex)
 - [ScriptProxy](API-Host-ScriptProxy)
 - [ScriptError](API-Host-ScriptError)
 
-## CLR Interop and Callbacks
+## CLR 互操作与回调
 
-Type registration and marshalling:
+类型注册与封送：
 
 - [ClrTypeRegistry](API-Host-ClrTypeRegistry)
 - [ClrType](API-Host-ClrType)
@@ -119,7 +119,7 @@ Type registration and marshalling:
 - [ClrMarshaller](API-Host-ClrMarshaller)
 - [TypeAccess](API-Host-TypeAccess)
 
-Bonding objects and delegates:
+绑定对象与委托：
 
 - [BondingFunction](API-Host-BondingFunction)
 - [BondingGetter](API-Host-BondingGetter)
@@ -128,28 +128,28 @@ Bonding objects and delegates:
 - [ScriptFunctionDelegate](API-Host-ScriptFunctionDelegate)
 - [ScriptMethodDelegate](API-Host-ScriptMethodDelegate)
 
-Extension helpers:
+扩展辅助：
 
 - [Extended](API-Host-Extended)
 
-## Serialization, Diagnostics, and Exceptions
+## 序列化、诊断与异常
 
-Typed documents:
+类型化文档：
 
 - [AuroraTypedDocument](API-Host-AuroraTypedDocument)
 - [TypedDocumentSerializer](API-Host-TypedDocumentSerializer)
 - [TypedDocumentOptions](API-Host-TypedDocumentOptions)
 - [TypedDocumentException](API-Host-TypedDocumentException)
 
-JSON and debugger serialization:
+JSON 与调试器序列化：
 
 - [ScriptJsonSerializer](API-Host-ScriptJsonSerializer)
 - [StandardScriptJsonSerializer](API-Host-StandardScriptJsonSerializer)
 - [DebuggerScriptSerializer](API-Host-DebuggerScriptSerializer)
 
-Exceptions and diagnostics:
+异常与诊断：
 
-- [Exceptions Overview](API-Host-Exceptions)
+- [异常概述](API-Host-Exceptions)
 - [AuroraException](API-Host-AuroraException)
 - [AuroraCompilationException](API-Host-AuroraCompilationException)
 - [AuroraRuntimeException](API-Host-AuroraRuntimeException)
@@ -157,8 +157,8 @@ Exceptions and diagnostics:
 - [AuroraStackTrace](API-Host-AuroraStackTrace)
 - [SourceSpan](API-Host-SourceSpan)
 
-## Usage Boundaries
+## 使用边界
 
-- Most host integrations can be built entirely from `AuroraEngine`, `EngineOptions`, `ScriptDomain`, `ScriptSources`, `ScriptGlobal`, and `ScriptDatum`.
-- `Runtime.Types`, raw delegates, and resolver implementation types target advanced integrations. When using them, the host is responsible for thread safety, object lifetime, and compatibility validation.
-- For end-to-end examples of wiring these types together, see [Host Integration](Host-Integration); for compilation-mode trade-offs, see [Performance and Benchmarks](Performance-and-Benchmarks).
+- 大多数宿主集成可以完全使用 `AuroraEngine`、`EngineOptions`、`ScriptDomain`、`ScriptSources`、`ScriptGlobal` 和 `ScriptDatum` 构建。
+- `Runtime.Types`、原始委托和解析器实现类型面向高级集成。使用它们时，宿主负责线程安全、对象生命周期和兼容性验证。
+- 有关将这些类型组合在一起的端到端示例，参见 [宿主集成](Host-Integration)；有关编译模式权衡，参见 [性能与基准测试](Performance-and-Benchmarks)。

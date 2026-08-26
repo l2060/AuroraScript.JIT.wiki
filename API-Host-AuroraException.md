@@ -1,21 +1,21 @@
 # AuroraException
 
-Base exception for AuroraScript engine operations.
+AuroraScript 引擎操作的基础异常。
 
-Namespace: `AuroraScript`. Kind: class.
+命名空间：`AuroraScript`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`AuroraException` is the root of the AuroraScript exception hierarchy. Catching it covers both compile-time and run-time engine failures, including [AuroraCompilationException](API-Host-AuroraCompilationException) and [AuroraRuntimeException](API-Host-AuroraRuntimeException).
+`AuroraException` 是 AuroraScript 异常层次结构的根。捕获它可覆盖编译时和运行时引擎故障，包括 [AuroraCompilationException](API-Host-AuroraCompilationException) 和 [AuroraRuntimeException](API-Host-AuroraRuntimeException)。
 
 > [!TIP]
-> Catch the specific derived type when the host needs diagnostics or script stack frames; catch `AuroraException` only for a general engine-failure boundary.
+> 当宿主需要诊断信息或脚本堆栈帧时，捕获具体的派生类型；仅在需要通用引擎故障边界时捕获 `AuroraException`。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `AuroraException`.
+`AuroraException` 的最小用法。
 
 ```csharp
 try
@@ -28,7 +28,7 @@ catch (AuroraException ex)
 }
 ```
 
-## Constructors
+## 构造函数
 
 ### `AuroraException`
 
@@ -38,18 +38,18 @@ AuroraException(string message)
 AuroraException(string message, Exception innerException)
 ```
 
-Creates a base engine exception with an optional message and inner exception.
+使用可选消息和内部异常创建基础引擎异常。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `message` | `string` | No | Error description. Omitted by the parameterless overload. |
-| `innerException` | `Exception` | No | Underlying exception to wrap. |
+| `message` | `string` | 否 | 错误描述。无参重载省略。 |
+| `innerException` | `Exception` | 否 | 要包装的底层异常。 |
 
-**Returns**
+**返回值**
 
-A new `AuroraException` instance.
+新的 `AuroraException` 实例。
 
 ```csharp
 throw new AuroraException("Engine configuration is invalid.");

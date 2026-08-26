@@ -1,18 +1,18 @@
 # ScriptJsonSerializer
 
-Base serializer for script values to/from JSON.
+脚本值与 JSON 互序列化的基类序列化器。
 
-Namespace: `AuroraScript.Runtime.Serialization`. Kind: class.
+命名空间：`AuroraScript.Runtime.Serialization`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Base serializer for script values to/from JSON.
+脚本值与 JSON 互序列化的基类序列化器。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptJsonSerializer`.
+`ScriptJsonSerializer` 的最小用法。
 
 ```csharp
 var serializer = ScriptJsonSerializer.Default;
@@ -23,7 +23,7 @@ var value = serializer.Deserialize("{\"name\":\"Aurora\"}");
 Console.WriteLine(json); // 42
 ```
 
-## Properties
+## 属性
 
 ### `Default`
 
@@ -31,19 +31,19 @@ Console.WriteLine(json); // 42
 static readonly ScriptJsonSerializer Default
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptJsonSerializer`.
+返回 `ScriptJsonSerializer`。
 
 ```csharp
 var serializer = ScriptJsonSerializer.Default;
 ```
 
-## Methods
+## 方法
 
 ### `Serialize`
 
@@ -51,17 +51,17 @@ var serializer = ScriptJsonSerializer.Default;
 string Serialize(ScriptDatum datum, EngineOptions options = null, bool indented = false)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `datum` | `ScriptDatum` | Yes | Script datum to serialize. |
-| `options` | `EngineOptions` | No | Configuration controlling this operation. |
-| `indented` | `bool` | No | Whether to generate indented JSON. |
+| `datum` | `ScriptDatum` | 是 | 要序列化的脚本 datum。 |
+| `options` | `EngineOptions` | 否 | 控制此操作的配置。 |
+| `indented` | `bool` | 否 | 是否生成缩进的 JSON。 |
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ### `Deserialize`
 
@@ -69,13 +69,13 @@ Returns `string`.
 ScriptObject Deserialize(string jsonText, EngineOptions options = null)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `jsonText` | `string` | Yes | JSON text to serialize or deserialize. |
-| `options` | `EngineOptions` | No | Configuration controlling this operation. |
+| `jsonText` | `string` | 是 | 要序列化或反序列化的 JSON 文本。 |
+| `options` | `EngineOptions` | 否 | 控制此操作的配置。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptObject`.
+返回 `ScriptObject`。

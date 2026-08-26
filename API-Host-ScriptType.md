@@ -1,27 +1,27 @@
 # ScriptType
 
-Advanced abstract base for script-visible type constructor objects.
+脚本可见类型构造对象的高级抽象基类。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Advanced abstract base for script-visible type constructor objects.
+脚本可见类型构造对象的高级抽象基类。
 
-Most host code should expose CLR types through AuroraEngine.RegisterType instead of subclassing ScriptType.
+大多数 host 代码应通过 `AuroraEngine.RegisterType` 暴露 CLR 类型，而不是继承 `ScriptType`。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptType`.
+`ScriptType` 的最小用法。
 
 ```csharp
 // Given a configured AuroraEngine named engine:
 engine.RegisterType<DateTime>("HostDate", TypeAccess.Constructor);
 ```
 
-## Properties
+## 属性
 
 ### `Name`
 
@@ -29,15 +29,15 @@ engine.RegisterType<DateTime>("HostDate", TypeAccess.Constructor);
 string Name
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
-## Methods
+## 方法
 
 ### `Construct`
 
@@ -45,14 +45,14 @@ Returns `string`.
 void Construct(ScriptContext ctx, Span<ScriptDatum> args, ref ScriptDatum result)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `ctx` | `ScriptContext` | Yes | Current script execution context. |
-| `args` | `Span<ScriptDatum>` | Yes | Argument array passed to a script or callback. |
-| `result` | `ScriptDatum` | Yes | Variable receiving the call result. |
+| `ctx` | `ScriptContext` | 是 | 当前脚本执行上下文。 |
+| `args` | `Span<ScriptDatum>` | 是 | 传递给脚本或回调的参数数组。 |
+| `result` | `ScriptDatum` | 是 | 接收调用结果的变量。 |
 
-**Returns**
+**返回值**
 
-None.
+无。

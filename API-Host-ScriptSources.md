@@ -1,37 +1,37 @@
 # ScriptSources
 
-Built-in script-source factories
+内置脚本源工厂
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
 > [!NOTE]
-> Built-in resolvers normalize roots and full paths to use '/' separators internally.
-> Entry paths resolve from the resolver root. Import/include dependencies resolve from the importing source full path.
-> Composite reads are routed by ScriptSourceReference.BaseDirectory and BuildAsync() enumeration is de-duplicated by normalized FullPath.
-## Overview
+> 内置解析器在内部将根目录和完整路径规范化为使用 '/' 分隔符。
+> 入口路径从解析器根目录解析。import/include 依赖项从导入源的完整路径解析。
+> 复合读取通过 `ScriptSourceReference.BaseDirectory` 路由，`BuildAsync()` 枚举按规范化的 `FullPath` 去重。
+## 概述
 
-`ScriptSources` provides factories for the most common resolvers: file system, memory, and ordered composition. A resolver only resolves paths, reads source text, and enumerates sources; the compiler builds the module graph.
+`ScriptSources` 提供最常见解析器的工厂：文件系统、内存和有序组合。解析器仅解析路径、读取源文本和枚举源；编译器构建模块图。
 
-## Methods
+## 方法
 
 ### `FileSystem`
 
-Creates a file-system resolver rooted at a directory.
+创建以目录为根的解析器。
 
 ```csharp
 FileSystemScriptSourceResolver FileSystem(string root, Encoding encoding = null)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `root` | `string` | Yes | Script root directory. |
-| `encoding` | `Encoding` | No | Optional text encoding. |
+| `root` | `string` | 是 | 脚本根目录。 |
+| `encoding` | `Encoding` | 否 | 可选文本编码。 |
 
-**Returns**
+**返回值**
 
-`FileSystemScriptSourceResolver`.
+`FileSystemScriptSourceResolver`。
 
 ```csharp
 var resolver = ScriptSources.FileSystem("./scripts");
@@ -39,21 +39,21 @@ var resolver = ScriptSources.FileSystem("./scripts");
 
 ### `Memory`
 
-Creates an in-memory virtual source resolver rooted at the supplied source namespace.
+创建以所提供源命名空间为根的内存虚拟源解析器。
 
 ```csharp
 MemorySourceResolver Memory(string root = "mem://")
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `root` | `string` | No | Optional virtual root; defaults to `mem://`. |
+| `root` | `string` | 否 | 可选虚拟根目录；默认为 `mem://`。 |
 
-**Returns**
+**返回值**
 
-`MemorySourceResolver`.
+`MemorySourceResolver`。
 
 ```csharp
 var resolver = ScriptSources.Memory("mem://app/")
@@ -62,21 +62,21 @@ var resolver = ScriptSources.Memory("mem://app/")
 
 ### `Composite`
 
-Creates an ordered resolver composition. The first resolver that resolves a target wins.
+创建有序解析器组合。第一个解析到目标的解析器获胜。
 
 ```csharp
 CompositeScriptSourceResolver Composite(params IScriptSourceResolver[] resolvers)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `resolvers` | `IScriptSourceResolver[]` | No | Resolvers in priority order; earlier entries win. |
+| `resolvers` | `IScriptSourceResolver[]` | 否 | 按优先级排序的解析器；靠前的条目优先。 |
 
-**Returns**
+**返回值**
 
-`CompositeScriptSourceResolver`.
+`CompositeScriptSourceResolver`。
 
 ```csharp
 var resolver = ScriptSources.Composite(
@@ -84,4 +84,4 @@ var resolver = ScriptSources.Composite(
     ScriptSources.FileSystem("./scripts"));
 ```
 
-a memory overlay can override a file source only when the resolved target lies under the earlier memory root.
+内存覆盖层仅当解析到的目标位于较早的内存根目录下时，才能覆盖文件源。

@@ -1,24 +1,24 @@
 # ScriptSource and References
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`ScriptSource` represents source text and path identity; `MemorySource` is a string-backed implementation; `ScriptSourceReference` is the stable identity produced by resolution. Resolvers usually create these types, while application code usually uses `ScriptSources`.
+`ScriptSource` 表示源文本和路径标识；`MemorySource` 是基于字符串的实现；`ScriptSourceReference` 是解析后产生的稳定标识。解析器通常创建这些类型，而应用程序代码通常使用 `ScriptSources`。
 
-## Properties
+## 属性
 
 ### `BaseDirectory`
 
-Resolver root used for module-relative paths and source read routing.
+用于模块相对路径和源读取路由的解析器根目录。
 
 ```csharp
 string BaseDirectory
 ```
 
-**Returns**
+**返回值**
 
-Resolver root, module-relative path, full or virtual path, and source text.
+解析器根目录、模块相对路径、完整或虚拟路径，以及源文本。
 
 ```csharp
 ScriptSource source = new MemorySource("mem://app/", "mem://app/main.as", "@module(MAIN);");
@@ -28,35 +28,35 @@ Console.WriteLine(source.Code);
 
 ### `SourcePath`
 
-Module-relative path used by the compiler and runtime.
+编译器和运行时使用的模块相对路径。
 
 ```csharp
 string SourcePath
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ### `FullPath`
 
-Absolute file path or virtual source identifier.
+绝对文件路径或虚拟源标识符。
 
 ```csharp
 string FullPath
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
 ### `Code`
 
@@ -64,15 +64,15 @@ Returns `string`.
 string Code
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `string`.
+返回 `string`。
 
-## Methods
+## 方法
 
 ### `ReadSource`
 
@@ -80,13 +80,13 @@ Returns `string`.
 string ReadSource()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Source text.
+源文本。
 
 ```csharp
 var source = new MemorySource("mem://app/", "mem://app/main.as", "@module(MAIN);");

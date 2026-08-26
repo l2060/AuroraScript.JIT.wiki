@@ -1,28 +1,28 @@
 # DebuggerScriptSerializer
 
-JSON serializer variant intended for debugger inspection.
+面向调试器检查的 JSON 序列化器变体。
 
-Namespace: `AuroraScript.Runtime.Serialization`. Kind: class.
+命名空间：`AuroraScript.Runtime.Serialization`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`DebuggerScriptSerializer` is a [ScriptJsonSerializer](API-Host-ScriptJsonSerializer) implementation shaped for inspection rather than data exchange. Use it through the base-type API, or install it as the runtime serializer through `EngineOptions.WithRuntime`.
+`DebuggerScriptSerializer` 是 [ScriptJsonSerializer](API-Host-ScriptJsonSerializer) 的实现，面向检查而非数据交换。通过基类 API 使用，或通过 `EngineOptions.WithRuntime` 安装为运行时序列化器。
 
 > [!NOTE]
-> The schema records no additional public members for this type; its surface is the inherited `ScriptJsonSerializer` API.
+> 架构未记录此类型的额外公共成员；其表面是继承的 `ScriptJsonSerializer` API。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `DebuggerScriptSerializer`.
+`DebuggerScriptSerializer` 的最小用法。
 
 ```csharp
 ScriptJsonSerializer serializer = new DebuggerScriptSerializer();
 var json = serializer.Serialize(ScriptDatum.FromNumber(42));
 ```
 
-## Related APIs
+## 相关 API
 
 - [ScriptJsonSerializer](API-Host-ScriptJsonSerializer)
 - [StandardScriptJsonSerializer](API-Host-StandardScriptJsonSerializer)

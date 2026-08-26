@@ -1,59 +1,59 @@
 # Regex
 
-Reusable regular-expression value.
+可复用的正则表达式值。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`Regex` creates a compiled, reusable regular expression. Pass an instance to [`text.match`](API-String), [`text.matchAll`](API-String), or [`text.replace`](API-String), or call `test` when only a Boolean answer is needed.
+`Regex` 创建已编译、可复用的正则表达式。可将实例传给 [`text.match`](API-String)、[`text.matchAll`](API-String) 或 [`text.replace`](API-String)，或在只需布尔结果时调用 `test`。
 
-Creating the regex once outside a loop avoids repeating the pattern work on every iteration.
+在循环外创建一次正则表达式，可避免每次迭代重复编译模式。
 
-## Constructors
+## 构造函数
 
 ### `new Regex(pattern, [flags])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `pattern` | `string` or `Regex` | Yes | Pattern text, or an existing `Regex`. |
-| `flags` | `string` | No | Flag string, such as `i` for case-insensitive or `g` for global. |
+| `pattern` | `string` or `Regex` | 是 | 模式文本，或已有的 `Regex`。 |
+| `flags` | `string` | 否 | 标志字符串，例如 `i` 表示不区分大小写，`g` 表示全局匹配。 |
 
-**Returns**
+**返回值**
 
-`Regex` — the regular expression.
+`Regex` — 正则表达式。
 
-**Behavior**
+**行为**
 
-Passing an existing `Regex` without flags returns that same instance unchanged.
+传入不带 flags 的已有 `Regex` 时，原样返回同一实例。
 
 > [!IMPORTANT]
-> `text.matchAll` needs a global regex. Include the `g` flag when you want every match rather than the first.
+> `text.matchAll` 需要全局正则。若要匹配全部而非首个，请包含 `g` 标志。
 
-**Example**
+**示例**
 
 ```javascript
 var number = new Regex("^[0-9]+$");
 return number.test("42"); // true
 ```
 
-## Methods
+## 方法
 
 ### `regex.test(value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `value` | `string` | Yes | Text to test. |
+| `value` | `string` | 是 | 要测试的文本。 |
 
-**Returns**
+**返回值**
 
-`boolean` — whether the regex matches the input text.
+`boolean` — 正则是否匹配输入文本。
 
-**Example**
+**示例**
 
 ```javascript
 var word = new Regex("aurora", "i");

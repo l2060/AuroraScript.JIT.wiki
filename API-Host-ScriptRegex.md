@@ -1,18 +1,18 @@
 # ScriptRegex
 
-Script regular expression wrapper over System.Text.RegularExpressions.Regex.
+基于 `System.Text.RegularExpressions.Regex` 的脚本正则表达式包装器。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Script regular expression wrapper over System.Text.RegularExpressions.Regex.
+基于 `System.Text.RegularExpressions.Regex` 的脚本正则表达式包装器。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptRegex`.
+`ScriptRegex` 的最小用法。
 
 ```csharp
 var regex = new ScriptRegex(
@@ -23,28 +23,28 @@ var matched = regex.Test(ScriptDatum.FromString("42"));
 Console.WriteLine(matched); // True
 ```
 
-## Constructors
+## 构造函数
 
 ### `ScriptRegex(Regex regex, string flags)`
 
-Creates a `ScriptRegex` instance.
+创建 `ScriptRegex` 实例。
 
 ```csharp
 ScriptRegex(Regex regex, string flags)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `regex` | `Regex` | Yes | CLR regular expression to wrap. |
-| `flags` | `string` | Yes | Regular-expression flags. |
+| `regex` | `Regex` | 是 | 要包装的 CLR 正则表达式。 |
+| `flags` | `string` | 是 | 正则表达式标志。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptRegex` instance.
+新的 `ScriptRegex` 实例。
 
-## Methods
+## 方法
 
 ### `Test`
 
@@ -52,15 +52,15 @@ A new `ScriptRegex` instance.
 bool Test(ScriptDatum value)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `ScriptDatum` | Yes | Script value converted to text and tested against the regular expression. |
+| `value` | `ScriptDatum` | 是 | 转换为文本并与正则表达式匹配的脚本值。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `Match`
 
@@ -68,15 +68,15 @@ Returns `bool`.
 ScriptObject Match(StringValue str)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `str` | `StringValue` | Yes | The `StringValue` parameter required by the signature. |
+| `str` | `StringValue` | 是 | 签名所需的 `StringValue` 参数。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptObject`.
+返回 `ScriptObject`。
 
 ### `MatchOfGlobal`
 
@@ -84,15 +84,15 @@ Returns `ScriptObject`.
 ScriptObject MatchOfGlobal(StringValue str)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `str` | `StringValue` | Yes | The `StringValue` parameter required by the signature. |
+| `str` | `StringValue` | 是 | 签名所需的 `StringValue` 参数。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptObject`.
+返回 `ScriptObject`。
 
 ### `MatchAll`
 
@@ -100,15 +100,15 @@ Returns `ScriptObject`.
 ScriptArray MatchAll(StringValue str)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `str` | `StringValue` | Yes | The `StringValue` parameter required by the signature. |
+| `str` | `StringValue` | 是 | 签名所需的 `StringValue` 参数。 |
 
-**Returns**
+**返回值**
 
-Returns `ScriptArray`.
+返回 `ScriptArray`。
 
 ### `HasFlag`
 
@@ -116,12 +116,12 @@ Returns `ScriptArray`.
 bool HasFlag(string flag)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `flag` | `string` | Yes | Flag to inspect or apply. |
+| `flag` | `string` | 是 | 要检查或应用的标志。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。

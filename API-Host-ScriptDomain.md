@@ -1,14 +1,14 @@
 # ScriptDomain
 
-Isolated script execution environment
+隔离的脚本执行环境
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`ScriptDomain` is bound to a compiled `AuroraEngine`, but owns an independent `Global`, module registry, and optional `UserState`. It implements `IDisposable` and must be disposed when no longer needed.
+`ScriptDomain` 绑定到已编译的 `AuroraEngine`，但拥有独立的 `Global`、模块注册表和可选的 `UserState`。它实现 `IDisposable`，不再使用时必须释放。
 
-## Properties
+## 属性
 
 ### `Global`
 
@@ -16,9 +16,9 @@ Isolated script execution environment
 ScriptGlobal Global
 ```
 
-**Returns**
+**返回值**
 
-Current domain global, owning engine, and optional state.
+当前域的全局对象、所属引擎和可选状态。
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -33,13 +33,13 @@ domain.Global.Define("REQUEST_ID", "r-42");
 AuroraEngine Engine
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `AuroraEngine`.
+返回 `AuroraEngine`。
 
 ### `UserState`
 
@@ -47,19 +47,19 @@ Returns `AuroraEngine`.
 ScriptObject UserState
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptObject`.
+返回 `ScriptObject`。
 
-## Methods
+## 方法
 
 ### `Execute`
 
-Executes an exported module method.
+执行导出的模块方法。
 
 ```csharp
 ScriptDatum Execute(string moduleName, string methodName)
@@ -81,18 +81,18 @@ ScriptDatum Execute(string moduleName, string methodName, ScriptObject userState
 ScriptDatum Execute(string moduleName, string methodName, ScriptObject userState, params ScriptDatum[] arguments)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `moduleName` | `string` | Yes | `@module` name. |
-| `methodName` | `string` | Yes | Exported function name. |
-| `arguments` | `ScriptObject[] / ScriptDatum[]` | Varies | Arguments passed to the exported method; the accepted element type depends on the selected overload. |
-| `userState` | `ScriptObject` | Varies | Per-call host state used by overloads that explicitly accept it; overloads without it use the domain context. |
+| `moduleName` | `string` | 是 | `@module` 名称。 |
+| `methodName` | `string` | 是 | 导出函数名称。 |
+| `arguments` | `ScriptObject[] / ScriptDatum[]` | 视情况而定 | 传递给导出方法的参数；接受的元素类型取决于所选重载。 |
+| `userState` | `ScriptObject` | 视情况而定 | 显式接受此参数的重载使用的每次调用 host 状态；不含此参数的重载使用域上下文。 |
 
-**Returns**
+**返回值**
 
-`ScriptDatum` result.
+`ScriptDatum` 结果。
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -105,22 +105,22 @@ var executionResult = domain.Execute(
 
 ### `GetMethod`
 
-Gets a compiled closure for advanced host-side invocation.
+获取用于高级 host 端调用的已编译闭包。
 
 ```csharp
 ClosureFunction GetMethod(string moduleName, string methodName)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `moduleName` | `string` | Yes | Module name. |
-| `methodName` | `string` | Yes | Exported function name. |
+| `moduleName` | `string` | 是 | 模块名称。 |
+| `methodName` | `string` | 是 | 导出函数名称。 |
 
-**Returns**
+**返回值**
 
-`ClosureFunction` for advanced invocation.
+用于高级调用的 `ClosureFunction`。
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
@@ -128,7 +128,7 @@ var method = domain.GetMethod("MAIN", "main");
 var invocationResult = method.InvokeClrDetached(ScriptDatum.FromNumber(20));
 ```
 
-prefer `Execute` normally; use `GetMethod` only when controlling `ScriptContext` or repeatedly invoking a closure is needed.
+通常优先使用 `Execute`；仅在需要控制 `ScriptContext` 或重复调用闭包时使用 `GetMethod`。
 
 ### `GetModule`
 
@@ -136,15 +136,15 @@ prefer `Execute` normally; use `GetMethod` only when controlling `ScriptContext`
 ScriptObject GetModule(string moduleName)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `moduleName` | `string` | Yes | Module name. |
+| `moduleName` | `string` | 是 | 模块名称。 |
 
-**Returns**
+**返回值**
 
-Module object.
+模块对象。
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
@@ -153,7 +153,7 @@ var module = domain.GetModule("MAIN");
 
 ### `DynamicPatch`
 
-Applies a hot patch to the domain.
+对域应用热补丁。
 
 ```csharp
 void DynamicPatch(ScriptSource source, HotPatchType patchType)
@@ -163,18 +163,18 @@ void DynamicPatch(ScriptSource source, HotPatchType patchType)
 void DynamicPatch(string modulePath, string script, HotPatchType patchType)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `source` | `ScriptSource` | Varies | Patch source supplied to the `ScriptSource` overload. |
-| `patchType` | `HotPatchType` | Yes | `HotPatchType` flags. |
-| `modulePath` | `string` | Varies | Absolute file path or virtual full path used by the string overload. |
-| `script` | `string` | Varies | Patch source text. |
+| `source` | `ScriptSource` | 视情况而定 | 提供给 `ScriptSource` 重载的补丁源。 |
+| `patchType` | `HotPatchType` | 是 | `HotPatchType` 标志。 |
+| `modulePath` | `string` | 视情况而定 | 字符串重载使用的绝对文件路径或虚拟完整路径。 |
+| `script` | `string` | 视情况而定 | 补丁源文本。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
@@ -184,14 +184,14 @@ domain.DynamicPatch(
     HotPatchType.Replace);
 ```
 
-#### Behavior and exceptions
+#### 行为与异常
 
 > [!NOTE]
-> The string overload requires an absolute file path or virtual full path under the current SourceResolver root. Composite resolvers choose the longest matching root.
+> 字符串重载需要绝对文件路径或当前 SourceResolver 根目录下的虚拟完整路径。复合解析器选择最长匹配的根目录。
 
 ### `DynamicPatchAsync`
 
-Asynchronously applies a hot patch to the domain.
+异步对域应用热补丁。
 
 ```csharp
 Task DynamicPatchAsync(ScriptSource source, HotPatchType patchType, CancellationToken cancellationToken = default)
@@ -201,19 +201,19 @@ Task DynamicPatchAsync(ScriptSource source, HotPatchType patchType, Cancellation
 Task DynamicPatchAsync(string modulePath, string script, HotPatchType patchType, CancellationToken cancellationToken = default)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `source` | `ScriptSource` | Varies | Patch source supplied to the `ScriptSource` overload. |
-| `patchType` | `HotPatchType` | Yes | Patch operation and dependency behavior. |
-| `cancellationToken` | `CancellationToken` | No | Token used to cancel the asynchronous patch operation. |
-| `modulePath` | `string` | Varies | Absolute file path or virtual full path used by the string overload. |
-| `script` | `string` | Varies | Replacement or incremental script source used by the string overload. |
+| `source` | `ScriptSource` | 视情况而定 | 提供给 `ScriptSource` 重载的补丁源。 |
+| `patchType` | `HotPatchType` | 是 | 补丁操作与依赖行为。 |
+| `cancellationToken` | `CancellationToken` | 否 | 用于取消异步补丁操作的令牌。 |
+| `modulePath` | `string` | 视情况而定 | 字符串重载使用的绝对文件路径或虚拟完整路径。 |
+| `script` | `string` | 视情况而定 | 字符串重载使用的替换或增量脚本源。 |
 
-**Returns**
+**返回值**
 
-`Task` for patch completion.
+补丁完成时的 `Task`。
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
@@ -225,23 +225,23 @@ await domain.DynamicPatchAsync(
 
 ### `ReplacePatch`
 
-Replaces the target module with in-memory patch source.
+使用内存补丁源替换目标模块。
 
 ```csharp
 void ReplacePatch(string modulePath, string script, bool ignoreDepends = false)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `modulePath` | `string` | Yes | Target path. |
-| `script` | `string` | Yes | Replacement or incremental source. |
-| `ignoreDepends` | `bool` | No | Whether to skip dependency updates. |
+| `modulePath` | `string` | 是 | 目标路径。 |
+| `script` | `string` | 是 | 替换或增量源。 |
+| `ignoreDepends` | `bool` | 否 | 是否跳过依赖更新。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
@@ -249,10 +249,10 @@ domain.ReplacePatch("scripts/main.as", "@module(MAIN); export func run() { retur
 domain.IncrementalPatch("scripts/main.as", "export func added() { return 1; }");
 ```
 
-#### Behavior and exceptions
+#### 行为与异常
 
 > [!NOTE]
-> modulePath must be an absolute file path or virtual full path under the current SourceResolver root.
+> modulePath 必须是当前 SourceResolver 根目录下的绝对文件路径或虚拟完整路径。
 
 ### `ReplacePatchAsync`
 
@@ -260,18 +260,18 @@ domain.IncrementalPatch("scripts/main.as", "export func added() { return 1; }");
 Task ReplacePatchAsync(string modulePath, string script, bool ignoreDepends = false, CancellationToken cancellationToken = default)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `modulePath` | `string` | Yes | Absolute file path or virtual full path of the target module. |
-| `script` | `string` | Yes | Replacement or incremental script source. |
-| `ignoreDepends` | `bool` | No | `true` to skip dependent-module updates; otherwise `false`. |
-| `cancellationToken` | `CancellationToken` | No | Token used to cancel the asynchronous patch operation. |
+| `modulePath` | `string` | 是 | 目标模块的绝对文件路径或虚拟完整路径。 |
+| `script` | `string` | 是 | 替换或增量脚本源。 |
+| `ignoreDepends` | `bool` | 否 | `true` 跳过依赖模块更新；否则为 `false`。 |
+| `cancellationToken` | `CancellationToken` | 否 | 用于取消异步补丁操作的令牌。 |
 
-**Returns**
+**返回值**
 
-`Task`.
+`Task`。
 
 ```csharp
 // Given an initialized ScriptDomain named domain:
@@ -285,15 +285,15 @@ await domain.IncrementalPatchAsync("scripts/main.as", "export func added() { ret
 void Dispose()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-None.
+无。
 
-Releases domain-associated resources; do not use the domain afterward.
+释放与域关联的资源；之后不要再使用该域。
 
 ```csharp
 // Given a configured AuroraEngine named engine:
@@ -303,28 +303,28 @@ var executionResult = domain.Execute("MAIN", "run");
 
 ### `IncrementalPatch`
 
-Adds or updates members in the target module.
+在目标模块中添加或更新成员。
 
 ```csharp
 void IncrementalPatch(string modulePath, string script, bool ignoreDepends = false)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `modulePath` | `string` | Yes | Absolute file path or virtual full path of the target module. |
-| `script` | `string` | Yes | Replacement or incremental script source. |
-| `ignoreDepends` | `bool` | No | `true` to skip dependent-module updates; otherwise `false`. |
+| `modulePath` | `string` | 是 | 目标模块的绝对文件路径或虚拟完整路径。 |
+| `script` | `string` | 是 | 替换或增量脚本源。 |
+| `ignoreDepends` | `bool` | 否 | `true` 跳过依赖模块更新；否则为 `false`。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
-#### Behavior and exceptions
+#### 行为与异常
 
 > [!NOTE]
-> modulePath must be an absolute file path or virtual full path under the current SourceResolver root.
+> modulePath 必须是当前 SourceResolver 根目录下的绝对文件路径或虚拟完整路径。
 
 ### `IncrementalPatchAsync`
 
@@ -332,20 +332,20 @@ None.
 Task IncrementalPatchAsync(string modulePath, string script, bool ignoreDepends = false, CancellationToken cancellationToken = default)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `modulePath` | `string` | Yes | Absolute file path or virtual full path of the target module. |
-| `script` | `string` | Yes | Replacement or incremental script source. |
-| `ignoreDepends` | `bool` | No | `true` to skip dependent-module updates; otherwise `false`. |
-| `cancellationToken` | `CancellationToken` | No | Token used to cancel the asynchronous patch operation. |
+| `modulePath` | `string` | 是 | 目标模块的绝对文件路径或虚拟完整路径。 |
+| `script` | `string` | 是 | 替换或增量脚本源。 |
+| `ignoreDepends` | `bool` | 否 | `true` 跳过依赖模块更新；否则为 `false`。 |
+| `cancellationToken` | `CancellationToken` | 否 | 用于取消异步补丁操作的令牌。 |
 
-**Returns**
+**返回值**
 
-Returns `Task`.
+返回 `Task`。
 
-#### Behavior and exceptions
+#### 行为与异常
 
 > [!NOTE]
-> modulePath must be an absolute file path or virtual full path under the current SourceResolver root.
+> modulePath 必须是当前 SourceResolver 根目录下的绝对文件路径或虚拟完整路径。

@@ -1,20 +1,20 @@
 # AuroraEngine
 
-Primary host entry point for compiling scripts, creating domains, registering CLR types, and compiling lightweight blocks.
+用于编译脚本、创建域、注册 CLR 类型以及编译轻量级代码块的主要宿主入口点。
 
-Namespace: `AuroraScript`. Kind: class.
+命名空间：`AuroraScript`。类型：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET 宿主 API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-`AuroraEngine` is the center of one compilation configuration. After construction, register the CLR types and host-global prototypes the scripts need, then call `BuildAsync`; multiple isolated domains can subsequently be created from the same engine.
+`AuroraEngine` 是一种编译配置的核心。构造完成后，注册脚本所需的 CLR 类型和宿主全局原型，然后调用 `BuildAsync`；同一引擎可随后创建多个隔离的域。
 
-The engine owns compiled code and configuration; a [ScriptDomain](API-Host-ScriptDomain) owns execution state. Build once, then create one domain per isolated execution.
+引擎拥有已编译的代码和配置；[ScriptDomain](API-Host-ScriptDomain) 拥有执行状态。构建一次，然后为每次隔离执行创建一个域。
 
-## Quick Reference
+## 快速参考
 
-A minimal end-to-end host flow.
+最小化的端到端宿主流程。
 
 ```csharp
 var engine = new AuroraEngine(EngineOptions.Default);
@@ -25,7 +25,7 @@ using var domain = engine.CreateDomain();
 var result = domain.Execute("MAIN", "main");
 ```
 
-## Constructors
+## 构造函数
 
 ### `AuroraEngine`
 
@@ -33,27 +33,27 @@ var result = domain.Execute("MAIN", "main");
 AuroraEngine(EngineOptions options)
 ```
 
-Creates an engine with immutable compiler, runtime, optimization, and output options.
+使用不可变的编译器、运行时、优化和输出选项创建引擎。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `options` | `EngineOptions` | Yes | Engine configuration. Cannot be `null`. |
+| `options` | `EngineOptions` | 是 | 引擎配置。不能为 `null`。 |
 
-**Returns**
+**返回值**
 
-A new `AuroraEngine` instance.
+新的 `AuroraEngine` 实例。
 
-**Exceptions**
+**异常**
 
-A null configuration throws [AuroraException](API-Host-AuroraException).
+空配置会抛出 [AuroraException](API-Host-AuroraException)。
 
 ```csharp
 var engine = new AuroraEngine(EngineOptions.Default);
 ```
 
-## Fields
+## 字段
 
 ### `Global`
 
@@ -61,19 +61,19 @@ var engine = new AuroraEngine(EngineOptions.Default);
 ScriptGlobal Global
 ```
 
-Engine-level global prototype used by new domains.
+新域使用的引擎级全局原型。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptGlobal`.
+返回 `ScriptGlobal`。
 
-**Behavior**
+**行为**
 
-Define shared values before creating domains; each domain still receives its own global object.
+在创建域之前定义共享值；每个域仍会收到自己的全局对象。
 
 ```csharp
 engine.Global.Define("APP_NAME", "Aurora");
@@ -85,21 +85,21 @@ engine.Global.Define("APP_NAME", "Aurora");
 ClrTypeRegistry ClrRegistry
 ```
 
-Host-side registry for CLR types exposed to scripts.
+面向脚本暴露的 CLR 类型的宿主端注册表。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ClrTypeRegistry`.
+返回 `ClrTypeRegistry`。
 
 ```csharp
 engine.ClrRegistry.RegisterType(typeof(DateTime), "HostDate", TypeAccess.Constructor);
 ```
 
-## Methods
+## 方法
 
 ### `RegisterType`
 
@@ -108,24 +108,24 @@ void RegisterType<T>(string alias = null, TypeAccess access = TypeAccess.All)
 void RegisterType(Type type, string alias = null, TypeAccess access = TypeAccess.All)
 ```
 
-Registers a CLR type under a script-visible alias.
+在脚本可见的别名下注册 CLR 类型。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `T` | type parameter | Yes | CLR type to expose. Used by the generic overload. |
-| `type` | `Type` | Yes | CLR type to expose. Used by the non-generic overload. |
-| `alias` | `string` | No | Script-visible name for the type. |
-| `access` | `TypeAccess` | No | Allowed constructor and static-member access. Defaults to `TypeAccess.All`. |
+| `T` | 类型参数 | 是 | 要暴露的 CLR 类型。泛型重载使用。 |
+| `type` | `Type` | 是 | 要暴露的 CLR 类型。非泛型重载使用。 |
+| `alias` | `string` | 否 | 类型的脚本可见名称。 |
+| `access` | `TypeAccess` | 否 | 允许的构造函数和静态成员访问。默认为 `TypeAccess.All`。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
-**Behavior**
+**行为**
 
-Registration grants capability to scripts, so register reviewed types only and expose the smallest suitable [TypeAccess](API-Host-TypeAccess).
+注册会向脚本授予能力，因此仅注册经过审查的类型，并暴露最小合适的 [TypeAccess](API-Host-TypeAccess)。
 
 ```csharp
 engine.RegisterType<HostCalculator>("Calculator", TypeAccess.All);
@@ -141,31 +141,31 @@ Task BuildAsync(IEnumerable<string> entryPaths, CancellationToken cancellationTo
 Task BuildAsync(CancellationToken cancellationToken, params ScriptSource[] sources)
 ```
 
-Compiles modules and their import/include graph.
+编译模块及其 import/include 依赖图。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `sources` | `ScriptSource[]` | No | Explicit sources to compile instead of resolver lookup. |
-| `entryPath` | `string` | Yes | Single entry path resolved through `Compiler.SourceResolver`. |
-| `entryPaths` | `IEnumerable<string>` | Yes | Multiple entry paths resolved through `Compiler.SourceResolver`. |
-| `cancellationToken` | `CancellationToken` | No | Token that cancels compilation. |
+| `sources` | `ScriptSource[]` | 否 | 要编译的显式源，而非通过解析器查找。 |
+| `entryPath` | `string` | 是 | 通过 `Compiler.SourceResolver` 解析的单个入口路径。 |
+| `entryPaths` | `IEnumerable<string>` | 是 | 通过 `Compiler.SourceResolver` 解析的多个入口路径。 |
+| `cancellationToken` | `CancellationToken` | 否 | 可取消编译的令牌。 |
 
-**Returns**
+**返回值**
 
-A `Task` that completes when compilation finishes.
+编译完成时完成的 `Task`。
 
-**Behavior**
+**行为**
 
-- `BuildAsync(string)` resolves the entry path through `Compiler.SourceResolver` and builds its dependency graph.
-- `BuildAsync()` enumerates all sources from `Compiler.SourceResolver.GetAllSourcesAsync`.
-- Before module analysis, the compiler scans resolver-visible project `.as` files and loads standalone `@global()` declaration files when they exist.
-- `@global()` declarations are optional compile-time contracts for host globals and do not depend on `import` or `include`.
+- `BuildAsync(string)` 通过 `Compiler.SourceResolver` 解析入口路径并构建其依赖图。
+- `BuildAsync()` 从 `Compiler.SourceResolver.GetAllSourcesAsync` 枚举所有源。
+- 在模块分析之前，编译器扫描解析器可见的项目 `.as` 文件，并在存在时加载独立的 `@global()` 声明文件。
+- `@global()` 声明是宿主全局的可选编译时契约，不依赖 `import` 或 `include`。
 
-**Exceptions**
+**异常**
 
-Compilation failures throw [AuroraCompilationException](API-Host-AuroraCompilationException) with one diagnostic per problem.
+编译失败会抛出 [AuroraCompilationException](API-Host-AuroraCompilationException)，每个问题对应一条诊断。
 
 ```csharp
 await engine.BuildAsync("main.as");
@@ -178,24 +178,24 @@ CompiledBlock CompileBlock(string source, string[] parameters)
 CompiledBlock CompileBlock(string source, CompileBlockOptions options = null)
 ```
 
-Compiles a function body for direct invocation.
+编译可直接调用的函数体。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `source` | `string` | Yes | Statement body, not module source. |
-| `parameters` | `string[]` | Yes | Positional parameter names exposed as local variables. Used by the first overload. |
-| `options` | `CompileBlockOptions` | No | Block options including parameter names and diagnostic source name. |
+| `source` | `string` | 是 | 语句体，而非模块源代码。 |
+| `parameters` | `string[]` | 是 | 作为局部变量暴露的位置参数名称。第一个重载使用。 |
+| `options` | `CompileBlockOptions` | 否 | 包括参数名称和诊断源名称的块选项。 |
 
-**Returns**
+**返回值**
 
-An invokable, disposable [CompiledBlock](API-Host-CompiledBlock).
+可调用、可释放的 [CompiledBlock](API-Host-CompiledBlock)。
 
-**Behavior**
+**行为**
 
-- `CompileBlock` accepts statement bodies only, not module syntax.
-- `CompileBlock` does not support `@module`, `@global()`, `import`, `include`, `export`, or `declare`.
+- `CompileBlock` 仅接受语句体，不接受模块语法。
+- `CompileBlock` 不支持 `@module`、`@global()`、`import`、`include`、`export` 或 `declare`。
 
 ```csharp
 using var block = engine.CompileBlock("return left + right;", ["left", "right"]);
@@ -209,23 +209,23 @@ ScriptDomain CreateDomain(Action<ScriptGlobal> globalConfiguration, ScriptObject
 ScriptDomain CreateDomain(ScriptGlobal domainGlobal = null, ScriptObject userState = null)
 ```
 
-Creates an initialized execution domain for compiled modules.
+为已编译模块创建已初始化的执行域。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `globalConfiguration` | `Action<ScriptGlobal>` | Yes | Domain-global configuration callback. Used by the first overload. |
-| `domainGlobal` | `ScriptGlobal` | No | Custom domain environment, typically from `NewEnvironment()`. |
-| `userState` | `ScriptObject` | No | Host state attached to the domain. |
+| `globalConfiguration` | `Action<ScriptGlobal>` | 是 | 域全局配置回调。第一个重载使用。 |
+| `domainGlobal` | `ScriptGlobal` | 否 | 自定义域环境，通常来自 `NewEnvironment()`。 |
+| `userState` | `ScriptObject` | 否 | 附加到域的宿主状态。 |
 
-**Returns**
+**返回值**
 
-An initialized [ScriptDomain](API-Host-ScriptDomain).
+已初始化的 [ScriptDomain](API-Host-ScriptDomain)。
 
-**Behavior**
+**行为**
 
-Build once and create separate domains for isolated executions over the same compiled code. Use the callback overload to expose per-domain host services or state.
+构建一次，然后为同一已编译代码上的隔离执行创建独立域。使用回调重载以暴露每个域的宿主服务或状态。
 
 ```csharp
 using var domain = engine.CreateDomain(global => global.Define("HOST_VALUE", 42));
@@ -237,18 +237,18 @@ using var domain = engine.CreateDomain(global => global.Define("HOST_VALUE", 42)
 ScriptDomain CreateEmptyDomain(Action<ScriptGlobal> globalConfiguration, ScriptObject userState = null)
 ```
 
-Creates a domain without running the compiled module initializer.
+创建不运行已编译模块初始化器的域。
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `globalConfiguration` | `Action<ScriptGlobal>` | Yes | Domain-global configuration callback. |
-| `userState` | `ScriptObject` | No | Host state attached to the domain. |
+| `globalConfiguration` | `Action<ScriptGlobal>` | 是 | 域全局配置回调。 |
+| `userState` | `ScriptObject` | 否 | 附加到域的宿主状态。 |
 
-**Returns**
+**返回值**
 
-A [ScriptDomain](API-Host-ScriptDomain) that does not run compiled module initializers.
+不运行已编译模块初始化器的 [ScriptDomain](API-Host-ScriptDomain)。
 
 ```csharp
 using var domain = engine.CreateEmptyDomain(global => global.Define("MODE", "design"));
@@ -260,15 +260,15 @@ using var domain = engine.CreateEmptyDomain(global => global.Define("MODE", "des
 ScriptGlobal NewEnvironment()
 ```
 
-Creates a global environment inheriting from the engine global.
+创建继承自引擎全局的全局环境。
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-A new `ScriptGlobal` inheriting the engine `Global`.
+继承引擎 `Global` 的新 `ScriptGlobal`。
 
 ```csharp
 var environment = engine.NewEnvironment();

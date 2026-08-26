@@ -1,69 +1,69 @@
 # HashMap
 
-Key-value collection built for frequent keyed lookup.
+面向频繁按键查找的键值集合。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`HashMap` is a key-oriented collection. Primitive keys compare by value and object keys compare by identity. Reading a key that was never set returns `null` rather than raising an error.
+`HashMap` 是面向键的集合。原始类型键按值比较，对象键按身份比较。读取从未设置的键返回 `null`，而非抛出错误。
 
 > [!NOTE]
-> Key iteration order is not guaranteed. Do not rely on the order of `keys` or `values` between runs or after mutation.
+> 键的迭代顺序不保证。变更后或多次运行之间，请勿依赖 `keys` 或 `values` 的顺序。
 
-## Quick Reference
+## 快速参考
 
-| Member | Returns | Summary |
+| Member | Returns | 摘要 |
 | --- | --- | --- |
-| `new HashMap([capacity])` | `HashMap` | Creates an empty map, optionally reserving capacity. |
-| `map.keys` | `array` | Snapshot array of the current keys. |
-| `map.values` | `array` | Snapshot array of the current values. |
-| `map.size` | `number` | Current entry count. |
-| `map.has(key)` | `boolean` | Reports whether a key exists. |
-| `map.set(key, value)` | `null` | Adds or replaces the value for a key. |
-| `map.get(key)` | `any` | Reads the value for a key. |
-| `map.getOrInsert(key, value)` | `any` | Reads a value, inserting a default when the key is absent. |
-| `map.delete(key)` | `null` | Removes a key. |
-| `map.clear()` | `null` | Removes every entry. |
+| `new HashMap([capacity])` | `HashMap` | 创建空映射，可选预留容量。 |
+| `map.keys` | `array` | 当前键的快照数组。 |
+| `map.values` | `array` | 当前值的快照数组。 |
+| `map.size` | `number` | 当前条目数量。 |
+| `map.has(key)` | `boolean` | 报告键是否存在。 |
+| `map.set(key, value)` | `null` | 添加或替换键对应的值。 |
+| `map.get(key)` | `any` | 读取键对应的值。 |
+| `map.getOrInsert(key, value)` | `any` | 读取值；键不存在时插入默认值。 |
+| `map.delete(key)` | `null` | 删除键。 |
+| `map.clear()` | `null` | 删除全部条目。 |
 
-## Constructors
+## 构造函数
 
 ### `new HashMap([capacity])`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `capacity` | `number` | No | Initial capacity to reserve. |
+| `capacity` | `number` | 否 | 预留的初始容量。 |
 
-**Returns**
+**返回值**
 
-`HashMap` — an empty map.
+`HashMap` — 空映射。
 
-**Behavior**
+**行为**
 
-Capacity affects preallocation only. It creates no entries, so `size` still starts at `0`.
+容量仅影响预分配。不会创建条目，因此 `size` 仍从 `0` 开始。
 
-**Example**
+**示例**
 
 ```javascript
 var cache = new HashMap(16);
 return cache.size; // 0
 ```
 
-## Properties
+## 属性
 
 ### `map.keys`
 
-**Returns**
+**返回值**
 
-`array` — a new array containing the current keys.
+`array` — 包含当前键的新数组。
 
-**Behavior**
+**行为**
 
-Each read builds a fresh snapshot array. Later mutations of the map are not reflected in an array you already captured.
+每次读取都会构建新的快照数组。之后对映射的变更不会反映到已捕获的数组中。
 
-**Example**
+**示例**
 
 ```javascript
 var map = new HashMap();
@@ -73,15 +73,15 @@ return map.keys[0]; // "left"
 
 ### `map.values`
 
-**Returns**
+**返回值**
 
-`array` — a new array containing the current values.
+`array` — 包含当前值的新数组。
 
-**Behavior**
+**行为**
 
-Each read builds a fresh snapshot array, in the same order as `keys`.
+每次读取都会构建新的快照数组，顺序与 `keys` 相同。
 
-**Example**
+**示例**
 
 ```javascript
 var map = new HashMap();
@@ -91,11 +91,11 @@ return map.values[0]; // 1
 
 ### `map.size`
 
-**Returns**
+**返回值**
 
-`number` — the current entry count.
+`number` — 当前条目数量。
 
-**Example**
+**示例**
 
 ```javascript
 var map = new HashMap();
@@ -104,25 +104,25 @@ map.set("b", 2);
 return map.size; // 2
 ```
 
-## Methods
+## 方法
 
 ### `map.has(key)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `key` | `any` | Yes | Key to test. |
+| `key` | `any` | 是 | 要检测的键。 |
 
-**Returns**
+**返回值**
 
-`boolean` — whether the key exists.
+`boolean` — 键是否存在。
 
-**Behavior**
+**行为**
 
-Use `has` rather than comparing `get` against `null` when `null` is a valid stored value.
+当 `null` 是合法存储值时，请用 `has` 而非将 `get` 与 `null` 比较。
 
-**Example**
+**示例**
 
 ```javascript
 var map = new HashMap();
@@ -132,22 +132,22 @@ return map.has("ready"); // true
 
 ### `map.set(key, value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `key` | `any` | Yes | Lookup key. |
-| `value` | `any` | Yes | Value to store. |
+| `key` | `any` | 是 | 查找键。 |
+| `value` | `any` | 是 | 要存储的值。 |
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
-**Behavior**
+**行为**
 
-Adds the entry, or replaces the value when the key is already present.
+添加条目；键已存在时替换其值。
 
-**Example**
+**示例**
 
 ```javascript
 var map = new HashMap();
@@ -157,17 +157,17 @@ return map.get("theme"); // "dark"
 
 ### `map.get(key)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `key` | `any` | Yes | Key to read. |
+| `key` | `any` | 是 | 要读取的键。 |
 
-**Returns**
+**返回值**
 
-`any` — the stored value, or `null` when the key is absent.
+`any` — 存储的值；键不存在时返回 `null`。
 
-**Example**
+**示例**
 
 ```javascript
 var map = new HashMap();
@@ -177,22 +177,22 @@ return map.get("count"); // 3
 
 ### `map.getOrInsert(key, value)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `key` | `any` | Yes | Lookup key. |
-| `value` | `any` | Yes | Value to insert when the key is absent, or a callback that receives the key and produces the value. |
+| `key` | `any` | 是 | 查找键。 |
+| `value` | `any` | 是 | 键不存在时要插入的值，或接收键并产生值的回调。 |
 
-**Returns**
+**返回值**
 
-`any` — the existing value, or the newly inserted value.
+`any` — 已有值，或新插入的值。
 
-**Behavior**
+**行为**
 
-Passing a callback defers building the default until it is actually needed, which is useful when the default is expensive to produce.
+传入回调可延迟构建默认值，适合默认值开销较大的场景。
 
-**Example**
+**示例**
 
 ```javascript
 var cache = new HashMap();
@@ -202,21 +202,21 @@ return value; // 42
 
 ### `map.delete(key)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `key` | `any` | Yes | Key to remove. |
+| `key` | `any` | 是 | 要删除的键。 |
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
-**Behavior**
+**行为**
 
-Removes the key and its value. Deleting a key that is not present is a no-op and does not create an entry.
+删除键及其值。删除不存在的键是无操作，不会创建条目。
 
-**Example**
+**示例**
 
 ```javascript
 var map = new HashMap();
@@ -227,19 +227,19 @@ return map.has("temporary"); // false
 
 ### `map.clear()`
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
-**Behavior**
+**行为**
 
-Removes every entry and resets `size` to `0`.
+删除全部条目并将 `size` 重置为 `0`。
 
-**Example**
+**示例**
 
 ```javascript
 var map = new HashMap();

@@ -1,18 +1,18 @@
 # ScriptArray
 
-Dynamic array object used for host input/output and JSON-like data.
+用于 host 输入/输出及类 JSON 数据的动态数组对象。
 
-Namespace: `AuroraScript.Runtime.Types`. Kind: class.
+命名空间：`AuroraScript.Runtime.Types`。种类：class。
 
-[Back to .NET Host API Reference](API-Host-Reference)
+[返回 .NET Host API 参考](API-Host-Reference)
 
-## Overview
+## 概述
 
-Dynamic array object used for host input/output and JSON-like data.
+用于 host 输入/输出及类 JSON 数据的动态数组对象。
 
-## Quick Reference
+## 快速参考
 
-A minimal use of `ScriptArray`.
+`ScriptArray` 的最小用法。
 
 ```csharp
 var values = new ScriptArray();
@@ -22,133 +22,133 @@ var first = values.GetElement(0);
 Console.WriteLine(first.Number); // 42
 ```
 
-## Constructors
+## 构造函数
 
 ### `ScriptArray()`
 
-Creates a `ScriptArray` instance.
+创建 `ScriptArray` 实例。
 
 ```csharp
 ScriptArray()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-A new `ScriptArray` instance.
+新的 `ScriptArray` 实例。
 
 ### `ScriptArray(int capacity)`
 
-Creates a `ScriptArray` instance.
+创建 `ScriptArray` 实例。
 
 ```csharp
 ScriptArray(int capacity)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `capacity` | `int` | Yes | Initial storage capacity. |
+| `capacity` | `int` | 是 | 初始存储容量。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptArray` instance.
+新的 `ScriptArray` 实例。
 
 ### `ScriptArray(ScriptArray array)`
 
-Creates a `ScriptArray` instance.
+创建 `ScriptArray` 实例。
 
 ```csharp
 ScriptArray(ScriptArray array)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `array` | `ScriptArray` | Yes | Source array or span copied or enumerated by the new instance. |
+| `array` | `ScriptArray` | 是 | 由新实例复制或枚举的源数组或 span。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptArray` instance.
+新的 `ScriptArray` 实例。
 
 ### `ScriptArray(List<ScriptObject> list)`
 
-Creates a `ScriptArray` instance.
+创建 `ScriptArray` 实例。
 
 ```csharp
 ScriptArray(List<ScriptObject> list)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `list` | `List<ScriptObject>` | Yes | Source object list copied into the array. |
+| `list` | `List<ScriptObject>` | 是 | 复制到数组中的源对象列表。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptArray` instance.
+新的 `ScriptArray` 实例。
 
 ### `ScriptArray(Span<ScriptDatum> array)`
 
-Creates a `ScriptArray` instance.
+创建 `ScriptArray` 实例。
 
 ```csharp
 ScriptArray(Span<ScriptDatum> array)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `array` | `Span<ScriptDatum>` | Yes | Source array or span copied or enumerated by the new instance. |
+| `array` | `Span<ScriptDatum>` | 是 | 由新实例复制或枚举的源数组或 span。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptArray` instance.
+新的 `ScriptArray` 实例。
 
 ### `ScriptArray(ScriptDatum[] array)`
 
-Creates a `ScriptArray` instance.
+创建 `ScriptArray` 实例。
 
 ```csharp
 ScriptArray(ScriptDatum[] array)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `array` | `ScriptDatum[]` | Yes | Source array or span copied or enumerated by the new instance. |
+| `array` | `ScriptDatum[]` | 是 | 由新实例复制或枚举的源数组或 span。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptArray` instance.
+新的 `ScriptArray` 实例。
 
 ### `ScriptArray(ScriptObject[] array)`
 
-Creates a `ScriptArray` instance.
+创建 `ScriptArray` 实例。
 
 ```csharp
 ScriptArray(ScriptObject[] array)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `array` | `ScriptObject[]` | Yes | Source array or span copied or enumerated by the new instance. |
+| `array` | `ScriptObject[]` | 是 | 由新实例复制或枚举的源数组或 span。 |
 
-**Returns**
+**返回值**
 
-A new `ScriptArray` instance.
+新的 `ScriptArray` 实例。
 
-## Properties
+## 属性
 
 ### `Length`
 
@@ -156,15 +156,15 @@ A new `ScriptArray` instance.
 int Length
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
-## Methods
+## 方法
 
 ### `GetElement`
 
@@ -179,16 +179,16 @@ void GetElement(int index, ref ScriptDatum scriptDatum)
 - `ScriptDatum GetElement(int index)`
 - `void GetElement(int index, ref ScriptDatum scriptDatum)`
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `index` | `int` | Yes | Zero-based element index. |
-| `scriptDatum` | `ScriptDatum` | Varies | Element value or destination described by the selected signature. |
+| `index` | `int` | 是 | 从零开始的元素索引。 |
+| `scriptDatum` | `ScriptDatum` | 视情况而定 | 元素值或目标，具体取决于所选签名。 |
 
-**Returns**
+**返回值**
 
-The value-returning overload returns the selected `ScriptDatum`; the `ref` overload writes the selected element to `scriptDatum` and returns no value.
+返回值的重载返回所选 `ScriptDatum`；`ref` 重载将所选元素写入 `scriptDatum`，无返回值。
 
 ### `SetElement`
 
@@ -196,16 +196,16 @@ The value-returning overload returns the selected `ScriptDatum`; the `ref` overl
 void SetElement(int index, in ScriptDatum datum)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `index` | `int` | Yes | Zero-based element index. |
-| `datum` | `ScriptDatum` | Yes | Element value or destination described by the selected signature. |
+| `index` | `int` | 是 | 从零开始的元素索引。 |
+| `datum` | `ScriptDatum` | 是 | 元素值或目标，具体取决于所选签名。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `Push`
 
@@ -213,15 +213,15 @@ None.
 void Push(ScriptDatum datum)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `datum` | `ScriptDatum` | Yes | Element value or destination described by the selected signature. |
+| `datum` | `ScriptDatum` | 是 | 元素值或目标，具体取决于所选签名。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `Remove`
 
@@ -229,15 +229,15 @@ None.
 void Remove(int index)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `index` | `int` | Yes | Zero-based element index. |
+| `index` | `int` | 是 | 从零开始的元素索引。 |
 
-**Returns**
+**返回值**
 
-None.
+无。
 
 ### `Values`
 
@@ -245,13 +245,13 @@ None.
 Span<ScriptDatum> Values()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `Span<ScriptDatum>`.
+返回 `Span<ScriptDatum>`。
 
 ### `ToDatumArray`
 
@@ -259,13 +259,13 @@ Returns `Span<ScriptDatum>`.
 ScriptDatum[] ToDatumArray()
 ```
 
-**Parameters**
+**参数**
 
-None.
+无。
 
-**Returns**
+**返回值**
 
-Returns `ScriptDatum[]`.
+返回 `ScriptDatum[]`。
 
 ### `Has`
 
@@ -273,15 +273,15 @@ Returns `ScriptDatum[]`.
 bool Has(in ScriptDatum element)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `element` | `ScriptDatum` | Yes | The `ScriptDatum` parameter required by the signature. |
+| `element` | `ScriptDatum` | 是 | 签名所需的 `ScriptDatum` 参数。 |
 
-**Returns**
+**返回值**
 
-Returns `bool`.
+返回 `bool`。
 
 ### `IndexOf`
 
@@ -289,16 +289,16 @@ Returns `bool`.
 int IndexOf(in ScriptDatum searchElement, int? fromIndex)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `searchElement` | `ScriptDatum` | Yes | The `ScriptDatum` parameter required by the signature. |
-| `fromIndex` | `int?` | Yes | The `int?` parameter required by the signature. |
+| `searchElement` | `ScriptDatum` | 是 | 签名所需的 `ScriptDatum` 参数。 |
+| `fromIndex` | `int?` | 是 | 签名所需的 `int?` 参数。 |
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。
 
 ### `LastIndexOf`
 
@@ -306,13 +306,13 @@ Returns `int`.
 int LastIndexOf(in ScriptDatum searchElement, int? fromIndex)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `searchElement` | `ScriptDatum` | Yes | The `ScriptDatum` parameter required by the signature. |
-| `fromIndex` | `int?` | Yes | The `int?` parameter required by the signature. |
+| `searchElement` | `ScriptDatum` | 是 | 签名所需的 `ScriptDatum` 参数。 |
+| `fromIndex` | `int?` | 是 | 签名所需的 `int?` 参数。 |
 
-**Returns**
+**返回值**
 
-Returns `int`.
+返回 `int`。

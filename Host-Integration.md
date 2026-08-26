@@ -1,25 +1,25 @@
-# Host Integration
+# 宿主集成
 
-Configure the engine, resolve source, isolate domains, expose globals, and register CLR types safely.
+配置引擎、解析源码、隔离域、暴露全局对象，并安全注册 CLR 类型。
 
-Applies to **4.0.0**.
+适用于 **4.0.0**。
 
-[Home](Home) · [.NET Host API Reference](API-Host-Reference)
+[首页](Home) · [.NET 宿主 API 参考](API-Host-Reference)
 
 <details>
-<summary>On this page</summary>
+<summary>本页目录</summary>
 
-- [Configuring the Engine and Source Resolver](#configuring-the-engine-and-source-resolver)
-- [Creating Domains, State, and Globals](#creating-domains-state-and-globals)
-- [CLR Interop](#clr-interop)
-- [Lifetime and Concurrency](#lifetime-and-concurrency)
-- [Next steps](#next-steps)
+- [配置引擎与 Source Resolver](#configuring-the-engine-and-source-resolver)
+- [创建域、状态与全局对象](#creating-domains-state-and-globals)
+- [CLR 互操作](#clr-interop)
+- [生命周期与并发](#lifetime-and-concurrency)
+- [后续步骤](#next-steps)
 
 </details>
 
-## Configuring the Engine and Source Resolver
+## 配置引擎与 Source Resolver
 
-Derive configuration from `EngineOptions.Default`. Built-in `ScriptSources` factories cover file-system, memory, and composite sources.
+从 `EngineOptions.Default` 派生配置。内置 `ScriptSources` 工厂覆盖文件系统、内存与组合源。
 
 ```csharp
 var memory = ScriptSources.Memory("mem://app/")
@@ -38,11 +38,11 @@ var engine = new AuroraEngine(options);
 await engine.BuildAsync("main.as");
 ```
 
-`BuildAsync()` compiles every resolver-visible source; `BuildAsync("main.as")` builds from the entry point and its `import` / `include` dependencies. A custom resolver must preserve importer context so relative paths resolve from the importing file.
+`BuildAsync()` 编译 Resolver 可见的所有源码；`BuildAsync("main.as")` 从入口点及其 `import` / `include` 依赖开始构建。自定义 Resolver 必须保留导入上下文，以便相对路径从导入文件解析。
 
-## Creating Domains, State, and Globals
+## 创建域、状态与全局对象
 
-Each `ScriptDomain` isolates its global object and module instances. Define user state as a `ScriptObject`; scripts read it through `$state`.
+每个 `ScriptDomain` 隔离其全局对象与模块实例。将用户状态定义为 `ScriptObject`；脚本通过 `$state` 读取。
 
 ```csharp
 using AuroraScript.Runtime;
@@ -68,7 +68,7 @@ export func stateName() {
 }
 ```
 
-Use `CreateDomain`'s configuration callback to inject host functions and values. When editor diagnostics are desired, declare the names in a separate `@global();` file; declarations do not generate runtime code.
+使用 `CreateDomain` 的配置回调注入宿主函数与值。若需要编辑器诊断，在单独的 `@global();` 文件中声明名称；声明不会生成运行时代码。
 
 ```csharp
 using var domain = engine.CreateDomain(global =>
@@ -85,9 +85,9 @@ declare func HOST_ADD(left, right);
 declare const HOST_NAME;
 ```
 
-## CLR Interop
+## CLR 互操作
 
-Register only CLR types explicitly intended for scripts, and use aliases to keep the script contract narrow. Do not expose file-, network-, or process-capable types to untrusted scripts.
+仅注册明确供脚本使用的 CLR 类型，并使用别名保持脚本契约精简。不要向不可信脚本暴露具备文件、网络或进程访问能力的类型。
 
 ```csharp
 engine.RegisterType<HostCalculator>("Calculator", TypeAccess.All);
@@ -102,9 +102,9 @@ export func add() {
 }
 ```
 
-## Lifetime and Concurrency
+## 生命周期与并发
 
-Call `Dispose()` when a domain is no longer needed. A long-running host should not treat one mutable domain as unsynchronized shared state. Thread safety of hot patching, globals, and host objects is part of the host contract.
+域不再需要时调用 `Dispose()`。长期运行的宿主不应将单个可变域当作未同步的共享状态。热更新、全局对象与宿主对象的线程安全属于宿主契约的一部分。
 
 ```csharp
 using (var domain = engine.CreateDomain())
@@ -114,9 +114,9 @@ using (var domain = engine.CreateDomain())
 }
 ```
 
-Related pages: [AuroraEngine](API-Host-AuroraEngine), [ScriptDomain](API-Host-ScriptDomain), [ScriptSources](API-Host-ScriptSources), [CLR interop](API-Host-ClrTypeRegistry), and [security boundaries](Troubleshooting-and-Security).
+相关页面：[AuroraEngine](API-Host-AuroraEngine)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptSources](API-Host-ScriptSources)、[CLR 互操作](API-Host-ClrTypeRegistry) 与 [安全边界](Troubleshooting-and-Security)。
 
-## Next steps
+## 后续步骤
 
-- [.NET Host API Reference](API-Host-Reference) for complete host types and members.
-- [Troubleshooting and Security](Troubleshooting-and-Security) for isolation and failure diagnosis.
+- [.NET 宿主 API 参考](API-Host-Reference) 了解完整宿主类型与成员。
+- [故障排查与安全](Troubleshooting-and-Security) 了解隔离与故障诊断。

@@ -1,48 +1,48 @@
-# Migration to 4.0
+# 迁移至 4.0
 
-Upgrade AuroraScript.JIT hosts and tooling from 3.x to 4.0.0 and validate compatibility.
+将 AuroraScript.JIT 宿主与工具链从 3.x 升级至 4.0.0 并验证兼容性。
 
-Applies to **4.0.0**.
+适用于 **4.0.0**。
 
-[Home](Home) · [Getting Started](Getting-Started)
+[首页](Home) · [快速入门](Getting-Started)
 
 <details>
-<summary>On this page</summary>
+<summary>本页目录</summary>
 
-- [Updating Packages and Tools](#updating-packages-and-tools)
-- [Documentation Entry Changes](#documentation-entry-changes)
-- [Upgrade Validation](#upgrade-validation)
-- [Finding Change Details](#finding-change-details)
-- [Next steps](#next-steps)
+- [更新包与工具](#updating-packages-and-tools)
+- [文档入口变更](#documentation-entry-changes)
+- [升级验证](#upgrade-validation)
+- [查找变更详情](#finding-change-details)
+- [后续步骤](#next-steps)
 
 </details>
 
-## Updating Packages and Tools
+## 更新包与工具
 
-Update the NuGet package and global MCP tool to `4.0.0`, then rebuild the host project and scripts.
+将 NuGet 包与全局 MCP 工具更新至 `4.0.0`，然后重新构建宿主项目与脚本。
 
 ```bash
 dotnet add package AuroraScript.JIT --version 4.0.0
 dotnet tool update --global AuroraScript.Mcp --version 4.0.0
 ```
 
-## Documentation Entry Changes
+## 文档入口变更
 
-The README now retains only project introduction, installation, and a minimal example. Tutorials, complete APIs, benchmarks, MCP, Language Server, Visual Studio, and troubleshooting material live in this Wiki. The in-repository `documents/` folder remains the packaged machine-readable language material for tooling and MCP.
+README 现仅保留项目介绍、安装与最小示例。教程、完整 API、基准测试、MCP、语言服务器、Visual Studio 与故障排查内容位于本 Wiki。仓库内 `documents/` 文件夹仍是面向工具链与 MCP 的打包机器可读语言材料。
 
-## Upgrade Validation
+## 升级验证
 
-1. Restore and rebuild the host project.
-2. Run existing script tests, especially module resolution, host globals, CLR registration, and hot-patch flows.
-3. If using a custom resolver, confirm relative paths are still based on the importing source.
-4. If using `Persistence`, the VSIX, or debugging, verify the target .NET/Visual Studio environment meets the requirements.
-5. Benchmark hot rules; do not treat historical absolute timings from another machine as a conclusion for the new version.
+1. 还原并重新构建宿主项目。
+2. 运行现有脚本测试，尤其关注模块解析、宿主全局、CLR 注册与热更新流程。
+3. 若使用自定义 Resolver，确认相对路径仍基于导入源。
+4. 若使用 `Persistence`、VSIX 或调试，验证目标 .NET/Visual Studio 环境满足要求。
+5. 对热规则进行基准测试；不要将其他机器上的历史绝对耗时当作新版本的结论。
 
-## Finding Change Details
+## 查找变更详情
 
-Before and after upgrading, use this Wiki's object pages, the package schemas, and test results as the source of truth. Revalidate any code that depends on runtime implementation types not listed in the API reference; those types are not a long-term compatibility promise.
+升级前后，以本 Wiki 的对象页、包 schema 与测试结果为准。重新验证依赖 API 参考未列出的运行时实现类型的代码；这些类型不构成长期兼容性承诺。
 
-## Next steps
+## 后续步骤
 
-- [Getting Started](Getting-Started) to verify a minimal 4.0 host.
-- [Troubleshooting and Security](Troubleshooting-and-Security) for upgrade failures.
+- [快速入门](Getting-Started) 验证最小 4.0 宿主。
+- [故障排查与安全](Troubleshooting-and-Security) 处理升级失败。

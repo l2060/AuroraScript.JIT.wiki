@@ -1,33 +1,33 @@
-# Getting Started
+# 快速入门
 
-Install AuroraScript.JIT, compile your first module, and execute it from a .NET host.
+安装 AuroraScript.JIT，编译你的第一个模块，并从 .NET 宿主执行它。
 
-Applies to **4.0.0**.
+适用于 **4.0.0**。
 
-[Home](Home) · [Host Integration](Host-Integration) · [Language Guide](Language-Guide)
+[首页](Home) · [宿主集成](Host-Integration) · [语言指南](Language-Guide)
 
 <details>
-<summary>On this page</summary>
+<summary>本页目录</summary>
 
-- [Installation](#installation)
-- [Your First Module](#your-first-module)
-- [Next steps](#next-steps)
+- [安装](#installation)
+- [你的第一个模块](#your-first-module)
+- [后续步骤](#next-steps)
 
 </details>
 
-## Installation
+## 安装
 
-Install the NuGet package in the .NET host project:
+在 .NET 宿主项目中安装 NuGet 包：
 
 ```bash
 dotnet add package AuroraScript.JIT --version 4.0.0
 ```
 
-The package targets `net8.0`, `net9.0`, and `net10.0`. `Dynamic` and `OnlyRun` work on all three targets; `Persistence` requires `net9.0` or later.
+包目标框架为 `net8.0`、`net9.0` 和 `net10.0`。`Dynamic` 与 `OnlyRun` 在三个目标上均可用；`Persistence` 需要 `net9.0` 或更高版本。
 
-## Your First Module
+## 你的第一个模块
 
-First create `scripts/main.as`. `@module` must be the first effective statement.
+首先创建 `scripts/main.as`。`@module` 必须是第一个有效语句。
 
 ```aurorascript
 @module(MAIN);
@@ -37,7 +37,7 @@ export func main(value) {
 }
 ```
 
-Then create the engine, build the script, create a domain, and execute the exported function.
+然后创建引擎、构建脚本、创建域，并执行导出函数。
 
 ```csharp
 using AuroraScript;
@@ -59,12 +59,12 @@ var result = domain.Execute("MAIN", "main", ScriptDatum.FromNumber(20));
 Console.WriteLine(result); // 42
 ```
 
-`AuroraEngine` owns configuration and compilation; `ScriptDomain` is an isolated execution environment with its own global object and module instances.
+`AuroraEngine` 负责配置与编译；`ScriptDomain` 是隔离的执行环境，拥有独立的全局对象与模块实例。
 
-## Next steps
+## 后续步骤
 
-- Learn modules, functions, closures, and syntax: [Language Guide](Language-Guide).
-- Inject globals, state, or CLR types: [Host Integration](Host-Integration).
-- Look up objects, methods, and parameters: [Script API Reference](API-Script-Reference).
-- Choose compilation modes and optimize hot paths: [Performance and Benchmarks](Performance-and-Benchmarks).
-- Use MCP, LSP, or the VSIX: [Tooling](Tooling).
+- 学习模块、函数、闭包与语法：[语言指南](Language-Guide)。
+- 注入全局对象、状态或 CLR 类型：[宿主集成](Host-Integration)。
+- 查询对象、方法与参数：[脚本 API 参考](API-Script-Reference)。
+- 选择编译模式并优化热路径：[性能与基准测试](Performance-and-Benchmarks)。
+- 使用 MCP、LSP 或 VSIX：[工具链](Tooling)。

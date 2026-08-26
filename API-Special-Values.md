@@ -1,29 +1,29 @@
-# $state and $args
+# $state 与 $args
 
-Compiler-provided context values available inside script code.
+脚本代码内可用的编译器提供的上下文值。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`$state` and `$args` are not constructors or global objects. They are context values the compiler supplies, so they are read directly rather than constructed or called.
+`$state` 与 `$args` 不是构造函数或全局对象。它们是编译器提供的上下文值，因此直接读取，而非构造或调用。
 
 > [!IMPORTANT]
-> Neither name can be used as a `CompileBlock` parameter name.
+> 两者均不能用作 `CompileBlock` 的参数名。
 
-## Values
+## 值
 
 ### `$state`
 
-**Returns**
+**返回值**
 
-The `ScriptObject` user state the host supplied when it created the `ScriptDomain`, or `null` when no state exists.
+宿主创建 `ScriptDomain` 时提供的 `ScriptObject` 用户状态；无状态时返回 `null`。
 
-**Behavior**
+**行为**
 
-Read-only from the script side. Treat the shape of the state object as a contract with the host.
+从脚本侧只读。将状态对象的形状视为与宿主的约定。
 
-**Example**
+**示例**
 
 ```javascript
 @module(MAIN);
@@ -35,14 +35,14 @@ export func userName() {
 
 ### `$args`
 
-**Returns**
+**返回值**
 
-The collection of every argument the current function call received, readable through `length` and numeric indexes.
+当前函数调用收到的全部参数集合，可通过 `length` 与数值索引读取。
 
 > [!TIP]
-> Prefer explicit function parameters. Use `$args` only when variable arity is genuinely part of the function's contract.
+> 优先使用显式函数参数。仅当可变参数数量确实是函数契约的一部分时再使用 `$args`。
 
-**Example**
+**示例**
 
 ```javascript
 @module(MAIN);

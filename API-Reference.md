@@ -1,46 +1,46 @@
-# API Reference
+# API 参考
 
-Applies to **AuroraScript.JIT 4.0.0**.
+适用于 **AuroraScript.JIT 4.0.0**。
 
-[Documentation Home](Home)
+[文档首页](Home)
 
-This page is the entry point for AuroraScript's public contracts. The reference is split by audience and contract type, and every object or type has its own page instead of being collected into one long article.
+本页是 AuroraScript 公开契约的入口。参考按受众与契约类型拆分，每个对象或类型都有独立页面，而非汇总为一篇长文。
 
-## Reference Hubs
+## 参考中心
 
-| Hub | Audience | Contents |
+| 中心 | 受众 | 内容 |
 | --- | --- | --- |
-| [Script API Reference](API-Script-Reference) | Script authors | Every script global, constructor, static member, and instance member. |
-| [.NET Host API Reference](API-Host-Reference) | .NET host developers | Engine, configuration, domains, source resolution, CLR interop, runtime values, diagnostics. |
-| [Typed Document (TDoc) Format](Typed-Document) | Both | Text syntax, type fidelity, read-only properties, CLR/CIL registration boundaries, script and host entry points. |
-| [MCP Tools and Resources](Tooling-MCP) | AI clients and tooling | Tools, resources, inputs, outputs, and invocation examples. |
+| [脚本 API 参考](API-Script-Reference) | 脚本作者 | 所有脚本全局对象、构造函数、静态成员与实例成员。 |
+| [.NET 宿主 API 参考](API-Host-Reference) | .NET 宿主开发者 | 引擎、配置、域、源码解析、CLR 互操作、运行时值、诊断。 |
+| [Typed Document (TDoc) 格式](Typed-Document) | 两者 | 文本语法、类型保真、只读属性、CLR/CIL 注册边界、脚本与宿主入口。 |
+| [MCP 工具与资源](Tooling-MCP) | AI 客户端与工具链 | 工具、资源、输入、输出与调用示例。 |
 
-## By Task
+## 按任务
 
-- Look up a script object, method, or operator: [Script API Reference](API-Script-Reference).
-- Configure compilation, optimization, or output: [.NET Host API Reference](API-Host-Reference#engine-and-configuration).
-- Load scripts from files, memory, or a custom source: [.NET Host API Reference](API-Host-Reference#sources-and-resolution).
-- Exchange values between scripts and C#: [.NET Host API Reference](API-Host-Reference#script-values-and-runtime-objects).
-- Expose CLR types or callbacks to scripts: [.NET Host API Reference](API-Host-Reference#clr-interop-and-callbacks).
-- Read or write typed documents: [TDoc script API](API-TDoc) and [TDoc format](Typed-Document).
-- Diagnose compilation or runtime failures: [.NET Host API Reference](API-Host-Reference#serialization-diagnostics-and-exceptions).
+- 查询脚本对象、方法或运算符：[脚本 API 参考](API-Script-Reference)。
+- 配置编译、优化或输出：[.NET 宿主 API 参考](API-Host-Reference#engine-and-configuration)。
+- 从文件、内存或自定义源加载脚本：[.NET 宿主 API 参考](API-Host-Reference#sources-and-resolution)。
+- 在脚本与 C# 之间交换值：[.NET 宿主 API 参考](API-Host-Reference#script-values-and-runtime-objects)。
+- 向脚本暴露 CLR 类型或回调：[.NET 宿主 API 参考](API-Host-Reference#clr-interop-and-callbacks)。
+- 读写类型化文档：[TDoc 脚本 API](API-TDoc) 与 [TDoc 格式](Typed-Document)。
+- 诊断编译或运行时故障：[.NET 宿主 API 参考](API-Host-Reference#serialization-diagnostics-and-exceptions)。
 
-## Page Conventions
+## 页面约定
 
-Reference pages provide:
+参考页面提供：
 
-- the full public signatures exposed by the corresponding schema,
-- parameter types, optionality, and descriptions,
-- return values,
-- boundary, exception, or lifecycle behavior where it matters,
-- focused examples for common usage,
-- links back to the relevant reference hub.
+- 对应 schema 暴露的完整公开签名，
+- 参数类型、可选性与描述，
+- 返回值，
+- 在重要处的边界、异常或生命周期行为，
+- 常见用法的聚焦示例，
+- 返回相关参考中心的链接。
 
-Script API examples are written in AuroraScript; host API examples are written in C#.
+脚本 API 示例使用 AuroraScript 编写；宿主 API 示例使用 C# 编写。
 
-## See Also
+## 另见
 
-- [Getting Started](Getting-Started)
-- [Language Guide](Language-Guide)
-- [Host Integration](Host-Integration)
-- [Performance and Benchmarks](Performance-and-Benchmarks)
+- [快速入门](Getting-Started)
+- [语言指南](Language-Guide)
+- [宿主集成](Host-Integration)
+- [性能与基准测试](Performance-and-Benchmarks)

@@ -1,51 +1,51 @@
 # HotPatch
 
-Runtime hot patch API for replacing or incrementally updating modules.
+用于替换或增量更新模块的运行时热补丁 API。
 
-[Script API Reference](API-Script-Reference)
+[脚本 API 参考](API-Script-Reference)
 
-## Overview
+## 概述
 
-`HotPatch` is a static object that applies new script source to a module while the domain is running. It is available only when the host enables hot reload.
+`HotPatch` 是静态对象，可在域运行时向模块应用新脚本源码。仅当宿主启用热重载时可用。
 
-The two methods differ in how they treat the target module:
+两种方法对目标模块的处理方式不同：
 
-- `replace` clears the existing members of the target module, then applies the new source.
-- `incremental` keeps the existing members and adds or overwrites only what the patch declares.
+- `replace` 清除目标模块的现有成员，然后应用新源码。
+- `incremental` 保留现有成员，仅添加或覆盖补丁中声明的内容。
 
-Both methods accept the target module either implicitly (the current module) or explicitly by path.
+两种方法均可隐式指定目标模块（当前模块），或显式通过路径指定。
 
 > [!CAUTION]
-> Top-level code in the patch executes while the patch is applied. Use `HotPatch` only with trusted script sources and a validated module graph.
+> 补丁中的顶层代码会在应用补丁时执行。请仅对受信任的脚本源与已验证的模块图使用 `HotPatch`。
 
-## Methods
+## 方法
 
 ### `HotPatch.replace(...)`
 
-**Signatures**
+**签名**
 
 ```text
 HotPatch.replace(script: string, ignoreDepends?: boolean)
 HotPatch.replace(modulePath: string, script: string, ignoreDepends?: boolean)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `modulePath` | `string` | No | Target module path. Omitting it patches the current module. A relative value resolves from the current module `FullPath` directory. |
-| `script` | `string` | Yes | Complete replacement source for the target module. |
-| `ignoreDepends` | `boolean` | No | Whether dependency updates are ignored. |
+| `modulePath` | `string` | 否 | 目标模块路径。省略则补丁当前模块。相对值从当前模块 `FullPath` 目录解析。 |
+| `script` | `string` | 是 | 目标模块的完整替换源码。 |
+| `ignoreDepends` | `boolean` | 否 | 是否忽略依赖更新。 |
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
-**Behavior**
+**行为**
 
-Existing members of the target module are cleared before the new source is applied, so anything the patch omits disappears.
+应用新源码前会清除目标模块的现有成员，因此补丁未包含的内容会消失。
 
-**Example**
+**示例**
 
 ```javascript
 @module(MAIN);
@@ -62,30 +62,30 @@ HotPatch.replace("./feature", "@module(FEATURE); export func run() { return 1; }
 
 ### `HotPatch.incremental(...)`
 
-**Signatures**
+**签名**
 
 ```text
 HotPatch.incremental(script: string, ignoreDepends?: boolean)
 HotPatch.incremental(modulePath: string, script: string, ignoreDepends?: boolean)
 ```
 
-**Parameters**
+**参数**
 
-| Name | Type | Required | Description |
+| 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `modulePath` | `string` | No | Target module path. Omitting it patches the current module. A relative value resolves from the current module `FullPath` directory. |
-| `script` | `string` | Yes | Incremental patch source. |
-| `ignoreDepends` | `boolean` | No | Whether dependency updates are ignored. |
+| `modulePath` | `string` | 否 | 目标模块路径。省略则补丁当前模块。相对值从当前模块 `FullPath` 目录解析。 |
+| `script` | `string` | 是 | 增量补丁源码。 |
+| `ignoreDepends` | `boolean` | 否 | 是否忽略依赖更新。 |
 
-**Returns**
+**返回值**
 
-`null`.
+`null`。
 
-**Behavior**
+**行为**
 
-Existing members are retained. Declarations in the patch are added, and a declaration that already exists is overwritten.
+保留现有成员。补丁中的声明会被添加；已存在的声明会被覆盖。
 
-**Example**
+**示例**
 
 ```javascript
 HotPatch.incremental("export func added() { return 7; }");
