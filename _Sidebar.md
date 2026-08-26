@@ -1,34 +1,31 @@
-### AuroraScript.JIT 4.0.0 文档
+### AuroraScript.JIT 4.0.0
 
 - [首页](Home)
 
-### 学习
+### 入门
 
 - [快速入门](Getting-Started)
 - [语言指南](Language-Guide)
-- [Typed Document (TDoc)](Typed-Document)
 - [实用手册](Cookbook)
 
-### 构建与集成
+### 语言专题
+
+- [类型与强类型](Types-and-Strong-Typing)
+- [Native 函数](Native-Functions)
+
+### 集成
 
 - [宿主集成](Host-Integration)
 - [性能与基准测试](Performance-and-Benchmarks)
 - [故障排查与安全边界](Troubleshooting-and-Security)
 
-### API 参考
+### 参考
 
 - [API 参考](API-Reference)
-- [脚本 API 参考](API-Script-Reference)
-- [.NET 宿主 API 参考](API-Host-Reference)
-- [fs 原生模块](API-fs)
-- [http 原生模块](API-http)
 
 ### 工具
 
 - [工具](Tooling)
-- [MCP 服务器](Tooling-MCP)
-- [语言服务器](Tooling-Language-Server)
-- [AuroraScript for Visual Studio](Tooling-Visual-Studio)
 
 ### 项目
 

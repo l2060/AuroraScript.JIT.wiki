@@ -64,7 +64,7 @@ dotnet run --project benchmark/Benchmark.csproj -c Release -- --filter "*TypedDo
 
 ## 强类型路径与分配
 
-编译器将稳定的数值局部变量、Boolean 条件、整数循环变量和已知 packed array 引用保存在原生 CIL 表示中。通过动态属性、通用对象、未知宿主回调或混合种类赋值逃逸的值会回退到 `ScriptDatum`。保持热局部变量为单一种类、缓存 `length`，并将 packed array 保存在局部变量中以保留快速路径。这是优化边界，而非强制的静态类型注解系统。
+编译器将稳定的数值局部变量、Boolean 条件、整数循环变量和已知 packed array 引用保存在原生 CIL 表示中。详见 [类型与强类型](Types-and-Strong-Typing#强类型路径流分析)。模块边界热函数见 [Native 函数](Native-Functions)。
 
 ## 记录的热路径结果
 
@@ -92,6 +92,8 @@ dotnet run --project benchmark/Benchmark.csproj -c Release -- \
 
 - 在热循环内缓存 `length`、模块常量和重复属性读取。
 - 对已知长度的数值工作使用 packed array 而非通用 `Array`。
+- 对稳定 shape 使用 [`export type`](Types-and-Strong-Typing#自定义类型export-type)。
+- 对模块边界热辅助函数使用 [`native func`](Native-Functions)。
 - 对大量文本构造使用 `StringBuffer`，而非循环中重复字符串拼接。
 - 仅在确实需要持久模块输出或调试符号时选择 `Persistence`；否则使用满足需求的最轻模式。
 - 优化前先测量，之后同时运行功能测试和基准测试。
@@ -99,4 +101,6 @@ dotnet run --project benchmark/Benchmark.csproj -c Release -- \
 ## 后续步骤
 
 - [开发、测试与贡献](Development-and-Testing) — 验证预期。
+- [类型与强类型](Types-and-Strong-Typing)
+- [Native 函数](Native-Functions)
 - [语言指南](Language-Guide) — 性能感知模式。

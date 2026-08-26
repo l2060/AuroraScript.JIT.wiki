@@ -4,44 +4,33 @@
 
 [文档首页](Home)
 
-本页是 AuroraScript 公共契约的入口。参考按受众和契约类型拆分，每个对象或类型有独立页面，而非汇总为一篇长文。
+本页是 AuroraScript 公共契约的入口。每个对象或类型有独立页面；按受众选择下方中心即可。
 
 ## 参考中心
 
 | 中心 | 受众 | 内容 |
 | --- | --- | --- |
-| [脚本 API 参考](API-Script-Reference) | 脚本作者 | 每个脚本全局变量、构造函数、静态成员和实例成员。 |
-| [.NET 宿主 API 参考](API-Host-Reference) | .NET 宿主开发者 | 引擎、配置、domain、源解析、CLR 互操作、运行时值、诊断。 |
-| [Typed Document (TDoc) 格式](Typed-Document) | 双方 | 文本语法、类型保真、只读属性、CLR/CIL 注册边界、脚本和宿主入口。 |
-| [MCP 工具与资源](Tooling-MCP) | AI 客户端与工具 | 工具、资源、输入、输出和调用示例。 |
+| [脚本 API 参考](API-Script-Reference) | 脚本作者 | 全局对象、构造函数、成员；含 [fs](API-fs)、[http](API-http) 可选模块。 |
+| [.NET 宿主 API 参考](API-Host-Reference) | 宿主开发者 | 引擎、配置、域、源解析、CLR 互操作、运行时值。 |
+| [Typed Document (TDoc)](Typed-Document) | 双方 | 序列化格式与脚本/宿主 API。 |
+
+## 语言专题
+
+| 主题 | 内容 |
+| --- | --- |
+| [类型与强类型](Types-and-Strong-Typing) | `export type`、类型注解、流分析。 |
+| [Native 函数](Native-Functions) | `native func` ABI、优化与限制。 |
 
 ## 按任务查找
 
-- 查找脚本对象、方法或运算符：[脚本 API 参考](API-Script-Reference)。
-- 配置编译、优化或输出：[.NET 宿主 API 参考](API-Host-Reference#engine-and-configuration)。
-- 启用原生文件系统或 HTTP 能力：[BuiltInModules](API-Host-BuiltInModules)、[fs 原生模块](API-fs) 和 [http 原生模块](API-http)。
-- 从文件、内存或自定义源加载脚本：[.NET 宿主 API 参考](API-Host-Reference#sources-and-resolution)。
-- 在脚本与 C# 之间交换值：[.NET 宿主 API 参考](API-Host-Reference#script-values-and-runtime-objects)。
-- 向脚本暴露 CLR 类型或回调：[.NET 宿主 API 参考](API-Host-Reference#clr-interop-and-callbacks)。
-- 读取或写入 typed document：[TDoc 脚本 API](API-TDoc) 和 [TDoc 格式](Typed-Document)。
-- 诊断编译或运行时故障：[.NET 宿主 API 参考](API-Host-Reference#serialization-diagnostics-and-exceptions)。
-
-## 页面约定
-
-参考页提供：
-
-- 对应 schema 暴露的完整公共签名；
-- 参数类型、可选性和描述；
-- 返回值；
-- 重要时的边界、异常或生命周期行为；
-- 常见用法的聚焦示例；
-- 返回相关参考中心的链接。
-
-Script API 示例使用 AuroraScript 编写；Host API 示例使用 C# 编写。
+- 查找对象或方法 → [脚本 API 参考](API-Script-Reference)
+- 声明自定义类型或优化数值路径 → [类型与强类型](Types-and-Strong-Typing)
+- 固定热函数 ABI → [Native 函数](Native-Functions)
+- 配置引擎或编译 → [宿主 API · 引擎与配置](API-Host-Reference#引擎与配置)
+- 启用 fs/http → [BuiltInModules](API-Host-BuiltInModules)
+- 读写 TDoc → [API-TDoc](API-TDoc) · [TDoc 格式](Typed-Document)
+- MCP 工具 → [Tooling-MCP](Tooling-MCP)
 
 ## 另见
 
-- [快速入门](Getting-Started)
-- [语言指南](Language-Guide)
-- [宿主集成](Host-Integration)
-- [性能与基准测试](Performance-and-Benchmarks)
+- [语言指南](Language-Guide) · [性能与基准测试](Performance-and-Benchmarks) · [宿主集成](Host-Integration)
