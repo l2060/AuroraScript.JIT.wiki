@@ -529,6 +529,25 @@ static bool TryGetAnyObject(in ScriptDatum d, out ScriptObject value)
 
 返回 `bool`。
 
+### `TryGetScriptObject`
+
+尝试把任意脚本值物化为 `ScriptObject`：null/boolean/number/string 会装箱为不可变包装器，其余 kind 返回已有对象引用。生成的宿主导出适配器在对象参数上使用此辅助方法。
+
+```csharp
+static bool TryGetScriptObject(in ScriptDatum value, out ScriptObject result)
+```
+
+**参数**
+
+| 名称 | 类型 | 必需 | 说明 |
+|---|---|---:|---|
+| `value` | `in ScriptDatum` | 是 | 要检查或转换的 datum。 |
+| `result` | `out ScriptObject` | 是 | 方法返回 `true` 时接收对象。 |
+
+**返回值**
+
+返回 `bool`。
+
 ### `TryGetObject`
 
 尝试读取对象负载。

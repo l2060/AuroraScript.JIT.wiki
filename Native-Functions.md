@@ -7,8 +7,9 @@
 [首页](Home) · [类型与强类型](Types-and-Strong-Typing) · [性能与基准测试](Performance-and-Benchmarks)
 
 > [!IMPORTANT]
-> **`native func` 与「原生模块」不是同一概念。**
+> **`native func`、宿主原生导出与「原生模块」不是同一概念。**
 > - **`native func`**：脚本里用 `native func` 声明的函数，编译器为其生成 `$native` 入口（见下文）。
+> - **宿主原生导出**：C# `[AuroraBuiltinGlobal]` / `[AuroraExport]`，见 [宿主原生导出](Host-Native-Exports)。
 > - **原生模块**：宿主通过 `BuiltInModules` 启用的 `fs`、`http` 等模块（见 [fs 原生模块](API-fs)、[http 原生模块](API-http)）。
 
 <details>
@@ -255,3 +256,4 @@ export native func add(Number a, Number b) Number {
 - [性能与基准测试](Performance-and-Benchmarks) — `FunctionCallLoop`、`NumericLoop` 等基准与编写建议。
 - [HotPatch](API-HotPatch) — 热补丁语义（注意 native 限制）。
 - [fs 原生模块](API-fs) · [http 原生模块](API-http) — 宿主可选内置模块（与 `native func` 不同）。
+- [宿主原生导出](Host-Native-Exports) — C# 全局对象的生成适配器与直调。

@@ -39,7 +39,7 @@ dotnet test tests/AuroraScript.Tests/AuroraScript.Tests.csproj -c Release
 
 ## 文档与 Schema
 
-`documents/` 是面向工具链与 MCP 的打包语言材料。变更公开 API 或语言特性时，同步更新对应 schema、示例与 Wiki；避免只更新 README 或只更新代码。
+`documents/` 是面向工具链与 MCP 的打包语言材料。变更公开 API 或语言特性时，同步更新对应 schema、示例与 Wiki；避免只更新 README 或只更新代码。宿主原生导出变更时同步 [宿主原生导出](Host-Native-Exports)、`documents/docs/host-integration.md` 与 `schema/host-api.json`。
 
 ## 提交前检查
 

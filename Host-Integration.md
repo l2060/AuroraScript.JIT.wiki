@@ -135,6 +135,12 @@ export func add() {
 
 `ScriptDatum.Kind` 是存储标签。Packed array、`StringBuffer`、`Path` 和 `HashMap` 保持 `ValueKind.Object`。调用 `ScriptDatum.TypeOf` 或 `GetTypeName` 获取脚本 `typeof` 字符串（`"Int8Array"`、`"StringBuffer"` 等）。见 [ValueKind](API-Host-ValueKind) 和 [ScriptDatum](API-Host-ScriptDatum)。
 
+## 宿主原生导出
+
+用 `[AuroraBuiltinGlobal]` / `[AuroraExport]` 实现类型化脚本全局，而不是 `BondingFunction`。源生成器发出 Datum 适配器；未遮蔽且类型已证明的调用可直调 Core。完整规则、签名、`HostExportAssemblies` 与诊断见 [宿主原生导出](Host-Native-Exports)。
+
+引擎已用该路径提供 `Math`、`TDoc` 和实验性 `Stats`。`JSON` / `console` 仍为 Bonding。
+
 ## 按源路径热补丁
 
 热补丁通过确切的解析后完整路径定位已加载模块，从不通过 `@module` 名称。因此宿主字符串重载需要绝对文件路径或配置 Source Resolver 下的虚拟完整路径。脚本侧 `HotPatch.replace` 和 `HotPatch.incremental` 可省略路径以补丁当前模块，或从当前模块的 `Source.FullPath` 目录解析相对路径。
@@ -162,7 +168,7 @@ using (var domain = engine.CreateDomain())
 }
 ```
 
-相关页面：[AuroraEngine](API-Host-AuroraEngine)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptSources](API-Host-ScriptSources)、[CLR 互操作](API-Host-ClrTypeRegistry) 和 [安全边界](Troubleshooting-and-Security)。
+相关页面：[AuroraEngine](API-Host-AuroraEngine)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptSources](API-Host-ScriptSources)、[CLR 互操作](API-Host-ClrTypeRegistry)、[宿主原生导出](Host-Native-Exports) 和 [安全边界](Troubleshooting-and-Security)。
 
 ## 后续步骤
 

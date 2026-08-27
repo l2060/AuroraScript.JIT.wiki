@@ -15,6 +15,7 @@
 - [执行、模块与热补丁](#执行模块与热补丁)
 - [脚本值与运行时对象](#脚本值与运行时对象)
 - [CLR 互操作与回调](#clr-互操作与回调)
+- [宿主原生导出](#宿主原生导出)
 - [序列化、诊断与异常](#序列化诊断与异常)
 - [使用边界](#使用边界)
 
@@ -142,6 +143,23 @@
 
 - [Extended](API-Host-Extended)
 
+## 宿主原生导出
+
+指南：[宿主原生导出](Host-Native-Exports)。
+
+特性与枚举：
+
+- [AuroraBuiltinGlobalAttribute](API-Host-AuroraBuiltinGlobalAttribute)
+- [AuroraExportAttribute](API-Host-AuroraExportAttribute)
+- [AuroraParamAttribute](API-Host-AuroraParamAttribute)
+- [MatchLevel](API-Host-MatchLevel)
+- [MatchFailure](API-Host-MatchFailure)
+- [AuroraExportValueKind](API-Host-AuroraExportValueKind)
+- [AuroraGeneratedExportAttribute](API-Host-AuroraGeneratedExportAttribute)
+- [AuroraGeneratedConstantAttribute](API-Host-AuroraGeneratedConstantAttribute)
+
+通过 `EngineOptions.HostExportAssemblies` 向编译器提供额外宿主程序集；引擎程序集始终扫描。运行时仍须 `Define` 全局实例。
+
 ## 序列化、诊断与异常
 
 类型化文档：
@@ -171,4 +189,4 @@ JSON 与调试器序列化：
 
 - 大多数宿主集成可以完全基于 `AuroraEngine`、`EngineOptions`、`ScriptDomain`、`ScriptSources`、`ScriptGlobal` 和 `ScriptDatum` 构建。
 - `Runtime.Types`、原始委托以及解析器实现类型面向高级集成。使用它们时，宿主需自行负责线程安全、对象生命周期以及兼容性验证。
-- 关于如何将这些类型串联成完整流程的示例，请参阅[宿主集成](Host-Integration)；关于编译模式权衡，请参阅[性能与基准测试](Performance-and-Benchmarks)。
+- 关于如何将这些类型串联成完整流程的示例，请参阅[宿主集成](Host-Integration)和[宿主原生导出](Host-Native-Exports)；关于编译模式权衡，请参阅[性能与基准测试](Performance-and-Benchmarks)。

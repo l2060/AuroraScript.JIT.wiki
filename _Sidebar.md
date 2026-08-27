@@ -16,6 +16,7 @@
 ### 集成
 
 - [宿主集成](Host-Integration)
+- [宿主原生导出](Host-Native-Exports)
 - [性能与基准测试](Performance-and-Benchmarks)
 - [故障排查与安全边界](Troubleshooting-and-Security)
 

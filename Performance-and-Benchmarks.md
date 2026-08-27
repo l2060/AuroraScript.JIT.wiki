@@ -94,6 +94,7 @@ dotnet run --project benchmark/Benchmark.csproj -c Release -- \
 - 对已知长度的数值工作使用 packed array 而非通用 `Array`。
 - 对稳定 shape 使用 [`export type`](Types-and-Strong-Typing#自定义类型export-type)。
 - 对模块边界热辅助函数使用 [`native func`](Native-Functions)。
+- 对 C# 实现的脚本全局使用 [宿主原生导出](Host-Native-Exports)：未遮蔽的 `Math.abs` / `Math.PI` 可直调或 `ldsfld`；`params` 方法（如 `Math.max`）走适配器。
 - 对大量文本构造使用 `StringBuffer`，而非循环中重复字符串拼接。
 - 仅在确实需要持久模块输出或调试符号时选择 `Persistence`；否则使用满足需求的最轻模式。
 - 优化前先测量，之后同时运行功能测试和基准测试。

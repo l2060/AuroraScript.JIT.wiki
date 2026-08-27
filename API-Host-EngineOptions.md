@@ -10,7 +10,7 @@
 
 `EngineOptions` 是不可变 record。从 `Default` 开始，调用 `With...` 方法；每个回调仅修改其构建器，并返回新选项，而不改变原实例。
 
-通过 `Runtime`、`Compiler`、`Optimization` 和 `Output` 读取冻结的子 record。原生能力单独保存在 `BuiltIns` 中，默认为空。
+通过 `Runtime`、`Compiler`、`Optimization` 和 `Output` 读取冻结的子 record。原生模块选择保存在 `BuiltIns` 中，默认为空。额外的宿主原生导出程序集列在 `HostExportAssemblies` 中，默认为空；引擎程序集始终参与直调目录扫描。
 
 ## 快速参考
 
@@ -141,6 +141,21 @@ IReadOnlyList<BuiltInModuleDefinition> BuiltIns
 
 ```csharp
 var hasNativeCapabilities = EngineOptions.Default.BuiltIns.Count != 0; // false
+```
+
+### `HostExportAssemblies`
+
+```csharp
+IReadOnlyList<Assembly> HostExportAssemblies
+```
+
+含有生成的 `[AuroraGeneratedExport]` / `[AuroraGeneratedConstant]` 的额外程序集。引擎程序集始终扫描。运行时全局仍须单独 `Define`。
+
+```csharp
+var options = EngineOptions.Default with
+{
+    HostExportAssemblies = new[] { typeof(MyExports).Assembly }
+};
 ```
 
 ## 方法
