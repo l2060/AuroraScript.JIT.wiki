@@ -149,7 +149,9 @@
 
 特性与枚举：
 
-- [AuroraBuiltinGlobalAttribute](API-Host-AuroraBuiltinGlobalAttribute)
+- [AuroraNativeModuleAttribute](API-Host-AuroraNativeModuleAttribute)
+- [AuroraNativeObjectAttribute](API-Host-AuroraNativeObjectAttribute)
+- [AuroraNativeObject](API-Host-AuroraNativeObject)
 - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
 - [AuroraParamAttribute](API-Host-AuroraParamAttribute)
 - [MatchLevel](API-Host-MatchLevel)
@@ -158,7 +160,7 @@
 - [AuroraGeneratedExportAttribute](API-Host-AuroraGeneratedExportAttribute)
 - [AuroraGeneratedConstantAttribute](API-Host-AuroraGeneratedConstantAttribute)
 
-通过 `EngineOptions.HostExportAssemblies` 向编译器提供额外宿主程序集；引擎程序集始终扫描。运行时仍须 `Define` 全局实例。
+通过 `CompilerOptions.HostExportAssemblies` 向编译器提供额外宿主程序集；引擎程序集始终扫描。运行时仍须 `Define` 全局实例或调用生成的 `Register`。
 
 ## 序列化、诊断与异常
 

@@ -128,6 +128,26 @@ IScriptSourceResolver SourceResolver
 builder.SourceResolver = ScriptSources.FileSystem("scripts");
 ```
 
+### `HostExportAssemblies`
+
+```csharp
+IReadOnlyList<Assembly> HostExportAssemblies
+```
+
+参与编译器直调目录扫描的额外宿主程序集。引擎程序集始终扫描。
+
+**参数**
+
+无。
+
+**返回值**
+
+返回 `Assembly` 的只读列表。
+
+```csharp
+builder.HostExportAssemblies = new[] { typeof(MyExports).Assembly };
+```
+
 ## 方法
 
 每个 `With...` 方法返回同一构建器，因此可以链式调用。
@@ -222,4 +242,26 @@ var options = EngineOptions.Default.WithCompiler(builder => builder
     .WithExtName(".as")
     .WithMaxDegreeOfParallelism(4)
     .WithSourceResolver(ScriptSources.FileSystem("scripts")));
+```
+
+### `WithHostExportAssemblies`
+
+```csharp
+CompilerOptionsBuilder WithHostExportAssemblies(params Assembly[] value)
+```
+
+设置参与编译器直调目录扫描的额外宿主程序集。
+
+**参数**
+
+| 名称 | 类型 | 必需 | 说明 |
+|---|---|---:|---|
+| `value` | `Assembly[]` | 是 | 含有生成的宿主导出目录特性的程序集。 |
+
+**返回值**
+
+返回同一 `CompilerOptionsBuilder`。
+
+```csharp
+builder.WithHostExportAssemblies(typeof(MyExports).Assembly);
 ```

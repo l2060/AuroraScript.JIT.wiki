@@ -126,3 +126,24 @@ IScriptSourceResolver SourceResolver
 var options = EngineOptions.Default.WithCompiler(builder =>
     builder.SourceResolver = ScriptSources.FileSystem("scripts"));
 ```
+
+### `HostExportAssemblies`
+
+```csharp
+IReadOnlyList<Assembly> HostExportAssemblies
+```
+
+含有生成的 `[AuroraGeneratedExport]` / `[AuroraGeneratedConstant]` / `[AuroraGeneratedNativeObject]` 的额外程序集，参与编译器直调目录扫描。引擎程序集始终扫描，默认列表为空。运行时全局仍须单独 `Define` 或调用生成的 `Register`。
+
+**参数**
+
+无。
+
+**返回值**
+
+返回 `Assembly` 的只读列表。
+
+```csharp
+var options = EngineOptions.Default.WithCompiler(builder =>
+    builder.WithHostExportAssemblies(typeof(MyExports).Assembly));
+```

@@ -8,7 +8,7 @@
 
 > [!IMPORTANT]
 > 这与脚本 [`native func`](Native-Functions) 以及 [`BuiltInModules`](API-Host-BuiltInModules)（`fs` / `http`）不是同一概念。
-> - **宿主原生导出**：C# 上的 `[AuroraBuiltinGlobal]` / `[AuroraExport]`，生成 Datum 适配器与编译器目录。
+> - **宿主原生导出**：C# 上的 `[AuroraNativeModule]` / `[AuroraNativeObject]` / `[AuroraExport]`，生成 Datum 适配器与编译器目录。
 > - **`native func`**：脚本模块函数的显式 ABI。
 > - **原生模块**：宿主启用的 `fs`、`http` 等包。
 
@@ -17,6 +17,7 @@
 
 - [何时使用](#何时使用)
 - [声明全局对象](#声明全局对象)
+- [可实例化的原生对象](#可实例化的原生对象)
 - [Core 签名](#core-签名)
 - [直调与适配器](#直调与适配器)
 - [诊断](#诊断)
@@ -33,14 +34,14 @@
 
 ## 声明全局对象
 
-在声明 `[AuroraBuiltinGlobal]` 的项目中把 `AuroraScript.Hosting.Generators` 作为 analyzer 引用。类型必须是命名空间内的 **public sealed partial** 顶层类，并派生自 `ScriptObject`。
+在声明 `[AuroraNativeModule]` 的项目中把 `AuroraScript.Hosting.Generators` 作为 analyzer 引用。类型必须是命名空间内的 **public sealed partial** 顶层类，并派生自 `ScriptObject`。
 
 ```csharp
 using AuroraScript.Hosting;
 using AuroraScript.Runtime;
 using AuroraScript.Runtime.Types;
 
-[AuroraBuiltinGlobal("Stats")]
+[AuroraNativeModule("Stats")]
 public sealed partial class StatsSupport : ScriptObject
 {
     [AuroraExport("mean", MatchFailure.ReturnNaN)]
@@ -58,6 +59,48 @@ global.Define("Stats", new StatsSupport(), writeable: false, enumerable: false);
 ```
 
 若自行编写实例构造函数，必须调用 `RegisterAuroraExports()`；否则生成器会发出构造函数。不要手写 `[AuroraGeneratedExport]` / `[AuroraGeneratedConstant]`。
+
+## 可实例化的原生对象
+
+当宿主需要同一形状对象的多个实例时，用 `[AuroraNativeObject]`。类型必须是 sealed partial 类并派生自 `AuroraNativeObject`。原生字段保持 CLR 存储，方法由生成的属性重写分派；实例使用普通 `Object` 原型（`toString` 等），没有按类型划分的原生原型。
+
+```csharp
+[AuroraNativeObject("Vec2")]
+public sealed partial class Vec2 : AuroraNativeObject
+{
+    [AuroraExport("x")] public double X;
+    [AuroraExport("y")] public double Y;
+
+    public Vec2(double x, double y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    [AuroraExport("length")]
+    public double LengthCore() => Math.Sqrt((X * X) + (Y * Y));
+}
+```
+
+注册生成的构造函数后，脚本即可构造并使用实例：
+
+```csharp
+Vec2.Register(global);
+```
+
+```as
+var vec = new Vec2(3, 4);
+return vec.length();
+```
+
+规则：
+
+- 实例字段必须是 public 的 `double`、`int`、`bool` 或 `string`。
+- 实例方法使用与 `[AuroraNativeModule]` 相同的 Core 签名，但没有 `thisObject` 参数。
+- 手写构造函数无需特殊的 `base(...)` 调用；存在多个构造函数时用 `[AuroraExport]` 标记其中一个 public 构造函数。
+- 不要把原生字段放进 HiddenClass 槽位；脚本额外添加的属性仍走普通对象路径。
+
+编译期证明接收者持有某个原生对象后，`new`、字段读写与方法调用直接绑定 CLR 构造函数、字段和方法，不再走动态属性协议。无法证明的接收者（例如来自参数的对象）仍走动态路径。
 
 ## Core 签名
 
@@ -89,13 +132,11 @@ global.Define("Stats", new StatsSupport(), writeable: false, enumerable: false);
 - 未遮蔽的全局接收者（`Math.abs(x)`，而不是 `var m = Math; m.abs(x)`）。
 - 无 `params` 的 public Core 方法。
 - 实参类型可证明兼容，含尾部可选默认值。
-- 目录元数据存在。引擎程序集始终扫描。额外宿主程序集必须列入 `EngineOptions.HostExportAssemblies`：
+- 目录元数据存在。引擎程序集始终扫描。额外宿主程序集必须列入 `CompilerOptions.HostExportAssemblies`：
 
 ```csharp
-var options = EngineOptions.Default with
-{
-    HostExportAssemblies = new[] { typeof(StatsSupport).Assembly }
-};
+var options = EngineOptions.Default.WithCompiler(compiler =>
+    compiler.WithHostExportAssemblies(typeof(StatsSupport).Assembly));
 ```
 
 `params` 导出、spread 实参、被遮蔽的全局以及未证明的实参类型走生成的 Datum 适配器。
@@ -104,20 +145,20 @@ var options = EngineOptions.Default with
 
 | 代码 | 级别 | 含义 |
 | --- | --- | --- |
-| `AURORAEXP001` | Error | 无效的 builtin global 声明 |
+| `AURORAEXP001` | Error | 无效的原生模块或原生对象声明 |
 | `AURORAEXP002` | Error | 不支持的导出成员或签名 |
 | `AURORAEXP003` | Error | 重复的脚本成员名 |
 | `AURORAEXP004` | Warning | 显式实例构造函数必须调用 `RegisterAuroraExports()` |
 
 ## 引擎内置
 
-引擎已用本路径定义 `Math`、`TDoc` 和实验性 `Stats`。`JSON`、`console`、`HotPatch` 以及原型方法仍为 Bonding 实现。
+引擎已用本路径定义 `Math` 和 `TDoc`。`JSON`、`console`、`HotPatch` 以及原型方法仍为 Bonding 实现。
 
 `Math.max` / `Math.min` 使用 `params double[]`，因此始终走适配器；`Math.abs` 与 `Math.PI` 在未遮蔽且类型已证明时可直调或 `ldsfld`。
 
 ## 后续步骤
 
 - [宿主集成](Host-Integration) — 引擎、resolver、domain 与 CLR 互操作。
-- [AuroraBuiltinGlobalAttribute](API-Host-AuroraBuiltinGlobalAttribute) · [AuroraExportAttribute](API-Host-AuroraExportAttribute)
+- [AuroraNativeModuleAttribute](API-Host-AuroraNativeModuleAttribute) · [AuroraNativeObjectAttribute](API-Host-AuroraNativeObjectAttribute) · [AuroraExportAttribute](API-Host-AuroraExportAttribute)
 - [Native 函数](Native-Functions) — 脚本侧 `native func`。
 - MCP 资源：`aurora://docs/host-integration`、`aurora://schema/host-api`。

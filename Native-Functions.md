@@ -9,7 +9,7 @@
 > [!IMPORTANT]
 > **`native func`、宿主原生导出与「原生模块」不是同一概念。**
 > - **`native func`**：脚本里用 `native func` 声明的函数，编译器为其生成 `$native` 入口（见下文）。
-> - **宿主原生导出**：C# `[AuroraBuiltinGlobal]` / `[AuroraExport]`，见 [宿主原生导出](Host-Native-Exports)。
+> - **宿主原生导出**：C# `[AuroraNativeModule]` / `[AuroraNativeObject]` / `[AuroraExport]`，见 [宿主原生导出](Host-Native-Exports)。
 > - **原生模块**：宿主通过 `BuiltInModules` 启用的 `fs`、`http` 等模块（见 [fs 原生模块](API-fs)、[http 原生模块](API-http)）。
 
 <details>
