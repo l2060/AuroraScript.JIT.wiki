@@ -8,7 +8,7 @@
 
 ## 概述
 
-声明类型必须是命名空间内的非泛型顶层 `partial` 类，派生自 `ScriptObject`。若手写实例构造函数，必须调用 `RegisterAuroraExports()`。
+声明类型必须是命名空间内的非泛型顶层 `partial` 类，派生自 `ScriptObject`。引用 `AuroraScript.JIT` 即会运行源生成器。若手写实例构造函数，必须调用 `RegisterAuroraExports()`。
 
 ```csharp
 [AuroraNativeModule("Math")]

@@ -133,7 +133,7 @@ var options = EngineOptions.Default.WithCompiler(builder =>
 IReadOnlyList<Assembly> HostExportAssemblies
 ```
 
-含有生成的 `[AuroraGeneratedExport]` / `[AuroraGeneratedConstant]` / `[AuroraGeneratedNativeObject]` 的额外程序集，参与编译器直调目录扫描。引擎程序集始终扫描，默认列表为空。运行时全局仍须单独 `Define` 或调用生成的 `Register`。
+含有生成的 `[AuroraGeneratedExport]` / `[AuroraGeneratedConstant]` / `[AuroraGeneratedNativeObject]` 的额外程序集，参与编译器直调目录扫描。引擎程序集始终扫描，默认列表为空。运行时全局仍须单独 `Define` 或调用生成的 `Register`。源生成器已包含在 `AuroraScript.JIT` 包中。
 
 **参数**
 

@@ -8,7 +8,7 @@
 
 ## 概述
 
-派生类型需要标注 [`[AuroraNativeObject]`](API-Host-AuroraNativeObjectAttribute)，由源生成器补全属性协议重写、Datum 适配器、`Register` 方法以及编译器目录特性。
+派生类型需要标注 [`[AuroraNativeObject]`](API-Host-AuroraNativeObjectAttribute)。引用 `AuroraScript.JIT` 即会运行源生成器，补全属性协议重写、Datum 适配器、`Register` 方法以及编译器目录特性。不必再单独引用分析器包。
 
 ```csharp
 [AuroraNativeObject("Vec2")]
@@ -31,6 +31,7 @@ protected AuroraNativeObject()
 ## 备注
 
 - 不要把原生字段放进 HiddenClass 槽位；脚本额外添加的属性仍走普通对象路径。
+- 编译期已证明的局部以 CLR 类型存储；字段 `++`/`+=` 与方法调用走直调。无法证明或被闭包捕获时回退动态协议。
 - `typeof` 返回 `[AuroraNativeObject]` 上声明的类型名。
 
 ## 参见

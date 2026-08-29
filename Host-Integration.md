@@ -168,7 +168,7 @@ using (var domain = engine.CreateDomain())
 }
 ```
 
-相关页面：[AuroraEngine](API-Host-AuroraEngine)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptSources](API-Host-ScriptSources)、[CLR 互操作](API-Host-ClrTypeRegistry)、[宿主原生导出](Host-Native-Exports) 和 [安全边界](Troubleshooting-and-Security)。
+相关页面：[AuroraEngine](API-Host-AuroraEngine)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptSources](API-Host-ScriptSources)、[CLR 互操作](API-Host-ClrTypeRegistry)、[宿主原生导出](Host-Native-Exports) 和 [安全边界](Troubleshooting-and-Security)。`AuroraScript.JIT` 已包含宿主源生成器；声明 `[AuroraNativeModule]` / `[AuroraNativeObject]` 时不必再引用独立分析器包。
 
 ## 后续步骤
 

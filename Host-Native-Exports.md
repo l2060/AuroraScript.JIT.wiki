@@ -34,7 +34,7 @@
 
 ## 声明全局对象
 
-在声明 `[AuroraNativeModule]` 的项目中把 `AuroraScript.Hosting.Generators` 作为 analyzer 引用。类型必须是命名空间内的 **public sealed partial** 顶层类，并派生自 `ScriptObject`。
+引用 `AuroraScript.JIT` 即会自动带上宿主源生成器（打在包内 `analyzers/dotnet/cs/`，没有独立的 Generators NuGet 包）。解决方案内引用 `AuroraScript` 工程时同样会挂上分析器。类型必须是命名空间内的 **public sealed partial** 顶层类，并派生自 `ScriptObject`。
 
 ```csharp
 using AuroraScript.Hosting;
@@ -100,7 +100,7 @@ return vec.length();
 - 手写构造函数无需特殊的 `base(...)` 调用；存在多个构造函数时用 `[AuroraExport]` 标记其中一个 public 构造函数。
 - 不要把原生字段放进 HiddenClass 槽位；脚本额外添加的属性仍走普通对象路径。
 
-编译期证明接收者持有某个原生对象后，`new`、字段读写与方法调用直接绑定 CLR 构造函数、字段和方法，不再走动态属性协议。无法证明的接收者（例如来自参数的对象）仍走动态路径。
+编译期证明局部变量始终持有某一原生对象类型后，该局部以 CLR 类型存储（例如 `Vec2`），而不是 `ScriptDatum`。`new`、字段读写、`++`/`--`、`+=` 一类复合赋值以及方法调用直接绑定 CLR 构造函数、字段和方法（`newobj` / `ldfld` / `stfld` / `callvirt`），不再装箱拆箱。被闭包捕获的局部、被赋成无法证明类型的值，以及无法证明的接收者（例如函数参数）仍走动态属性协议。
 
 ## Core 签名
 
