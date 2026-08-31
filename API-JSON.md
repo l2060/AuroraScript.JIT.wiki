@@ -6,7 +6,7 @@ JSON 解析与序列化 API。
 
 ## 概述
 
-`JSON` 在 AuroraScript 值与 JSON 文本之间转换。它是静态对象，没有构造函数。
+`JSON` 在 AuroraScript 值与 JSON 文本之间转换。它是基础设施 NativeType：`typeof JSON` 为 `"type"`，`new JSON()` 失败。
 
 支持普通对象、通用数组、紧凑数组、[HashMap](API-HashMap) 以及可序列化的原始值。
 

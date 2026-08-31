@@ -14,7 +14,7 @@
 dotnet add package AuroraScript.JIT --version 4.0.0
 ```
 
-该包面向 `net8.0`、`net9.0` 和 `net10.0`。`Dynamic` 和 `OnlyRun` 在三个目标上均可用；`Persistence` 需要 `net9.0` 或更高版本。宿主 `[AuroraNativeModule]` / `[AuroraNativeObject]` 源生成器打在同一包内，引用 `AuroraScript.JIT` 即可，无需再引分析器包。见[宿主原生导出](Host-Native-Exports)。
+该包面向 `net8.0`、`net9.0` 和 `net10.0`。`Dynamic` 和 `OnlyRun` 在三个目标上均可用；`Persistence` 需要 `net9.0` 或更高版本。宿主 `[AuroraNativeType]` 源生成器打在同一包内，引用 `AuroraScript.JIT` 即可，无需再引分析器包。应用 Type 用 `WithCompiler(c => c.WithNativeTypes(...))` 选出。见[宿主原生导出](Host-Native-Exports)。
 
 ## 第一个模块
 

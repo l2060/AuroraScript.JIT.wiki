@@ -1,0 +1,57 @@
+# AuroraNativeTypeAttribute
+
+标记导出静态成员构成脚本 Type、可选实例表面使用原生 CLR 存储的 sealed partial CLR 类。
+
+命名空间：`AuroraScript.Hosting`。类型：class。
+
+[返回 .NET 宿主 API 参考](API-Host-Reference) · [宿主原生导出](Host-Native-Exports)
+
+## 概述
+
+含实例导出或导出构造函数的类型必须派生 [`ScriptObject`](API-Host-ScriptObject)。生成代码会加上 [`IAuroraNativeInstance`](API-Host-IAuroraNativeInstance) 标记。恰好一个 public 构造函数可标 `[AuroraExport]` 以启用脚本 `new`；没有导出构造函数时该 Type 不可构造。
+
+```csharp
+[AuroraNativeType("Vec2")]
+public sealed partial class Vec2 : ScriptObject
+{
+    [AuroraExport("x")] public double X;
+    [AuroraExport("y")] public double Y;
+
+    [AuroraExport]
+    public Vec2(double x, double y)
+    {
+        X = x;
+        Y = y;
+    }
+
+    [AuroraExport("length")]
+    public double LengthCore() => Math.Sqrt((X * X) + (Y * Y));
+}
+```
+
+通过 `EngineOptions.WithCompiler(c => c.WithNativeTypes(typeof(Vec2)))` 加入引擎 catalog。需要挂到嵌套对象时再调用 `Vec2.Register(target)`。
+
+脚本侧在 `@global()` 文件中手写匹配的 `declare type`，仅供编辑器使用。
+
+## 构造函数
+
+```csharp
+AuroraNativeTypeAttribute(string typeName)
+```
+
+## 属性
+
+- `string TypeName` — 脚本全局名，同时也是 Type 的 `typeof` 结果（值为 `"type"` 的 Type 对象名，例如 `Vec2`）。
+
+## 规则
+
+- 实例字段必须是 public 的 `double`、`int`、`bool` 或 `string`。
+- 实例方法使用与静态导出相同的 Core 签名，但没有 `thisObject` 参数。
+- 静态工厂返回原生实例时保留具体类型推断与直调。
+- 详见[宿主原生导出](Host-Native-Exports)。
+
+## 参见
+
+- [IAuroraNativeInstance](API-Host-IAuroraNativeInstance)
+- [AuroraExportAttribute](API-Host-AuroraExportAttribute)
+- [CompilerOptionsBuilder.WithNativeTypes](API-Host-CompilerOptionsBuilder#withnativetypes)

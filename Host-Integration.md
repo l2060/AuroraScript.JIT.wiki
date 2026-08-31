@@ -137,9 +137,9 @@ export func add() {
 
 ## 宿主原生导出
 
-用 `[AuroraNativeModule]` / `[AuroraExport]` 实现类型化脚本全局，而不是 `BondingFunction`；用 `[AuroraNativeObject]` 实现可被脚本 `new` 的固定形状对象。源生成器发出 Datum 适配器；未遮蔽且类型已证明的调用可直调 Core。完整规则、签名、`HostExportAssemblies` 与诊断见 [宿主原生导出](Host-Native-Exports)。
+用 `[AuroraNativeType]` / `[AuroraExport]` 实现静态或可实例化的脚本 Type，而不是 `BondingFunction`。通过 `EngineOptions.WithCompiler(c => c.WithNativeTypes(...))` 选出应用 Type；引擎注册到共享全局。源生成器发出 Datum 适配器；未遮蔽且类型已证明的调用可直调 Core。完整规则、签名、`declare type` 与诊断见 [宿主原生导出](Host-Native-Exports)。
 
-引擎已用该路径提供 `Math` 和 `TDoc`。`JSON` / `console` 仍为 Bonding。
+引擎始终提供 `Math`、`JSON`、`TDoc`、`console` 和 `HotPatch`。`typeof` 为 `"type"`。
 
 ## 按源路径热补丁
 
@@ -168,7 +168,7 @@ using (var domain = engine.CreateDomain())
 }
 ```
 
-相关页面：[AuroraEngine](API-Host-AuroraEngine)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptSources](API-Host-ScriptSources)、[CLR 互操作](API-Host-ClrTypeRegistry)、[宿主原生导出](Host-Native-Exports) 和 [安全边界](Troubleshooting-and-Security)。`AuroraScript.JIT` 已包含宿主源生成器；声明 `[AuroraNativeModule]` / `[AuroraNativeObject]` 时不必再引用独立分析器包。
+相关页面：[AuroraEngine](API-Host-AuroraEngine)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptSources](API-Host-ScriptSources)、[CLR 互操作](API-Host-ClrTypeRegistry)、[宿主原生导出](Host-Native-Exports) 和 [安全边界](Troubleshooting-and-Security)。`AuroraScript.JIT` 已包含宿主源生成器；声明 `[AuroraNativeType]` 时不必再引用独立分析器包。
 
 ## 后续步骤
 

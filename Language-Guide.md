@@ -367,13 +367,23 @@ func findPositive(values) {
 
 ## 宿主全局变量与声明文件
 
-通过 `ScriptGlobal` 注入的名称可在脚本中直接使用。为编辑器诊断和补全，添加 Resolver 可见的独立 `@global();` 声明文件；使用 `declare const`、`declare var` 或 `declare func`，而非 `export declare`。
+通过 `ScriptGlobal` 注入的名称可在脚本中直接使用。为编辑器诊断和补全，添加 Resolver 可见的独立 `@global();` 声明文件；使用 `declare const`、`declare var`、`declare func` 或 `declare type`，而非 `export declare`。不要使用 `declare class` 或 `declare module`。`declare type` 成员签名不参与编译器推断。
 
 ```aurorascript
 @global();
 
 declare const APP_NAME;
 declare func HOST_ADD(left, right);
+
+declare type Stats {
+    static func mean(Number a, Number b) Number;
+}
+
+declare type Vec2 {
+    constructor(Number x, Number y);
+    Number x;
+    func length() Number;
+}
 ```
 
 声明文件仅为编译时元数据；不会创建或初始化宿主值。宿主仍须在 script domain 上定义名称：
@@ -392,6 +402,7 @@ using var domain = engine.CreateDomain(global =>
 - 不能同时包含 `@module`、`import`、`include` 或 `export`。
 - `declare var/const` 接受一个简单名称，无初始化器或解构。
 - `declare func` 描述宿主回调并以 `;` 结尾。
+- `declare type` 描述 `[AuroraNativeType]`：仅静态成员且无 `constructor` 的 Type 不可 `new`。
 - 不要将 `declare` 放在普通模块内。
 
 脚本直接读取编译器提供的 [$state 和 $args](API-Special-Values)。`$state` 是宿主提供的用户状态，`$args` 包含当前函数收到的参数。

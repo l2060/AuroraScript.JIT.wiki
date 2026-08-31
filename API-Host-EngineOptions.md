@@ -10,7 +10,7 @@
 
 `EngineOptions` 是不可变 record。从 `Default` 开始，调用 `With...` 方法；每个回调仅修改其构建器，并返回新选项，而不改变原实例。
 
-通过 `Runtime`、`Compiler`、`Optimization` 和 `Output` 读取冻结的子 record。原生模块选择保存在 `BuiltIns` 中，默认为空。额外的宿主原生导出程序集列在 [`Compiler.HostExportAssemblies`](API-Host-CompilerOptions#hostexportassemblies) 中，默认为空；引擎程序集始终参与直调目录扫描。
+通过 `Runtime`、`Compiler`、`Optimization` 和 `Output` 读取冻结的子 record。原生模块选择保存在 `BuiltIns` 中，默认为空。应用 NativeType 列在 [`Compiler.NativeTypes`](API-Host-CompilerOptions#nativetypes) 中，默认为空；用 `WithCompiler(c => c.WithNativeTypes(...))` 设置。基础设施 Type 始终参与直调目录并注册到引擎全局。
 
 ## 快速参考
 

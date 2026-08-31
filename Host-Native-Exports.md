@@ -1,6 +1,6 @@
 # 宿主原生导出
 
-用源生成器把 C# Core 方法暴露为脚本全局对象，并在类型已证明时由编译器直调。
+用源生成器把 C# Core 方法暴露为脚本 Type，并在类型已证明时由编译器直调。
 
 适用于 **4.0.0**。
 
@@ -8,7 +8,7 @@
 
 > [!IMPORTANT]
 > 这与脚本 [`native func`](Native-Functions) 以及 [`BuiltInModules`](API-Host-BuiltInModules)（`fs` / `http`）不是同一概念。
-> - **宿主原生导出**：C# 上的 `[AuroraNativeModule]` / `[AuroraNativeObject]` / `[AuroraExport]`，生成 Datum 适配器与编译器目录。
+> - **宿主原生导出**：C# 上的 `[AuroraNativeType]` / `[AuroraExport]`，生成 Datum 适配器、脚本 Type 与编译器目录。
 > - **`native func`**：脚本模块函数的显式 ABI。
 > - **原生模块**：宿主启用的 `fs`、`http` 等包。
 
@@ -16,10 +16,11 @@
 <summary>本页目录</summary>
 
 - [何时使用](#何时使用)
-- [声明全局对象](#声明全局对象)
-- [可实例化的原生对象](#可实例化的原生对象)
+- [声明 Type](#声明-type)
+- [可实例化的原生 Type](#可实例化的原生-type)
 - [Core 签名](#core-签名)
 - [直调与适配器](#直调与适配器)
+- [脚本 declare type](#脚本-declare-type)
 - [诊断](#诊断)
 - [引擎内置](#引擎内置)
 - [后续步骤](#后续步骤)
@@ -28,20 +29,22 @@
 
 ## 何时使用
 
-当宿主全局应当是带类型化 Core 方法的 `ScriptObject`，而不是 `BondingFunction` 或普通 CLR 委托时使用本路径。
+当宿主全局应当是带类型化 Core 方法的脚本 Type，而不是 `BondingFunction` 或普通 CLR 委托时使用本路径。
 
-运行时可见性仍来自 `ScriptGlobal.Define`。生成器只负责适配器、构造函数和程序集目录特性。
+应用 Type 必须通过 `CompilerOptionsBuilder.WithNativeTypes` 显式加入引擎 catalog；引擎把它们注册到共享全局，因此该引擎创建的每个 domain 都能看到同一组 Type。不要扫描整个程序集。
 
-## 声明全局对象
+## 声明 Type
 
-引用 `AuroraScript.JIT` 即会自动带上宿主源生成器（打在包内 `analyzers/dotnet/cs/`，没有独立的 Generators NuGet 包）。解决方案内引用 `AuroraScript` 工程时同样会挂上分析器。类型必须是命名空间内的 **public sealed partial** 顶层类，并派生自 `ScriptObject`。
+引用 `AuroraScript.JIT` 即会自动带上宿主源生成器（打在包内 `analyzers/dotnet/cs/`，没有独立的 Generators NuGet 包）。解决方案内引用 `AuroraScript` 工程时同样会挂上分析器。
+
+声明 **public sealed partial** 顶层类，并标注 `[AuroraNativeType]`。仅含静态成员、且没有导出构造函数的 Type 可以派生 `ScriptObject`，也可以不派生；含实例导出或导出构造函数时必须派生 `ScriptObject`。生成代码会加上 [`IAuroraNativeInstance`](API-Host-IAuroraNativeInstance) 标记。
 
 ```csharp
 using AuroraScript.Hosting;
 using AuroraScript.Runtime;
 using AuroraScript.Runtime.Types;
 
-[AuroraNativeModule("Stats")]
+[AuroraNativeType("Stats")]
 public sealed partial class StatsSupport : ScriptObject
 {
     [AuroraExport("mean", MatchFailure.ReturnNaN)]
@@ -52,25 +55,40 @@ public sealed partial class StatsSupport : ScriptObject
 }
 ```
 
-在 domain 或引擎全局上注册实例：
+通常一次在引擎上选出应用 Type。引擎把它们注册到共享全局：
 
 ```csharp
-global.Define("Stats", new StatsSupport(), writeable: false, enumerable: false);
+var options = EngineOptions.Default.WithCompiler(compiler =>
+    compiler.WithNativeTypes(
+        typeof(StatsSupport),
+        typeof(Vec2)));
 ```
 
-若自行编写实例构造函数，必须调用 `RegisterAuroraExports()`；否则生成器会发出构造函数。不要手写 `[AuroraGeneratedExport]` / `[AuroraGeneratedConstant]`。
-
-## 可实例化的原生对象
-
-当宿主需要同一形状对象的多个实例时，用 `[AuroraNativeObject]`。类型必须是 sealed partial 类并派生自 `AuroraNativeObject`。原生字段保持 CLR 存储，方法由生成的属性重写分派；实例使用普通 `Object` 原型（`toString` 等），没有按类型划分的原生原型。
+需要挂到嵌套对象、或不在 catalog 中的 Type 时，再调用生成的 `Register`：
 
 ```csharp
-[AuroraNativeObject("Vec2")]
-public sealed partial class Vec2 : AuroraNativeObject
+StatsSupport.Register(global);
+```
+
+`Register` 接受任意 `ScriptObject`。不要手写 `[AuroraGeneratedExport]` / `[AuroraGeneratedConstant]` / `[AuroraGeneratedNativeObject]`。
+
+`[AuroraNativeModule]` 仅作兼容别名，新代码应使用 `[AuroraNativeType]`。
+
+## 可实例化的原生 Type
+
+同一 `[AuroraNativeType]` 也支持固定形状的原生实例。含实例导出的类型必须派生 `ScriptObject`。原生字段保持 CLR 存储；未标注 `[AuroraExport]` 的 CLR 成员不会经反射回退暴露。实例使用普通 `Object` 原型。
+
+```csharp
+using AuroraScript.Hosting;
+using AuroraScript.Runtime.Types;
+
+[AuroraNativeType("Vec2")]
+public sealed partial class Vec2 : ScriptObject
 {
     [AuroraExport("x")] public double X;
     [AuroraExport("y")] public double Y;
 
+    [AuroraExport]
     public Vec2(double x, double y)
     {
         X = x;
@@ -82,25 +100,26 @@ public sealed partial class Vec2 : AuroraNativeObject
 }
 ```
 
-注册生成的构造函数后，脚本即可构造并使用实例：
-
-```csharp
-Vec2.Register(global);
-```
+脚本即可构造并使用实例：
 
 ```as
 var vec = new Vec2(3, 4);
 return vec.length();
 ```
 
+宿主也可以 `new Vec2(3, 4)` 并以 `ScriptDatum.FromObject(vec)` 传入脚本。
+
 规则：
 
 - 实例字段必须是 public 的 `double`、`int`、`bool` 或 `string`。
-- 实例方法使用与 `[AuroraNativeModule]` 相同的 Core 签名，但没有 `thisObject` 参数。
-- 手写构造函数无需特殊的 `base(...)` 调用；存在多个构造函数时用 `[AuroraExport]` 标记其中一个 public 构造函数。
+- 实例方法使用与静态导出相同的 Core 签名，但没有 `thisObject` 参数。
+- 脚本 `new` 需要恰好一个标了 `[AuroraExport]` 的 public 构造函数。没有导出构造函数时，该 Type 不可构造。
+- 导出的静态方法仍写在实例 CLR 类上，可以访问其私有字段。
 - 不要把原生字段放进 HiddenClass 槽位；脚本额外添加的属性仍走普通对象路径。
 
 编译期证明局部变量始终持有某一原生对象类型后，该局部以 CLR 类型存储（例如 `Vec2`），而不是 `ScriptDatum`。`new`、字段读写、`++`/`--`、`+=` 一类复合赋值以及方法调用直接绑定 CLR 构造函数、字段和方法（`newobj` / `ldfld` / `stfld` / `callvirt`），不再装箱拆箱。被闭包捕获的局部、被赋成无法证明类型的值，以及无法证明的接收者（例如函数参数）仍走动态属性协议。
+
+静态 `[AuroraExport]` 方法与 `public static readonly double` 常量挂在生成的 Type 上（例如 `Vec2.Type`）。返回 `Vec2` 的静态工厂会保留具体原生类型证明。
 
 ## Core 签名
 
@@ -132,33 +151,53 @@ return vec.length();
 - 未遮蔽的全局接收者（`Math.abs(x)`，而不是 `var m = Math; m.abs(x)`）。
 - 无 `params` 的 public Core 方法。
 - 实参类型可证明兼容，含尾部可选默认值。
-- 目录元数据存在。引擎程序集始终扫描。额外宿主程序集必须列入 `CompilerOptions.HostExportAssemblies`：
+- 目录元数据存在。引擎程序集始终扫描。应用 Type 必须列入 `CompilerOptions.NativeTypes`：
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(compiler =>
-    compiler.WithHostExportAssemblies(typeof(StatsSupport).Assembly));
+    compiler.WithNativeTypes(typeof(StatsSupport), typeof(Vec2)));
 ```
 
-`params` 导出、spread 实参、被遮蔽的全局以及未证明的实参类型走生成的 Datum 适配器。
+`params` 导出、spread 实参、被遮蔽的全局以及未证明的实参类型走生成的 Datum 适配器。`@global()` 中的 `declare type` **不会**驱动编译器推断。
+
+## 脚本 declare type
+
+在 Resolver 可见的 `@global()` 文件中手写编辑器契约。不要使用 `declare class`、`declare module` 或结构体 `type` 来描述宿主 Type。成员签名仅供语言服务，不参与类型推断。
+
+```as
+@global();
+
+declare type Stats {
+    static func mean(Number a, Number b) Number;
+}
+
+declare type Vec2 {
+    constructor(Number x, Number y);
+    Number x;
+    func length() Number;
+}
+```
+
+仅含 `static` 成员、没有 `constructor` 的 Type 不可 `new`。`typeof(Math)` / `typeof(console)` 为 `"type"`。
 
 ## 诊断
 
 | 代码 | 级别 | 含义 |
 | --- | --- | --- |
-| `AURORAEXP001` | Error | 无效的原生模块或原生对象声明 |
+| `AURORAEXP001` | Error | 无效的 NativeType 声明 |
 | `AURORAEXP002` | Error | 不支持的导出成员或签名 |
 | `AURORAEXP003` | Error | 重复的脚本成员名 |
-| `AURORAEXP004` | Warning | 显式实例构造函数必须调用 `RegisterAuroraExports()` |
+| `AURORAEXP004` | Warning | 导出需要手动注册 |
 
 ## 引擎内置
 
-引擎已用本路径定义 `Math` 和 `TDoc`。`JSON`、`console`、`HotPatch` 以及原型方法仍为 Bonding 实现。
+引擎始终注册 `Math`、`JSON`、`TDoc`、`console` 和 `HotPatch` 为基础设施 Type，不必列入 `WithNativeTypes`。`typeof` 为 `"type"`；没有导出构造函数时 `new Math()` / `new console()` 失败。
 
 `Math.max` / `Math.min` 使用 `params double[]`，因此始终走适配器；`Math.abs` 与 `Math.PI` 在未遮蔽且类型已证明时可直调或 `ldsfld`。
 
 ## 后续步骤
 
 - [宿主集成](Host-Integration) — 引擎、resolver、domain 与 CLR 互操作。
-- [AuroraNativeModuleAttribute](API-Host-AuroraNativeModuleAttribute) · [AuroraNativeObjectAttribute](API-Host-AuroraNativeObjectAttribute) · [AuroraExportAttribute](API-Host-AuroraExportAttribute)
+- [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute) · [IAuroraNativeInstance](API-Host-IAuroraNativeInstance) · [AuroraExportAttribute](API-Host-AuroraExportAttribute)
 - [Native 函数](Native-Functions) — 脚本侧 `native func`。
-- MCP 资源：`aurora://docs/host-integration`、`aurora://schema/host-api`。
+- MCP 资源：`aurora://docs/host-integration`、`aurora://schema/host-api`、`aurora://schema/features`。

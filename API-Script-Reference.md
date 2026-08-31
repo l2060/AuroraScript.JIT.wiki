@@ -71,17 +71,17 @@
 
 | 对象 | 用途 |
 | --- | --- |
-| [JSON](API-JSON) | JSON 解析与序列化。 |
-| [TDoc](API-TDoc) | 类型化文档读写；文本语法见 [TDoc 格式](Typed-Document)。 |
+| [JSON](API-JSON) | JSON 解析与序列化。`typeof` 为 `"type"`。 |
+| [TDoc](API-TDoc) | 类型化文档读写；文本语法见 [TDoc 格式](Typed-Document)。`typeof` 为 `"type"`。 |
 
 ## 运行时与工具
 
 | 对象 | 用途 |
 | --- | --- |
-| [Math](API-Math) | 数学常量与函数。 |
-| [console](API-console) | 输出与命名计时。 |
+| [Math](API-Math) | 数学常量与函数。`typeof` 为 `"type"`。 |
+| [console](API-console) | 输出与命名计时。`typeof` 为 `"type"`。 |
 | [Proxy](API-Proxy) | 动态对象访问拦截。 |
-| [HotPatch](API-HotPatch) | 运行时模块更新。 |
+| [HotPatch](API-HotPatch) | 运行时模块更新。`typeof` 为 `"type"`。 |
 | [global](API-global) | 全局执行对象，提供显式名称模块查找与按路径键控的模块注册表。 |
 | [Special Values](API-Special-Values) | `null` 字面量以及编译器提供的上下文值，而非构造函数。 |
 

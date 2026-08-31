@@ -6,7 +6,7 @@
 
 ## 概述
 
-`HotPatch` 是在域运行时向模块应用新脚本源的静态对象。仅当宿主启用热重载时可用。
+`HotPatch` 是在域运行时向模块应用新脚本源的基础设施 NativeType。`typeof HotPatch` 为 `"type"`。仅当宿主启用热重载时可用。
 
 > [!NOTE]
 > **[Native 函数](Native-Functions) 不可热补丁。** 增量或替换补丁均不能添加、覆盖或重定义 `native func`；修改 native 函数须重新完整构建模块。

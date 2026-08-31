@@ -149,9 +149,8 @@
 
 特性与枚举：
 
-- [AuroraNativeModuleAttribute](API-Host-AuroraNativeModuleAttribute)
-- [AuroraNativeObjectAttribute](API-Host-AuroraNativeObjectAttribute)
-- [AuroraNativeObject](API-Host-AuroraNativeObject)
+- [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute)
+- [IAuroraNativeInstance](API-Host-IAuroraNativeInstance)
 - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
 - [AuroraParamAttribute](API-Host-AuroraParamAttribute)
 - [MatchLevel](API-Host-MatchLevel)
@@ -159,8 +158,9 @@
 - [AuroraExportValueKind](API-Host-AuroraExportValueKind)
 - [AuroraGeneratedExportAttribute](API-Host-AuroraGeneratedExportAttribute)
 - [AuroraGeneratedConstantAttribute](API-Host-AuroraGeneratedConstantAttribute)
+- [AuroraNativeModuleAttribute](API-Host-AuroraNativeModuleAttribute)（兼容别名）
 
-通过 `CompilerOptions.HostExportAssemblies` 向编译器提供额外宿主程序集；引擎程序集始终扫描。运行时仍须 `Define` 全局实例或调用生成的 `Register`。
+通过 `CompilerOptions.NativeTypes` / `WithNativeTypes` 选出应用 Type；引擎把它们注册到共享全局。`Math`、`JSON`、`TDoc`、`console`、`HotPatch` 始终可用。
 
 ## 序列化、诊断与异常
 

@@ -1,6 +1,6 @@
 # AuroraExportAttribute
 
-标记要生成脚本导出的 public static Core 方法或 `readonly double` 字段。
+标记要生成脚本导出的 Core 方法、构造函数或 `public static readonly double` 字段。
 
 命名空间：`AuroraScript.Hosting`。类型：class。
 
@@ -8,7 +8,7 @@
 
 ## 概述
 
-Core 方法可前缀 `ScriptContext ctx` 与 `ScriptObject thisObject`。脚本参数支持 `double`、`int`、`bool`、`string`、`ScriptDatum`、`ScriptObject` 子类、尾部默认值，以及 `params double[]` / `params ScriptDatum[]`。`params` 导出只生成 Datum 适配器，不是直调候选。
+Core 方法可以是 Type 上的静态成员或实例成员，并可前缀 `ScriptContext ctx` 与 `ScriptObject thisObject`。无参构造函数用于至多一个 public 构造函数，以启用脚本 `new`。脚本参数支持 `double`、`int`、`bool`、`string`、`ScriptDatum`、`ScriptObject` 子类、尾部默认值，以及 `params double[]` / `params ScriptDatum[]`。`params` 导出只生成 Datum 适配器，不是直调候选。
 
 ```csharp
 [AuroraExport("abs", MatchFailure.ReturnNaN)]
@@ -18,6 +18,7 @@ public static double AbsCore(double value) => Math.Abs(value);
 ## 构造函数
 
 ```csharp
+AuroraExportAttribute()
 AuroraExportAttribute(string scriptName)
 AuroraExportAttribute(string scriptName, MatchFailure failure)
 ```

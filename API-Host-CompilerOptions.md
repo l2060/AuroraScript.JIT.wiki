@@ -127,13 +127,13 @@ var options = EngineOptions.Default.WithCompiler(builder =>
     builder.SourceResolver = ScriptSources.FileSystem("scripts"));
 ```
 
-### `HostExportAssemblies`
+### `NativeTypes`
 
 ```csharp
-IReadOnlyList<Assembly> HostExportAssemblies
+IReadOnlyList<Type> NativeTypes
 ```
 
-含有生成的 `[AuroraGeneratedExport]` / `[AuroraGeneratedConstant]` / `[AuroraGeneratedNativeObject]` 的额外程序集，参与编译器直调目录扫描。引擎程序集始终扫描，默认列表为空。运行时全局仍须单独 `Define` 或调用生成的 `Register`。源生成器已包含在 `AuroraScript.JIT` 包中。
+显式启用的应用 NativeType。引擎把它们注册到共享全局，并纳入直调目录。基础设施 Type（`Math`、`JSON`、`TDoc`、`console`、`HotPatch`）始终可用，不必列出。默认列表为空。源生成器已包含在 `AuroraScript.JIT` 包中。
 
 **参数**
 
@@ -141,9 +141,9 @@ IReadOnlyList<Assembly> HostExportAssemblies
 
 **返回值**
 
-返回 `Assembly` 的只读列表。
+返回 `Type` 的只读列表。
 
 ```csharp
 var options = EngineOptions.Default.WithCompiler(builder =>
-    builder.WithHostExportAssemblies(typeof(MyExports).Assembly));
+    builder.WithNativeTypes(typeof(StatsSupport), typeof(Vec2)));
 ```

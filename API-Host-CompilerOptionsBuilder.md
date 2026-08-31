@@ -128,13 +128,13 @@ IScriptSourceResolver SourceResolver
 builder.SourceResolver = ScriptSources.FileSystem("scripts");
 ```
 
-### `HostExportAssemblies`
+### `NativeTypes`
 
 ```csharp
-IReadOnlyList<Assembly> HostExportAssemblies
+IReadOnlyList<Type> NativeTypes
 ```
 
-参与编译器直调目录扫描的额外宿主程序集。引擎程序集始终扫描。
+显式启用的应用 NativeType。引擎程序集中的基础设施 Type 始终扫描。
 
 **参数**
 
@@ -142,10 +142,10 @@ IReadOnlyList<Assembly> HostExportAssemblies
 
 **返回值**
 
-返回 `Assembly` 的只读列表。
+返回 `Type` 的只读列表。
 
 ```csharp
-builder.HostExportAssemblies = new[] { typeof(MyExports).Assembly };
+builder.NativeTypes = new[] { typeof(StatsSupport), typeof(Vec2) };
 ```
 
 ## 方法
@@ -244,24 +244,24 @@ var options = EngineOptions.Default.WithCompiler(builder => builder
     .WithSourceResolver(ScriptSources.FileSystem("scripts")));
 ```
 
-### `WithHostExportAssemblies`
+### `WithNativeTypes`
 
 ```csharp
-CompilerOptionsBuilder WithHostExportAssemblies(params Assembly[] value)
+CompilerOptionsBuilder WithNativeTypes(params Type[] nativeTypes)
 ```
 
-设置参与编译器直调目录扫描的额外宿主程序集。
+设置要注册到引擎全局并纳入直调目录的应用 NativeType。
 
 **参数**
 
 | 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `value` | `Assembly[]` | 是 | 含有生成的宿主导出目录特性的程序集。 |
+| `nativeTypes` | `Type[]` | 是 | 标有 `[AuroraNativeType]` 的 CLR 类型。 |
 
 **返回值**
 
 返回同一 `CompilerOptionsBuilder`。
 
 ```csharp
-builder.WithHostExportAssemblies(typeof(MyExports).Assembly);
+builder.WithNativeTypes(typeof(StatsSupport), typeof(Vec2));
 ```

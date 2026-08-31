@@ -1,6 +1,6 @@
 # AuroraNativeModuleAttribute
 
-标记由 `[AuroraExport]` Core 成员生成脚本全局的 `ScriptObject` 部分类。
+兼容别名。新的宿主 Type 必须使用 [`AuroraNativeTypeAttribute`](API-Host-AuroraNativeTypeAttribute)。
 
 命名空间：`AuroraScript.Hosting`。类型：class。
 
@@ -8,14 +8,7 @@
 
 ## 概述
 
-声明类型必须是命名空间内的非泛型顶层 `partial` 类，派生自 `ScriptObject`。引用 `AuroraScript.JIT` 即会运行源生成器。若手写实例构造函数，必须调用 `RegisterAuroraExports()`。
-
-```csharp
-[AuroraNativeModule("Math")]
-public sealed partial class MathSupport : ScriptObject
-{
-}
-```
+不要用本特性声明 `Math`、`JSON`、`TDoc`、`console`、`HotPatch` 或应用 NativeType。
 
 ## 构造函数
 
@@ -25,10 +18,10 @@ AuroraNativeModuleAttribute(string globalName)
 
 ## 属性
 
-- `string GlobalName` — 脚本全局名。
-- `bool Writable` — 脚本是否可赋值该全局。
-- `bool Enumerable` — 该全局是否可枚举。
+- `string GlobalName`
+- `bool Writable`
+- `bool Enumerable`
 
 ## 参见
 
-- [AuroraNativeObjectAttribute](API-Host-AuroraNativeObjectAttribute) — 可实例化的原生对象类型。
+- [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute)
