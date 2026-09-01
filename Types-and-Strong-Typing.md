@@ -123,7 +123,7 @@ export type Right { Number value; Left other; }
 自定义 shape **不做**运行时字段完整性或类型匹配检查：
 
 - 缺字段或错误类型字段按普通弱类型 coercion 处理（例如算术可能得 `NaN`）。
-- 仅内置 `CheckedType`（`Number`、`Boolean`、packed array 等）在参数、`as` 与声明返回处做**精确运行时检查**。
+- 仅内置 `CheckedType`（`Number`、`Boolean`、packed array 等）在参数、`as` 与声明返回处做**精确运行时检查**。Packed array 检查可空：`null as Float64Array` 得到 `null`，声明为 packed 的参数上字面量 `null` 无需 `as`。
 
 ## 内置类型注解
 
@@ -143,6 +143,7 @@ export func increment(value) {
 - `Number`、`Boolean`、`String`、通用 `Array`、packed array 等可用于参数与返回声明。
 - 传入不兼容值时，运行时抛出 `AuroraRuntimeException`（精确检查）。
 - 声明返回 `Number` 但返回动态不兼容值时同样失败；裸 `return;` 返回 `null`，与 `Number` 不兼容。
+- `void` 只是 [`native func`](Native-Functions) 的返回契约，不能写在普通 `func`、参数、字段或 `as` 上。
 
 ### `as` 断言
 

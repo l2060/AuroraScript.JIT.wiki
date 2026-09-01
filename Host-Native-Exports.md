@@ -126,6 +126,7 @@ return vec.length();
 支持的参数与返回类型：
 
 - `double`、`int`、`bool`、`string`
+- CLR `void` 返回：过程。直调语句不物化结果；动态、导出或取值调用观察到脚本 `null`，与脚本 `native func work(...) void` 一致。
 - `ScriptDatum`
 - 任意 `ScriptObject` 子类（`ScriptArray`、packed array、`Path`、`Proxy`、`Regex`、`Date`、`HashMap`、`Error`、`ClosureFunction`、包装器）
 

@@ -10,7 +10,7 @@
 
 ## 值
 
-- `Void`
+- `Void` — CLR `void`。直调语句不产生结果；动态调用观察到脚本 `null`。
 - `Number` — CLR `double`
 - `Int32` — CLR `int`，脚本中仍为 number
 - `Boolean`

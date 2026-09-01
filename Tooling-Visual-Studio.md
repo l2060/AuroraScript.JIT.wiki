@@ -32,9 +32,9 @@ dotnet build language-tools/AuroraScript.VisualStudio/AuroraScript.VisualStudio.
 - 语法着色：打开 `.as` 文件。
 - IntelliSense：输入 `Array.`、`Path.`、已声明全局变量，或导入的内置模块别名如 `fs.` / `http.`。
 - 诊断：编辑或保存脚本并查看错误列表。
-- 悬停：悬停 API 名称。
+- 悬停：悬停 API 名称。Visual Studio 通过语言服务器的分类文本（`_vs_rawContent`）着色签名；内置文档使用 `declare type` 语法。
 - 定义、引用和重命名：使用编辑器标准命令。
-- 内置 API 导航：在内置对象或成员上调用 Go To Definition。
+- 内置 API 导航：在内置对象或成员上调用 Go To Definition。生成的只读声明位于临时缓存目录，不会把 `%TEMP%` 当成工作区去扫描。
 - 可选模块元数据：`import files from "fs";` 和 `import web from "http";` 提供别名感知的补全、悬停、签名和内置声明导航。运行时可用性仍取决于宿主 `EngineOptions.BuiltIns`。
 - 脚本调试：对源码级调试使用带 Debug 优化的 `Persistence`。
 

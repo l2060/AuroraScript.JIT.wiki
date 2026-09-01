@@ -93,7 +93,8 @@ dotnet run --project benchmark/Benchmark.csproj -c Release -- \
 - 在热循环内缓存 `length`、模块常量和重复属性读取。
 - 对已知长度的数值工作使用 packed array 而非通用 `Array`。
 - 对稳定 shape 使用 [`export type`](Types-and-Strong-Typing#自定义类型export-type)。
-- 对模块边界热辅助函数使用 [`native func`](Native-Functions)。
+- 对模块边界热辅助函数使用 [`native func`](Native-Functions)。过程写 `void`：直调语句不产生 `ScriptDatum`，动态调用观察到 `null`。
+- Packed array 参数可空；`null` 按声明类型推断。跨 object / 动态边界时运行时还原脚本包装而不拷贝存储，该工作只发生在边界上。
 - 对 C# 实现的脚本全局使用 [宿主原生导出](Host-Native-Exports)：未遮蔽的 `Math.abs` / `Math.PI` 可直调或 `ldsfld`；`params` 方法（如 `Math.max`）走适配器。
 - 对大量文本构造使用 `StringBuffer`，而非循环中重复字符串拼接。
 - 仅在确实需要持久模块输出或调试符号时选择 `Persistence`；否则使用满足需求的最轻模式。

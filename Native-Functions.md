@@ -52,7 +52,7 @@ AuroraScript 的普通 `func` 使用灵活的 `ScriptDatum` 调用约定：参�
 **不应**在以下情况使用：
 
 - 需要 [HotPatch](API-HotPatch) 增删改函数（native 函数不可热更新）。
-- 需要默认参数、rest 参数（`...`）或 `$args`。
+- 需要 rest 参数（`...`）或 `$args`。
 - 需要把函数重新赋值或当作可替换的回调槽（native 函数不可赋值）。
 - 整个 API 都应保持完全动态、频繁变更且依赖热补丁——请继续使用普通 `func`。
 
@@ -66,6 +66,11 @@ AuroraScript 的普通 `func` 使用灵活的 `ScriptDatum` 调用约定：参�
 // 私有 native 辅助函数
 native func add(Number left, Number right) Number {
     return left + right;
+}
+
+// 无返回值的过程：CLR 入口为 void
+native func clear(Cache cache) void {
+    cache.size = 0;
 }
 
 // 导出的 native 入口
@@ -83,9 +88,11 @@ export func run() Number {
 | 要求 | 说明 |
 | --- | --- |
 | 模块作用域 | 仅模块顶层；不能嵌套在块或另一函数内。 |
-| 显式返回类型 | 必须写 `Number`、`Boolean`、`String`、`Object`、数组类型等返回契约；省略会编译失败。 |
+| 显式返回类型 | 必须写返回契约。过程使用上下文类型 `void`；否则写 `Number`、`Boolean`、`String`、`Object`、数组类型等。省略会编译失败。 |
+| `void` | 仅用于 native 函数返回。直调语句不物化结果；动态 / 导出 / 取值调用观察到 `null`。`void` 不是 `Null` 的别名，也不能写在普通 `func`、参数、字段或 `as` 上。 |
 | 显式参数类型 | 参数类型决定原生槽位；未声明类型的参数走 `ScriptDatum`。 |
-| 无默认 / rest / `$args` | 签名必须固定，便于生成稳定 `$native` 方法。 |
+| 尾部常量默认值 | 允许编译器可折叠的尾部原始默认值；显式类型必须与默认值精确匹配（`Number`、`Boolean`、`String`、`Null`）。 |
+| 无 rest / `$args` | 签名不能使用 `...rest` 或 `$args`。 |
 | 不可赋值 | 不能对 native 函数名做 `=`、`+=` 等赋值。 |
 | 正常构建 | 仅通过完整编译引入或修改；不能通过热补丁添加、替换或重定义。 |
 
@@ -136,11 +143,12 @@ export native func weighted(Number value, Object options) Number {
 | `Boolean` | `bool` |
 | `String` | `string` |
 | 通用 `Array` | `ScriptArray` |
-| `Int8Array` … `UInt64Array`、`Float64Array`、`BooleanArray` | 对应 packed 存储 |
+| `Int8Array` … `UInt64Array`、`Float64Array`、`BooleanArray` | 对应 packed 存储；参数可空，字面量 `null` 按声明类型推断，无需 `as` |
 | `Object` 及其他 | `ScriptDatum` |
 
 ### 返回类型
 
+- `void` → CLR `void`。直调语句不产生 `ScriptDatum`；动态、导出或其他取值调用观察到 `null`。函数体可落空或写裸 `return;`，不能 `return expression;`。
 - `Number` / 整数流 → `double` 或 `int`
 - `Boolean` → `bool`
 - 其他声明返回 → `ScriptDatum`（例如 `String`、`Object`）
@@ -157,7 +165,7 @@ Native 函数**不是**「整函数静态类型化」：
 
 - 仍可使用 `throw`、动态属性访问、普通闭包调用与模块访问（经 `ScriptContext`）。
 - 动态表达式局部跨越 Datum 边界；不会禁用函数内其他原生局部变量。
-- 需要 `$args`、可变 arity 或默认参数时，应使用普通 `func`，或把可变部分拆到普通函数，由 native 内核处理固定 arity 部分。
+- 需要 `$args`、可变 arity 时，应使用普通 `func`，或把可变部分拆到普通函数，由 native 内核处理固定 arity 部分。
 
 ## 错误与调用栈
 
@@ -171,8 +179,8 @@ Native 函数**不是**「整函数静态类型化」：
 | --- | --- |
 | **不可热补丁** | `HotPatch.replace` / `incremental` 不得添加、替换或重定义 native 函数；违反时编译失败。 |
 | **不可赋值** | 不能把 native 函数绑定到其他变量槽位。 |
-| **固定签名** | 无默认参数、无 `...rest`、函数体内不可用 `$args`。 |
-| **必须声明返回类型** | 无返回类型注解的 native 声明被拒绝。 |
+| **固定签名** | 无 `...rest`、函数体内不可用 `$args`。尾部可折叠原始默认值允许。 |
+| **必须声明返回类型** | 无返回类型注解的 native 声明被拒绝。过程写 `void`。 |
 | **仅正常构建** | 修改 native 函数需重新 `BuildAsync`，不能靠运行时补丁。 |
 | **非全局优化开关** | 没有「自动把普通 func 提升为 native」的引擎选项；必须显式写 `native func`。 |
 | **函数注解已移除** | 4.0 不再支持 `@directCall` 等函数注解；请改用 `native func`。 |
@@ -182,8 +190,8 @@ Native 函数**不是**「整函数静态类型化」：
 |  | 普通 `func` | `native func` |
 | --- | --- | --- |
 | 调用约定 | `ScriptDatum` / 闭包 | `$native` + 可选 `$typed` 壳层 |
-| 返回类型 | 由 flow 推断 | 必须显式声明 |
-| 参数默认值 / rest | 支持 | **不支持** |
+| 返回类型 | 由 flow 推断 | 必须显式声明（过程为 `void`） |
+| 参数默认值 / rest | 支持 | 尾部可折叠原始默认值支持；**rest / `$args` 不支持** |
 | `$args` | 支持 | **不支持** |
 | 热补丁 | 支持（宿主启用时） | **不支持** |
 | 赋值 / 替换 | 支持 | **不支持** |
@@ -215,6 +223,23 @@ native func clamp(Number value, Number min, Number max) Number {
 
 export func run(Number input) Number {
     return clamp(input, 0, 100);
+}
+```
+
+### 无返回值过程
+
+```aurorascript
+native func fill(Int32Array buffer, Number value) void {
+    var count = buffer.length;
+    for (var i = 0; i < count; i++) {
+        buffer[i] = value;
+    }
+}
+
+export func run() {
+    var nodes = new Int32Array(8);
+    fill(nodes, 1);
+    fill(null, 1); // packed 参数可空，无需 as
 }
 ```
 

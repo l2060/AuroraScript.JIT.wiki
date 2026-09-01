@@ -134,7 +134,7 @@ return [name, age, first, second, rest.join(",")];
 
 ## 函数、方法与闭包
 
-使用 `func` 或 `function` 声明命名函数。没有返回类型注解；返回值决定运行时结果。
+使用 `func` 或 `function` 声明命名函数。普通函数没有返回类型注解；返回值决定运行时结果。模块顶层热路径可写 [`native func`](Native-Functions)，必须带返回契约；无结果的过程写 `void`。
 
 ```aurorascript
 func clamp(value, minimum, maximum) {
