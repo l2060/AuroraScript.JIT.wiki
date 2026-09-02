@@ -158,7 +158,6 @@
 - [AuroraExportValueKind](API-Host-AuroraExportValueKind)
 - [AuroraGeneratedExportAttribute](API-Host-AuroraGeneratedExportAttribute)
 - [AuroraGeneratedConstantAttribute](API-Host-AuroraGeneratedConstantAttribute)
-- [AuroraNativeModuleAttribute](API-Host-AuroraNativeModuleAttribute)（兼容别名）
 - [INativeTypedDocument](API-Host-INativeTypedDocument)
 - [TypedDocumentOutput](API-Host-TypedDocumentOutput)
 - [TypedDocumentInput](API-Host-TypedDocumentInput)

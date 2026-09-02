@@ -73,8 +73,6 @@ StatsSupport.Register(global);
 
 `Register` 接受任意 `ScriptObject`。不要手写 `[AuroraGeneratedExport]` / `[AuroraGeneratedConstant]` / `[AuroraGeneratedNativeObject]`。
 
-`[AuroraNativeModule]` 仅作兼容别名，新代码应使用 `[AuroraNativeType]`。
-
 ## 可实例化的原生 Type
 
 同一 `[AuroraNativeType]` 也支持固定形状的原生实例。含实例导出的类型必须派生 `ScriptObject`。原生字段保持 CLR 存储；未标注 `[AuroraExport]` 的 CLR 成员不会经反射回退暴露。实例使用普通 `Object` 原型。
@@ -197,7 +195,6 @@ declare type Vec2 {
 | `AURORAEXP001` | Error | 无效的 NativeType 声明 |
 | `AURORAEXP002` | Error | 不支持的导出成员或签名 |
 | `AURORAEXP003` | Error | 重复的脚本成员名 |
-| `AURORAEXP004` | Warning | 导出需要手动注册 |
 
 ## 引擎内置
 
