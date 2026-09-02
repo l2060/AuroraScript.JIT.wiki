@@ -225,7 +225,7 @@ var record = { name, summary, values: [1, ...[2, 3]], enabled: true };
 
 数值字面量为十进制整数或分数、指数形式如 `6.02e23`、十六进制如 `0xFFFF`，或带分隔符的十进制如 `100_00`。未加后缀的整数按范围推断为 `Int32` 或 `Int64`；`0xFFFF` 默认是整数。`10000D` 强制 double，`1L` 强制 `Int64`。分隔符必须在十进制数字之间；不支持二进制、八进制和 BigInt 字面量形式。脚本运行时数字仍为双精度，安全整数范围外的整数可能丢失精度。见 [Number syntax](API-Number#script-syntax)。
 
-对没有通用脚本字面量的类型使用 `new`。常见示例：`new Date(value)`、`new Path(root, ...segments)`、`new HashMap(capacity)`、`new StringBuffer(initialValue)`、`new Error(message)`，以及固定长度 packed array 如 `new Int32Array(length)` 或 `new Float64Array(length)`。对通用数组，`new Array(length)` 创建 `length` 个实际 `null` 槽；仅需预留存储时使用 `Array.withCapacity(length)`。[Script API Reference](API-Script-Reference) 列出可用构造函数；[TDoc](API-TDoc#native-tdoc-literals) 也为 typed document 值提供 `tdoc` 字面量形式。实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 的宿主 NativeType 可用 `tdoc Vec2 { ... }` 或 `tdoc Vec2 [ ... ]` 直接构造。
+对没有通用脚本字面量的类型使用 `new`。常见示例：`new Date(value)`、`new Path(root, ...segments)`、`new HashMap(capacity)`、`new StringBuffer(initialValue)`、`new Error(message)`，以及固定长度 packed array 如 `new Int32Array(length)` 或 `new Float64Array(length)`。对通用数组，`new Array(length)` 创建 `length` 个实际 `null` 槽；仅需预留存储时使用 `Array.withCapacity(length)`。[Script API Reference](API-Script-Reference) 列出可用构造函数；[TDoc](API-TDoc#native-tdoc-literals) 也为 typed document 值提供 `tdoc` 字面量形式。实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 的宿主 NativeType 可用 `tdoc Vec2 { ... }`、`tdoc Vec2 [ ... ]` 或 `tdoc Flag false` 直接构造。
 
 ## 类型模型（概要）
 

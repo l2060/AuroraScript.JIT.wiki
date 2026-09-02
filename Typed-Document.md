@@ -82,7 +82,7 @@ interpolation = "$(" aurora-expression ")" ;
 
 - `tdoc` 为小写，后接单个 TDoc 值；独立 `.tdoc` 文件不写入此前缀。
 - 类型名可选。可从字面量唯一推断的类型（如 `Object`、`Array`、`String`、`Number`、`Boolean`）可省略；`Int8Array`、`Date`、`Path`、`Regex`、`HashMap`、`StringBuffer` 等内置类型可显式写入以保留标识。
-- 实现了 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 且已列入 `WithNativeTypes` 的宿主 NativeType 可作为类型名：`tdoc Vec2 { x 3, y 4 }` 与 `tdoc Vec2 [3, 4]` 直接构造该实例。规范形态由 `WriteTypedDocument` 决定；读取走 `ReadTypedDocument`。
+- 实现了 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 且已列入 `WithNativeTypes` 的宿主 NativeType 可作为类型名：`tdoc Vec2 { x 3, y 4 }`、`tdoc Vec2 [3, 4]`、`tdoc Flag false` 直接构造该实例。规范形态由 `WriteTypedDocument` 决定；读取走 `ReadTypedDocument`。
 - 未实现该接口的 NativeType 以及未注册的 CLR/CIL 对象不会从类型名构造；现有实例可通过 `$()` 提供。已注册 CLR 别名的文本往返由 `TDoc.parse`、`TDoc.stringify` 和宿主 `AuroraTypedDocument` API 提供。
 - 对象成员使用空格分隔的 `type-name property-name value` 语法，而非 `:`。单个标识符为属性名，如 `name "Aurora"`；两个相邻标识符表示显式类型和属性名，如 `String name "Aurora"`。
 - `readonly` 仅适用于对象成员，创建浅只读属性；不会冻结该属性中存储的对象。
@@ -231,10 +231,13 @@ var user = tdoc.Deserialize("User { String Name \"Hanks\", Number Age 18 }");
 ```text
 Vec2 [3,4]
 Vec2 {x 3,y 4}
+Flag false
+State 10000000000
+User "xxx,xx,xxx,xx"
 { Vec2 vec [1000,2000] }
 ```
 
-`WriteTypedDocument` 选择规范存储形态；`ReadTypedDocument` 通过 [`TypedDocumentInput`](API-Host-TypedDocumentInput) 接受对象或数组。未实现该接口的 NativeType 写入时省略为 `null`，读取时类型名未知。
+`WriteTypedDocument` 选择规范存储形态；`ReadTypedDocument` 通过 [`TypedDocumentInput`](API-Host-TypedDocumentInput) 接受对象、数组或标量。未实现该接口的 NativeType 写入时省略为 `null`，读取时类型名未知。
 
 ## 错误与诊断
 

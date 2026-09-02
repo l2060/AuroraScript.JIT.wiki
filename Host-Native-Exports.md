@@ -122,9 +122,9 @@ return vec.length();
 
 ## NativeType 与 TDoc
 
-实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument)，并把类型列入 `WithNativeTypes` 后，脚本 `tdoc Vec2 { x 3, y 4 }` / `tdoc Vec2 [3, 4]` 以及宿主 `TDoc.parse` / `TDoc.stringify` 会直接构造该 NativeType，而不是 `ClrInstanceObject`。
+实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument)，并把类型列入 `WithNativeTypes` 后，脚本 `tdoc Vec2 { x 3, y 4 }` / `tdoc Vec2 [3, 4]` / `tdoc Flag false` 以及宿主 `TDoc.parse` / `TDoc.stringify` 会直接构造该 NativeType，而不是 `ClrInstanceObject`。
 
-`WriteTypedDocument` 决定规范形态：`WriteMember` 写成对象，`WriteElement` 写成数组。`ReadTypedDocument` 通过 [`TypedDocumentInput`](API-Host-TypedDocumentInput) 读取两种形态。构造由 NativeType 生成器补上，不必手写 `CreateTypedDocument()`。
+`WriteTypedDocument` 决定规范形态：`WriteMember` 写成对象，`WriteElement` 写成数组，`WriteValue` 写成标量（null / boolean / number / string）。`ReadTypedDocument` 通过 [`TypedDocumentInput`](API-Host-TypedDocumentInput) 读取这三种形态。构造由 NativeType 生成器补上，不必手写 `CreateTypedDocument()`。
 
 详见 [宿主集成](Host-Integration) 与 [Typed Document](Typed-Document)。
 

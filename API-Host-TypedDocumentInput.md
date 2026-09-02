@@ -8,7 +8,7 @@
 
 ## 概述
 
-表示当前正在读入的一个对象成员或数组元素。不要保存本结构。
+表示当前正在读入的一个对象成员、数组元素或标量值。不要保存本结构。
 
 ## 属性
 
@@ -16,9 +16,10 @@
 | --- | --- |
 | `bool IsMember` | 是否为命名对象成员 |
 | `bool IsElement` | 是否为位置数组元素 |
-| `string MemberName` | 成员名；数组元素为 `null` |
-| `int ElementIndex` | 数组下标；对象成员为 `-1` |
-| `bool IsReadOnly` | 对象成员是否声明为 `readonly`；数组元素始终为 `false` |
+| `bool IsValue` | 是否为整个标量体（`User "a,b"`、`State 1`、`Flag false`） |
+| `string MemberName` | 成员名；数组元素和标量为 `null` |
+| `int ElementIndex` | 数组下标；对象成员和标量为 `-1` |
+| `bool IsReadOnly` | 对象成员是否声明为 `readonly`；数组元素和标量始终为 `false` |
 | `ScriptDatum Value` | 已解析的脚本值，不装箱 |
 
 ## 方法
