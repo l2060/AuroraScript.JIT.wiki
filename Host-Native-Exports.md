@@ -18,6 +18,7 @@
 - [何时使用](#何时使用)
 - [声明 Type](#声明-type)
 - [可实例化的原生 Type](#可实例化的原生-type)
+- [NativeType 与 TDoc](#nativetype-与-tdoc)
 - [Core 签名](#core-签名)
 - [直调与适配器](#直调与适配器)
 - [脚本 declare type](#脚本-declare-type)
@@ -121,6 +122,14 @@ return vec.length();
 
 静态 `[AuroraExport]` 方法与 `public static readonly double` 常量挂在生成的 Type 上（例如 `Vec2.Type`）。返回 `Vec2` 的静态工厂会保留具体原生类型证明。
 
+## NativeType 与 TDoc
+
+实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument)，并把类型列入 `WithNativeTypes` 后，脚本 `tdoc Vec2 { x 3, y 4 }` / `tdoc Vec2 [3, 4]` 以及宿主 `TDoc.parse` / `TDoc.stringify` 会直接构造该 NativeType，而不是 `ClrInstanceObject`。
+
+`WriteTypedDocument` 决定规范形态：`WriteMember` 写成对象，`WriteElement` 写成数组。`ReadTypedDocument` 通过 [`TypedDocumentInput`](API-Host-TypedDocumentInput) 读取两种形态。构造由 NativeType 生成器补上，不必手写 `CreateTypedDocument()`。
+
+详见 [宿主集成](Host-Integration) 与 [Typed Document](Typed-Document)。
+
 ## Core 签名
 
 支持的参数与返回类型：
@@ -200,5 +209,6 @@ declare type Vec2 {
 
 - [宿主集成](Host-Integration) — 引擎、resolver、domain 与 CLR 互操作。
 - [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute) · [IAuroraNativeInstance](API-Host-IAuroraNativeInstance) · [AuroraExportAttribute](API-Host-AuroraExportAttribute)
+- [INativeTypedDocument](API-Host-INativeTypedDocument) · [TypedDocumentOutput](API-Host-TypedDocumentOutput) · [TypedDocumentInput](API-Host-TypedDocumentInput)
 - [Native 函数](Native-Functions) — 脚本侧 `native func`。
 - MCP 资源：`aurora://docs/host-integration`、`aurora://schema/host-api`、`aurora://schema/features`。

@@ -204,7 +204,7 @@ return [next(), next()]; // [11, 12]
 | 值 | 脚本形式 | 详情 |
 | --- | --- | --- |
 | String | `'text'`, `"text"`, template string, or a block string starting with <code>|&gt; </code> | [String syntax](API-String#script-syntax) |
-| Number | `42`, `3.14`, `6e2`, `0xFFF`, `100_00` | [Number syntax](API-Number#script-syntax) |
+| Number | `42`, `3.14`, `6e2`, `10000D`, `0xFFFF`, `100_00` | [Number syntax](API-Number#script-syntax) |
 | Boolean | `true` or `false` | [Boolean syntax](API-Boolean#script-syntax) |
 | Absence value | `null` | [Special Values](API-Special-Values#null) |
 | General array | `[first, ...more]` | [Array literals](API-Array#array-literal-syntax) |
@@ -223,9 +223,9 @@ var record = { name, summary, values: [1, ...[2, 3]], enabled: true };
 
 字符串可用单引号（`'text'`）或双引号（`"text"`）表示普通不可变文本。反引号模板从左到右求值 `${expression}`，块字符串每物理行以 `|> ` 开头，保留换行，并将 `${...}` 视为字面文本。转义与示例见 [String syntax](API-String#script-syntax)。
 
-数值字面量为十进制整数或分数、指数形式如 `6.02e23`、十六进制如 `0xFFF`，或带分隔符的十进制如 `100_00`。分隔符必须在十进制数字之间；不支持二进制、八进制和 BigInt 字面量形式。脚本数字为双精度，安全整数范围外的整数可能丢失精度。见 [Number syntax](API-Number#script-syntax)。
+数值字面量为十进制整数或分数、指数形式如 `6.02e23`、十六进制如 `0xFFFF`，或带分隔符的十进制如 `100_00`。未加后缀的整数按范围推断为 `Int32` 或 `Int64`；`0xFFFF` 默认是整数。`10000D` 强制 double，`1L` 强制 `Int64`。分隔符必须在十进制数字之间；不支持二进制、八进制和 BigInt 字面量形式。脚本运行时数字仍为双精度，安全整数范围外的整数可能丢失精度。见 [Number syntax](API-Number#script-syntax)。
 
-对没有通用脚本字面量的类型使用 `new`。常见示例：`new Date(value)`、`new Path(root, ...segments)`、`new HashMap(capacity)`、`new StringBuffer(initialValue)`、`new Error(message)`，以及固定长度 packed array 如 `new Int32Array(length)` 或 `new Float64Array(length)`。对通用数组，`new Array(length)` 创建 `length` 个实际 `null` 槽；仅需预留存储时使用 `Array.withCapacity(length)`。[Script API Reference](API-Script-Reference) 列出可用构造函数；[TDoc](API-TDoc#native-tdoc-literals) 也为 typed document 值提供 `tdoc` 字面量形式。
+对没有通用脚本字面量的类型使用 `new`。常见示例：`new Date(value)`、`new Path(root, ...segments)`、`new HashMap(capacity)`、`new StringBuffer(initialValue)`、`new Error(message)`，以及固定长度 packed array 如 `new Int32Array(length)` 或 `new Float64Array(length)`。对通用数组，`new Array(length)` 创建 `length` 个实际 `null` 槽；仅需预留存储时使用 `Array.withCapacity(length)`。[Script API Reference](API-Script-Reference) 列出可用构造函数；[TDoc](API-TDoc#native-tdoc-literals) 也为 typed document 值提供 `tdoc` 字面量形式。实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 的宿主 NativeType 可用 `tdoc Vec2 { ... }` 或 `tdoc Vec2 [ ... ]` 直接构造。
 
 ## 类型模型（概要）
 

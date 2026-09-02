@@ -172,3 +172,4 @@ return text; // Object {String name "Aurora",Boolean enabled true,}
 - [TDoc 格式指南](Typed-Document)
 - [JSON](API-JSON)
 - [AuroraTypedDocument](API-Host-AuroraTypedDocument)
+- [INativeTypedDocument](API-Host-INativeTypedDocument)

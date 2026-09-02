@@ -28,7 +28,7 @@
 - 固定热函数 ABI → [Native 函数](Native-Functions)
 - 配置引擎或编译 → [宿主 API · 引擎与配置](API-Host-Reference#引擎与配置)
 - 用 C# 实现类型化脚本全局 → [宿主原生导出](Host-Native-Exports)
-- 启用 fs/http → [BuiltInModules](API-Host-BuiltInModules)
+- NativeType 参与 TDoc → [INativeTypedDocument](API-Host-INativeTypedDocument)
 - 读写 TDoc → [API-TDoc](API-TDoc) · [TDoc 格式](Typed-Document)
 - MCP 工具 → [Tooling-MCP](Tooling-MCP)
 

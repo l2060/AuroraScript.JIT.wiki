@@ -135,6 +135,7 @@ if (error.DataPath == "$.bytes[1]")
 
 ## 相关 API
 
+- [INativeTypedDocument](API-Host-INativeTypedDocument)
 - [TypedDocumentSerializer](API-Host-TypedDocumentSerializer)
 - [AuroraTypedDocument](API-Host-AuroraTypedDocument)
 - [TypedDocumentOptions](API-Host-TypedDocumentOptions)

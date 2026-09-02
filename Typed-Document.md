@@ -8,7 +8,7 @@ TDoc 序列化并还原 AuroraScript 值，同时保留支持的运行时类型�
 
 ## 概述
 
-TDoc 是 AuroraScript 的 typed 文本数据格式。它将一个 AuroraScript 值写为独立文档，并在读取时还原普通对象、数组、packed array、`Date`、`Path`、`Regex`、`HashMap`、`StringBuffer` 以及宿主注册的 CLR/CIL 对象。
+TDoc 是 AuroraScript 的 typed 文本数据格式。它将一个 AuroraScript 值写为独立文档，并在读取时还原普通对象、数组、packed array、`Date`、`Path`、`Regex`、`HashMap`、`StringBuffer`、宿主注册的 CLR/CIL 对象，以及实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 的 NativeType。
 
 独立 TDoc 文档不是第二种脚本语法：其内容不执行代码，不支持变量、调用、脚本 `tdoc` 标记或内联表达式；它直接从根值开始。
 
@@ -82,7 +82,8 @@ interpolation = "$(" aurora-expression ")" ;
 
 - `tdoc` 为小写，后接单个 TDoc 值；独立 `.tdoc` 文件不写入此前缀。
 - 类型名可选。可从字面量唯一推断的类型（如 `Object`、`Array`、`String`、`Number`、`Boolean`）可省略；`Int8Array`、`Date`、`Path`、`Regex`、`HashMap`、`StringBuffer` 等内置类型可显式写入以保留标识。
-- 原生脚本字面量不从类型名构造已注册的 CLR/CIL 对象；现有实例可通过 `$()` 提供。已注册别名的文本往返由 `TDoc.parse`、`TDoc.stringify` 和宿主 `AuroraTypedDocument` API 提供。
+- 实现了 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 且已列入 `WithNativeTypes` 的宿主 NativeType 可作为类型名：`tdoc Vec2 { x 3, y 4 }` 与 `tdoc Vec2 [3, 4]` 直接构造该实例。规范形态由 `WriteTypedDocument` 决定；读取走 `ReadTypedDocument`。
+- 未实现该接口的 NativeType 以及未注册的 CLR/CIL 对象不会从类型名构造；现有实例可通过 `$()` 提供。已注册 CLR 别名的文本往返由 `TDoc.parse`、`TDoc.stringify` 和宿主 `AuroraTypedDocument` API 提供。
 - 对象成员使用空格分隔的 `type-name property-name value` 语法，而非 `:`。单个标识符为属性名，如 `name "Aurora"`；两个相邻标识符表示显式类型和属性名，如 `String name "Aurora"`。
 - `readonly` 仅适用于对象成员，创建浅只读属性；不会冻结该属性中存储的对象。
 
@@ -223,6 +224,18 @@ var user = tdoc.Deserialize("User { String Name \"Hanks\", Number Age 18 }");
 
 读取时，未注册对象的显式别名、未知别名、不可构造类型或违反已注册成员契约的文本会失败。写入时，未注册或不可写的 CLR/CIL 值遵循可跳过值规则。已注册类型名如 `User` 即使 `EmitTypeNames` 为 `false` 也不会省略。
 
+## NativeType
+
+`[AuroraNativeType]` 实例类型实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 并列入 `WithNativeTypes` 后，可像内置类型一样参与 TDoc：
+
+```text
+Vec2 [3,4]
+Vec2 {x 3,y 4}
+{ Vec2 vec [1000,2000] }
+```
+
+`WriteTypedDocument` 选择规范存储形态；`ReadTypedDocument` 通过 [`TypedDocumentInput`](API-Host-TypedDocumentInput) 接受对象或数组。未实现该接口的 NativeType 写入时省略为 `null`，读取时类型名未知。
+
 ## 错误与诊断
 
 宿主 API 抛出 `TypedDocumentException`。其 `SourceName`、`Line`、`Column` 和 `DataPath` 定位错误；例如 `$.meta.tags[2]` 标识嵌套数组中的第三项。
@@ -233,6 +246,9 @@ var user = tdoc.Deserialize("User { String Name \"Hanks\", Number Age 18 }");
 
 - [TDoc 脚本对象](API-TDoc)
 - [AuroraTypedDocument](API-Host-AuroraTypedDocument)
+- [INativeTypedDocument](API-Host-INativeTypedDocument)
+- [TypedDocumentOutput](API-Host-TypedDocumentOutput)
+- [TypedDocumentInput](API-Host-TypedDocumentInput)
 - [TypedDocumentSerializer](API-Host-TypedDocumentSerializer)
 - [TypedDocumentOptions](API-Host-TypedDocumentOptions)
 - [TypedDocumentException](API-Host-TypedDocumentException)

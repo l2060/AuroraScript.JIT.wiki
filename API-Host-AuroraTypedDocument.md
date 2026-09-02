@@ -296,6 +296,9 @@ Console.WriteLine(value); // Aurora
 
 ## 相关 API
 
+- [INativeTypedDocument](API-Host-INativeTypedDocument)
+- [TypedDocumentOutput](API-Host-TypedDocumentOutput)
+- [TypedDocumentInput](API-Host-TypedDocumentInput)
 - [TypedDocumentSerializer](API-Host-TypedDocumentSerializer)
 - [TypedDocumentOptions](API-Host-TypedDocumentOptions)
 - [TDoc 脚本 API](API-TDoc)

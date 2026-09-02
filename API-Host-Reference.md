@@ -159,6 +159,9 @@
 - [AuroraGeneratedExportAttribute](API-Host-AuroraGeneratedExportAttribute)
 - [AuroraGeneratedConstantAttribute](API-Host-AuroraGeneratedConstantAttribute)
 - [AuroraNativeModuleAttribute](API-Host-AuroraNativeModuleAttribute)（兼容别名）
+- [INativeTypedDocument](API-Host-INativeTypedDocument)
+- [TypedDocumentOutput](API-Host-TypedDocumentOutput)
+- [TypedDocumentInput](API-Host-TypedDocumentInput)
 
 通过 `CompilerOptions.NativeTypes` / `WithNativeTypes` 选出应用 Type；引擎把它们注册到共享全局。`Math`、`JSON`、`TDoc`、`console`、`HotPatch` 始终可用。
 
@@ -167,6 +170,9 @@
 类型化文档：
 
 - [AuroraTypedDocument](API-Host-AuroraTypedDocument)
+- [INativeTypedDocument](API-Host-INativeTypedDocument)
+- [TypedDocumentOutput](API-Host-TypedDocumentOutput)
+- [TypedDocumentInput](API-Host-TypedDocumentInput)
 - [TypedDocumentSerializer](API-Host-TypedDocumentSerializer)
 - [TypedDocumentOptions](API-Host-TypedDocumentOptions)
 - [TypedDocumentException](API-Host-TypedDocumentException)
