@@ -39,6 +39,8 @@ README 现仅保留项目介绍、安装和最小示例。教程、完整 API、
 
 先前通过 `global.modules["NAME"]` 读取的脚本代码必须改用 `global.getModule("NAME")`。`global.modules` 对象现仅按路径键控；`getModule` 执行显式名称查找而不创建重复注册表项，对匿名或缺失模块返回 `null`。
 
+内置 `$state` 已移除。用模块级 `context name;` 或 `context name as NativeType;` 绑定 `ScriptContext.UserState`。`export native func player() UserState` 的 `$native` 入口返回 CLR `UserState`，而不是 `ScriptDatum`。
+
 公共运行时元数据形状也发生变化：将 `ScriptModule.ModulePath` 和 `ScriptModule.FullPath` 读取替换为 `ScriptModule.Source.ModulePath` 和 `ScriptModule.Source.FullPath`。匿名模块的 `ScriptModule.Name` 可能为 `null`。
 
 ## 升级验证

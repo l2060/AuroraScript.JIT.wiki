@@ -239,6 +239,8 @@ User "xxx,xx,xxx,xx"
 
 `WriteTypedDocument` 选择规范存储形态；`ReadTypedDocument` 通过 [`TypedDocumentInput`](API-Host-TypedDocumentInput) 接受对象、数组或标量。未实现该接口的 NativeType 写入时省略为 `null`，读取时类型名未知。
 
+NativeType 上的动态 `ScriptObject` 属性默认不参与 TDoc。对象体类型可自行选择支持：写入时调用 `output.WriteDynamicMembers(this)`，读取未知但允许的成员时调用 `input.DefineDynamicMember(this)`。数组体和标量体不能附加命名动态属性。该选择只影响 TDoc；`JSON.stringify` 始终按运行时枚举规则输出可枚举 Native 字段和动态属性。
+
 ## 错误与诊断
 
 宿主 API 抛出 `TypedDocumentException`。其 `SourceName`、`Line`、`Column` 和 `DataPath` 定位错误；例如 `$.meta.tags[2]` 标识嵌套数组中的第三项。

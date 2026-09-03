@@ -105,6 +105,31 @@ void ReadTypedDocument(ref TypedDocumentInput input)
 
 读取一个已解析的对象成员、数组元素或标量值。用 `IsMember` / `IsElement` / `IsValue`、`MemberName` / `ElementIndex` 和 `Value`。非法名字、下标或 `readonly` 应抛出 `TypedDocumentException`，可用 `input.Error(message)`。
 
+## 动态属性
+
+动态 `ScriptObject` 属性默认不属于 TDoc 契约，由每个 NativeType 自己决定是否支持。对象体实现可以在固定字段之后调用：
+
+```csharp
+public void WriteTypedDocument(ref TypedDocumentOutput output)
+{
+    output.WriteMember("name", Name);
+    output.WriteDynamicMembers(this);
+}
+
+public void ReadTypedDocument(ref TypedDocumentInput input)
+{
+    if (input.IsMember && input.MemberName == "name")
+    {
+        Name = input.Value.StringText;
+        return;
+    }
+
+    input.DefineDynamicMember(this);
+}
+```
+
+两个辅助方法保留动态成员的可枚举与 `readonly` 语义。数组体、标量体没有命名成员，不能使用 `WriteDynamicMembers`。`JSON.stringify` 不使用 TDoc 契约，会自动包含可枚举 Native 字段与动态属性。
+
 ## 相关 API
 
 - [TypedDocumentOutput](API-Host-TypedDocumentOutput)

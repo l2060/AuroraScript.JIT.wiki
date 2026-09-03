@@ -120,6 +120,8 @@ return vec.length();
 
 静态 `[AuroraExport]` 方法与 `public static readonly double` 常量挂在生成的 Type 上（例如 `Vec2.Type`）。返回 `Vec2` 的静态工厂会保留具体原生类型证明。
 
+脚本用 `context player as Vec2;` 把当前 `ScriptContext.UserState` 证明为该实例类型。每个使用该名称的函数入口加载一次并缓存。`export native func current() Vec2` 的 `$native` 返回 CLR `Vec2`；已证明的调用点不再经过 `ScriptDatum.FromObject` / `ToObject`。类型必须是 **public** 并列入 `WithNativeTypes`。
+
 ## NativeType 与 TDoc
 
 实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument)，并把类型列入 `WithNativeTypes` 后，脚本 `tdoc Vec2 { x 3, y 4 }` / `tdoc Vec2 [3, 4]` / `tdoc Flag false` 以及宿主 `TDoc.parse` / `TDoc.stringify` 会直接构造该 NativeType，而不是 `ClrInstanceObject`。

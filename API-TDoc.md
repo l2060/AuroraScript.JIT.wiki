@@ -8,7 +8,7 @@
 
 `TDoc` 在 AuroraScript 内解析并生成 TDoc 文本。它保留 TDoc 支持的类型标识，而 [JSON](API-JSON) 面向通用 JSON 互操作，可能将这些类型简化为普通对象、数组或字符串。
 
-`TDoc` 是基础设施 NativeType：`typeof TDoc` 为 `"type"`，`new TDoc()` 失败。全局对象为只读且不可枚举，适用于版本 **4.0.0**。`parse` / `stringify` 由 [宿主原生导出](Host-Native-Exports) 生成；`stringify` 可选参数默认 `indented = true`、`emitTypes = false`。
+`TDoc` 是基础设施 NativeType：`typeof TDoc` 为 `"type"`，`new TDoc()` 失败。全局对象为只读且不可枚举，适用于版本 **4.0.0**。`parse` / `stringify` 由 [宿主原生导出](Host-Native-Exports) 生成；`stringify` 可选参数默认 `indented = false`、`emitTypes = false`。
 
 `TDoc` 仅处理字符串与脚本值。文件和 `Stream` I/O 由 [.NET 宿主 API](API-Host-AuroraTypedDocument) 提供。
 
@@ -108,14 +108,14 @@ return [config.id, config.enabled];
 
 ### `TDoc.stringify(value, [indented], [emitTypes])`
 
-将 AuroraScript 值写为 TDoc 文本。默认输出为规范化且缩进，且仅输出无法从字面量推断的类型名。
+将 AuroraScript 值写为 TDoc 文本。默认输出为紧凑文本，且仅输出无法从字面量推断的类型名。
 
 **参数**
 
 | 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `value` | `any` | 是 | 要序列化的值。 |
-| `indented` | `boolean` | 否 | 默认为 `true`。设为 `false` 可得到紧凑文本。 |
+| `indented` | `boolean` | 否 | 默认为 `false`。设为 `true` 可得到缩进文本。 |
 | `emitTypes` | `boolean` | 否 | 默认为 `false`，会省略其字面量能唯一推断的 `Object`、`Array`、`String`、`Number` 和 `Boolean` 类型名。设为 `true` 可强制输出所有可用类型名。 |
 
 **返回值**
@@ -134,14 +134,21 @@ return [config.id, config.enabled];
 
 **示例**
 
-默认可读输出：
+默认紧凑输出：
 
 ```javascript
 var text = TDoc.stringify({ name: "Aurora", enabled: true });
+return text.contains("\n"); // false
+```
+
+缩进输出：
+
+```javascript
+var text = TDoc.stringify({ name: "Aurora", enabled: true }, true);
 return text.contains("\n"); // true
 ```
 
-紧凑输出：
+紧凑输出（含 Packed Array）：
 
 ```javascript
 var bytes = new Int8Array(2);

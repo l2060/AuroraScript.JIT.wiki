@@ -45,11 +45,13 @@ return config.name; // "Aurora"
 | 名称 | Type | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `value` | `any` | 是 | 要序列化的值。 |
-| `indented` | `boolean` | 否 | `true` 时输出缩进格式。 |
+| `indented` | `boolean` | 否 | 默认为 `false`。`true` 时输出缩进格式。 |
 
 **返回值**
 
 `string` — JSON 文本。
+
+NativeType 实例按运行时可枚举属性输出：包含 `[AuroraExport]` Native 字段和动态添加的可枚举属性，不包含 Native 方法。此行为不使用 `INativeTypedDocument` 的 TDoc 契约。
 
 > [!WARNING]
 > 循环引用无法序列化，会触发运行时错误。序列化前请打破循环。

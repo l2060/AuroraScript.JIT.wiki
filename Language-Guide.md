@@ -14,6 +14,7 @@
 
 - [源文件基础](#源文件基础)
 - [模块与依赖](#模块与依赖)
+- [执行上下文](#执行上下文)
 - [变量、常量与作用域](#变量常量与作用域)
 - [函数、方法与闭包](#函数方法与闭包)
 - [字面量与类型构造](#字面量与类型构造)
@@ -86,6 +87,26 @@ export func run(value) {
 
 保持模块初始化轻量。顶层初始化器在模块加载时运行，导出函数在调用时运行。优先提供小型导出 API 和私有辅助函数，而非导出每个中间值。
 
+## 执行上下文
+
+`context name;` 与 `context name as NativeType;` 在模块顶层为当前 `ScriptContext.UserState` 起别名。它们不是会话对象上的字段。同一模块可声明多个名称，全部指向同一实例；函数体内每个用到的名称各自缓存一份局部。
+
+```aurorascript
+@module(MAIN);
+context bag;
+context user as UserState;
+
+export native func player() UserState {
+    return user;
+}
+
+export func bagName() {
+    return bag.name;
+}
+```
+
+带 `as NativeType` 的名称在每个使用它的函数入口加载一次（`UserState` 字段 + `castclass`），随后走原生字段与方法。未标注类型的 `context` 保持动态属性访问。`as` 后的类型必须是已列入 `WithNativeTypes` 的 **public** `[AuroraNativeType]`。`export native func player() UserState` 的 `$native` 入口返回 CLR `UserState`；已证明的调用点直接调用成员，只有 `$typed` 壳层才装箱为 `ScriptDatum`。上下文名不能 `export`；同名参数或局部会遮蔽它。语言不再提供 `$state`。
+
 ## 变量、常量与作用域
 
 可变局部变量用 `var`，不可重新赋值的绑定用 `const`。函数可作为值传递并捕获外部局部变量；在热循环内将重复读取的属性缓存到局部变量。
@@ -134,7 +155,7 @@ return [name, age, first, second, rest.join(",")];
 
 ## 函数、方法与闭包
 
-使用 `func` 或 `function` 声明命名函数。普通函数没有返回类型注解；返回值决定运行时结果。模块顶层热路径可写 [`native func`](Native-Functions)，必须带返回契约；无结果的过程写 `void`。
+使用 `func` 或 `function` 声明命名函数。普通函数没有返回类型注解；返回值决定运行时结果。模块顶层热路径可写 [`native func`](Native-Functions)，必须带返回契约；无结果的过程写 `void`。声明为宿主 NativeType 的返回值在 `$native` 上就是该 CLR 类型。
 
 ```aurorascript
 func clamp(value, minimum, maximum) {
@@ -157,10 +178,6 @@ func sum(first, ...rest) {
     var total = first;
     for (var value in rest) total += value;
     return total;
-}
-
-func describe(value) {
-    return [$args.length, value];
 }
 ```
 
@@ -405,7 +422,7 @@ using var domain = engine.CreateDomain(global =>
 - `declare type` 描述 `[AuroraNativeType]`：仅静态成员且无 `constructor` 的 Type 不可 `new`。
 - 不要将 `declare` 放在普通模块内。
 
-脚本直接读取编译器提供的 [$state 和 $args](API-Special-Values)。`$state` 是宿主提供的用户状态，`$args` 包含当前函数收到的参数。
+宿主用户状态通过模块级 [`context`](#执行上下文) 绑定，不再使用 `$state`。可变 arity 使用 rest 参数，而不是 `$args`。
 
 ## Module 还是 CompileBlock？
 

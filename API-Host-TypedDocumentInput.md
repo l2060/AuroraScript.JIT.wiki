@@ -25,8 +25,11 @@
 ## 方法
 
 ```csharp
+void DefineDynamicMember(ScriptObject target)
 TypedDocumentException Error(string message)
 ```
+
+`DefineDynamicMember` 仅接受 member 输入，把当前成员定义成目标对象自身的可枚举动态属性，并保留 `readonly`。NativeType 可在处理完自己的固定成员后，用它选择性接受额外字段。
 
 创建带当前数据路径的 TDoc 错误。
 

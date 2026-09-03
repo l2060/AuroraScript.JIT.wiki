@@ -166,6 +166,7 @@ var p = value as Point;  // 授予 shape，非运行时扫描
 - 已知 packed array 局部变量及直接索引
 - 已授予 shape 的字段读取（如 `p.x` 为 `Number`）
 - 同模块内证明兼容的 [`native func`](Native-Functions) 调用
+- 模块级 `context name as NativeType;`：每个使用该名称的函数入口加载一次 `UserState` 并缓存为 CLR 实例
 
 **回退到动态路径：**
 

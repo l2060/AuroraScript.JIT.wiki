@@ -36,7 +36,7 @@ AuroraScript 的普通 `func` 使用灵活的 `ScriptDatum` 调用约定：参�
 
 `native func` 是**模块作用域上的显式 ABI 契约**。编译器为每个 native 函数生成：
 
-1. **`name$native`**：接收 `ScriptContext` 与声明类型的 CLR 参数，函数体直接发射到此方法；不推送脚本调用帧，也不包装 try/catch。
+1. **`name$native`**：接收 `ScriptContext` 与声明类型的 CLR 参数/返回值，函数体直接发射到此方法；不推送脚本调用帧，也不包装 try/catch。NativeType 返回值就是该 CLR 类型。
 2. **`name$typed`**（按需）：与 `ScriptDatum` 兼容的壳层，供宿主 `Execute`、未证明类型的脚本调用，以及把函数当作值逃逸时使用。
 
 因此，`native func` 既是**性能优化手段**，也是**语义边界**：它不改变 AuroraScript 仍是动态脚本语言这一事实，但为已声明的热路径提供可预测的原生 CIL 表示。
@@ -144,14 +144,16 @@ export native func weighted(Number value, Object options) Number {
 | `String` | `string` |
 | 通用 `Array` | `ScriptArray` |
 | `Int8Array` … `UInt64Array`、`Float64Array`、`BooleanArray` | 对应 packed 存储；参数可空，字面量 `null` 按声明类型推断，无需 `as` |
-| `Object` 及其他 | `ScriptDatum` |
+| `Object` 及其他动态槽位 | `ScriptDatum` |
+| 宿主 NativeType（如 `UserState`、`Vec2`） | 对应 CLR 类型 |
 
 ### 返回类型
 
 - `void` → CLR `void`。直调语句不产生 `ScriptDatum`；动态、导出或其他取值调用观察到 `null`。函数体可落空或写裸 `return;`，不能 `return expression;`。
 - `Number` / 整数流 → `double` 或 `int`
 - `Boolean` → `bool`
-- 其他声明返回 → `ScriptDatum`（例如 `String`、`Object`）
+- 宿主 NativeType → 该 CLR 类型。已证明的调用点直接使用实例；只有 `$typed` 壳层转为 `ScriptDatum`。宿主须保证 `UserState` 实际类型匹配，编译器不为 native ABI 做额外兼容转换。
+- 其他声明返回 → `ScriptDatum`（例如未证明的 `String`、`Object`）
 
 若签名无法生成合法的原生方法（绑定/发射阶段无法构造 `$native`），编译器报错：`cannot be emitted with a native signature`。
 

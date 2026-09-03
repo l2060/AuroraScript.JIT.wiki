@@ -45,7 +45,7 @@ IReadOnlyList<string> Parameters
 
 **行为**
 
-名称不能为空、重复，也不能使用 `global`、`$args` 或 `$state`。
+名称不能为空、重复，也不能使用 `global`。
 
 ```csharp
 var options = new CompileBlockOptions { Parameters = ["left", "right"] };

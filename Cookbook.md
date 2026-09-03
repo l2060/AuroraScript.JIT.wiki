@@ -31,19 +31,18 @@ var score = domain.Execute("RULES", "score", ScriptDatum.FromNumber(21));
 
 ## 传递宿主状态
 
-将每次运行的数据放入 `ScriptObject`，并通过 `$state` 读取。不要将按请求的数据写入引擎级全局原型。
+将每次运行的数据放入 `ScriptObject`（需要原生字段时使用 public `[AuroraNativeType]`），并通过模块级 `context` 读取。不要将按请求的数据写入引擎级全局原型。
 
 ```csharp
-var state = new ScriptObject();
-state.Define("Tenant", "acme");
-using var domain = engine.CreateDomain(userState: state);
+using var domain = engine.CreateDomain(userState: new UserState());
 ```
 
 ```aurorascript
 @module(MAIN);
+context user as UserState;
 
 export func tenantMessage() {
-    return "hello " + $state.Tenant;
+    return "hello " + user.name;
 }
 ```
 

@@ -25,9 +25,12 @@ void WriteValue(double value)
 void WriteValue(bool value)
 void WriteValue(string value)
 void WriteValue(ScriptDatum value)
+void WriteDynamicMembers(ScriptObject source)
 ```
 
 `WriteMember` 写出命名对象成员；`WriteElement` 写出位置数组元素；`WriteValue` 写出整个标量体（仅 null、boolean、number、string）。混用会抛出 `TypedDocumentException`。
+
+`WriteDynamicMembers` 把指定 `ScriptObject` 自身可枚举的动态属性追加到对象体，并保留 `readonly`。它不会写出 Native CLR 字段；这些字段仍由 `WriteMember` 显式写出。只有 NativeType 主动调用时动态属性才进入 TDoc；数组体和标量体不能调用该方法。
 
 ## 相关 API
 

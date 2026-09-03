@@ -29,6 +29,7 @@
 - 配置引擎或编译 → [宿主 API · 引擎与配置](API-Host-Reference#引擎与配置)
 - 用 C# 实现类型化脚本全局 → [宿主原生导出](Host-Native-Exports)
 - NativeType 参与 TDoc → [INativeTypedDocument](API-Host-INativeTypedDocument)
+- 绑定执行上下文 → [语言指南 · 执行上下文](Language-Guide#执行上下文)
 - 读写 TDoc → [API-TDoc](API-TDoc) · [TDoc 格式](Typed-Document)
 - MCP 工具 → [Tooling-MCP](Tooling-MCP)
 

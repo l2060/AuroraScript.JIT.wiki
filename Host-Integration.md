@@ -71,19 +71,17 @@ import http from "http";
 
 ## 创建 Domain、State 与 Globals
 
-每个 `ScriptDomain` 隔离其全局对象和模块实例。将用户状态定义为 `ScriptObject`；脚本通过 `$state` 读取。
+每个 `ScriptDomain` 隔离其全局对象和模块实例。将用户状态定义为 `ScriptObject`（需要原生字段时用 public `[AuroraNativeType]` 并列入 `WithNativeTypes`）；脚本通过模块级 `context` 读取。
 
 ```csharp
+using AuroraScript.Hosting;
 using AuroraScript.Runtime;
 using AuroraScript.Runtime.Types;
 
-public sealed class UserState : ScriptObject
+[AuroraNativeType("UserState")]
+public sealed partial class UserState : ScriptObject
 {
-    public Int64 Count = 3;
-    public UserState()
-    {
-        Define("Name", StringValue.Of("Aurora"));
-    }
+    [AuroraExport("name")] public string Name = "Aurora";
 }
 
 using var domain = engine.CreateDomain(userState: new UserState());
@@ -91,11 +89,14 @@ using var domain = engine.CreateDomain(userState: new UserState());
 
 ```aurorascript
 @module(MAIN);
+context user as UserState;
 
-export func stateName() {
-    return $state.Name;
+export native func player() UserState {
+    return user;
 }
 ```
+
+`$native` 返回 `UserState`。语言不再提供 `$state`。
 
 使用 `CreateDomain` 的配置回调注入宿主函数和值。若需要编辑器诊断，在单独的 `@global();` 文件中声明名称；声明不会生成运行时代码。
 
