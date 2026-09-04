@@ -64,7 +64,7 @@ dotnet run --project benchmark/Benchmark.csproj -c Release -- --filter "*TypedDo
 
 ## 强类型路径与分配
 
-编译器将稳定的数值局部变量、Boolean 条件、整数循环变量和已知 packed array 引用保存在原生 CIL 表示中。详见 [类型与强类型](Types-and-Strong-Typing#强类型路径流分析)。模块边界热函数见 [Native 函数](Native-Functions)。
+编译器将稳定的数值局部变量、Boolean 条件、整数循环变量和已知 packed array 引用保存在原生 CIL 表示中。整数局部（无后缀整数字面量、`int32` 槽位、`Int32Array` 元素）及其 `+`/`-`/`*`/`%` 表达式按 CLR `int` 环绕，不会为溢出保守提升为 `double`。`/` 仍是 `double`；精确整商用 `((a - b) / c) as int32`。详见 [类型与强类型](Types-and-Strong-Typing#int32-约束与整数存储)。模块边界热函数见 [Native 函数](Native-Functions)。
 
 ## 记录的热路径结果
 

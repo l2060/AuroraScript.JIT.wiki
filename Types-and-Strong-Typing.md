@@ -16,6 +16,7 @@
 - [运行时类型模型](#运行时类型模型)
 - [自定义类型（`export type`）](#自定义类型export-type)
 - [内置类型注解](#内置类型注解)
+- [`int32` 约束与整数存储](#int32-约束与整数存储)
 - [强类型路径（流分析）](#强类型路径流分析)
 - [与 Native 函数的关系](#与-native-函数的关系)
 - [限制与常见误区](#限制与常见误区)
@@ -31,8 +32,8 @@ AuroraScript 在源码层**不要求**每个变量都写类型。编译器通过
 | 机制 | 作用 |
 | --- | --- |
 | `export type` | 声明 compile-time 对象形状，授予字段原生推导 |
-| `Number p`、`Boolean b` 等参数 | 内置类型的精确参数/返回契约 |
-| `value as Type` | 运行时精确断言（内置类型）或授予形状（自定义类型） |
+| `Number p`、`Boolean b`、`int32 i` 等参数 | 内置类型或 `int32` 约束的精确参数/返回契约 |
+| `value as Type` | 运行时精确断言（内置类型 / `int32`）或授予形状（自定义类型） |
 | `func f() Number` | 声明返回类型，对动态返回值做精确检查 |
 | [`native func`](Native-Functions) | 显式函数 ABI，固定入口/出口 |
 
@@ -156,6 +157,33 @@ var p = value as Point;  // 授予 shape，非运行时扫描
 - 内置类型：`as Number`、`as Int32Array` 等做精确运行时检查。
 - 自定义 shape：`as Point` 授予 compile-time 形状，不验证对象结构。
 
+## `int32` 约束与整数存储
+
+小写 `int32` 是**数值约束**，不是运行时类型或构造函数：`typeof` 仍为 `"number"`，`new int32` 无效。它出现在参数、返回、shape 字段和 `value as int32` 上。
+
+检查边界（`as int32`、带类型的参数/返回）要求有限整数落在 `-2147483648..2147483647`，并拒绝负零、分数与 `NaN`。**检查边界不截断、不环绕。**
+
+一旦值进入整数槽位，后续算术按 CLR `int` 环绕，编译器**不会**因可能溢出而提升为 `Number`：
+
+| 来源 | 行为 |
+| --- | --- |
+| 无后缀整数字面量 | `var i = 1;` 推断为 `int32`；`i++` 仍为 `int` |
+| `int32` 参数/字段/返回、`as int32` | 保持 32 位存储 |
+| `Int32Array` 元素、有符号位运算 | 视为整数来源 |
+| `+`、`-`、`*`、`%` 以及由它们构成的临时式 | `currentX - 1` 仍是 `int32`，可直接传入 `int32` 参数 |
+| `/`、`>>>`、分数或 `Number` 赋值 | 结果为 `Number`（`double`） |
+
+整数槽位存不下负零或 `NaN`，因此 `-14 % 7` 是 `0`，`x % 0` 抛运行时错误。需要脚本取余语义时，给任一操作数 `Number` 存储（例如 `7D`）。
+
+`/` 始终是浮点除法。当商本来就是整数时，用断言固定槽位，**不要**包一层 `Math.floor`（它仍返回 `Number`，还会掩盖除不尽）：
+
+```aurorascript
+var currentX = current % width;
+var currentY = ((current - currentX) / width) as int32;
+```
+
+`as` 的优先级高于 `/`，必须加括号，否则 `a / b as int32` 会解析成 `a / (b as int32)`。
+
 ## 强类型路径（流分析）
 
 编译器在能证明语义安全时，将稳定值保持在 **原生 CIL 表示**（`double`、`bool`、`int`、packed 存储），避免 `ScriptDatum` 装箱。
@@ -204,6 +232,7 @@ func sum(values) {
 | 非静态类型系统 | 错误 shape 的对象不会在运行时因「不是 Point」而拒绝 |
 | 与 TDoc 分工 | 持久化精确 64 位等场景用 [TDoc](Typed-Document)；shape 用于 compile-time 优化 |
 | 与 `native func` 分工 | 需要固定 ABI 或不可热补丁时用 [Native 函数](Native-Functions) |
+| `int32` 检查 vs 算术 | `as int32` 与带类型的边界不截断；进入槽位后的 `+`/`-`/`*`/`%` 按 CLR `int` 环绕 |
 
 > [!TIP]
 > 4.0 已移除 `@directCall` 函数注解。请用 `native func` 声明显式原生 ABI。
@@ -266,6 +295,20 @@ export type Node {
 export func walk(Number total, Node node) Number {
     if (node == null) return total;
     return walk(total + node.value, node.next);
+}
+```
+
+### 整数索引与整商
+
+```aurorascript
+native func heuristic(int32 x, int32 y) Number {
+    return x + y;
+}
+
+export func neighbor(int32 current, int32 width) Number {
+    var currentX = current % width;
+    var currentY = ((current - currentX) / width) as int32;
+    return heuristic(currentX - 1, currentY);
 }
 ```
 

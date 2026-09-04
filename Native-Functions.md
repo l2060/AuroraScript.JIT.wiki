@@ -140,6 +140,7 @@ export native func weighted(Number value, Object options) Number {
 | 脚本类型 | CLR 表示（概念上） |
 | --- | --- |
 | `Number` | `double` |
+| `int32` | `int`；检查边界拒绝分数、溢出与负零；整数算术环绕 |
 | `Boolean` | `bool` |
 | `String` | `string` |
 | 通用 `Array` | `ScriptArray` |
