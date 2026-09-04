@@ -142,7 +142,7 @@ export func add() {
 
 要实现脚本 `tdoc Type { ... }` / `tdoc Type [ ... ]` / `tdoc Type false` 以及宿主 TDoc 序列化，在 NativeType 上实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument)，并把类型列入 `CompilerOptionsBuilder.WithNativeTypes`。
 
-引擎始终提供 `Math`、`JSON`、`TDoc`、`console` 和 `HotPatch`。`typeof` 为 `"type"`。
+引擎始终提供 `Math`、`JSON`、`TDoc`、`console`、`Conv8` 和 `HotPatch`。`typeof` 为 `"type"`。`Conv8` 只在 [`UInt8Array`](API-UInt8Array) 上做二进制读写，见 [Conv8](API-Conv8)。
 
 ## 按源路径热补丁
 

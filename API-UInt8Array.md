@@ -21,7 +21,7 @@ return bytes[0]; // 255
 > [!WARNING]
 > 在 `0` 到 `length - 1` 之外索引会引发运行时错误。读写前请验证计算出的索引。
 
-值必须有符号时使用 `Int8Array`；元素类型必须变化或集合需要增长时使用 `Array`。
+值必须有符号时使用 `Int8Array`；元素类型必须变化或集合需要增长时使用 `Array`。在字节缓冲上按端序读写标量或 UTF-8 文本时使用 [Conv8](API-Conv8)；`Conv8` 只接受 `UInt8Array`。
 
 ## 构造函数
 

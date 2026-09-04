@@ -134,7 +134,7 @@ builder.SourceResolver = ScriptSources.FileSystem("scripts");
 IReadOnlyList<Type> NativeTypes
 ```
 
-显式启用的应用 NativeType。引擎程序集中的基础设施 Type 始终扫描。
+显式启用的应用 NativeType。引擎程序集中的基础设施 Type（`Math`、`JSON`、`TDoc`、`console`、`Conv8`、`HotPatch`）始终扫描。
 
 **参数**
 

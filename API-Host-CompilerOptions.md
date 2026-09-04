@@ -133,7 +133,7 @@ var options = EngineOptions.Default.WithCompiler(builder =>
 IReadOnlyList<Type> NativeTypes
 ```
 
-显式启用的应用 NativeType。引擎把它们注册到共享全局，并纳入直调目录。基础设施 Type（`Math`、`JSON`、`TDoc`、`console`、`HotPatch`）始终可用，不必列出。默认列表为空。源生成器已包含在 `AuroraScript.JIT` 包中。
+显式启用的应用 NativeType。引擎把它们注册到共享全局，并纳入直调目录。基础设施 Type（`Math`、`JSON`、`TDoc`、`console`、`Conv8`、`HotPatch`）始终可用，不必列出。默认列表为空。源生成器已包含在 `AuroraScript.JIT` 包中。
 
 **参数**
 

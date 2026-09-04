@@ -200,9 +200,9 @@ declare type Vec2 {
 
 ## 引擎内置
 
-引擎始终注册 `Math`、`JSON`、`TDoc`、`console` 和 `HotPatch` 为基础设施 Type，不必列入 `WithNativeTypes`。`typeof` 为 `"type"`；没有导出构造函数时 `new Math()` / `new console()` 失败。
+引擎始终注册 `Math`、`JSON`、`TDoc`、`console`、`Conv8` 和 `HotPatch` 为基础设施 Type，不必列入 `WithNativeTypes`。`typeof` 为 `"type"`；没有导出构造函数时 `new Math()` / `new console()` / `new Conv8()` 失败。
 
-`Math.max` / `Math.min` 使用 `params double[]`，因此始终走适配器；`Math.abs` 与 `Math.PI` 在未遮蔽且类型已证明时可直调或 `ldsfld`。
+`Math.max` / `Math.min` 使用 `params double[]`，因此始终走适配器；`Math.abs` 与 `Math.PI` 在未遮蔽且类型已证明时可直调或 `ldsfld`。`Conv8` 的固定参数读写在 `UInt8Array` 与整数偏移已证明时可直调 Core。
 
 ## 后续步骤
 

@@ -79,6 +79,7 @@
 | 对象 | 用途 |
 | --- | --- |
 | [Math](API-Math) | 数学常量与函数。`typeof` 为 `"type"`。 |
+| [Conv8](API-Conv8) | `UInt8Array` 二进制编解码。`typeof` 为 `"type"`。 |
 | [console](API-console) | 输出与命名计时。`typeof` 为 `"type"`。 |
 | [Proxy](API-Proxy) | 动态对象访问拦截。 |
 | [HotPatch](API-HotPatch) | 运行时模块更新。`typeof` 为 `"type"`。 |

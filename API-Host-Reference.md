@@ -162,7 +162,7 @@
 - [TypedDocumentOutput](API-Host-TypedDocumentOutput)
 - [TypedDocumentInput](API-Host-TypedDocumentInput)
 
-通过 `CompilerOptions.NativeTypes` / `WithNativeTypes` 选出应用 Type；引擎把它们注册到共享全局。`Math`、`JSON`、`TDoc`、`console`、`HotPatch` 始终可用。
+通过 `CompilerOptions.NativeTypes` / `WithNativeTypes` 选出应用 Type；引擎把它们注册到共享全局。`Math`、`JSON`、`TDoc`、`console`、`Conv8`、`HotPatch` 始终可用。
 
 ## 序列化、诊断与异常
 
