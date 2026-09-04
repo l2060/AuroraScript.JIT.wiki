@@ -171,14 +171,12 @@ type-name     = identifier ;
 | `Regex { ... }` | `ScriptRegex` | Yes |
 | `Path "a/b.as"` | `ScriptPathValue` | Yes |
 | `HashMap [ [key, value] ]` | `ScriptHashMap` | Yes |
-| `Int8Array`, `UInt8Array`, `Int16Array`, `UInt16Array`, `Int32Array`, `UInt32Array`, `Int64Array`, `UInt64Array`, `Float64Array`, `BooleanArray` | 对应的 packed array | Always |
+| `Int8Array`, `UInt8Array`, `Int16Array`, `UInt16Array`, `Int32Array`, `UInt32Array`, `Int64Array`, `UInt64Array`, `Float32Array`, `Float64Array`, `BooleanArray` | 对应的 packed array | Always |
 | 已注册类型，例如 `User { ... }` | 已注册的 CLR/CIL 实例 | Always |
 
 该表列出读取结果及默认是否发出类型名。
 
 `EmitTypeNames` 默认为 `false`，因此写入器仅发出无法从原始字面量唯一推断的类型名。`Object`、`Array`、`String`、`Number` 和 `Boolean` 默认省略；`Date`、所有类对象内置类型、所有 packed array 和已注册 CLR/CIL 类型仍强制类型名。将 `EmitTypeNames` 设为 `true` 可强制发出每个可用类型名。
-
-`Float32Array` 在当前运行时中不是支持的 TDoc 或脚本类型。浮点 packed 数据使用 `Float64Array`，或在宿主中于序列化前后转换单精度数据。
 
 ```text
 // default: EmitTypeNames = false

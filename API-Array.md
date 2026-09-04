@@ -23,7 +23,7 @@ Array 字面量支持省略元素（变为 `null`）与 `...` 展开。对已知
 
 `Array` 存储异构元素，支持动态属性与增长。元素类型变化或集合大小事先未知时使用。
 
-对固定大小的数值或布尔工作负载，优先使用 [Int8Array](API-Int8Array)、[UInt8Array](API-UInt8Array)、[Int16Array](API-Int16Array)、[UInt16Array](API-UInt16Array)、[Int32Array](API-Int32Array)、[UInt32Array](API-UInt32Array)、[Int64Array](API-Int64Array)、[UInt64Array](API-UInt64Array)、[Float64Array](API-Float64Array) 或 [BooleanArray](API-BooleanArray) 等紧凑数组。这些类型将元素存放在连续原生存储中，避免逐元素分配。
+对固定大小的数值或布尔工作负载，优先使用 [Int8Array](API-Int8Array)、[UInt8Array](API-UInt8Array)、[Int16Array](API-Int16Array)、[UInt16Array](API-UInt16Array)、[Int32Array](API-Int32Array)、[UInt32Array](API-UInt32Array)、[Int64Array](API-Int64Array)、[UInt64Array](API-UInt64Array)、[Float32Array](API-Float32Array)、[Float64Array](API-Float64Array) 或 [BooleanArray](API-BooleanArray) 等紧凑数组。这些类型将元素存放在连续原生存储中，避免逐元素分配。
 
 > [!NOTE]
 > `Array.isArray` 仅对通用 `Array` 报告 `true`。紧凑数组返回 `false`。

@@ -56,7 +56,7 @@ dotnet run --project benchmark/Benchmark.csproj -c Release -- --filter "*TypedDo
 
 - 保持读取器流式，并直接绑定到最终 `ScriptObject`/`HashMap`；不要先解析到临时通用树。
 - 字段数已知时预分配 map 大小，并在 API 允许时复用 serializer/reader 实例和临时缓冲区。
-- 对同构批量数据使用 packed array（`Int32Array`、`UInt8Array`、`Float64Array` 及其他 typed array），而非通用 `ScriptDatum` 值数组。`typeof` 报告构造函数名；datum `Kind` 保持 `Object`。
+- 对同构批量数据使用 packed array（`Int32Array`、`UInt8Array`、`Float32Array`、`Float64Array` 及其他 typed array），而非通用 `ScriptDatum` 值数组。`typeof` 报告构造函数名；datum `Kind` 保持 `Object`。
 - 避免重复子字符串/键复制；仅在宿主控制生命周期时对稳定 schema 键进行 intern 或池化。
 - 用原始类型、嵌套对象、宽对象、通用数组和 packed array 案例的基准测试分离解析器成本与物化成本。预热后报告 mean、p95 和管理内存分配。
 

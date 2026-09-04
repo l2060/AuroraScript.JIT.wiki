@@ -143,7 +143,7 @@ export native func weighted(Number value, Object options) Number {
 | `Boolean` | `bool` |
 | `String` | `string` |
 | 通用 `Array` | `ScriptArray` |
-| `Int8Array` … `UInt64Array`、`Float64Array`、`BooleanArray` | 对应 packed 存储；参数可空，字面量 `null` 按声明类型推断，无需 `as` |
+| `Int8Array` … `UInt64Array`、`Float32Array`、`Float64Array`、`BooleanArray` | 对应 packed 存储；参数可空，字面量 `null` 按声明类型推断，无需 `as` |
 | `Object` 及其他动态槽位 | `ScriptDatum` |
 | 宿主 NativeType（如 `UserState`、`Vec2`） | 对应 CLR 类型 |
 

@@ -21,7 +21,7 @@ return weights[0]; // 1.25
 > [!WARNING]
 > 在 `0` 到 `length - 1` 之外索引会引发运行时错误。读写前请验证计算出的索引。
 
-当每个元素都是整数时使用 `Int32Array`；当元素类型必须变化或集合需要增长时使用 `Array`。
+当每个元素都是整数时使用 `Int32Array`；需要紧凑单精度时使用 [Float32Array](API-Float32Array)；当元素类型必须变化或集合需要增长时使用 `Array`。
 
 ## 构造函数
 

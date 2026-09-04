@@ -53,10 +53,11 @@
 
 | 对象 | 元素类型 |
 | --- | --- |
+| [Float32Array](API-Float32Array) | 单精度浮点数。 |
 | [Float64Array](API-Float64Array) | 双精度浮点数。 |
 | [BooleanArray](API-BooleanArray) | 布尔值。 |
 
-运行时目前提供 `Float64Array`，但不提供 `Float32Array` 或其他 `Float*` 构造函数。脚本语言没有单独的 `Unit`/`void` **值类型**。`void` 只是 [`native func`](Native-Functions) 的返回契约：直调语句不物化结果，动态调用观察到 `null`。普通函数写裸 `return;` 时返回正常的缺失值。
+脚本语言没有单独的 `Unit`/`void` **值类型**。`void` 只是 [`native func`](Native-Functions) 的返回契约：直调语句不物化结果，动态调用观察到 `null`。普通函数写裸 `return;` 时返回正常的缺失值。
 
 ## 集合、文本与路径
 

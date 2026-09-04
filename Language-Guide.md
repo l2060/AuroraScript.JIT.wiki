@@ -260,7 +260,7 @@ AuroraScript 在源级别可动态使用：变量声明通常不含类型注解�
 | `array` | `[1, 2]` | 可增长异构集合。 |
 | `function` | `func`, lambdas | 可调用值。 |
 | `enum` | `enum Mode { A, B = 4 }` | 数值成员对象。 |
-| packed arrays | `Int32Array`, `Float64Array`, … | 固定长度同构存储。 |
+| packed arrays | `Int32Array`, `Float32Array`, `Float64Array`, … | 固定长度同构存储。 |
 
 `typeof` 检查运行时类型名；packed array 报告构造函数名（如 `"Int32Array"`），不是 `"object"`：
 
@@ -279,7 +279,7 @@ return [
 
 ## 对象、数组与内置值
 
-普通对象适合灵活属性，`Array` 适合异构集合。对已知长度的数值循环，优先 `Int32Array`、`Float64Array`、`Int8Array` 或 `BooleanArray`。详细成员按对象在 [Script API Reference](API-Script-Reference) 中查找。
+普通对象适合灵活属性，`Array` 适合异构集合。对已知长度的数值循环，优先 `Int32Array`、`Float32Array`、`Float64Array`、`Int8Array` 或 `BooleanArray`。详细成员按对象在 [Script API Reference](API-Script-Reference) 中查找。
 
 ```aurorascript
 var profile = { name: "Aurora", enabled: true };
