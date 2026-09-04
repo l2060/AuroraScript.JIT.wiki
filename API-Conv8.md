@@ -18,13 +18,10 @@
 
 | Member | Returns | 摘要 |
 | --- | --- | --- |
-| `Conv8.SIZE_BOOL` | `number` | 布尔值宽度，`1`。 |
-| `Conv8.SIZE_INT8` | `number` | 8 位整数宽度，`1`。 |
-| `Conv8.SIZE_INT16` | `number` | 16 位整数宽度，`2`。 |
-| `Conv8.SIZE_INT32` | `number` | 32 位整数宽度，`4`。 |
-| `Conv8.SIZE_INT64` | `number` | 64 位整数宽度，`8`。 |
-| `Conv8.SIZE_FLOAT32` | `number` | 32 位浮点宽度，`4`。 |
-| `Conv8.SIZE_FLOAT64` | `number` | 64 位浮点宽度，`8`。 |
+| `Conv8.BYTES1` | `number` | 1 字节宽度（bool、int8、uint8）。 |
+| `Conv8.BYTES2` | `number` | 2 字节宽度（int16、uint16）。 |
+| `Conv8.BYTES4` | `number` | 4 字节宽度（int32、uint32、float32）。 |
+| `Conv8.BYTES8` | `number` | 8 字节宽度（int64、uint64、float64）。 |
 | `Conv8.getBool(buffer, offset)` | `boolean` | 读 1 字节；非 0 为 `true`。 |
 | `Conv8.setBool(buffer, offset, value)` | — | 写 1 字节 `0` 或 `1`。 |
 | `Conv8.getInt8(buffer, offset)` | `number` | 有符号 8 位。 |
@@ -54,12 +51,12 @@
 
 ## 常量
 
-宽度常量与对应读写方法使用相同的字节数，便于手工推进偏移。
+字节宽度常量便于手工推进偏移。同宽的有符号/无符号/浮点共用一个常量。
 
 ```javascript
-var bytes = new UInt8Array(Conv8.SIZE_INT32 + Conv8.SIZE_INT16);
+var bytes = new UInt8Array(Conv8.BYTES4 + Conv8.BYTES2);
 Conv8.setInt32(bytes, 0, 7);
-Conv8.setInt16(bytes, Conv8.SIZE_INT32, -3);
+Conv8.setInt16(bytes, Conv8.BYTES4, -3);
 return Conv8.getInt16(bytes, 4); // -3
 ```
 
