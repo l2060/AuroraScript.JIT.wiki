@@ -151,9 +151,9 @@
 特性与枚举：
 
 - [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute)
-- [AuroraNativeReceiverAttribute](API-Host-AuroraNativeReceiverAttribute)
 - [IAuroraNativeInstance](API-Host-IAuroraNativeInstance)
 - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
+- [AuroraExportTarget](API-Host-AuroraExportTarget)
 - [AuroraParamAttribute](API-Host-AuroraParamAttribute)
 - [MatchLevel](API-Host-MatchLevel)
 - [MatchFailure](API-Host-MatchFailure)

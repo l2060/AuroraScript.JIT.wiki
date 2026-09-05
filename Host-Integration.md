@@ -138,7 +138,7 @@ export func add() {
 
 ## 宿主原生导出
 
-用 `[AuroraNativeType]` / `[AuroraExport]` 实现静态或可实例化的脚本 Type，而不是 `BondingFunction`。通过 `EngineOptions.WithCompiler(c => c.WithNativeTypes(...))` 选出应用 Type；引擎注册到共享全局。源生成器发出 Datum 适配器；未遮蔽且类型已证明的调用可直调 Core。引擎自有的 String / Number / Int64 / UInt64 也走同一目录：[`AuroraNativeReceiver`](API-Host-AuroraNativeReceiverAttribute) 标记原始接收者，`ConstructorFactory` 统一 `String(...)` 与 `new String(...)`。完整规则、签名、`declare type` 与诊断见 [宿主原生导出](Host-Native-Exports)。
+用 `[AuroraNativeType]` / `[AuroraExport]` 实现静态或可实例化的脚本 Type，而不是 `BondingFunction`。通过 `EngineOptions.WithCompiler(c => c.WithNativeTypes(...))` 选出应用 Type；引擎注册到共享全局。源生成器发出 Datum 适配器；未遮蔽且类型已证明的调用可直调 Core。引擎自有的 String / Number / Int64 / UInt64 也走同一目录：`AuroraNativeType.NativeReceiverType` 声明原始存储，[`AuroraExportTarget.Instance`](API-Host-AuroraExportTarget) 标记实例 Core，`NativeConstructor` 统一 `String(...)` 与 `new String(...)`。完整规则、签名、`declare type` 与诊断见 [宿主原生导出](Host-Native-Exports)。
 
 要实现脚本 `tdoc Type { ... }` / `tdoc Type [ ... ]` / `tdoc Type false` 以及宿主 TDoc 序列化，在 NativeType 上实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument)，并把类型列入 `CompilerOptionsBuilder.WithNativeTypes`。
 

@@ -100,8 +100,8 @@
   - [SourceSpan](API-Host-SourceSpan)
 - Native 导出
   - [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute)
-  - [AuroraNativeReceiverAttribute](API-Host-AuroraNativeReceiverAttribute)
   - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
+  - [AuroraExportTarget](API-Host-AuroraExportTarget)
   - [AuroraExportValueKind](API-Host-AuroraExportValueKind)
   - [AuroraParamAttribute](API-Host-AuroraParamAttribute)
   - [AuroraGeneratedExportAttribute](API-Host-AuroraGeneratedExportAttribute)

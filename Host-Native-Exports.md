@@ -8,7 +8,7 @@
 
 > [!IMPORTANT]
 > 这与脚本 [`native func`](Native-Functions) 以及 [`BuiltInModules`](API-Host-BuiltInModules)（`fs` / `http`）不是同一概念。
-> - **宿主原生导出**：C# 上的 `[AuroraNativeType]` / `[AuroraExport]` / `[AuroraNativeReceiver]`，生成 Datum 适配器、脚本 Type 与编译器目录。引擎自有的 String / Number / Int64 / UInt64 也走这条路径。
+> - **宿主原生导出**：C# 上的 `[AuroraNativeType]` / `[AuroraExport]`，生成 Datum 适配器、脚本 Type 与编译器目录。引擎自有的 String / Number / Int64 / UInt64 也走这条路径。
 > - **`native func`**：脚本模块函数的显式 ABI。
 > - **原生模块**：宿主启用的 `fs`、`http` 等包。
 
@@ -73,6 +73,12 @@ StatsSupport.Register(global);
 ```
 
 `Register` 接受任意 `ScriptObject`。不要手写 `[AuroraGeneratedExport]` / `[AuroraGeneratedConstant]` / `[AuroraGeneratedNativeObject]`。
+
+`AuroraExport.Target` 把脚本成员归属与 CLR 调用形式分开：
+
+- `Auto` 是默认值。CLR static 成员属于脚本 Type 对象，CLR instance 成员属于脚本实例。
+- `Type` 显式选择脚本 Type 对象，要求 CLR 成员为 static。
+- `Instance` 显式选择脚本实例。普通 NativeType 使用 CLR instance 成员；值接收者使用 static Core，并把第一个业务参数作为接收者。
 
 ## 可实例化的原生 Type
 
@@ -177,9 +183,24 @@ var options = EngineOptions.Default.WithCompiler(compiler =>
 
 引擎用同一套 `AuroraNativeType` 生成器与编译器目录实现不可变 String / Number / Int64 / UInt64 成员，而不是手写原型回调。
 
-类型级 [`AuroraNativeReceiver`](API-Host-AuroraNativeReceiverAttribute) 声明引擎自有的 `string`、`double`、`long`、`ulong` 存储，**不能**用来替换共享冻结原型。方法级无参 `[AuroraNativeReceiver]` 标明实例 Core：可选 `ScriptContext` 之后的第一个参数是原始 CLR 接收者。未标记的静态导出仍是 Type 对象成员。
+`AuroraNativeType.NativeReceiverType` 声明引擎自有的 `string`、`double`、`long`、`ulong` 存储，**不能**用来替换共享冻结原型。`AuroraExport.Target = AuroraExportTarget.Instance` 把 static Core 标记为脚本实例成员：可选 `ScriptContext` 之后的第一个参数是原始 CLR 接收者。`Auto` 或 `Type` 的静态导出仍是 Type 对象成员。
 
-[`AuroraNativeType.ConstructorFactory`](API-Host-AuroraNativeTypeAttribute) 命名一个已导出的静态 Core，其返回类型必须匹配类型级接收者；`String(...)` 与 `new String(...)` 共用它。`StringValue.Register(Global)` 取代手写 `StringConstructor`。
+[`AuroraNativeType.NativeConstructor`](API-Host-AuroraNativeTypeAttribute) 命名一个已导出的静态 Type Core，其返回类型必须匹配 `NativeReceiverType`；`String(...)` 与 `new String(...)` 共用它。`StringValue.Register(Global)` 取代手写 `StringConstructor`。
+
+```csharp
+[AuroraNativeType(
+    "String",
+    NativeReceiverType = typeof(string),
+    NativeConstructor = nameof(CreateCore))]
+public sealed partial class StringValue
+{
+    [AuroraExport("trim", Target = AuroraExportTarget.Instance)]
+    public static string TrimCore(string value) => value.Trim();
+
+    [AuroraExport("valueOf")]
+    public static string CreateCore(string value = "") => value;
+}
+```
 
 省略 `DynamicAdapter` 时，生成器按常规强制转换、失败处理与结果写入生成动态入口。零参、无 context 的只读 getter 设 `IsGetter = true`。显式 `DynamicAdapter` 用于缺失实参或转换行为与标准规则不同的兼容回调。等元数重载必须共享同一个显式适配器；带 `RequiresIndexProof` 的未检查签名也需要安全的显式适配器。
 
@@ -226,7 +247,7 @@ declare type Vec2 {
 ## 后续步骤
 
 - [宿主集成](Host-Integration) — 引擎、resolver、domain 与 CLR 互操作。
-- [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute) · [AuroraNativeReceiverAttribute](API-Host-AuroraNativeReceiverAttribute) · [AuroraExportAttribute](API-Host-AuroraExportAttribute)
+- [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute) · [AuroraExportAttribute](API-Host-AuroraExportAttribute) · [AuroraExportTarget](API-Host-AuroraExportTarget)
 - [INativeTypedDocument](API-Host-INativeTypedDocument) · [TypedDocumentOutput](API-Host-TypedDocumentOutput) · [TypedDocumentInput](API-Host-TypedDocumentInput)
 - [Native 函数](Native-Functions) — 脚本侧 `native func`。
 - MCP 资源：`aurora://docs/host-integration`、`aurora://schema/host-api`、`aurora://schema/features`。
