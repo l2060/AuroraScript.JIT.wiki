@@ -163,6 +163,8 @@ type-name     = identifier ;
 | `null` | `Null` | No |
 | `true` / `false` | `Boolean` | No |
 | `42` / `1.5` / `0xFF` | `Number` (`double`) | No |
+| `Int64 9007199254740993` | `int64` | Yes |
+| `UInt64 18446744073709551615` | `uint64` | Yes |
 | `"text"` / `'text'` | `String` | No |
 | `[ ... ]` | `ScriptArray` | No |
 | `{ ... }` | `ScriptObject` | No |

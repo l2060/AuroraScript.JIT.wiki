@@ -221,7 +221,7 @@ return [next(), next()]; // [11, 12]
 | 值 | 脚本形式 | 详情 |
 | --- | --- | --- |
 | String | `'text'`, `"text"`, template string, or a block string starting with <code>|&gt; </code> | [String syntax](API-String#script-syntax) |
-| Number | `42`, `3.14`, `6e2`, `10000D`, `0xFFFF`, `100_00` | [Number syntax](API-Number#script-syntax) |
+| Number | `42`, `3.14`, `6e2`, `10000D`, `1L`, `1UL`, `0xFFFF`, `100_00` | [Number syntax](API-Number#script-syntax) |
 | Boolean | `true` or `false` | [Boolean syntax](API-Boolean#script-syntax) |
 | Absence value | `null` | [Special Values](API-Special-Values#null) |
 | General array | `[first, ...more]` | [Array literals](API-Array#array-literal-syntax) |
@@ -240,7 +240,7 @@ var record = { name, summary, values: [1, ...[2, 3]], enabled: true };
 
 字符串可用单引号（`'text'`）或双引号（`"text"`）表示普通不可变文本。反引号模板从左到右求值 `${expression}`，块字符串每物理行以 `|> ` 开头，保留换行，并将 `${...}` 视为字面文本。转义与示例见 [String syntax](API-String#script-syntax)。
 
-数值字面量为十进制整数或分数、指数形式如 `6.02e23`、十六进制如 `0xFFFF`，或带分隔符的十进制如 `100_00`。未加后缀的整数按范围推断为 `Int32` 或 `Int64`；`0xFFFF` 默认是整数。`10000D` 强制 double，`1L` 强制 `Int64`。分隔符必须在十进制数字之间；不支持二进制、八进制和 BigInt 字面量形式。整数局部与由它们构成的 `+`/`-`/`*`/`%` 按 CLR `int`/`long` 环绕，不因可能溢出而提升为 `double`。脚本 `/` 仍是浮点除法；精确整商用 `((a - b) / c) as int32`（`as` 优先级高于 `/`）。见 [Number syntax](API-Number#script-syntax) 与 [int32 约束](Types-and-Strong-Typing#int32-约束与整数存储)。
+数值字面量为十进制整数或分数、指数形式如 `6.02e23`、十六进制如 `0xFFFF`，或带分隔符的十进制如 `100_00`。未加后缀的整数按范围推断为 `Int32` 或 `Int64`；`0xFFFF` 默认是整数。`10000D` 强制 double，`1L` 强制 `int64`，`1UL` 强制 `uint64`。分隔符必须在十进制数字之间；不支持二进制、八进制和 BigInt 字面量形式。无后缀整数局部与由它们构成的 `+`/`-`/`*`/`%` 按 CLR `int` 环绕。`int64`/`uint64` 同类型算术按 CLR `long`/`ulong` 环绕（含整数除法）；与 `Number` 或另一种符号性混合得到 double。脚本 `Number`/`int32` 的 `/` 仍是浮点除法；精确 32 位整商用 `((a - b) / c) as int32`（`as` 优先级高于 `/`）。见 [Number syntax](API-Number#script-syntax) 与 [int64 / uint64](Types-and-Strong-Typing#int64--uint64-精确整数)。
 
 对没有通用脚本字面量的类型使用 `new`。常见示例：`new Date(value)`、`new Path(root, ...segments)`、`new HashMap(capacity)`、`new StringBuffer(initialValue)`、`new Error(message)`，以及固定长度 packed array 如 `new Int32Array(length)` 或 `new Float64Array(length)`。对通用数组，`new Array(length)` 创建 `length` 个实际 `null` 槽；仅需预留存储时使用 `Array.withCapacity(length)`。[Script API Reference](API-Script-Reference) 列出可用构造函数；[TDoc](API-TDoc#native-tdoc-literals) 也为 typed document 值提供 `tdoc` 字面量形式。实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 的宿主 NativeType 可用 `tdoc Vec2 { ... }`、`tdoc Vec2 [ ... ]` 或 `tdoc Flag false` 直接构造。
 
@@ -254,6 +254,8 @@ AuroraScript 在源级别可动态使用：变量声明通常不含类型注解�
 | --- | --- | --- |
 | `number` | `42`, `3.14` | 双精度脚本数字。未加后缀且能放入 `Int32` 的整数按整数存储。 |
 | `int32` 约束 | `func index(int32 i) int32` | 精确有符号 32 位检查/ABI；`typeof` 仍为 `"number"`。详见 [类型与强类型](Types-and-Strong-Typing#int32-约束与整数存储)。 |
+| `int64` | `1L`, `func id(int64 v) int64` | 精确有符号 64 位运行时整数；`typeof` 为 `"int64"`。 |
+| `uint64` | `1UL`, `func id(uint64 v) uint64` | 精确无符号 64 位运行时整数；`typeof` 为 `"uint64"`。 |
 | `string` | `'text'`, `"text"` | 不可变 UTF-16 文本。 |
 | `boolean` | `true`, `false` | 真值。 |
 | `null` | `null` | 缺失值。 |
@@ -268,6 +270,7 @@ AuroraScript 在源级别可动态使用：变量声明通常不含类型注解�
 ```aurorascript
 return [
     typeof 1,                // "number"
+    typeof 1L,               // "int64"
     typeof new Int32Array(2), // "Int32Array"
 ];
 ```

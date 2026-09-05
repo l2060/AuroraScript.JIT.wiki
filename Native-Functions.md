@@ -141,6 +141,8 @@ export native func weighted(Number value, Object options) Number {
 | --- | --- |
 | `Number` | `double` |
 | `int32` | `int`；检查边界拒绝分数、溢出与负零；整数算术环绕 |
+| `int64` | `long`；`typeof` 为 `"int64"`；同类型算术按 CLR `long` 环绕 |
+| `uint64` | `ulong`；`typeof` 为 `"uint64"`；同类型算术按 CLR `ulong` 环绕 |
 | `Boolean` | `bool` |
 | `String` | `string` |
 | 通用 `Array` | `ScriptArray` |
@@ -151,7 +153,7 @@ export native func weighted(Number value, Object options) Number {
 ### 返回类型
 
 - `void` → CLR `void`。直调语句不产生 `ScriptDatum`；动态、导出或其他取值调用观察到 `null`。函数体可落空或写裸 `return;`，不能 `return expression;`。
-- `Number` / 整数流 → `double` 或 `int`
+- `Number` / 整数流 → `double`、`int`、`long` 或 `ulong`
 - `Boolean` → `bool`
 - 宿主 NativeType → 该 CLR 类型。已证明的调用点直接使用实例；只有 `$typed` 壳层转为 `ScriptDatum`。宿主须保证 `UserState` 实际类型匹配，编译器不为 native ABI 做额外兼容转换。
 - 其他声明返回 → `ScriptDatum`（例如未证明的 `String`、`Object`）

@@ -10,7 +10,7 @@
 
 `ValueKind` 标识 [ScriptDatum](API-Host-ScriptDatum) 的存储方式。它**不是**脚本类型名称注册表。
 
-打包数组（`Int8Array`、`UInt8Array`、…）、`StringBuffer`、`Path` 和 `HashMap` 仍为 `ValueKind.Object`。使用 `ScriptDatum.TypeOf` 或 `GetTypeName`（与脚本 `typeof` 运算符同名）获取类型标识。不要为新原生类型添加枚举成员；剩余标志位保留给特权存储形态。
+打包数组（`Int8Array`、`UInt8Array`、…）、`StringBuffer`、`Path` 和 `HashMap` 仍为 `ValueKind.Object`。`Int64` / `UInt64` 是特权精确整数存储标签。使用 `ScriptDatum.TypeOf` 或 `GetTypeName`（与脚本 `typeof` 运算符同名）获取类型标识。不要为新原生对象类型添加枚举成员；剩余标志位保留给特权存储形态。
 
 ## 值
 
@@ -36,6 +36,22 @@ var value = ValueKind.Boolean;
 
 ```csharp
 var value = ValueKind.Number;
+```
+
+### `ValueKind.Int64`
+
+精确有符号 64 位整数。脚本 `typeof` 为 `"int64"`。
+
+```csharp
+var value = ValueKind.Int64;
+```
+
+### `ValueKind.UInt64`
+
+精确无符号 64 位整数。脚本 `typeof` 为 `"uint64"`。
+
+```csharp
+var value = ValueKind.UInt64;
 ```
 
 ### `ValueKind.String`

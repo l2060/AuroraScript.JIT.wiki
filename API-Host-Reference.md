@@ -109,6 +109,8 @@
 
 - [StringValue](API-Host-StringValue)
 - [NumberValue](API-Host-NumberValue)
+- [Int64Value](API-Host-Int64Value)
+- [UInt64Value](API-Host-UInt64Value)
 - [BooleanValue](API-Host-BooleanValue)
 - [NullValue](API-Host-NullValue)
 - [StringBuffer](API-Host-StringBuffer)

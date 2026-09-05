@@ -11,7 +11,7 @@ CLR 值与 AuroraScript 运行时值之间的值转换辅助类。
 `ClrMarshaller` 提供显式的边界转换。当 API 已接受 [ScriptDatum](API-Host-ScriptDatum) 时，直接传递 datum 以避免不必要的对象包装和反向转换。
 
 > [!TIP]
-> 对普通宿主值使用 `ToDatum` 和 `ToScript`；需要精确运行时种类时使用 `ScriptDatum` 工厂方法。
+> 对普通宿主值使用 `ToDatum` 和 `ToScript`；需要精确 64 位整数时使用 `ScriptDatum.FromInt64` / `FromUInt64`。CLR `long` / `ulong` 以及以它们为底层类型的枚举会封送为 `int64` / `uint64`。
 
 ## 快速参考
 

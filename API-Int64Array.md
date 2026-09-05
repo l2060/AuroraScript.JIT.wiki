@@ -4,7 +4,7 @@
 
 [脚本 API 参考](API-Script-Reference)
 
-`new Int64Array(length)` 使用初始为零的连续 `long` 存储。适用于 tick、偏移与宽整数。脚本 `number` 为 double，因此安全整数范围外的元素无法精确读取；需要精确持久化时请使用 TDoc。
+`new Int64Array(length)` 使用初始为零的连续 `long` 存储。脚本读写元素为精确 `int64`（`typeof` 为 `"int64"`），不再经 `Number` 往返。适用于 tick、偏移与宽整数。
 
 ## 概述
 
@@ -14,15 +14,15 @@
 
 ```javascript
 var offsets = new Int64Array(2);
-offsets[0] = -1099511627776;
-return offsets[0]; // -1099511627776
+offsets[0] = -9223372036854775808L;
+return typeof offsets[0]; // "int64"
 ```
 
 > [!WARNING]
 > 在 `0` 到 `length - 1` 之外索引会引发运行时错误。读写前请验证计算出的索引。
 
 > [!NOTE]
-> 脚本 `number` 为双精度。`Number.MIN_SAFE_INTEGER` 到 `Number.MAX_SAFE_INTEGER` 范围外的整数无法作为脚本 number 精确表示，因此进出数组时可能丢失精度。
+> 元素是精确 `int64`，不是 `Number`。需要文本往返时使用 `tdoc Int64Array [...]` 或 `tdoc Int64`。
 
 ## 构造函数
 

@@ -4,7 +4,7 @@
 
 [脚本 API 参考](API-Script-Reference)
 
-`new UInt64Array(length)` 使用初始为零的连续 `ulong` 存储。适用于 64 位哈希、掩码与大序列号。脚本读写仍经过双精度 `number` 边界；任意精确 64 位数据请使用 TDoc 类型化值。
+`new UInt64Array(length)` 使用初始为零的连续 `ulong` 存储。脚本读写元素为精确 `uint64`（`typeof` 为 `"uint64"`）。适用于 64 位哈希、掩码与大序列号。
 
 ## 概述
 
@@ -14,15 +14,15 @@
 
 ```javascript
 var masks = new UInt64Array(2);
-masks[0] = 1048576;
-return masks[0]; // 1048576
+masks[0] = 18446744073709551615UL;
+return typeof masks[0]; // "uint64"
 ```
 
 > [!WARNING]
 > 在 `0` 到 `length - 1` 之外索引会引发运行时错误。读写前请验证计算出的索引。
 
 > [!NOTE]
-> 脚本 `number` 为双精度。`Number.MAX_SAFE_INTEGER` 以上的整数无法作为脚本 number 精确表示，因此进出数组时可能丢失精度。
+> 元素是精确 `uint64`，不是 `Number`。需要文本往返时使用 `tdoc UInt64Array [...]` 或 `tdoc UInt64`。
 
 ## 构造函数
 

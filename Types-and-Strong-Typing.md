@@ -17,6 +17,7 @@
 - [自定义类型（`export type`）](#自定义类型export-type)
 - [内置类型注解](#内置类型注解)
 - [`int32` 约束与整数存储](#int32-约束与整数存储)
+- [`int64` / `uint64` 精确整数](#int64--uint64-精确整数)
 - [强类型路径（流分析）](#强类型路径流分析)
 - [与 Native 函数的关系](#与-native-函数的关系)
 - [限制与常见误区](#限制与常见误区)
@@ -184,6 +185,37 @@ var currentY = ((current - currentX) / width) as int32;
 
 `as` 的优先级高于 `/`，必须加括号，否则 `a / b as int32` 会解析成 `a / (b as int32)`。
 
+## `int64` / `uint64` 精确整数
+
+小写 `int64` 与 `uint64` 是**一等运行时整数**，不是 `Number` 别名：`typeof 1L` 为 `"int64"`，`typeof 1UL` 为 `"uint64"`。`new int64` / `new uint64` 无效。它们占用 `ScriptDatum` 的独立存储标签，宿主工厂为 `ScriptDatum.FromInt64` / `FromUInt64`。
+
+| 拼写 | 范围 | 后缀 |
+| --- | --- | --- |
+| `int64` | `-9223372036854775808..9223372036854775807` | `L` / `l` |
+| `uint64` | `0..18446744073709551615` | `UL` / `LU`（大小写不敏感） |
+
+超出范围的后缀字面量（如 `9223372036854775808L`）是编译错误。
+
+**同类型** `+`、`-`、`*`、`/`、`%`、移位、按位运算和自增按 CLR `long`/`ulong` 环绕。与 `int32` 不同，同类型 `/` 是**整数除法**（`MinValue / -1L` 环绕为 `MinValue`）。与 `Number` 或另一种 64 位符号性混合会得到 `Number`，因此 `1L + 1UL` 和 `max + 0` 是 double。`int64` 上的 `>>>` 得到 `uint64`；`uint64` 的 `>>` 是逻辑右移。
+
+检查边界（`as int64`、带类型的参数/返回）接受匹配种类、能精确落入范围的 `Number`，以及另一种 64 位种类且幅值合适的值；**不截断**。声明为 `Number` 的参数会拒绝 `int64` 实参。
+
+对象属性键保留精确 64 位身份，包括超过 `Number.MAX_SAFE_INTEGER` 的相邻整数。持久化用 `tdoc Int64` / `tdoc UInt64` 或 packed `Int64Array` / `UInt64Array`。JSON 把安全整数范围内的整数解析为 `Number`，更宽的精确整数解析为 `int64`/`uint64`。
+
+```aurorascript
+var max = 9223372036854775807L;
+var umax = 18446744073709551615UL;
+return [
+    typeof max,          // "int64"
+    max + 1L,            // 环绕为 MinValue
+    umax + 1UL,          // 0UL
+    1L + 1UL,            // Number 2
+    tdoc Int64 9007199254740993
+];
+```
+
+单调时钟见 [Env](API-Env)：`Env.ticks()` 返回 `int64`。
+
 ## 强类型路径（流分析）
 
 编译器在能证明语义安全时，将稳定值保持在 **原生 CIL 表示**（`double`、`bool`、`int`、packed 存储），避免 `ScriptDatum` 装箱。
@@ -233,6 +265,7 @@ func sum(values) {
 | 与 TDoc 分工 | 持久化精确 64 位等场景用 [TDoc](Typed-Document)；shape 用于 compile-time 优化 |
 | 与 `native func` 分工 | 需要固定 ABI 或不可热补丁时用 [Native 函数](Native-Functions) |
 | `int32` 检查 vs 算术 | `as int32` 与带类型的边界不截断；进入槽位后的 `+`/`-`/`*`/`%` 按 CLR `int` 环绕 |
+| `int64`/`uint64` 混运算 | 同类型环绕；与 `Number` 或另一种符号性混合得到 `Number` 并可能丢失精度 |
 
 > [!TIP]
 > 4.0 已移除 `@directCall` 函数注解。请用 `native func` 声明显式原生 ABI。

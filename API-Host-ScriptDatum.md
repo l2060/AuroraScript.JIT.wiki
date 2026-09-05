@@ -202,6 +202,42 @@ static ScriptDatum FromNumber(double value)
 
 返回 `ScriptDatum`。
 
+### `FromInt64`
+
+创建包含精确有符号 64 位整数的 datum。`Kind` 为 `ValueKind.Int64`。
+
+```csharp
+static ScriptDatum FromInt64(long value)
+```
+
+**参数**
+
+| 名称 | 类型 | 必需 | 说明 |
+|---|---|---:|---|
+| `value` | `long` | 是 | 要包装的来源值。 |
+
+**返回值**
+
+返回 `ScriptDatum`。
+
+### `FromUInt64`
+
+创建包含精确无符号 64 位整数的 datum。`Kind` 为 `ValueKind.UInt64`。
+
+```csharp
+static ScriptDatum FromUInt64(ulong value)
+```
+
+**参数**
+
+| 名称 | 类型 | 必需 | 说明 |
+|---|---|---:|---|
+| `value` | `ulong` | 是 | 要包装的来源值。 |
+
+**返回值**
+
+返回 `ScriptDatum`。
+
 ### `FromString`
 
 创建包含字符串的 datum。

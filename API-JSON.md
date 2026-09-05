@@ -29,7 +29,7 @@ JSON 解析与序列化 API。
 
 **行为**
 
-格式错误的输入会触发运行时错误。
+格式错误的输入会触发运行时错误。落在 `Number.MAX_SAFE_INTEGER` 范围内的 JSON 整数成为 `Number`；更宽的精确整数成为 `int64` 或 `uint64`，以保留完整载荷。详见 [int64 / uint64](Types-and-Strong-Typing#int64--uint64-精确整数)。
 
 **示例**
 

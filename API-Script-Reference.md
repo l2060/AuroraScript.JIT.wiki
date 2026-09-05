@@ -80,6 +80,7 @@
 | 对象 | 用途 |
 | --- | --- |
 | [Math](API-Math) | 数学常量与函数。`typeof` 为 `"type"`。 |
+| [Env](API-Env) | 单调时钟：`ticks()` 为 `int64`，`elapsedMs()` 为 `Number`。`typeof` 为 `"type"`。 |
 | [Conv8](API-Conv8) | `UInt8Array` 二进制编解码。`typeof` 为 `"type"`。 |
 | [console](API-console) | 输出与命名计时。`typeof` 为 `"type"`。 |
 | [Proxy](API-Proxy) | 动态对象访问拦截。 |

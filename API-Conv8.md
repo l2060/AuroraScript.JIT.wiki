@@ -10,7 +10,7 @@
 
 多字节整数与浮点通过 `littleEndian` 控制字节序，**默认 `true`（低字节在前）**。脚本 `string` 本身是 UTF-16；`getString` / `setString` 只做 **UTF-8 字节 ↔ 脚本字符串**，没有通用 `Encoding` 对象。
 
-偏移越界或字符串写入超出剩余空间时抛出运行时错误。`int64` / `uint64` 以 `Number`（IEEE-754 双精度）往返，超出精确整数范围会丢失精度。
+偏移越界或字符串写入超出剩余空间时抛出运行时错误。`Conv8.getInt64` / `getUInt64` 仍以 `Number` 往返，超出精确整数范围会丢失精度；需要完整 64 位时使用 [`int64`](Types-and-Strong-Typing#int64--uint64-精确整数) 或 [`Int64Array`](API-Int64Array)。
 
 未遮蔽且参数类型已证明时，固定参数方法可直调 Core。
 
