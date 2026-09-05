@@ -86,23 +86,7 @@ static StringValue Of(string value)
 
 | 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `value` | `string` | 是 | 要包装或驻留的 CLR 字符串。 |
-
-**返回值**
-
-返回 `StringValue`。
-
-### `Intern`
-
-```csharp
-static StringValue Intern(string value)
-```
-
-**参数**
-
-| 名称 | 类型 | 必填 | 描述 |
-|---|---|---:|---|
-| `value` | `string` | 是 | 要包装或驻留的 CLR 字符串。 |
+| `value` | `string` | 是 | 要包装的 CLR 字符串。 |
 
 **返回值**
 

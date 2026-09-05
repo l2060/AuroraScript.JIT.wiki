@@ -99,17 +99,3 @@ TextWriter ConsoleErrorOut
 **返回值**
 
 返回 `TextWriter`。
-
-### `StringPooling`
-
-```csharp
-StringPoolingStrategy StringPooling
-```
-
-**参数**
-
-无。
-
-**返回值**
-
-返回 `StringPoolingStrategy`。

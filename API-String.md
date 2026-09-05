@@ -8,7 +8,7 @@
 
 AuroraScript 字符串是不可变值。每个实例方法都返回新文本或计算结果，从不修改原字符串。索引按 .NET UTF-16 代码单元计数。
 
-`String` 可调用，因此 `String(value)` 可直接转换值，且始终产生原始 string 而非包装对象。
+`String` 可调用，因此 `String(value)` 可直接转换值，且始终产生原始 string 而非包装对象。`String(...)` 与 `new String(...)` 共用同一构造工厂。已证明的 string 接收者走原生 Core 直调；未知接收者保持动态分派。
 
 ## 脚本语法
 
@@ -89,7 +89,7 @@ var notice =
 
 **行为**
 
-缺失或无法转换为 string 的输入产生空 string。
+缺失或无法转换为 string 的输入产生空 string。`new String(value)` 使用同一工厂，同样返回原始 string。
 
 **示例**
 
@@ -137,11 +137,11 @@ return String.valueOf(true); // "true"
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `charCode` | `number` | Yes | UTF-16 字符码。 |
+| `charCode` | `number` | Yes | UTF-16 字符码。已证明的调用使用原生 `int`。 |
 
 **Returns**
 
-`string` — 单字符 string。
+`string` — 单字符 string，取该码的第一个 UTF-16 代码单元。
 
 **示例**
 
@@ -160,7 +160,7 @@ return String.fromCharCode(65); // "A"
 
 **Returns**
 
-`number` — `left` 排在前面时为负，相等为零，`right` 排在前面时为正。
+`number` — 只比较两个 string 的第一个 UTF-16 代码单元：`left` 排在前面时为负，相等为零，`right` 排在前面时为正。任一侧为空时返回 `1`。
 
 **示例**
 
@@ -273,7 +273,7 @@ return "AuroraScript".endsWith("Script"); // true
 
 **行为**
 
-索引被钳制到 string 的有效范围；当 `start > end` 时运行时会交换两者。
+索引被钳制到 string 的有效范围；当 `start > end` 时运行时会交换两者。第二个参数是 **end**（不包含），不是长度。已证明的调用使用原生 `int` 索引。
 
 **示例**
 
@@ -292,7 +292,7 @@ return "Aurora".substring(0, 3); // "Aur"
 
 **Returns**
 
-`string` — 提取的切片。
+`string` — 提取的切片。第二个参数是 **end**，不是长度。已证明的调用使用原生 `int` 索引。
 
 **示例**
 

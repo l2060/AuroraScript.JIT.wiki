@@ -8,7 +8,7 @@
 
 ## 概述
 
-含实例导出或导出构造函数的类型必须派生 [`ScriptObject`](API-Host-ScriptObject)。生成代码会加上 [`IAuroraNativeInstance`](API-Host-IAuroraNativeInstance) 标记。恰好一个 public 构造函数可标 `[AuroraExport]` 以启用脚本 `new`；没有导出构造函数时该 Type 不可构造。
+含实例导出或导出构造函数的类型必须派生 [`ScriptObject`](API-Host-ScriptObject)。生成代码会加上 [`IAuroraNativeInstance`](API-Host-IAuroraNativeInstance) 标记。恰好一个 public 构造函数可标 `[AuroraExport]` 以启用脚本 `new`；没有导出构造函数时该 Type 不可构造。引擎自有的原始类型可改用 `ConstructorFactory` 命名已导出静态 Core，供 `Type(...)` 与 `new Type(...)` 共用；该 Core 必须返回类型级 [`AuroraNativeReceiver`](API-Host-AuroraNativeReceiverAttribute) 声明的表示。
 
 ```csharp
 [AuroraNativeType("Vec2")]
@@ -42,6 +42,7 @@ AuroraNativeTypeAttribute(string typeName)
 ## 属性
 
 - `string TypeName` — 脚本全局名，同时也是 Type 的 `typeof` 结果（值为 `"type"` 的 Type 对象名，例如 `Vec2`）。
+- `string ConstructorFactory` — 可选；原始类型的调用/`new` 工厂 Core 名，返回类型必须匹配类型级 `AuroraNativeReceiver`。
 
 ## 规则
 
@@ -53,5 +54,6 @@ AuroraNativeTypeAttribute(string typeName)
 ## 参见
 
 - [IAuroraNativeInstance](API-Host-IAuroraNativeInstance)
+- [AuroraNativeReceiverAttribute](API-Host-AuroraNativeReceiverAttribute)
 - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
 - [CompilerOptionsBuilder.WithNativeTypes](API-Host-CompilerOptionsBuilder#withnativetypes)

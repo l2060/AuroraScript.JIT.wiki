@@ -11,7 +11,7 @@
 ## 快速参考
 
 ```csharp
-var options = EngineOptions.Default.WithRuntime(builder => builder.WithHotReload(true).WithStringPooling(StringPoolingStrategy.Intern));
+var options = EngineOptions.Default.WithRuntime(builder => builder.WithHotReload(true));
 ```
 
 ## 构造函数
@@ -116,22 +116,6 @@ TextWriter ConsoleErrorOut
 
 返回 `TextWriter`。
 
-### `StringPooling`
-
-获取或设置字符串池化策略。
-
-```csharp
-StringPoolingStrategy StringPooling
-```
-
-**参数**
-
-无。
-
-**返回值**
-
-返回 `StringPoolingStrategy`。
-
 ## 方法
 
 ### `WithHotReload`
@@ -219,24 +203,6 @@ RuntimeOptionsBuilder WithConsoleErrorOut(TextWriter value)
 | 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
 | `value` | `TextWriter` | 是 | 错误输出写入器的新值。 |
-
-**返回值**
-
-返回 `RuntimeOptionsBuilder`。
-
-### `WithStringPooling`
-
-设置 `StringPooling` 并返回此构建器以支持链式调用。
-
-```csharp
-RuntimeOptionsBuilder WithStringPooling(StringPoolingStrategy value)
-```
-
-**参数**
-
-| 名称 | 类型 | 必填 | 描述 |
-|---|---|---:|---|
-| `value` | `StringPoolingStrategy` | 是 | 字符串池化策略的新值。 |
 
 **返回值**
 

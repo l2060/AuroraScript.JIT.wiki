@@ -8,7 +8,7 @@
 
 > [!IMPORTANT]
 > 这与脚本 [`native func`](Native-Functions) 以及 [`BuiltInModules`](API-Host-BuiltInModules)（`fs` / `http`）不是同一概念。
-> - **宿主原生导出**：C# 上的 `[AuroraNativeType]` / `[AuroraExport]`，生成 Datum 适配器、脚本 Type 与编译器目录。
+> - **宿主原生导出**：C# 上的 `[AuroraNativeType]` / `[AuroraExport]` / `[AuroraNativeReceiver]`，生成 Datum 适配器、脚本 Type 与编译器目录。引擎自有的 String / Number / Int64 / UInt64 也走这条路径。
 > - **`native func`**：脚本模块函数的显式 ABI。
 > - **原生模块**：宿主启用的 `fs`、`http` 等包。
 
@@ -21,6 +21,7 @@
 - [NativeType 与 TDoc](#nativetype-与-tdoc)
 - [Core 签名](#core-签名)
 - [直调与适配器](#直调与适配器)
+- [引擎内置原始接收者](#引擎内置原始接收者)
 - [脚本 declare type](#脚本-declare-type)
 - [诊断](#诊断)
 - [引擎内置](#引擎内置)
@@ -172,6 +173,22 @@ var options = EngineOptions.Default.WithCompiler(compiler =>
 
 `params` 导出、spread 实参、被遮蔽的全局以及未证明的实参类型走生成的 Datum 适配器。`@global()` 中的 `declare type` **不会**驱动编译器推断。
 
+## 引擎内置原始接收者
+
+引擎用同一套 `AuroraNativeType` 生成器与编译器目录实现不可变 String / Number / Int64 / UInt64 成员，而不是手写原型回调。
+
+类型级 [`AuroraNativeReceiver`](API-Host-AuroraNativeReceiverAttribute) 声明引擎自有的 `string`、`double`、`long`、`ulong` 存储，**不能**用来替换共享冻结原型。方法级无参 `[AuroraNativeReceiver]` 标明实例 Core：可选 `ScriptContext` 之后的第一个参数是原始 CLR 接收者。未标记的静态导出仍是 Type 对象成员。
+
+[`AuroraNativeType.ConstructorFactory`](API-Host-AuroraNativeTypeAttribute) 命名一个已导出的静态 Core，其返回类型必须匹配类型级接收者；`String(...)` 与 `new String(...)` 共用它。`StringValue.Register(Global)` 取代手写 `StringConstructor`。
+
+省略 `DynamicAdapter` 时，生成器按常规强制转换、失败处理与结果写入生成动态入口。零参、无 context 的只读 getter 设 `IsGetter = true`。显式 `DynamicAdapter` 用于缺失实参或转换行为与标准规则不同的兼容回调。等元数重载必须共享同一个显式适配器；带 `RequiresIndexProof` 的未检查签名也需要安全的显式适配器。
+
+编译器在类型分析阶段选定并保存已证明的签名，再发出直调。String 的 `substring` / `slice` 只导出 `int` 索引，第二个索引仍是 **end** 而不是 length。已证明的 string 接收者走 CLR 直调；未知接收者与不支持的调用形状保持动态分派。`split` 返回 `ScriptArray`；`match` / `matchAll` 返回 `ScriptDatum`，因为结果形状不是无条件的。
+
+`String.fromCharCode` 取原生 `int`（第一个 UTF-16 代码单元）；`String.compare` 比较两个 string 的首个代码单元，任一侧为空时返回 `1`。填充宽度是原生 `int`，填充字符仍取第一个 UTF-16 代码单元。
+
+Number 的 `double` 接收者允许 `int` / `uint` Core 特化，必须带显式兼容适配器，不能把任意动态 Number 静默收窄为 Int32。`NumberValue.FormatString` 对 `double` / `int` / `uint` / `long` / `ulong` 重载；精确 64 位值不经 double。Int64 / UInt64 有冻结自有原型：`toString(16)` 格式化全部 64 位大写十六进制；无参为不变区域性十进制；其它进制仍选十进制。Number 保留当前区域性格式化以及历史 Int32 十六进制（含大于 `Int32.MaxValue` 的 UInt32 兼容路径）。
+
 ## 脚本 declare type
 
 在 Resolver 可见的 `@global()` 文件中手写编辑器契约。不要使用 `declare class`、`declare module` 或结构体 `type` 来描述宿主 Type。成员签名仅供语言服务，不参与类型推断。
@@ -209,7 +226,7 @@ declare type Vec2 {
 ## 后续步骤
 
 - [宿主集成](Host-Integration) — 引擎、resolver、domain 与 CLR 互操作。
-- [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute) · [IAuroraNativeInstance](API-Host-IAuroraNativeInstance) · [AuroraExportAttribute](API-Host-AuroraExportAttribute)
+- [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute) · [AuroraNativeReceiverAttribute](API-Host-AuroraNativeReceiverAttribute) · [AuroraExportAttribute](API-Host-AuroraExportAttribute)
 - [INativeTypedDocument](API-Host-INativeTypedDocument) · [TypedDocumentOutput](API-Host-TypedDocumentOutput) · [TypedDocumentInput](API-Host-TypedDocumentInput)
 - [Native 函数](Native-Functions) — 脚本侧 `native func`。
 - MCP 资源：`aurora://docs/host-integration`、`aurora://schema/host-api`、`aurora://schema/features`。

@@ -27,3 +27,6 @@ AuroraExportAttribute(string scriptName, MatchFailure failure)
 
 - `string ScriptName`
 - `MatchFailure Failure`
+- `string DynamicAdapter` — 可选的已有动态适配器名。省略时按常规强制转换与失败规则生成入口。等元数重载与依赖证明的签名必须共享显式兼容适配器。
+- `bool IsGetter` — 将零参、值接收者 Core 导出为只读属性。
+- `bool RequiresIndexProof` — 仅在实参 0 已证明为接收者范围内的索引时绑定该签名。

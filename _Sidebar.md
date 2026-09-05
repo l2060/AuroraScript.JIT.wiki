@@ -85,7 +85,6 @@
   - [OptimizeOptions](API-Host-OptimizeOptions)
   - [OutputOptions](API-Host-OutputOptions)
   - [OutputOptionsBuilder](API-Host-OutputOptionsBuilder)
-  - [StringPoolingStrategy](API-Host-StringPoolingStrategy)
 - 源解析
   - [IScriptSourceResolver](API-Host-IScriptSourceResolver)
   - [ScriptSources](API-Host-ScriptSources)
@@ -101,6 +100,7 @@
   - [SourceSpan](API-Host-SourceSpan)
 - Native 导出
   - [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute)
+  - [AuroraNativeReceiverAttribute](API-Host-AuroraNativeReceiverAttribute)
   - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
   - [AuroraExportValueKind](API-Host-AuroraExportValueKind)
   - [AuroraParamAttribute](API-Host-AuroraParamAttribute)
@@ -121,6 +121,8 @@
   - [TypeAccess](API-Host-TypeAccess)
   - [ObjectFlags](API-Host-ObjectFlags)
   - [NumberValue](API-Host-NumberValue)
+  - [Int64Value](API-Host-Int64Value)
+  - [UInt64Value](API-Host-UInt64Value)
   - [StringValue](API-Host-StringValue)
   - [BooleanValue](API-Host-BooleanValue)
   - [NullValue](API-Host-NullValue)

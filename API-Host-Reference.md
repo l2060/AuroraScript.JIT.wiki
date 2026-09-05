@@ -52,7 +52,6 @@
 - [CompiledBlock](API-Host-CompiledBlock)
 - [CompilationMode](API-Host-CompilationMode)
 - [OptimizeOptions](API-Host-OptimizeOptions)
-- [StringPoolingStrategy](API-Host-StringPoolingStrategy)
 
 ## 源与解析
 
@@ -152,6 +151,7 @@
 特性与枚举：
 
 - [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute)
+- [AuroraNativeReceiverAttribute](API-Host-AuroraNativeReceiverAttribute)
 - [IAuroraNativeInstance](API-Host-IAuroraNativeInstance)
 - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
 - [AuroraParamAttribute](API-Host-AuroraParamAttribute)

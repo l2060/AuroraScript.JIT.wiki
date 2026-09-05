@@ -214,6 +214,8 @@ return [
 ];
 ```
 
+冻结自有原型上的 `toString` 不走对象默认实现：无参为不变区域性十进制；`toString(16)` 格式化全部 64 位大写十六进制；其它进制仍选十进制。精确 64 位值从不经 `Number`/`double` 再格式化。Number 的 `toString` 仍用当前区域性，十六进制走历史 Int32 规则。
+
 单调时钟见 [Env](API-Env)：`Env.ticks()` 返回 `int64`。
 
 ## 强类型路径（流分析）

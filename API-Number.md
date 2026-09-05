@@ -50,6 +50,8 @@
 | `Number.parseFloat(value)` | `number` | 解析浮点数。 |
 | `Number.parseInt(value)` | `number` | 解析整数。 |
 | `number.toString([radix])` | `string` | 将 number 格式化为文本。 |
+| `int64.toString([radix])` | `string` | 精确 64 位十进制；`16` 为大写十六进制。 |
+| `uint64.toString([radix])` | `string` | 精确 64 位十进制；`16` 为大写十六进制。 |
 
 ## 构造函数
 
@@ -191,14 +193,32 @@ return Number.parseInt("42"); // 42
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `radix` | `number` | No | 格式化 number 所用的进制。 |
+| `radix` | `number` | No | 格式化所用的进制。仅 `16` 选择十六进制。 |
 
 **Returns**
 
-`string` — 格式化后的 number。
+`string` — 格式化后的 number。Number 使用当前区域性十进制；`radix == 16` 走历史 Int32 十六进制（大于 `Int32.MaxValue` 的 UInt32 仍走兼容路径）。
 
 **示例**
 
 ```javascript
 return (42).toString(); // "42"
+```
+
+### `int64.toString([radix])` / `uint64.toString([radix])`
+
+**参数**
+
+| Name | Type | Required | 说明 |
+| --- | --- | --- | --- |
+| `radix` | `number` | No | 仅 `16` 选择十六进制；其它值仍为十进制。 |
+
+**Returns**
+
+`string` — 不变区域性十进制，或全部 64 位大写十六进制。不经 `Number`/`double`。
+
+**示例**
+
+```javascript
+return (9223372036854775807L).toString(16); // "7FFFFFFFFFFFFFFF"
 ```
