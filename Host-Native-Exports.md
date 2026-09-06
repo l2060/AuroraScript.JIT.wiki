@@ -82,7 +82,7 @@ StatsSupport.Register(global);
 
 ## 可实例化的原生 Type
 
-同一 `[AuroraNativeType]` 也支持固定形状的原生实例。含实例导出的类型必须派生 `ScriptObject`。原生字段保持 CLR 存储；未标注 `[AuroraExport]` 的 CLR 成员不会经反射回退暴露。实例使用普通 `Object` 原型。
+同一 `[AuroraNativeType]` 也支持固定形状的原生实例。含实例导出的类型必须派生 `ScriptObject`。原生字段和 getter/setter 保持 CLR 存储或 Core 实现；未标注 `[AuroraExport]` 的 CLR 成员不会经反射回退暴露。普通实例方法位于该 NativeType 独享的生成原型上。
 
 ```csharp
 using AuroraScript.Hosting;
@@ -95,7 +95,7 @@ public sealed partial class Vec2 : ScriptObject
     [AuroraExport("y")] public double Y;
 
     [AuroraExport]
-    public Vec2(double x, double y)
+    public Vec2(double x, double y) : base(NativePrototype)
     {
         X = x;
         Y = y;
@@ -119,6 +119,10 @@ return vec.length();
 
 - 实例字段必须是 public 的 `double`、`int`、`bool` 或 `string`。
 - 实例方法使用与静态导出相同的 Core 签名，但没有 `thisObject` 参数。
+- 只要存在普通实例方法，生成器就会创建惰性初始化且冻结的 `NativePrototype`，并通过 `RegisterNativeMembers` 把方法注册为不可写、不可枚举的原型成员。所有用户编写的构造函数都必须显式调用 `base(NativePrototype)`；生成器自行补充的构造函数会自动调用。
+- 仅含原生字段、getter/setter 或静态导出的类型不会生成 `NativePrototype`，此时沿用普通 `ScriptObject` 构造函数，不要写 `base(NativePrototype)`。
+- 原生字段以及 `IsGetter`/`IsSetter` 导出由生成的 `GetPropertyDatum` / `SetPropertyDatum` 重写直接路由，不进入 HiddenClass，也不注册为原型方法。
+- 原型方法不可枚举，因此动态调用 `vec.length()` 有效，但 `Object.keys(vec)` 只包含可枚举的原生字段和动态自有属性。
 - 脚本 `new` 需要恰好一个标了 `[AuroraExport]` 的 public 构造函数。没有导出构造函数时，该 Type 不可构造。
 - 导出的静态方法仍写在实例 CLR 类上，可以访问其私有字段。
 - 不要把原生字段放进 HiddenClass 槽位；脚本额外添加的属性仍走普通对象路径。
@@ -183,7 +187,7 @@ var options = EngineOptions.Default.WithCompiler(compiler =>
 
 引擎用同一套 `AuroraNativeType` 生成器与编译器目录实现不可变 String / Number / Int64 / UInt64 成员，而不是手写原型回调。
 
-`AuroraNativeType.NativeReceiverType` 声明引擎自有的 `string`、`double`、`long`、`ulong` 存储，**不能**用来替换共享冻结原型。`AuroraExport.Target = AuroraExportTarget.Instance` 把 static Core 标记为脚本实例成员：可选 `ScriptContext` 之后的第一个参数是原始 CLR 接收者。`Auto` 或 `Type` 的静态导出仍是 Type 对象成员。
+`AuroraNativeType.NativeReceiverType` 声明引擎自有的 `string`、`double`、`long`、`ulong` 存储，**不是**宿主扩展原始接收者表示的入口。`AuroraExport.Target = AuroraExportTarget.Instance` 把 static Core 标记为脚本实例成员：可选 `ScriptContext` 之后的第一个参数是原始 CLR 接收者。只要存在实例导出，生成器就为该 NativeType 创建惰性初始化且冻结的原型，并通过 `RegisterNativeMembers` 将成员注册为不可写、不可枚举。`Auto` 或 `Type` 的静态导出仍是 Type 对象成员。
 
 [`AuroraNativeType.NativeConstructor`](API-Host-AuroraNativeTypeAttribute) 命名一个已导出的静态 Type Core，其返回类型必须匹配 `NativeReceiverType`；`String(...)` 与 `new String(...)` 共用它。`StringValue.Register(Global)` 取代手写 `StringConstructor`。
 
@@ -202,7 +206,7 @@ public sealed partial class StringValue
 }
 ```
 
-省略 `DynamicAdapter` 时，生成器按常规强制转换、失败处理与结果写入生成动态入口。零参、无 context 的只读 getter 设 `IsGetter = true`。显式 `DynamicAdapter` 用于缺失实参或转换行为与标准规则不同的兼容回调。等元数重载必须共享同一个显式适配器；带 `RequiresIndexProof` 的未检查签名也需要安全的显式适配器。
+省略 `DynamicAdapter` 时，生成器按常规强制转换、失败处理与结果写入生成动态入口。零参 getter 设 `IsGetter = true`；匹配脚本名称的一参 `void` Core 可设 `IsSetter = true`。普通对象 NativeType 的 getter/setter 走生成的属性重写；不可变的 `NativeReceiverType` 不支持 setter。显式 `DynamicAdapter` 用于缺失实参或转换行为与标准规则不同的兼容回调。等元数重载必须共享同一个显式适配器；带 `RequiresIndexProof` 的未检查签名也需要安全的显式适配器。
 
 编译器在类型分析阶段选定并保存已证明的签名，再发出直调。String 的 `substring` / `slice` 只导出 `int` 索引，第二个索引仍是 **end** 而不是 length。已证明的 string 接收者走 CLR 直调；未知接收者与不支持的调用形状保持动态分派。`split` 返回 `ScriptArray`；`match` / `matchAll` 返回 `ScriptDatum`，因为结果形状不是无条件的。
 

@@ -400,6 +400,45 @@ static ScriptDatum FromBonding(ClrDatumDelegate value)
 
 返回 `ScriptDatum`。
 
+### `FromBondingGetter`
+
+创建包含原生属性 getter 的 datum。
+
+```csharp
+static ScriptDatum FromBondingGetter(ClrGetterDelegate callback)
+```
+
+**参数**
+
+| 名称 | 类型 | 必需 | 说明 |
+|---|---|---:|---|
+| `callback` | `ClrGetterDelegate` | 是 | 每次读取属性时调用的 getter。 |
+
+**返回值**
+
+返回包装 getter 的 `ScriptDatum`。
+
+### `FromBondingAccessor`
+
+创建包含原生属性 getter/setter 的 datum。getter 或 setter 可以为 `null`，用于只写或只读属性。
+
+```csharp
+static ScriptDatum FromBondingAccessor(
+    ClrGetterDelegate getter,
+    ClrSetterDelegate setter)
+```
+
+**参数**
+
+| 名称 | 类型 | 必需 | 说明 |
+|---|---|---:|---|
+| `getter` | `ClrGetterDelegate` | 否 | 属性读取回调。 |
+| `setter` | `ClrSetterDelegate` | 否 | 属性写入回调。 |
+
+**返回值**
+
+返回包装访问器的 `ScriptDatum`。
+
 ### `ToObject`
 
 返回 datum 的对象表示。

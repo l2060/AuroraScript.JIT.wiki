@@ -29,8 +29,11 @@ AuroraExportAttribute(string scriptName, MatchFailure failure)
 - `MatchFailure Failure`
 - `AuroraExportTarget Target` — 脚本成员归属；`Auto` 按 CLR static/instance 推断，`Type` 显式属于 Type 对象，`Instance` 显式属于实例。
 - `string DynamicAdapter` — 可选的已有动态适配器名。省略时按常规强制转换与失败规则生成入口。等元数重载与依赖证明的签名必须共享显式兼容适配器。
-- `bool IsGetter` — 将零参、值接收者 Core 导出为只读属性。
+- `bool IsGetter` — 将零参实例 Core 导出为属性 getter。
+- `bool IsSetter` — 将一个必需脚本参数且返回 `void` 的实例 Core 导出为同名属性 setter；不可变 `NativeReceiverType` 不支持 setter。
 - `bool RequiresIndexProof` — 仅在实参 0 已证明为接收者范围内的索引时绑定该签名。
+
+普通实例方法注册在 NativeType 的冻结原型上，属性不可写且不可枚举。原生字段和 `IsGetter`/`IsSetter` 导出不作为原型方法注册，而是通过生成的实例属性访问重写处理。
 
 ## 参见
 

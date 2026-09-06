@@ -134,9 +134,11 @@
 绑定对象与委托：
 
 - [BondingFunction](API-Host-BondingFunction)
+- [BondingAccessor](API-Host-BondingAccessor)
 - [BondingGetter](API-Host-BondingGetter)
 - [ClrDatumDelegate](API-Host-ClrDatumDelegate)
 - [ClrGetterDelegate](API-Host-ClrGetterDelegate)
+- [ClrSetterDelegate](API-Host-ClrSetterDelegate)
 - [ScriptFunctionDelegate](API-Host-ScriptFunctionDelegate)
 - [ScriptMethodDelegate](API-Host-ScriptMethodDelegate)
 

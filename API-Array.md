@@ -51,7 +51,7 @@ return values; // [1, null, 3, 4, 5]
 | `Array.isArray(value)` | `boolean` | 报告值是否为通用 array。 |
 | `Array.of(...items)` | `array` | 从所供参数创建 array。 |
 | `Array.withCapacity([capacity])` | `array` | 创建预留容量的空 array。 |
-| `items.length` | `number` | 当前元素数量。 |
+| `items.length` | `number` | 可读写的当前元素数量。缩短会清除尾部元素，增长会追加 `null` 槽位。 |
 | `items.has(value)` | `boolean` | 报告 array 是否包含某值。 |
 | `items.indexOf(value, [fromIndex])` | `number` | 值的首次索引。 |
 | `items.lastIndexOf(value, [fromIndex])` | `number` | 值的末次索引。 |
@@ -109,10 +109,17 @@ return [items.length, items[0], items[8]]; // [9, null, "first"]
 
 `number` — 当前元素数量。
 
+**行为**
+
+`length` 可写。赋予较小的非负整数会截断数组并清除被移除的元素；赋予较大的值会在尾部追加 `null` 槽位。
+
 **示例**
 
 ```javascript
-return ["a", "b"].length; // 2
+var items = [1, 2, 3];
+items.length = 1;
+items.length = 3;
+return items; // [1, null, null]
 ```
 
 ## 方法

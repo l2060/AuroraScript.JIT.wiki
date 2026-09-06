@@ -8,7 +8,7 @@
 
 ## 概述
 
-`ClrGetterDelegate` 按需计算属性值。运行时传递被读取的对象以及 `ref` 结果槽，因此宿主可以返回实时状态，而非先前捕获的值。将委托包装在 [BondingGetter](API-Host-BondingGetter) 中以将其暴露为脚本可读属性。
+`ClrGetterDelegate` 按需计算属性值。运行时传递被读取的对象以及 `ref` 结果槽，因此宿主可以返回实时状态，而非先前捕获的值。将委托包装在 [BondingGetter](API-Host-BondingGetter) 中以将其暴露为只读属性，或与 [`ClrSetterDelegate`](API-Host-ClrSetterDelegate) 一起包装在 [`BondingAccessor`](API-Host-BondingAccessor) 中。
 
 ## 快速参考
 

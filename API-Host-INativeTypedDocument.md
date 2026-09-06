@@ -12,6 +12,8 @@ NativeType 参与 TDoc 的读写契约。
 
 类型名前缀来自 `[AuroraNativeType]`，经引擎 catalog 解析。构造由 NativeType 生成器补上：无用户构造函数时生成无参构造，否则生成 `CreateTypedDocument()`。仅当空实例需要额外初始化时才手写该工厂。
 
+下面的类型只导出原生字段，因此不生成 `NativePrototype`。如果同一类型还导出普通实例方法，用户编写的每个构造函数必须显式调用 `base(NativePrototype)`；生成器创建的 TDoc 构造路径会自动使用该原型。
+
 ```csharp
 [AuroraNativeType("Vec2")]
 public sealed partial class Vec2 : ScriptObject, INativeTypedDocument

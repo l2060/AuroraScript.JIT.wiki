@@ -143,7 +143,9 @@
   - [ClrInstanceObject](API-Host-ClrInstanceObject)
   - [ClrDatumDelegate](API-Host-ClrDatumDelegate)
   - [ClrGetterDelegate](API-Host-ClrGetterDelegate)
+  - [ClrSetterDelegate](API-Host-ClrSetterDelegate)
   - [BondingFunction](API-Host-BondingFunction)
+  - [BondingAccessor](API-Host-BondingAccessor)
   - [BondingGetter](API-Host-BondingGetter)
 - 宿主 TDoc
   - [AuroraTypedDocument](API-Host-AuroraTypedDocument)

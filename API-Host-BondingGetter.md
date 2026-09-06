@@ -8,7 +8,7 @@
 
 ## 概述
 
-`BondingGetter` 将宿主计算的值暴露为脚本属性。每次读取都会调用包装的 [ClrGetterDelegate](API-Host-ClrGetterDelegate)，该委托写入 `ref` 结果槽，因此值可以按需生成，而非预先存储。
+`BondingGetter` 派生自 [`BondingAccessor`](API-Host-BondingAccessor)，将宿主计算的只读值暴露为脚本属性。每次读取都会调用包装的 [ClrGetterDelegate](API-Host-ClrGetterDelegate)，该委托写入 `ref` 结果槽，因此值可以按需生成，而非预先存储。
 
 ## 快速参考
 

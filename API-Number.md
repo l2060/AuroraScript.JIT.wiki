@@ -8,7 +8,7 @@
 
 `Number` 将值转换为 AuroraScript number，并暴露数值边界常量以及数值检测与解析器。无法转换的输入会产生 `NaN`。
 
-`Number` 可调用，因此 `Number(value)` 可直接转换值，且始终产生原始 number 而非包装对象。
+`Number` 可调用也可用 `new`，因此 `Number(value)` 与 `new Number(value)` 使用同一转换，且始终产生原始 number 而非包装对象。
 
 > [!IMPORTANT]
 > `NaN` 不等于自身，因此 `value == Number.NaN` 永不为 `true`。请使用 `Number.isNaN(value)` 检测。
@@ -36,7 +36,7 @@
 
 | Member | Returns | 摘要 |
 | --- | --- | --- |
-| `Number([value])` | `number` | 将值转换为 number。 |
+| `Number([value])` / `new Number([value])` | `number` | 将值转换为 number。 |
 | `Number.MAX_VALUE` | `number` | 最大有限数。 |
 | `Number.MIN_VALUE` | `number` | 最小正数。 |
 | `Number.MAX_SAFE_INTEGER` | `number` | 可安全表示的最大整数。 |
@@ -44,6 +44,7 @@
 | `Number.NaN` | `number` | 非数字常量。 |
 | `Number.POSITIVE_INFINITY` | `number` | 正无穷。 |
 | `Number.NEGATIVE_INFINITY` | `number` | 负无穷。 |
+| `Number.valueOf([value])` | `number` | 将值转换为 number；失败或缺少参数时返回 `NaN`。 |
 | `Number.isNaN(value)` | `boolean` | 报告值是否为 `NaN`。 |
 | `Number.isInteger(value)` | `boolean` | 报告值是否为整数。 |
 | `Number.isInfinity(value)` | `boolean` | 报告值是否为无穷。 |
@@ -55,7 +56,7 @@
 
 ## 构造函数
 
-### `Number([value])`
+### `Number([value])` / `new Number([value])`
 
 **参数**
 
@@ -96,6 +97,24 @@ return withinSafeRange && bounded && Number.isNaN(Number.NaN); // true
 ```
 
 ## 方法
+
+### `Number.valueOf([value])`
+
+**参数**
+
+| Name | Type | Required | 说明 |
+| --- | --- | --- | --- |
+| `value` | `any` | No | 要转换的值。 |
+
+**Returns**
+
+`number` — 转换结果；转换失败或缺少参数时为 `NaN`。
+
+**示例**
+
+```javascript
+return Number.valueOf("42"); // 42
+```
 
 ### `Number.isNaN(value)`
 

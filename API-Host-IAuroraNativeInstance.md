@@ -25,6 +25,8 @@ public sealed partial class Vec2 : ScriptObject
 
 ## 备注
 
+- 这是生成器使用的标记接口；NativeType 原型归属不由本接口决定。
+- 普通实例方法位于生成的冻结 `NativePrototype` 上；存在这类方法时，用户构造函数必须显式调用 `base(NativePrototype)`。仅含字段或 getter/setter 的类型不生成该原型。
 - 不要把原生字段放进 HiddenClass 槽位；脚本额外添加的属性仍走普通对象路径。
 - 编译期已证明的局部以 CLR 类型存储；字段 `++`/`+=` 与方法调用走直调。无法证明或被闭包捕获时回退动态协议。
 - `typeof(Vec2)` 为 `"type"`；实例的 `typeof` 为 `[AuroraNativeType]` 上声明的类型名。

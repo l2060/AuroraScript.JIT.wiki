@@ -34,12 +34,28 @@ ScriptObject()
 
 新的 `ScriptObject` 实例。
 
+### `ScriptObject(ScriptObject prototype)`
+
+创建使用指定原型的派生对象。该重载为 `protected internal`，主要供 `ScriptObject` 子类构造函数调用。
+
+```csharp
+protected internal ScriptObject(ScriptObject prototype)
+```
+
+**参数**
+
+| 名称 | 类型 | 必需 | 说明 |
+|---|---|---:|---|
+| `prototype` | `ScriptObject` | 是 | 用于继承属性查找的原型。 |
+
+`[AuroraNativeType]` 含普通实例方法时，生成器会提供冻结的 `NativePrototype`，用户编写的构造函数必须调用 `base(NativePrototype)`。没有普通实例方法时不会生成该成员。
+
 
 ## 属性
 
 ### `Prototype`
 
-获取或设置用于继承属性查找的原型。
+获取用于继承属性查找的原型。
 
 ```csharp
 ScriptObject Prototype
