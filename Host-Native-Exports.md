@@ -157,7 +157,7 @@ return vec.length();
 1. `ScriptContext ctx` — 不是脚本实参。
 2. `ScriptObject thisObject` — 接收者；参数名必须为 `thisObject`。
 
-允许尾部 C# 默认值。`params double[]` 与 `params ScriptDatum[]` 仅用于 Datum 适配器。
+允许尾部 C# 默认值。`params double[]` 与 `params ScriptDatum[]` 仅用于 Datum 适配器。普通对象 NativeType 也可以用显式 `DynamicAdapter` 保留宽泛的动态行为，同时导出共享该适配器的固定参数 Core 重载供编译器直调；`Path.append` 的一段、两段和三段重载采用这一模式。
 
 `public static readonly double` 字段可标 `[AuroraExport("PI")]`，成为脚本常量。未遮蔽读取发射 `ldsfld`，而不是装箱的 `ldc.r8`。
 

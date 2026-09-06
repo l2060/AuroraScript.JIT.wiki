@@ -19,3 +19,7 @@ AuroraGeneratedExportAttribute(
     bool takesContext = false,
     bool takesThisObject = false)
 ```
+
+## 属性
+
+- `bool UseDynamicForExtraArguments` — 参数多于固定 Core 签名时，要求调用保留在动态适配器路径。该属性由生成器写入，宿主代码不应手动设置。

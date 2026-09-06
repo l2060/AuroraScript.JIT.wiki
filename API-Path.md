@@ -15,6 +15,8 @@ API 的两部分行为不同：
 
 `Path` 实例方法由 NativeType 生成器注册在独享的冻结原型上，并保持不可枚举。因此 `path.append(...)` 等动态调用正常工作，而 `Object.keys(path)` 不会把这些方法作为实例自有键返回。
 
+`Path.of`、`path.append` 和 `path.reset` 的常用纯字符串形式在最多三个参数时可由编译器直接调用 Core，并在后续链式调用中保留具体 `Path` 类型；`append` 会选择固定的一段、两段或三段 `AppendCore` 重载。更多片段、以 `Path` 作为片段、展开参数或未知成员名会使用动态适配器；例如拼错的 `path.appent(...)` 不会被当作原生方法绑定。
+
 > [!NOTE]
 > `Path.baseModule`、`Path.currentFile` 与 `Path.currentDirectory` 需要模块上下文。在模块外调用时返回 `null`。
 
