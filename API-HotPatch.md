@@ -34,13 +34,14 @@
 ```text
 HotPatch.replace(script: string, ignoreDepends?: boolean)
 HotPatch.replace(modulePath: string, script: string, ignoreDepends?: boolean)
+HotPatch.replace(modulePath: Path, script: string, ignoreDepends?: boolean)
 ```
 
 **参数**
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `modulePath` | `string` | No | 目标模块路径。省略则补丁当前模块。相对值从当前模块 `Source.FullPath` 目录解析。 |
+| `modulePath` | `string` 或 `Path` | No | 目标模块路径。省略则补丁当前模块。相对值从当前模块 `Source.FullPath` 目录解析。 |
 | `script` | `string` | Yes | 目标模块的完整替换源。 |
 | `ignoreDepends` | `boolean` | No | 是否忽略依赖更新。 |
 
@@ -67,6 +68,10 @@ export func replaceSelf() {
 HotPatch.replace("./feature", "@module(FEATURE); export func run() { return 1; }");
 ```
 
+```javascript
+HotPatch.replace(Path.baseModule("feature.as"), "@module(FEATURE); export func run() { return 1; }");
+```
+
 ### `HotPatch.incremental(...)`
 
 **签名**
@@ -74,13 +79,14 @@ HotPatch.replace("./feature", "@module(FEATURE); export func run() { return 1; }
 ```text
 HotPatch.incremental(script: string, ignoreDepends?: boolean)
 HotPatch.incremental(modulePath: string, script: string, ignoreDepends?: boolean)
+HotPatch.incremental(modulePath: Path, script: string, ignoreDepends?: boolean)
 ```
 
 **参数**
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `modulePath` | `string` | No | 目标模块路径。省略则补丁当前模块。相对值从当前模块 `Source.FullPath` 目录解析。 |
+| `modulePath` | `string` 或 `Path` | No | 目标模块路径。省略则补丁当前模块。相对值从当前模块 `Source.FullPath` 目录解析。 |
 | `script` | `string` | Yes | 增量补丁源。 |
 | `ignoreDepends` | `boolean` | No | 是否忽略依赖更新。 |
 
@@ -101,3 +107,5 @@ HotPatch.incremental("export func added() { return 7; }");
 ```javascript
 HotPatch.incremental("./feature", "export func refresh() { return true; }");
 ```
+
+`Path.baseModule(...)` 返回字符串并可直接命中 `string` Native 重载；`Path.of(...)` 返回的 `Path` 对象命中 `Path` Native 重载。其它动态参数形状仍由共享 `DynamicAdapter` 处理。

@@ -155,7 +155,7 @@
 - [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute)
 - [IAuroraNativeInstance](API-Host-IAuroraNativeInstance)
 - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
-- [AuroraExportTarget](API-Host-AuroraExportTarget)
+- [AuroraReceiverExportAttribute](API-Host-AuroraReceiverExportAttribute)
 - [AuroraParamAttribute](API-Host-AuroraParamAttribute)
 - [MatchLevel](API-Host-MatchLevel)
 - [MatchFailure](API-Host-MatchFailure)

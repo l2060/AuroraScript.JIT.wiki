@@ -8,7 +8,7 @@
 
 ## 概述
 
-含实例导出或导出构造函数的类型必须派生 [`ScriptObject`](API-Host-ScriptObject)。生成代码会加上 [`IAuroraNativeInstance`](API-Host-IAuroraNativeInstance) 标记。普通实例方法会注册到该 NativeType 独享的惰性冻结原型；原生字段和 getter/setter 则由生成的属性访问重写直接处理。恰好一个 public 构造函数可标 `[AuroraExport]` 以启用脚本 `new`；没有导出构造函数时该 Type 不可构造。引擎自有的值接收者通过 `NativeReceiverType` 声明 CLR 表示，并可用 `NativeConstructor` 命名已导出的静态 Core，供 `Type(...)` 与 `new Type(...)` 共用。
+含实例导出或导出构造函数的类型必须派生 [`ScriptObject`](API-Host-ScriptObject)。生成代码会加上 [`IAuroraNativeInstance`](API-Host-IAuroraNativeInstance) 标记。普通实例方法会注册到该 NativeType 独享的惰性原型；只有不存在可写导出槽时才冻结。原生字段和 getter/setter 则由生成的属性访问重写直接处理。恰好一个 public 构造函数可标 `[AuroraExport]` 以启用脚本 `new`；没有导出构造函数时该 Type 不可构造。引擎自有的值接收者通过 `NativeReceiverType` 声明 CLR 表示，用 `[AuroraReceiverExport]` 标记实例 Core，并可用 `NativeConstructor` 命名已导出的静态 Core，供 `Type(...)` 与 `new Type(...)` 共用。
 
 ```csharp
 [AuroraNativeType("Vec2")]
@@ -51,13 +51,13 @@ AuroraNativeTypeAttribute(string typeName)
 - 实例方法使用与静态导出相同的 Core 签名，但没有 `thisObject` 参数。
 - 存在普通实例方法时，生成器生成 `NativePrototype` 和 `RegisterNativeMembers`。用户编写的每个构造函数必须显式调用 `base(NativePrototype)`；生成器创建的构造函数会自动调用。
 - 仅含原生字段、getter/setter 或静态导出的类型不生成 `NativePrototype`，可以使用普通 `ScriptObject` 构造函数。
-- 原型方法不可写且不可枚举；`Object.keys(instance)` 不会返回这些方法。
+- 方法默认不可写且不可枚举；可通过 `Writable`、`Enumerable` 显式改变。可写方法不进入 Native 直调目录。
 - 静态工厂返回原生实例时保留具体类型推断与直调。
 - 详见[宿主原生导出](Host-Native-Exports)。
 
 ## 参见
 
 - [IAuroraNativeInstance](API-Host-IAuroraNativeInstance)
-- [AuroraExportTarget](API-Host-AuroraExportTarget)
+- [AuroraReceiverExportAttribute](API-Host-AuroraReceiverExportAttribute)
 - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
 - [CompilerOptionsBuilder.WithNativeTypes](API-Host-CompilerOptionsBuilder#withnativetypes)

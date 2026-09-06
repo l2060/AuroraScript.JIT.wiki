@@ -1,14 +1,14 @@
 # AuroraExportAttribute
 
-标记要生成脚本导出的 Core 方法、构造函数或 `public static readonly double` 字段。
+标记由源生成器公开到脚本的普通 Core 方法、构造函数、NativeType 实例字段或静态数值常量。
 
 命名空间：`AuroraScript.Hosting`。类型：class。
 
 [返回 .NET 宿主 API 参考](API-Host-Reference) · [宿主原生导出](Host-Native-Exports)
 
-## 概述
+## 概览
 
-Core 方法可以是 Type 上的静态成员或实例成员，并可前缀 `ScriptContext ctx` 与 `ScriptObject thisObject`。`Target` 默认是 `Auto`：CLR static 成员属于脚本 Type，CLR instance 成员属于脚本实例。值接收者类型上的 static Core 可用 `Target = AuroraExportTarget.Instance` 显式成为脚本实例成员，其第一个业务参数是原始 CLR 接收者。无参构造函数用于至多一个 public 构造函数，以启用脚本 `new`。脚本参数支持 `double`、`int`、`bool`、`string`、`ScriptDatum`、`ScriptObject` 子类、尾部默认值，以及 `params double[]` / `params ScriptDatum[]`。CLR `void` 返回是过程：直调语句不物化结果，动态或导出调用观察到脚本 `null`。`params` 导出只生成 Datum 适配器，不是直调候选。
+CLR static Core 始终属于脚本 Type 对象，CLR instance Core 属于脚本实例。引擎自有 `NativeReceiverType` 的实例 Core 改用 [`AuroraReceiverExportAttribute`](API-Host-AuroraReceiverExportAttribute)，因此从属性签名即可看出静态方法的脚本归属。
 
 ```csharp
 [AuroraExport("abs", MatchFailure.ReturnNaN)]
@@ -23,19 +23,25 @@ AuroraExportAttribute(string scriptName)
 AuroraExportAttribute(string scriptName, MatchFailure failure)
 ```
 
+无参形式只能用于至多一个 public 构造函数，以启用脚本 `new`。
+
 ## 属性
 
-- `string ScriptName`
-- `MatchFailure Failure`
-- `AuroraExportTarget Target` — 脚本成员归属；`Auto` 按 CLR static/instance 推断，`Type` 显式属于 Type 对象，`Instance` 显式属于实例。
-- `string DynamicAdapter` — 可选的已有动态适配器名。可用于普通对象或值接收者的实例/静态导出：动态形状走该回调，固定 Core 仍可供编译器直调。省略时按常规强制转换与失败规则生成入口。等元数重载与依赖证明的签名必须共享显式兼容适配器。
-- `bool IsGetter` — 将零参实例 Core 导出为属性 getter。
-- `bool IsSetter` — 将一个必需脚本参数且返回 `void` 的实例 Core 导出为同名属性 setter；不可变 `NativeReceiverType` 不支持 setter。
-- `bool RequiresIndexProof` — 仅在实参 0 已证明为接收者范围内的索引时绑定该签名。
+- `string ScriptName` — 脚本成员名；Core 方法省略时从方法名推断。
+- `MatchFailure Failure` — 动态参数转换失败时的行为。
+- `string DynamicAdapter` — 已有动态适配器名。指定后不再自动生成动态包装器；同名固定参数重载必须共享一个显式适配器。
+- `bool IsGetter` — 将零参数实例 Core 导出为属性 getter。
+- `bool IsSetter` — 将一个必需参数且返回 `void` 的实例 Core 导出为同名属性 setter。
+- `bool Writable` — 是否允许脚本改写导出的成员槽。
+- `bool Enumerable` — 是否在属性枚举中包含该成员。
 
-普通实例方法注册在 NativeType 的冻结原型上，属性不可写且不可枚举。原生字段和 `IsGetter`/`IsSetter` 导出不作为原型方法注册，而是通过生成的实例属性访问重写处理。
+方法与静态常量的 `Writable`、`Enumerable` 默认均为 `false`。NativeType 实例字段保留自然默认值：可变 CLR 字段默认可写，字段默认可枚举；显式设置属性可覆盖这些默认值。
+
+可写的方法或静态常量可能被脚本替换，因此不会写入编译器 Native 直调目录。Native 字段以及固定的 getter/setter 属性仍由生成的属性访问重写处理。
+
+Core 可前缀 `ScriptContext ctx` 与 `ScriptObject thisObject`。脚本参数支持 `double`、`int`、`long`、`ulong`、`bool`、`string`、`ScriptDatum`、`ScriptObject` 子类、尾部默认值，以及 `params double[]` / `params ScriptDatum[]`。`params` 导出只生成动态适配器，不是直调候选。
 
 ## 参见
 
-- [AuroraExportTarget](API-Host-AuroraExportTarget)
+- [AuroraReceiverExportAttribute](API-Host-AuroraReceiverExportAttribute)
 - [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute)

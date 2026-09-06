@@ -101,7 +101,7 @@
 - Native 导出
   - [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute)
   - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
-  - [AuroraExportTarget](API-Host-AuroraExportTarget)
+  - [AuroraReceiverExportAttribute](API-Host-AuroraReceiverExportAttribute)
   - [AuroraExportValueKind](API-Host-AuroraExportValueKind)
   - [AuroraParamAttribute](API-Host-AuroraParamAttribute)
   - [AuroraGeneratedExportAttribute](API-Host-AuroraGeneratedExportAttribute)
