@@ -65,7 +65,7 @@ import fs from "fs";
 import http from "http";
 ```
 
-已启用的裸路径在项目 resolver 之前解析。`./fs` 和 `../http` 仍是普通项目导入。内置模块对象按引擎和 domain 隔离，项目模块名不能与已启用的原生模块名冲突。
+已启用的裸路径在项目 resolver 之前解析。`./fs` 和 `../http` 仍是普通项目导入。原生模块对象按引擎和 domain 隔离，项目模块名不能与已启用的原生模块名冲突。
 
 完整 API 见 [fs 原生模块](API-fs)、[http 原生模块](API-http) 和 [NativePackages 宿主 API](API-Host-NativePackages)。两种能力均以宿主进程的文件系统或网络权限运行；它们不是沙箱。
 

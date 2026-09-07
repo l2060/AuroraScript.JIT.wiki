@@ -30,7 +30,7 @@ dotnet build language-tools/AuroraScript.VisualStudio/AuroraScript.VisualStudio.
 ## 功能
 
 - 语法着色：打开 `.as` 文件。
-- IntelliSense：输入 `Array.`、`Path.`、已声明全局变量，或导入的内置模块别名如 `fs.` / `http.`。
+- IntelliSense：输入 `Array.`、`Path.`、已声明全局变量，或导入的原生模块别名如 `fs.` / `http.`。
 - 诊断：编辑或保存脚本并查看错误列表。
 - 悬停：悬停 API 名称。Visual Studio 通过语言服务器的分类文本（`_vs_rawContent`）着色签名；内置文档使用 `declare type` 语法。
 - 定义、引用和重命名：使用编辑器标准命令。

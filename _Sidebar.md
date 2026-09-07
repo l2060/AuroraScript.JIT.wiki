@@ -155,7 +155,7 @@
   - [TypedDocumentOutput](API-Host-TypedDocumentOutput)
   - [TypedDocumentOptions](API-Host-TypedDocumentOptions)
   - [TypedDocumentException](API-Host-TypedDocumentException)
-- 内置模块
+- 原生模块
   - [NativePackages](API-Host-NativePackages)
   - [NativePackagesBuilder](API-Host-NativePackagesBuilder)
   - [NativePackageDefinition](API-Host-NativePackageDefinition)

@@ -285,5 +285,5 @@ export native func add(Number a, Number b) Number {
 - [类型与强类型](Types-and-Strong-Typing) — 编译器 flow 分析、shape 与参数注解。
 - [性能与基准测试](Performance-and-Benchmarks) — `FunctionCallLoop`、`NumericLoop` 等基准与编写建议。
 - [HotPatch](API-HotPatch) — 热补丁语义（注意 native 限制）。
-- [fs 原生模块](API-fs) · [http 原生模块](API-http) — 宿主可选内置模块（与 `native func` 不同）。
+- [fs 原生模块](API-fs) · [http 原生模块](API-http) — 宿主通过 `NativePackages` 选择启用的原生模块（与 `native func` 不同）。
 - [宿主原生导出](Host-Native-Exports) — C# 全局对象的生成适配器与直调。

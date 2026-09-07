@@ -84,7 +84,7 @@
 - [ClosureFunction](API-Host-ClosureFunction)
 - [HotPatchType](API-Host-HotPatchType)
 
-面向脚本的内置模块单独记录在 [fs](API-fs) 和 [http](API-http) 中。
+面向脚本的原生模块单独记录在 [fs](API-fs) 和 [http](API-http) 中。
 
 已解析的 `ScriptSourceReference.FullPath` 即模块标识。`@module(NAME);` 仅添加 `ScriptDomain.Execute`、`GetMethod`、`GetModule` 以及脚本 `global.getModule` 使用的显式标签；匿名模块仍可通过路径导入。
 

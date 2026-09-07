@@ -164,7 +164,7 @@ Task BuildAsync(CancellationToken cancellationToken, params ScriptSource[] sourc
 - `BuildAsync()` 枚举 `Compiler.SourceResolver.GetAllSourcesAsync` 返回的所有源。
 - 在模块分析之前，编译器扫描解析器可见的项目 `.as` 文件，并在存在时加载独立的 `@global()` 声明文件。
 - `@global()` 声明是宿主全局的可选编译期契约，不依赖 `import` 或 `include`。
-- 已启用的内置裸路径在项目源之前解析，而 `./name` 和 `../name` 仍为项目相对导入。
+- 已启用的原生模块裸路径在项目源之前解析，而 `./name` 和 `../name` 仍为项目相对导入。
 - 原生模块源是依赖项，不会加入无参源枚举。
 - 已解析源的规范化 `ScriptSourceReference.FullPath` 即其图与运行时标识。
 - 省略 `@module` 时源保持匿名；不会根据文件名或路径创建默认名称。
@@ -172,7 +172,7 @@ Task BuildAsync(CancellationToken cancellationToken, params ScriptSource[] sourc
 
 **异常**
 
-编译失败时抛出 [AuroraCompilationException](API-Host-AuroraCompilationException)，每个问题对应一条诊断。重复的项目显式名称，或与已启用内置模块冲突的显式项目名称，在链接阶段失败。匿名模块不会因文件名冲突。
+编译失败时抛出 [AuroraCompilationException](API-Host-AuroraCompilationException)，每个问题对应一条诊断。重复的项目显式名称，或与已启用原生模块冲突的显式项目名称，在链接阶段失败。匿名模块不会因文件名冲突。
 
 ```csharp
 await engine.BuildAsync("main.as");

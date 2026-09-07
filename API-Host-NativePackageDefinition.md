@@ -43,7 +43,7 @@ import metrics from "metrics";
 string Name
 ```
 
-宿主模块 API、脚本 `global.getModule` 及名称冲突检测使用的显式查找名称。运行时存储标识仍为内置源 `FullPath`。
+宿主模块 API、脚本 `global.getModule` 及名称冲突检测使用的显式查找名称。运行时存储标识仍为原生模块源 `FullPath`。
 
 ### `ModulePath`
 
