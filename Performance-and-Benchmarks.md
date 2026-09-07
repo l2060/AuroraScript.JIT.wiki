@@ -96,7 +96,7 @@ dotnet run --project benchmark/Benchmark.csproj -c Release -- \
 - 对模块边界热辅助函数使用 [`native func`](Native-Functions)。过程写 `void`：直调语句不产生 `ScriptDatum`，动态调用观察到 `null`。NativeType 返回值在 `$native` 上就是 CLR 类型。
 - 用 `context name as NativeType;` 证明 `UserState`；每个函数入口加载一次。
 - Packed array 参数可空；`null` 按声明类型推断。跨 object / 动态边界时运行时还原脚本包装而不拷贝存储，该工作只发生在边界上。
-- 对 C# 实现的脚本全局使用 [宿主原生导出](Host-Native-Exports)：未遮蔽的 `Math.abs` / `Math.PI` 可直调或 `ldsfld`；`params` 方法（如 `Math.max`）走适配器。
+- 对 C# 实现的脚本全局使用 [脚本原生类型](Script-Native-Types)：未遮蔽的 `Math.abs` / `Math.PI` 可直调或 `ldsfld`；`params` 方法（如 `Math.max`）走适配器。
 - 对大量文本构造使用 `StringBuffer`，而非循环中重复字符串拼接。
 - 仅在确实需要持久模块输出或调试符号时选择 `Persistence`；否则使用满足需求的最轻模式。
 - 优化前先测量，之后同时运行功能测试和基准测试。

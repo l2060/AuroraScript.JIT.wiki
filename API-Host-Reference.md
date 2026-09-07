@@ -15,7 +15,7 @@
 - [执行、模块与热补丁](#执行模块与热补丁)
 - [脚本值与运行时对象](#脚本值与运行时对象)
 - [CLR 互操作与回调](#clr-互操作与回调)
-- [宿主原生导出](#宿主原生导出)
+- [脚本原生类型](#脚本原生类型)
 - [序列化、诊断与异常](#序列化诊断与异常)
 - [使用边界](#使用边界)
 
@@ -26,7 +26,7 @@
 - [AuroraEngine](API-Host-AuroraEngine)
 - [EngineOptions](API-Host-EngineOptions)
 
-可选原生模块：
+可选扩展包：
 
 - [NativePackages](API-Host-NativePackages)
 - [NativePackageDefinition](API-Host-NativePackageDefinition)
@@ -84,7 +84,7 @@
 - [ClosureFunction](API-Host-ClosureFunction)
 - [HotPatchType](API-Host-HotPatchType)
 
-面向脚本的原生模块单独记录在 [fs](API-fs) 和 [http](API-http) 中。
+面向脚本的扩展包单独记录在 [fs](API-fs) 和 [http](API-http) 中。
 
 已解析的 `ScriptSourceReference.FullPath` 即模块标识。`@module(NAME);` 仅添加 `ScriptDomain.Execute`、`GetMethod`、`GetModule` 以及脚本 `global.getModule` 使用的显式标签；匿名模块仍可通过路径导入。
 
@@ -146,9 +146,9 @@
 
 - [Extended](API-Host-Extended)
 
-## 宿主原生导出
+## 脚本原生类型
 
-指南：[宿主原生导出](Host-Native-Exports)。
+指南：[脚本原生类型](Script-Native-Types)。
 
 特性与枚举：
 
@@ -201,4 +201,4 @@ JSON 与调试器序列化：
 
 - 大多数宿主集成可以完全基于 `AuroraEngine`、`EngineOptions`、`ScriptDomain`、`ScriptSources`、`ScriptGlobal` 和 `ScriptDatum` 构建。
 - `Runtime.Types`、原始委托以及解析器实现类型面向高级集成。使用它们时，宿主需自行负责线程安全、对象生命周期以及兼容性验证。
-- 关于如何将这些类型串联成完整流程的示例，请参阅[宿主集成](Host-Integration)和[宿主原生导出](Host-Native-Exports)；关于编译模式权衡，请参阅[性能与基准测试](Performance-and-Benchmarks)。
+- 关于如何将这些类型串联成完整流程的示例，请参阅[宿主集成](Host-Integration)和[脚本原生类型](Script-Native-Types)；关于编译模式权衡，请参阅[性能与基准测试](Performance-and-Benchmarks)。

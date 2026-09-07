@@ -1,6 +1,6 @@
 # fs
 
-可选的原生文件系统模块。
+可选的文件系统扩展包。启用后通过 `import` 使用，不是全局对象。
 
 [脚本 API 参考](API-Script-Reference) · [宿主 NativePackages](API-Host-NativePackages)
 

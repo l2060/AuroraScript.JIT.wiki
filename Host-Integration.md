@@ -39,9 +39,9 @@ await engine.BuildAsync("main.as");
 
 脚本可见的 `global.modules` 注册表在 `Source.FullPath` 下各存储一次模块；它不会在显式名称或 resolver 相对路径下重复模块对象。宿主名称 API 和 `global.getModule(name)` 扫描显式名称，而不添加另一个注册表键。`global.getModule` 在显式命名模块未加载时返回 `null`，且不会导入源代码；静态依赖应继续使用 `import`。
 
-## 启用原生模块
+## 启用扩展包
 
-文件系统和 HTTP 支持是显式的宿主能力。`EngineOptions.Default.Packages` 为空，因此在构造引擎前仅添加应用程序打算授予的模块。
+文件系统和 HTTP 支持是显式的宿主能力。`EngineOptions.Default.Packages` 为空，因此在构造引擎前仅添加应用程序打算授予的扩展包。
 
 ```csharp
 using AuroraScript.Core;
@@ -65,9 +65,9 @@ import fs from "fs";
 import http from "http";
 ```
 
-已启用的裸路径在项目 resolver 之前解析。`./fs` 和 `../http` 仍是普通项目导入。原生模块对象按引擎和 domain 隔离，项目模块名不能与已启用的原生模块名冲突。
+已启用的裸路径在项目 resolver 之前解析。`./fs` 和 `../http` 仍是普通项目导入。扩展包按引擎和 domain 隔离，项目模块名不能与已启用的扩展包名冲突。
 
-完整 API 见 [fs 原生模块](API-fs)、[http 原生模块](API-http) 和 [NativePackages 宿主 API](API-Host-NativePackages)。两种能力均以宿主进程的文件系统或网络权限运行；它们不是沙箱。
+完整 API 见 [fs 扩展包](API-fs)、[http 扩展包](API-http) 和 [NativePackages 宿主 API](API-Host-NativePackages)。两种能力均以宿主进程的文件系统或网络权限运行；它们不是沙箱。
 
 ## 创建 Domain、State 与 Globals
 
@@ -136,9 +136,9 @@ export func add() {
 
 `ScriptDatum.Kind` 是存储标签。Packed array、`StringBuffer`、`Path` 和 `HashMap` 保持 `ValueKind.Object`。调用 `ScriptDatum.TypeOf` 或 `GetTypeName` 获取脚本 `typeof` 字符串（`"Int8Array"`、`"StringBuffer"` 等）。见 [ValueKind](API-Host-ValueKind) 和 [ScriptDatum](API-Host-ScriptDatum)。
 
-## 宿主原生导出
+## 脚本原生类型
 
-用 `[NativeType]` / `[Export]` 实现静态或可实例化的脚本 Type，而不是 `BondingFunction`。通过 `EngineOptions.WithCompiler(c => c.WithNativeTypes(...))` 选出应用 Type；引擎注册到共享全局。源生成器发出 Datum 适配器；未遮蔽且类型已证明的调用可直调 Core。普通实例方法动态调用时来自每个 NativeType 独享的生成原型；原生字段和 getter/setter 由生成的属性访问重写处理。引擎自有的 String / Number / Int64 / UInt64 也走同一目录：`NativeType.NativeReceiverType` 声明原始存储，[`ReceiverExportAttribute`](API-Host-ReceiverExportAttribute) 标记实例 Core，`NativeConstructor` 统一 `String(...)` 与 `new String(...)`。只有不存在可写导出槽时，生成的原型或 Type 才会冻结。完整规则、构造函数的 `base(NativePrototype)` 条件、签名、`declare type` 与诊断见 [宿主原生导出](Host-Native-Exports)。
+用 `[NativeType]` / `[Export]` 实现静态或可实例化的脚本 Type，而不是 `BondingFunction`。通过 `EngineOptions.WithCompiler(c => c.WithNativeTypes(...))` 选出应用 Type；引擎注册到共享全局。源生成器发出 Datum 适配器；未遮蔽且类型已证明的调用可直调 Core。普通实例方法动态调用时来自每个 NativeType 独享的生成原型；原生字段和 getter/setter 由生成的属性访问重写处理。引擎自有的 String / Number / Int64 / UInt64 也走同一目录：`NativeType.NativeReceiverType` 声明原始存储，[`ReceiverExportAttribute`](API-Host-ReceiverExportAttribute) 标记实例 Core，`NativeConstructor` 统一 `String(...)` 与 `new String(...)`。只有不存在可写导出槽时，生成的原型或 Type 才会冻结。完整规则、构造函数的 `base(NativePrototype)` 条件、签名、`declare type` 与诊断见 [脚本原生类型](Script-Native-Types)。
 
 要实现脚本 `tdoc Type { ... }` / `tdoc Type [ ... ]` / `tdoc Type false` 以及宿主 TDoc 序列化，在 NativeType 上实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument)，并把类型列入 `CompilerOptionsBuilder.WithNativeTypes`。
 
@@ -171,7 +171,7 @@ using (var domain = engine.CreateDomain())
 }
 ```
 
-相关页面：[AuroraEngine](API-Host-AuroraEngine)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptSources](API-Host-ScriptSources)、[CLR 互操作](API-Host-ClrTypeRegistry)、[宿主原生导出](Host-Native-Exports) 和 [安全边界](Troubleshooting-and-Security)。`AuroraScript.JIT` 已包含宿主源生成器；声明 `[NativeType]` 时不必再引用独立分析器包。
+相关页面：[AuroraEngine](API-Host-AuroraEngine)、[ScriptDomain](API-Host-ScriptDomain)、[ScriptSources](API-Host-ScriptSources)、[CLR 互操作](API-Host-ClrTypeRegistry)、[脚本原生类型](Script-Native-Types) 和 [安全边界](Troubleshooting-and-Security)。`AuroraScript.JIT` 已包含宿主源生成器；声明 `[NativeType]` 时不必再引用独立分析器包。
 
 ## 后续步骤
 

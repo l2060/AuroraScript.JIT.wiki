@@ -4,7 +4,7 @@ NativeType 参与 TDoc 的读写契约。
 
 命名空间：`AuroraScript.Runtime.Serialization`。种类：interface。适用于 **4.0.0**。
 
-[返回 .NET Host API 参考](API-Host-Reference) · [宿主原生导出](Host-Native-Exports) · [Typed Document](Typed-Document)
+[返回 .NET Host API 参考](API-Host-Reference) · [脚本原生类型](Script-Native-Types) · [Typed Document](Typed-Document)
 
 ## 概述
 

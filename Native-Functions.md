@@ -7,10 +7,10 @@
 [首页](Home) · [类型与强类型](Types-and-Strong-Typing) · [性能与基准测试](Performance-and-Benchmarks)
 
 > [!IMPORTANT]
-> **`native func`、宿主原生导出与「原生模块」不是同一概念。**
+> **`native func`、脚本原生类型与「扩展包」不是同一概念。**
 > - **`native func`**：脚本里用 `native func` 声明的函数，编译器为其生成 `$native` 入口（见下文）。
-> - **宿主原生导出**：C# `[NativeType]` / `[Export]`，见 [宿主原生导出](Host-Native-Exports)。
-> - **原生模块**：宿主通过 `NativePackages` 启用的 `fs`、`http` 等模块（见 [fs 原生模块](API-fs)、[http 原生模块](API-http)）。
+> - **脚本原生类型**：C# `[NativeType]` / `[Export]`，见 [脚本原生类型](Script-Native-Types)。
+> - **扩展包**：宿主通过 `NativePackages` 启用的 `fs`、`http`（见 [fs 扩展包](API-fs)、[http 扩展包](API-http)）。导入后是脚本模块，但类别是扩展包。
 
 <details>
 <summary>本页目录</summary>
@@ -285,5 +285,5 @@ export native func add(Number a, Number b) Number {
 - [类型与强类型](Types-and-Strong-Typing) — 编译器 flow 分析、shape 与参数注解。
 - [性能与基准测试](Performance-and-Benchmarks) — `FunctionCallLoop`、`NumericLoop` 等基准与编写建议。
 - [HotPatch](API-HotPatch) — 热补丁语义（注意 native 限制）。
-- [fs 原生模块](API-fs) · [http 原生模块](API-http) — 宿主通过 `NativePackages` 选择启用的原生模块（与 `native func` 不同）。
-- [宿主原生导出](Host-Native-Exports) — C# 全局对象的生成适配器与直调。
+- [fs 扩展包](API-fs) · [http 扩展包](API-http) — 宿主通过 `NativePackages` 选择启用的扩展包（与 `native func` 不同）。
+- [脚本原生类型](Script-Native-Types) — 用 C# `[NativeType]` 声明、供脚本使用的 Type 与直调。

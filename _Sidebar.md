@@ -55,14 +55,14 @@
   - [Conv8](API-Conv8)
   - [console](API-console)
   - [HotPatch](API-HotPatch)
-- 可选模块
+- 扩展包
   - [fs](API-fs)
   - [http](API-http)
 
 ### 宿主集成
 
 - [宿主集成](Host-Integration)
-- [宿主原生导出](Host-Native-Exports)
+- [脚本原生类型](Script-Native-Types)
 - [.NET 宿主 API 参考](API-Host-Reference)
 - 引擎与执行
   - [AuroraEngine](API-Host-AuroraEngine)
@@ -98,7 +98,7 @@
   - [MemorySourceResolver](API-Host-MemorySourceResolver)
   - [CompositeScriptSourceResolver](API-Host-CompositeScriptSourceResolver)
   - [SourceSpan](API-Host-SourceSpan)
-- Native 导出
+- 脚本原生类型
   - [NativeTypeAttribute](API-Host-NativeTypeAttribute)
   - [NativePackageAttribute](API-Host-NativePackageAttribute)
   - [ExportAttribute](API-Host-ExportAttribute)
@@ -155,7 +155,7 @@
   - [TypedDocumentOutput](API-Host-TypedDocumentOutput)
   - [TypedDocumentOptions](API-Host-TypedDocumentOptions)
   - [TypedDocumentException](API-Host-TypedDocumentException)
-- 原生模块
+- 扩展包
   - [NativePackages](API-Host-NativePackages)
   - [NativePackagesBuilder](API-Host-NativePackagesBuilder)
   - [NativePackageDefinition](API-Host-NativePackageDefinition)

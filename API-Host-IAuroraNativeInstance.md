@@ -4,7 +4,7 @@
 
 命名空间：`AuroraScript.Runtime.Types`。类型：interface。
 
-[返回 .NET 宿主 API 参考](API-Host-Reference) · [宿主原生导出](Host-Native-Exports)
+[返回 .NET 宿主 API 参考](API-Host-Reference) · [脚本原生类型](Script-Native-Types)
 
 ## 概述
 

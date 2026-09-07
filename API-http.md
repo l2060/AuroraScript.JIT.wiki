@@ -1,6 +1,6 @@
 # http
 
-可选的原生 HTTP 客户端模块，提供同步与回调 API。
+可选的 HTTP 客户端扩展包，提供同步与回调 API。启用后通过 `import` 使用，不是全局对象。
 
 [脚本 API 参考](API-Script-Reference) · [宿主 NativePackages](API-Host-NativePackages)
 

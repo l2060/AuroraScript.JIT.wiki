@@ -4,7 +4,7 @@
 
 命名空间：`AuroraScript.Hosting`。类型：class。
 
-[返回 .NET 宿主 API 参考](API-Host-Reference) · [宿主原生导出](Host-Native-Exports)
+[返回 .NET 宿主 API 参考](API-Host-Reference) · [脚本原生类型](Script-Native-Types)
 
 ## 概述
 
@@ -54,7 +54,7 @@ NativeTypeAttribute(string typeName)
 - 仅含原生字段、getter/setter 或静态导出的类型不生成 `NativePrototype`，可以使用普通 `ScriptObject` 构造函数。
 - 方法默认不可写且不可枚举；可通过 `Writable`、`Enumerable` 显式改变。可写方法不进入 Native 直调目录。
 - 静态工厂返回原生实例时保留具体类型推断与直调。
-- 详见[宿主原生导出](Host-Native-Exports)。
+- 详见[脚本原生类型](Script-Native-Types)。
 
 ## 参见
 

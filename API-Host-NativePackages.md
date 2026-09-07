@@ -1,6 +1,6 @@
 # NativePackages
 
-AuroraScript 随附原生模块的目录。
+AuroraScript 随附扩展包的目录。
 
 命名空间：`AuroraScript.Core`。类型：static class。
 
@@ -8,7 +8,7 @@ AuroraScript 随附原生模块的目录。
 
 ## 概述
 
-随附的原生模块是显式能力。`EngineOptions.Default` 不启用任何模块。仅选择应用所需的文件系统或网络访问，然后在脚本代码中导入已启用的裸路径。
+随附的扩展包是显式能力。`EngineOptions.Default` 不启用任何扩展包。仅选择应用所需的文件系统或网络访问，然后在脚本代码中导入已启用的裸路径。
 
 ```csharp
 using AuroraScript.Core;
@@ -50,7 +50,7 @@ import http from "http";
 
 - 已启用的裸路径在配置的项目源解析器之前解析。
 - 相对导入（如 `./fs` 和 `../http`）仍使用项目源。
-- 原生模块源是依赖项，不会由无参 `BuildAsync()` 枚举为项目入口。
+- 扩展包源是依赖项，不会由无参 `BuildAsync()` 枚举为项目入口。
 - 模块对象在引擎和脚本域之间隔离。
 - 在一个 `EngineOptions` 实例上选择模块不会全局启用它。
 

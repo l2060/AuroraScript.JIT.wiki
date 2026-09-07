@@ -1,6 +1,6 @@
 # EngineOptions
 
-编译器、运行时、优化、输出及可选原生模块的不可变根配置。
+编译器、运行时、优化、输出及可选扩展包的不可变根配置。
 
 命名空间：`AuroraScript`。类型：record。
 
@@ -10,7 +10,7 @@
 
 `EngineOptions` 是不可变 record。从 `Default` 开始，调用 `With...` 方法；每个回调仅修改其构建器，并返回新选项，而不改变原实例。
 
-通过 `Runtime`、`Compiler`、`Optimization` 和 `Output` 读取冻结的子 record。原生模块选择保存在 `Packages` 中，默认为空。应用 NativeType 列在 [`Compiler.NativeTypes`](API-Host-CompilerOptions#nativetypes) 中，默认为空；用 `AddNativeType<T>()`、`WithNativeTypes(...)` 或 `AddNativeTypes(...)` 设置。基础设施 Type 始终参与直调目录并注册到引擎全局。
+通过 `Runtime`、`Compiler`、`Optimization` 和 `Output` 读取冻结的子 record。扩展包选择保存在 `Packages` 中，默认为空。应用 NativeType 列在 [`Compiler.NativeTypes`](API-Host-CompilerOptions#nativetypes) 中，默认为空；用 `AddNativeType<T>()`、`WithNativeTypes(...)` 或 `AddNativeTypes(...)` 设置。基础设施 Type 始终参与直调目录并注册到引擎全局。
 
 ## 快速参考
 
@@ -133,7 +133,7 @@ var output = EngineOptions.Default.Output;
 IReadOnlyList<NativePackageDefinition> Packages
 ```
 
-此引擎已启用的原生模块的不可变快照。[EngineOptions.Default](#default) 包含空列表。
+此引擎已启用的扩展包的不可变快照。[EngineOptions.Default](#default) 包含空列表。
 
 **返回值**
 
@@ -245,7 +245,7 @@ var options = EngineOptions.Default.WithOutput(builder =>
 EngineOptions WithPackages(Action<NativePackagesBuilder> configure)
 ```
 
-返回包含所选原生模块的新选项。现有选择会复制到构建器中，因此后续调用会在先前不可变快照基础上追加，除非使用 `Clear()`。
+返回包含所选扩展包的新选项。现有选择会复制到构建器中，因此后续调用会在先前不可变快照基础上追加，除非使用 `Clear()`。
 
 **参数**
 

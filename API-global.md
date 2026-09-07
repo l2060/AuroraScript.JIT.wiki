@@ -26,7 +26,7 @@ global.getModule(moduleName: string): object|null
 
 返回匹配的模块对象；当名称缺失、为匿名或未在当前脚本域加载时返回 `null`。该调用不会导入或编译源，也绝不会从文件名或路径推导名称。
 
-已启用的原生模块已加载，可按其显式名称返回。未启用的原生模块仍不可用；`global.getModule` 不会授予或启用宿主能力。
+已启用的扩展包已加载，可按其显式名称返回。未启用的扩展包仍不可用；`global.getModule` 不会授予或启用宿主能力。
 
 ```aurorascript
 @module(MAIN);

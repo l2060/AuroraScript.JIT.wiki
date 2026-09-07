@@ -8,7 +8,7 @@
 
 `TDoc` 在 AuroraScript 内解析并生成 TDoc 文本。它保留 TDoc 支持的类型标识，而 [JSON](API-JSON) 面向通用 JSON 互操作，可能将这些类型简化为普通对象、数组或字符串。
 
-`TDoc` 是基础设施 NativeType：`typeof TDoc` 为 `"type"`，`new TDoc()` 失败。全局对象为只读且不可枚举，适用于版本 **4.0.0**。`parse` / `stringify` 由 [宿主原生导出](Host-Native-Exports) 生成；`stringify` 可选参数默认 `indented = false`、`emitTypes = false`。
+`TDoc` 是基础设施 NativeType：`typeof TDoc` 为 `"type"`，`new TDoc()` 失败。全局对象为只读且不可枚举，适用于版本 **4.0.0**。`parse` / `stringify` 由 [脚本原生类型](Script-Native-Types) 生成；`stringify` 可选参数默认 `indented = false`、`emitTypes = false`。
 
 `TDoc` 仅处理字符串与脚本值。文件和 `Stream` I/O 由 [.NET 宿主 API](API-Host-AuroraTypedDocument) 提供。
 
