@@ -2,17 +2,17 @@
 
 可选的原生 HTTP 客户端模块，提供同步与回调 API。
 
-[脚本 API 参考](API-Script-Reference) · [宿主 BuiltInModules](API-Host-BuiltInModules)
+[脚本 API 参考](API-Script-Reference) · [宿主 NativePackages](API-Host-NativePackages)
 
 ## 启用与导入
 
-该模块默认禁用。宿主必须在构造引擎前添加 `BuiltInModules.HttpClient`：
+该模块默认禁用。宿主必须在构造引擎前添加 `NativePackages.HttpClient`：
 
 ```csharp
-using AuroraScript.Runtime.Package;
+using AuroraScript.Core;
 
-var options = EngineOptions.Default.WithBuiltIns(builtIns =>
-    builtIns.Add(BuiltInModules.HttpClient));
+var options = EngineOptions.Default.WithPackages(packages =>
+    packages.Add(NativePackages.HttpClient));
 ```
 
 ```aurorascript

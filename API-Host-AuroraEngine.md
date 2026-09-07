@@ -49,7 +49,7 @@ AuroraEngine(EngineOptions options)
 
 配置为 `null` 时抛出 [AuroraException](API-Host-AuroraException)。
 
-已启用的 [BuiltInModules](API-Host-BuiltInModules) 在构造期间建立索引。引擎将其裸导入命名空间与 `Compiler.SourceResolver` 组合，并在其全局环境中注册新的模块实例；请在构造引擎之前修改选项，而非之后。
+已启用的 [NativePackages](API-Host-NativePackages) 在构造期间建立索引。引擎将其裸导入命名空间与 `Compiler.SourceResolver` 组合，并在其全局环境中注册新的模块实例；请在构造引擎之前修改选项，而非之后。
 
 ```csharp
 var engine = new AuroraEngine(EngineOptions.Default);

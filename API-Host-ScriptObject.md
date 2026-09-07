@@ -48,7 +48,7 @@ protected internal ScriptObject(ScriptObject prototype)
 |---|---|---:|---|
 | `prototype` | `ScriptObject` | 是 | 用于继承属性查找的原型。 |
 
-`[AuroraNativeType]` 含普通实例方法时，生成器会提供冻结的 `NativePrototype`，用户编写的构造函数必须调用 `base(NativePrototype)`。没有普通实例方法时不会生成该成员。
+`[NativeType]` 含普通实例方法时，生成器会提供冻结的 `NativePrototype`，用户编写的构造函数必须调用 `base(NativePrototype)`。没有普通实例方法时不会生成该成员。
 
 
 ## 属性

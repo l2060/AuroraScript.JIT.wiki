@@ -256,7 +256,7 @@ CompilerOptionsBuilder WithNativeTypes(params Type[] nativeTypes)
 
 | 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `nativeTypes` | `Type[]` | 是 | 标有 `[AuroraNativeType]` 的 CLR 类型。 |
+| `nativeTypes` | `Type[]` | 是 | 标有 `[NativeType]` 的 CLR 类型。 |
 
 **返回值**
 
@@ -265,3 +265,46 @@ CompilerOptionsBuilder WithNativeTypes(params Type[] nativeTypes)
 ```csharp
 builder.WithNativeTypes(typeof(StatsSupport), typeof(Vec2));
 ```
+
+类型必须是 sealed 顶层 `ScriptObject`，带 `[NativeType]` 与生成的 `Register`。`[NativePackage]` 类型会被拒绝。
+
+### `AddNativeType`
+
+```csharp
+CompilerOptionsBuilder AddNativeType<T>() where T : ScriptObject
+```
+
+向 catalog 追加一个应用 NativeType。已存在的类型会跳过。
+
+**返回值**
+
+返回同一 `CompilerOptionsBuilder`。
+
+```csharp
+builder.AddNativeType<StatsSupport>().AddNativeType<Vec2>();
+```
+
+### `ClearNativeTypes`
+
+```csharp
+CompilerOptionsBuilder ClearNativeTypes()
+```
+
+清空已选的应用 NativeType。引擎基础设施 Type 仍然可用。
+
+**返回值**
+
+返回同一 `CompilerOptionsBuilder`。
+
+```csharp
+builder.ClearNativeTypes();
+```
+
+### `AddNativeTypes`
+
+```csharp
+CompilerOptionsBuilder AddNativeTypes()
+CompilerOptionsBuilder AddNativeTypes(params Assembly[] assemblies)
+```
+
+扫描程序集中所有可选的 public `[NativeType]`（跳过包类型与引擎基础设施）并追加到 catalog。无参重载扫描调用方程序集。

@@ -8,20 +8,20 @@ NativeType 参与 TDoc 的读写契约。
 
 ## 概述
 
-在 `[AuroraNativeType]` 的 `ScriptObject` 实例类型上实现本接口，并把类型列入 `CompilerOptionsBuilder.WithNativeTypes`。脚本 `tdoc Vec2 { ... }` / `tdoc Vec2 [ ... ]` / `tdoc Flag false` 以及宿主 `TDoc.parse` / `TDoc.stringify` 会直接构造该 NativeType，而不是 `ClrInstanceObject`。
+在 `[NativeType]` 的 `ScriptObject` 实例类型上实现本接口，并把类型列入 `CompilerOptionsBuilder.WithNativeTypes`。脚本 `tdoc Vec2 { ... }` / `tdoc Vec2 [ ... ]` / `tdoc Flag false` 以及宿主 `TDoc.parse` / `TDoc.stringify` 会直接构造该 NativeType，而不是 `ClrInstanceObject`。
 
-类型名前缀来自 `[AuroraNativeType]`，经引擎 catalog 解析。构造由 NativeType 生成器补上：无用户构造函数时生成无参构造，否则生成 `CreateTypedDocument()`。仅当空实例需要额外初始化时才手写该工厂。
+类型名前缀来自 `[NativeType]`，经引擎 catalog 解析。构造由 NativeType 生成器补上：无用户构造函数时生成无参构造，否则生成 `CreateTypedDocument()`。仅当空实例需要额外初始化时才手写该工厂。
 
 下面的类型只导出原生字段，因此不生成 `NativePrototype`。如果同一类型还导出普通实例方法，用户编写的每个构造函数必须显式调用 `base(NativePrototype)`；生成器创建的 TDoc 构造路径会自动使用该原型。
 
 ```csharp
-[AuroraNativeType("Vec2")]
+[NativeType("Vec2")]
 public sealed partial class Vec2 : ScriptObject, INativeTypedDocument
 {
-    [AuroraExport("x")] public double X;
-    [AuroraExport("y")] public double Y;
+    [Export("x")] public double X;
+    [Export("y")] public double Y;
 
-    [AuroraExport]
+    [Export]
     public Vec2(double x, double y)
     {
         X = x;
@@ -59,12 +59,12 @@ public sealed partial class Vec2 : ScriptObject, INativeTypedDocument
 标量形态用 `WriteValue`：
 
 ```csharp
-[AuroraNativeType("Flag")]
+[NativeType("Flag")]
 public sealed partial class Flag : ScriptObject, INativeTypedDocument
 {
-    [AuroraExport("value")] public bool Value;
+    [Export("value")] public bool Value;
 
-    [AuroraExport]
+    [Export]
     public Flag(bool value) => Value = value;
 
     public void WriteTypedDocument(ref TypedDocumentOutput output) =>

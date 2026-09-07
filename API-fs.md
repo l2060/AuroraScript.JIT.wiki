@@ -2,17 +2,17 @@
 
 可选的原生文件系统模块。
 
-[脚本 API 参考](API-Script-Reference) · [宿主 BuiltInModules](API-Host-BuiltInModules)
+[脚本 API 参考](API-Script-Reference) · [宿主 NativePackages](API-Host-NativePackages)
 
 ## 启用与导入
 
-该模块默认禁用。宿主必须在构造引擎前添加 `BuiltInModules.FileSystem`：
+该模块默认禁用。宿主必须在构造引擎前添加 `NativePackages.FileSystem`：
 
 ```csharp
-using AuroraScript.Runtime.Package;
+using AuroraScript.Core;
 
-var options = EngineOptions.Default.WithBuiltIns(builtIns =>
-    builtIns.Add(BuiltInModules.FileSystem));
+var options = EngineOptions.Default.WithPackages(packages =>
+    packages.Add(NativePackages.FileSystem));
 ```
 
 脚本代码随后导入裸模块路径。`fs` 是导入别名，不是全局对象。

@@ -55,7 +55,7 @@ enabled = true
 
 ## 推荐工作流
 
-1. 先阅读 `aurora://docs/script-best-practices` 和 `aurora://schema/runtime-api`。生成宿主 C# Type 时再读 `aurora://docs/host-integration` 与 `aurora://schema/host-api` 中的 `[AuroraNativeType]` / `[AuroraExport]` / `INativeTypedDocument`，并用 `WithNativeTypes` 选出应用类型。脚本契约使用 `declare type`，不要使用 `declare class`。
+1. 先阅读 `aurora://docs/script-best-practices` 和 `aurora://schema/runtime-api`。生成宿主 C# Type 时再读 `aurora://docs/host-integration` 与 `aurora://schema/host-api` 中的 `[NativeType]` / `[Export]` / `INativeTypedDocument`，并用 `WithNativeTypes` 选出应用类型。脚本契约使用 `declare type`，不要使用 `declare class`。
 2. 使用 `aurora_search_runtime_api` 或 `aurora_get_runtime_api`，而非猜测 API 名称。
 3. 用 `aurora_check_script` 或 `aurora_check_file` 检查生成的代码。
 4. 仅在需要结果、stdout 或 stderr 时使用运行工具。模块模式下，已编译图必须包含与工具 `moduleName` 匹配的显式 `@module` 名称；通常为入口模块。

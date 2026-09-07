@@ -51,7 +51,7 @@ return config.name; // "Aurora"
 
 `string` — JSON 文本。
 
-NativeType 实例按运行时可枚举属性输出：包含 `[AuroraExport]` Native 字段和动态添加的可枚举属性，不包含 Native 方法。此行为不使用 `INativeTypedDocument` 的 TDoc 契约。
+NativeType 实例按运行时可枚举属性输出：包含 `[Export]` Native 字段和动态添加的可枚举属性，不包含 Native 方法。此行为不使用 `INativeTypedDocument` 的 TDoc 契约。
 
 > [!WARNING]
 > 循环引用无法序列化，会触发运行时错误。序列化前请打破循环。

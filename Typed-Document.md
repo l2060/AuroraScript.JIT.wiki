@@ -226,7 +226,7 @@ var user = tdoc.Deserialize("User { String Name \"Hanks\", Number Age 18 }");
 
 ## NativeType
 
-`[AuroraNativeType]` 实例类型实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 并列入 `WithNativeTypes` 后，可像内置类型一样参与 TDoc：
+`[NativeType]` 实例类型实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 并列入 `WithNativeTypes` 后，可像内置类型一样参与 TDoc：
 
 ```text
 Vec2 [3,4]

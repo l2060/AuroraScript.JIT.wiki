@@ -105,7 +105,7 @@ export func bagName() {
 }
 ```
 
-带 `as NativeType` 的名称在每个使用它的函数入口加载一次（`UserState` 字段 + `castclass`），随后走原生字段与方法。未标注类型的 `context` 保持动态属性访问。`as` 后的类型必须是已列入 `WithNativeTypes` 的 **public** `[AuroraNativeType]`。`export native func player() UserState` 的 `$native` 入口返回 CLR `UserState`；已证明的调用点直接调用成员，只有 `$typed` 壳层才装箱为 `ScriptDatum`。上下文名不能 `export`；同名参数或局部会遮蔽它。语言不再提供 `$state`。
+带 `as NativeType` 的名称在每个使用它的函数入口加载一次（`UserState` 字段 + `castclass`），随后走原生字段与方法。未标注类型的 `context` 保持动态属性访问。`as` 后的类型必须是已用 `WithNativeTypes` / `AddNativeType` 选出的 `[NativeType]`。`export native func player() UserState` 的 `$native` 入口返回 CLR `UserState`；已证明的调用点直接调用成员，只有 `$typed` 壳层才装箱为 `ScriptDatum`。上下文名不能 `export`；同名参数或局部会遮蔽它。语言不再提供 `$state`。
 
 ## 变量、常量与作用域
 
@@ -423,7 +423,7 @@ using var domain = engine.CreateDomain(global =>
 - 不能同时包含 `@module`、`import`、`include` 或 `export`。
 - `declare var/const` 接受一个简单名称，无初始化器或解构。
 - `declare func` 描述宿主回调并以 `;` 结尾。
-- `declare type` 描述 `[AuroraNativeType]`：仅静态成员且无 `constructor` 的 Type 不可 `new`。
+- `declare type` 描述 `[NativeType]`：仅静态成员且无 `constructor` 的 Type 不可 `new`。
 - 不要将 `declare` 放在普通模块内。
 
 宿主用户状态通过模块级 [`context`](#执行上下文) 绑定，不再使用 `$state`。可变 arity 使用 rest 参数，而不是 `$args`。

@@ -99,9 +99,10 @@
   - [CompositeScriptSourceResolver](API-Host-CompositeScriptSourceResolver)
   - [SourceSpan](API-Host-SourceSpan)
 - Native 导出
-  - [AuroraNativeTypeAttribute](API-Host-AuroraNativeTypeAttribute)
-  - [AuroraExportAttribute](API-Host-AuroraExportAttribute)
-  - [AuroraReceiverExportAttribute](API-Host-AuroraReceiverExportAttribute)
+  - [NativeTypeAttribute](API-Host-NativeTypeAttribute)
+  - [NativePackageAttribute](API-Host-NativePackageAttribute)
+  - [ExportAttribute](API-Host-ExportAttribute)
+  - [ReceiverExportAttribute](API-Host-ReceiverExportAttribute)
   - [AuroraExportValueKind](API-Host-AuroraExportValueKind)
   - [AuroraParamAttribute](API-Host-AuroraParamAttribute)
   - [AuroraGeneratedExportAttribute](API-Host-AuroraGeneratedExportAttribute)
@@ -155,9 +156,9 @@
   - [TypedDocumentOptions](API-Host-TypedDocumentOptions)
   - [TypedDocumentException](API-Host-TypedDocumentException)
 - 内置模块
-  - [BuiltInModules](API-Host-BuiltInModules)
-  - [BuiltInModulesBuilder](API-Host-BuiltInModulesBuilder)
-  - [BuiltInModuleDefinition](API-Host-BuiltInModuleDefinition)
+  - [NativePackages](API-Host-NativePackages)
+  - [NativePackagesBuilder](API-Host-NativePackagesBuilder)
+  - [NativePackageDefinition](API-Host-NativePackageDefinition)
 - 序列化与调试
   - [ScriptJsonSerializer](API-Host-ScriptJsonSerializer)
   - [StandardScriptJsonSerializer](API-Host-StandardScriptJsonSerializer)

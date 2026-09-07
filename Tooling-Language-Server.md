@@ -35,7 +35,7 @@ declare func HOST_ADD(left, right);
 declare const HOST_NAME;
 ```
 
-捆绑的运行时 API 目录也描述可选的 `fs` 和 `http` 模块。裸导入如 `import files from "fs";` 解析编辑器元数据而不产生缺失文件诊断，并提供别名感知的补全、悬停、签名帮助和内置定义文档。这仅是工具元数据；嵌入宿主仍须在 `EngineOptions.BuiltIns` 中启用模块才能执行。
+捆绑的运行时 API 目录也描述可选的 `fs` 和 `http` 模块。裸导入如 `import files from "fs";` 解析编辑器元数据而不产生缺失文件诊断，并提供别名感知的补全、悬停、签名帮助和内置定义文档。这仅是工具元数据；嵌入宿主仍须在 `EngineOptions.Packages` 中启用模块才能执行。
 
 ## 可用能力
 

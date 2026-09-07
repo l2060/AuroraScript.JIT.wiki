@@ -10,7 +10,7 @@
 
 `EngineOptions` 是不可变 record。从 `Default` 开始，调用 `With...` 方法；每个回调仅修改其构建器，并返回新选项，而不改变原实例。
 
-通过 `Runtime`、`Compiler`、`Optimization` 和 `Output` 读取冻结的子 record。原生模块选择保存在 `BuiltIns` 中，默认为空。应用 NativeType 列在 [`Compiler.NativeTypes`](API-Host-CompilerOptions#nativetypes) 中，默认为空；用 `WithCompiler(c => c.WithNativeTypes(...))` 设置。基础设施 Type 始终参与直调目录并注册到引擎全局。
+通过 `Runtime`、`Compiler`、`Optimization` 和 `Output` 读取冻结的子 record。原生模块选择保存在 `Packages` 中，默认为空。应用 NativeType 列在 [`Compiler.NativeTypes`](API-Host-CompilerOptions#nativetypes) 中，默认为空；用 `AddNativeType<T>()`、`WithNativeTypes(...)` 或 `AddNativeTypes(...)` 设置。基础设施 Type 始终参与直调目录并注册到引擎全局。
 
 ## 快速参考
 
@@ -127,20 +127,20 @@ OutputOptions Output
 var output = EngineOptions.Default.Output;
 ```
 
-### `BuiltIns`
+### `Packages`
 
 ```csharp
-IReadOnlyList<BuiltInModuleDefinition> BuiltIns
+IReadOnlyList<NativePackageDefinition> Packages
 ```
 
 此引擎已启用的原生模块的不可变快照。[EngineOptions.Default](#default) 包含空列表。
 
 **返回值**
 
-返回 [BuiltInModuleDefinition](API-Host-BuiltInModuleDefinition) 的只读列表。
+返回 [NativePackageDefinition](API-Host-NativePackageDefinition) 的只读列表。
 
 ```csharp
-var hasNativeCapabilities = EngineOptions.Default.BuiltIns.Count != 0; // false
+var hasNativeCapabilities = EngineOptions.Default.Packages.Count != 0; // false
 ```
 
 ## 方法
@@ -239,10 +239,10 @@ var options = EngineOptions.Default.WithOutput(builder =>
     builder.AssemblyFile = "generated/AuroraScripts.dll");
 ```
 
-### `WithBuiltIns`
+### `WithPackages`
 
 ```csharp
-EngineOptions WithBuiltIns(Action<BuiltInModulesBuilder> configure)
+EngineOptions WithPackages(Action<NativePackagesBuilder> configure)
 ```
 
 返回包含所选原生模块的新选项。现有选择会复制到构建器中，因此后续调用会在先前不可变快照基础上追加，除非使用 `Clear()`。
@@ -251,19 +251,19 @@ EngineOptions WithBuiltIns(Action<BuiltInModulesBuilder> configure)
 
 | 名称 | 类型 | 必需 | 说明 |
 |---|---|---:|---|
-| `configure` | `Action<BuiltInModulesBuilder>` | 是 | 接收 [BuiltInModulesBuilder](API-Host-BuiltInModulesBuilder) 的回调。 |
+| `configure` | `Action<NativePackagesBuilder>` | 是 | 接收 [NativePackagesBuilder](API-Host-NativePackagesBuilder) 的回调。 |
 
 **返回值**
 
 返回新的 `EngineOptions`。
 
 ```csharp
-using AuroraScript.Runtime.Package;
+using AuroraScript.Core;
 
-var options = EngineOptions.Default.WithBuiltIns(builtIns =>
+var options = EngineOptions.Default.WithPackages(packages =>
 {
-    builtIns.Add(BuiltInModules.FileSystem);
-    builtIns.Add(BuiltInModules.HttpClient);
+    packages.Add(NativePackages.FileSystem);
+    packages.Add(NativePackages.HttpClient);
 });
 ```
 
