@@ -160,6 +160,8 @@ return precise.millisecond; // 666
 | --- | --- | --- | --- |
 | `format` | `string` | 否 | .NET 日期格式字符串。省略时使用宿主 `Runtime.DateTimeFormat`。 |
 
+省略参数时，普通调用、类型已知的直调和动态调用均使用当前调用引擎的配置。显式传入脚本 `null` 保留原有字符串转换行为，格式字符串为 `"null"`。
+
 **返回值**
 
 `string` — 格式化后的日期文本。

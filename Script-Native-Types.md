@@ -18,6 +18,7 @@
 - [何时使用](#何时使用)
 - [声明 Type](#声明-type)
 - [可实例化的原生 Type](#可实例化的原生-type)
+- [直接导出 CLR 属性](#直接导出-clr-属性)
 - [NativeType 与 TDoc](#nativetype-与-tdoc)
 - [Core 签名](#core-签名)
 - [直调与适配器](#直调与适配器)
@@ -126,6 +127,24 @@ return vec.length();
 静态 `[Export]` 方法与 `public static readonly double` 常量挂在生成的 Type 上（例如 `Vec2.Type`）。返回 `Vec2` 的静态工厂会保留具体原生类型证明。
 
 脚本用 `context player as Vec2;` 把当前 `ScriptContext.UserState` 证明为该实例类型。每个使用该名称的函数入口加载一次并缓存。`export native func current() Vec2` 的 `$native` 返回 CLR `Vec2`；已证明的调用点不再经过 `ScriptDatum.FromObject` / `ToObject`。类型必须是 **public** 并列入 `WithNativeTypes`。
+
+## 直接导出 CLR 属性
+
+已有 public 实例属性时，将 `[Export]` 放到 `get` 访问器上即可，无需再写转发用的 Core 方法：
+
+```csharp
+public int Count
+{
+    [Export("count", IsGetter = true)]
+    get => _count;
+}
+```
+
+目前不支持把 `[Export]` 放在属性声明上。getter 必须无参数、无 context 前缀，返回类型属于生成器支持的类型。显式填写脚本成员名；生成器将 CLR `get_Count` 记录为入口，类型已证明的读取直接调用它，动态读取沿用生成的适配器。`IsSetter` 仍用于一个必需参数且返回 `void` 的实例方法。
+
+内置 Date 的 `Year`、`Month`、`Day`、`Hour`、`Minute`、`Second`、`Millisecond`、`DayOfYear` 均采用此方式，已移除对应 `*Core()` 包装器。Date 保留已有动态适配器及冻结原型上的 getter。`DayOfWeekCore`、`TicksCore` 仍负责枚举/整数到脚本 Number 的转换，不能直接用不同返回类型的 CLR 属性替换。
+
+减少包装器的明确收益是减少重复实现；原来的简单方法可能被 JIT 内联，因此不承诺固定的运行性能提升。
 
 ## NativeType 与 TDoc
 
@@ -243,6 +262,8 @@ declare type Vec2 {
 引擎始终注册 `Math`、`JSON`、`TDoc`、`console`、`Conv8` 和 `HotPatch` 为基础设施 Type，不必列入 `WithNativeTypes`。`typeof` 为 `"type"`；没有导出构造函数时 `new Math()` / `new console()` / `new Conv8()` 失败。
 
 `Math.max` / `Math.min` 使用 `params double[]`，因此始终走适配器；`Math.abs` 与 `Math.PI` 在未遮蔽且类型已证明时可直调或 `ldsfld`。`Conv8` 的固定参数读写在 `UInt8Array` 与整数偏移已证明时可直调 Core。
+
+`console.log` 复用普通导出重载选择：原始类型实参可选择对应 CLR 重载，一个或两个未知类型实参可直调 `ScriptDatum` 重载。spread 或不支持的参数形状仍使用共享动态适配器。
 
 ## 后续步骤
 

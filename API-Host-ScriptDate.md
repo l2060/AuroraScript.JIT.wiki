@@ -10,6 +10,10 @@
 
 基于 `DateTimeOffset` 的脚本日期包装器。
 
+`Year`、`Month`、`Day`、`Hour`、`Minute`、`Second`、`Millisecond`、`DayOfYear` 的 `get` 访问器直接标注 `[Export(..., IsGetter = true)]`，对应 `*Core()` 转发方法已移除。已证明类型的脚本读取直接调用 CLR getter；动态读取保留现有适配器和冻结原型，脚本返回值仍为 Number。
+
+`DayOfWeekCore()` 和 `TicksCore()` 保留，负责枚举及整数到脚本 Number 的转换。CLR 调用方继续使用 `DayOfWeek`、`Ticks` 属性。
+
 ## 快速参考
 
 `ScriptDate` 的最小用法。
@@ -18,7 +22,7 @@
 var date = new ScriptDate(
     new DateTimeOffset(2026, 8, 19, 0, 0, 0, TimeSpan.Zero));
 
-Console.WriteLine(date.Format("yyyy-MM-dd")); // 2026-08-19
+Console.WriteLine(date.FormatCore("yyyy-MM-dd")); // 2026-08-19
 ```
 
 ## 构造函数
@@ -255,18 +259,33 @@ long Ticks
 
 ## 方法
 
-### `Format`
+### `FormatCore`
 
 ```csharp
-string Format(string format = null)
+string FormatCore(string format = null)
 ```
 
 **参数**
 
 | 名称 | 类型 | 必填 | 描述 |
 |---|---|---:|---|
-| `format` | `string` | 否 | 签名所需的 `string` 参数。 |
+| `format` | `string` | 否 | CLR 日期格式；此辅助方法没有引擎上下文。 |
 
 **返回值**
 
 返回 `string`。
+
+### `ToStringCore`
+
+```csharp
+string ToStringCore(ScriptContext ctx, string format = null)
+```
+
+脚本 `date.toString` 的导出入口。省略格式时读取 `ctx.Engine.Options.Runtime.DateTimeFormat`；直调和动态调用统一使用调用时的引擎配置。显式脚本 `null` 沿用原有字符串转换，得到格式字符串 `"null"`。
+
+| 名称 | 类型 | 必填 | 描述 |
+|---|---|---:|---|
+| `ctx` | `ScriptContext` | 是 | 当前调用上下文，由脚本运行时传入。 |
+| `format` | `string` | 否 | CLR 格式；为 CLR `null` 时使用引擎格式。 |
+
+返回格式化后的 `string`。

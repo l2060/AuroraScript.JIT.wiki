@@ -69,6 +69,8 @@ export func run() {
 
 `import` 将本地别名绑定到导出的模块对象。别名不是依赖的文件名或 `@module` 名称，且仅导出声明可见。`include` 不同：它将另一源文件合并到当前模块，而非创建模块对象。
 
+从模块外读取或调用未导出的成员，结果为 `null`。点访问、下标访问和 spread 调用均遵循此规则；调用实参仍求值，隐藏函数体不会执行。普通 `null()` 调用仍然报错。
+
 当前语法不提供命名导入花括号、default export 或通配符导入。请使用导入的模块对象及其导出成员。
 
 两种形式必须出现在模块顶部，位于变量和函数之前。路径由宿主的 Source Resolver 解析；使用 `/` 并省略 `.as`，除非自定义扩展名需要：
@@ -430,7 +432,7 @@ using var domain = engine.CreateDomain(global =>
 
 ## Module 还是 CompileBlock？
 
-源包含 `@module`、import/include、模块级声明、导出函数，或宿主将构建一次并重复调用时，使用完整模块：
+源包含 `@module`、include、模块级声明、导出函数，或需要从源码加载依赖时，使用完整模块：
 
 ```aurorascript
 @module(MAIN);
@@ -451,7 +453,9 @@ for (var i = 0; i < count; i++) {
 return total;
 ```
 
-Compile block 不支持 `@module`、`@global();`、`import`、`include`、`export` 或 `declare`。宿主将 `values` 等名称作为参数提供，块通常应以 `return` 结尾。
+Compile block 不支持 `@module`、`@global();`、`include`、`export` 或 `declare`。宿主将 `values` 等名称作为参数提供，块通常应以 `return` 结尾。
+
+宿主设置 `CompileBlockOptions.Domain` 后，块可在开头 import 该域已加载的用户模块和已启用扩展包。块保持函数体，不加载依赖源码或初始化模块。native/const 成员可静态绑定，普通可变成员动态调用；块固定绑定该域。示例及依赖变更规则见 [CompiledBlock](API-Host-CompiledBlock)。
 
 ## 后续步骤
 

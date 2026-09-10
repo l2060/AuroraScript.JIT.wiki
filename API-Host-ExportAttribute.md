@@ -1,6 +1,6 @@
 # ExportAttribute
 
-标记由源生成器公开到脚本的普通 Core 方法、构造函数、NativeType 实例字段或静态数值常量。
+标记由源生成器公开到脚本的普通 Core 方法、CLR 实例属性的 get 访问器、构造函数、NativeType 实例字段或静态数值常量。
 
 命名空间：`AuroraScript.Hosting`。类型：class。
 
@@ -14,6 +14,18 @@ CLR static Core 始终属于脚本 Type 对象，CLR instance Core 属于脚本�
 [Export("abs", MatchFailure.ReturnNaN)]
 public static double AbsCore(double value) => Math.Abs(value);
 ```
+
+已有 CLR 属性可以直接导出 getter：
+
+```csharp
+public int Count
+{
+    [Export("count", IsGetter = true)]
+    get => _count;
+}
+```
+
+特性必须放在 `get` 上，不能放在属性声明上。类型已证明时直调 `get_Count`，动态访问使用适配器；无需转发用的 `CountCore()`。迁移时必须保留脚本返回类型和转换语义。
 
 ## 构造函数
 
@@ -30,7 +42,7 @@ ExportAttribute(string scriptName, MatchFailure failure)
 - `string ScriptName` — 脚本成员名；Core 方法省略时从方法名推断。
 - `MatchFailure Failure` — 动态参数转换失败时的行为。
 - `string DynamicAdapter` — 已有动态适配器名。指定后不再自动生成动态包装器；同名固定参数重载必须共享一个显式适配器。
-- `bool IsGetter` — 将零参数实例 Core 导出为属性 getter。
+- `bool IsGetter` — 将零参数、无 context 的实例 Core 或 CLR get 访问器导出为属性 getter。
 - `bool IsSetter` — 将一个必需参数且返回 `void` 的实例 Core 导出为同名属性 setter。
 - `bool Writable` — 是否允许脚本改写导出的成员槽。
 - `bool Enumerable` — 是否在属性枚举中包含该成员。

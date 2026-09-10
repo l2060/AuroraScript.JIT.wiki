@@ -144,6 +144,12 @@ export func add() {
 
 引擎始终提供 `Math`、`JSON`、`TDoc`、`console`、`Conv8` 和 `HotPatch`。`typeof` 为 `"type"`。`Conv8` 只在 [`UInt8Array`](API-UInt8Array) 上做二进制读写，见 [Conv8](API-Conv8)。
 
+## 轻量代码块与已有模块
+
+`CompileBlock` 接受直接执行的函数体。设置 `CompileBlockOptions.Domain` 后，可在块开头 import 该域已加载的用户模块或已启用扩展包；它不会创建运行时模块、加载依赖源码或重复初始化。native/const 成员可静态绑定，可变成员沿用动态访问。
+
+带 import 的块固定绑定编译时的域；依赖被替换或已绑定的静态成员发生变化时应重新编译。用法见 [CompileBlockOptions](API-Host-CompileBlockOptions)，调用和释放规则见 [CompiledBlock](API-Host-CompiledBlock)。
+
 ## 按源路径热补丁
 
 热补丁通过确切的解析后完整路径定位已加载模块，从不通过 `@module` 名称。因此宿主字符串重载需要绝对文件路径或配置 Source Resolver 下的虚拟完整路径。脚本侧 `HotPatch.replace` 和 `HotPatch.incremental` 可省略路径以补丁当前模块，或从当前模块的 `Source.FullPath` 目录解析相对路径。

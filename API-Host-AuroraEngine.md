@@ -193,7 +193,7 @@ CompiledBlock CompileBlock(string source, CompileBlockOptions options = null)
 |---|---|---:|---|
 | `source` | `string` | 是 | 语句体，而非模块源。 |
 | `parameters` | `string[]` | 是 | 作为局部变量暴露的位置参数名。第一个重载使用。 |
-| `options` | `CompileBlockOptions` | 否 | 块选项，包括参数名和诊断源名称。 |
+| `options` | `CompileBlockOptions` | 否 | 参数名、源位置，以及导入已有依赖所绑定的域。 |
 
 **返回值**
 
@@ -201,8 +201,9 @@ CompiledBlock CompileBlock(string source, CompileBlockOptions options = null)
 
 **行为**
 
-- `CompileBlock` 仅接受语句体，不接受模块语法。
-- `CompileBlock` 不支持 `@module`、`@global()`、`import`、`include`、`export` 或 `declare`。
+- `CompileBlock` 接受轻量函数体，可在开头 import 指定域中已经加载的用户模块或已启用扩展包，不创建运行时模块或重复初始化依赖。
+- import 需要同一引擎创建的 `CompileBlockOptions.Domain`；相对路径按 `BaseDirectory` 和 `SourceName` 解析，依赖缺失时编译报错。
+- `CompileBlock` 不支持 `@module`、`@global()`、`include`、`export` 或 `declare`。调用与生命周期规则见 [CompiledBlock](API-Host-CompiledBlock)。
 
 ```csharp
 using var block = engine.CompileBlock("return left + right;", ["left", "right"]);
