@@ -68,7 +68,7 @@ http.requestAsync(
     method: string,
     url: string,
     options?: HttpRequestOptions,
-    callback: function
+    callback: HttpCallback
 ): boolean
 ```
 
@@ -83,9 +83,9 @@ http.get(url: string, options?: HttpRequestOptions): HttpResponse
 http.delete(url: string, options?: HttpRequestOptions): HttpResponse
 http.head(url: string, options?: HttpRequestOptions): HttpResponse
 
-http.getAsync(url: string, options?: HttpRequestOptions, callback: function): boolean
-http.deleteAsync(url: string, options?: HttpRequestOptions, callback: function): boolean
-http.headAsync(url: string, options?: HttpRequestOptions, callback: function): boolean
+http.getAsync(url: string, options?: HttpRequestOptions, callback: HttpCallback): boolean
+http.deleteAsync(url: string, options?: HttpRequestOptions, callback: HttpCallback): boolean
+http.headAsync(url: string, options?: HttpRequestOptions, callback: HttpCallback): boolean
 ```
 
 支持 body 的动词辅助方法：

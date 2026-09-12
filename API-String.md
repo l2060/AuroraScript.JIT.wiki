@@ -368,7 +368,7 @@ return "a1b2".matchAll(new Regex("[0-9]", "g")).length; // 2
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
 | `pattern` | `string` or `regex` | Yes | 要匹配的字面文本或 [Regex](API-Regex) 实例。 |
-| `replacement` | `string` or `function` | Yes | 替换文本，或为每次匹配产生替换的回调。 |
+| `replacement` | `string` or `StringReplaceCallback` | Yes | 替换文本，或为每次匹配产生替换的回调。 |
 
 **Returns**
 

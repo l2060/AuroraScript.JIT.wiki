@@ -182,7 +182,7 @@ return map.get("count"); // 3
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
 | `key` | `any` | Yes | 查找键。 |
-| `value` | `any` | Yes | 键缺失时要插入的值，或接收键并产生值的回调。 |
+| `value` | `any` or `HashMapValueFactory` | Yes | 键缺失时要插入的值，或接收键并产生值的回调。 |
 
 **Returns**
 

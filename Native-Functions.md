@@ -58,7 +58,7 @@ AuroraScript 的普通 `func` 使用灵活的 `ScriptDatum` 调用约定：参�
 
 ## 语法与 ABI 契约
 
-`native` 是**上下文关键字**：仅修饰模块作用域的 `func` / `function` 声明；在其他位置仍是合法标识符。
+`native` 是**上下文关键字**：仅修饰模块作用域的 `func` 声明；在其他位置仍是合法标识符。
 
 ```aurorascript
 @module(MATH);
@@ -89,7 +89,7 @@ export func run() Number {
 | --- | --- |
 | 模块作用域 | 仅模块顶层；不能嵌套在块或另一函数内。 |
 | 显式返回类型 | 必须写返回契约。过程使用上下文类型 `void`；否则写 `Number`、`Boolean`、`String`、`Object`、数组类型等。省略会编译失败。 |
-| `void` | 仅用于 native 函数返回。直调语句不物化结果；动态 / 导出 / 取值调用观察到 `null`。`void` 不是 `Null` 的别名，也不能写在普通 `func`、参数、字段或 `as` 上。 |
+| `void` | 用于 native 函数或方法类型返回。直调语句不物化结果；动态 / 导出 / 取值调用观察到 `null`。`void` 不是 `Null` 的别名，也不能写在普通 `func`、参数、字段或 `as` 上。 |
 | 显式参数类型 | 参数类型决定原生槽位；未声明类型的参数走 `ScriptDatum`。 |
 | 尾部常量默认值 | 允许编译器可折叠的尾部原始默认值；显式类型必须与默认值精确匹配（`Number`、`Boolean`、`String`、`Null`）。 |
 | 无 rest / `$args` | 签名不能使用 `...rest` 或 `$args`。 |
@@ -164,6 +164,12 @@ export native func weighted(Number value, Object options) Number {
 
 即使被调函数是 `native func`，**调用方**仍须在每个实参上满足类型证明，才会走直接 `$native` 路径。把 packed array 存入普通 `Object` 再读回，会擦除元素类型，调用回退到动态壳层——这与 [性能与基准测试](Performance-and-Benchmarks) 中的「强类型路径」建议一致。
 
+### 方法值的原生直调
+
+[`type Name(...)` 方法类型](Types-and-Strong-Typing#方法类型type-name) 为一等方法值声明调用约定。强方法类型上下文中的兼容非捕获 lambda 或具名 `func` 会生成并缓存强类型委托；调用点检查闭包与委托签名后直接调用原生入口。该入口保持闭包帧进入/离开语义，异常路径也会恢复调用帧。捕获 lambda 与无法证明签名兼容的值使用普通 `ScriptDatum` 调用。
+
+方法值原生入口由强方法类型上下文推导，无单独的 `native (...) =>` lambda 语法。
+
 ## 函数体内的动态边界
 
 Native 函数**不是**「整函数静态类型化」：
@@ -188,7 +194,6 @@ Native 函数**不是**「整函数静态类型化」：
 | **必须声明返回类型** | 无返回类型注解的 native 声明被拒绝。过程写 `void`。 |
 | **仅正常构建** | 修改 native 函数需重新 `BuildAsync`，不能靠运行时补丁。 |
 | **非全局优化开关** | 没有「自动把普通 func 提升为 native」的引擎选项；必须显式写 `native func`。 |
-| **函数注解已移除** | 4.0 不再支持 `@directCall` 等函数注解；请改用 `native func`。 |
 
 ## 与普通 `func` 的对比
 

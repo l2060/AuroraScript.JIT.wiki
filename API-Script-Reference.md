@@ -14,6 +14,7 @@
 - [序列化与类型化文档](#序列化与类型化文档)
 - [运行时与工具](#运行时与工具)
 - [可选扩展包](#可选扩展包)
+- [内置方法类型](#内置方法类型)
 
 ## 核心值与对象
 
@@ -98,6 +99,21 @@
 | [http](API-http) | `import http from "http";` | 缓冲式同步 HTTP 与异步 error-first 回调请求。 |
 
 即使启用了 `fs` 扩展包，像 `./fs` 这样的相对导入仍属于项目模块。
+
+## 内置方法类型
+
+内置 API 的回调参数使用命名方法类型描述契约。语言服务按 `declare type` 形式展示它们，悬停与转到定义都会给出完整签名。
+
+| 方法类型 | 签名 | 使用位置 |
+| --- | --- | --- |
+| `ArrayMapCallback` | `declare type ArrayMapCallback(Object value, Number index) Object;` | [`Array.from`](API-Array)、[`array.map`](API-Array) |
+| `ArrayPredicateCallback` | `declare type ArrayPredicateCallback(Object value, Number index) Boolean;` | [`array.find`](API-Array)、`findIndex`、`findLast`、`findLastIndex`、`filter`、`some`、`every` |
+| `ArrayReduceCallback` | `declare type ArrayReduceCallback(Object accumulator, Object value, Number index) Object;` | [`array.reduce`](API-Array) |
+| `StringReplaceCallback` | `declare type StringReplaceCallback(...Object arguments) String;` | [`text.replace`](API-String) |
+| `HashMapValueFactory` | `declare type HashMapValueFactory(Object key) Object;` | [`map.getOrInsert`](API-HashMap) |
+| `HttpCallback` | `declare type HttpCallback(Object error, HttpResponse response) Object;` | [`http.requestAsync`](API-http) 及 `getAsync`、`postAsync`、`putAsync`、`patchAsync`、`deleteAsync`、`headAsync` |
+
+这些名称描述内置 API 期望的回调形状，不能直接写进脚本的类型注解。要为自己的回调参数建立强类型契约，请在模块中声明方法类型：`type Name(Type parameter) ReturnType;`，跨模块使用时加 `export`，宿主注入的全局回调则在 `@global()` 文件中写 `declare type Name(...) ReturnType;`。详见[类型与强类型](Types-and-Strong-Typing#方法类型type-name)。
 
 ## 说明
 

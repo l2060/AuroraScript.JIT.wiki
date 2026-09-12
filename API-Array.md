@@ -131,7 +131,7 @@ return items; // [1, null, null]
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
 | `iterable` | `object` | Yes | 要复制的可迭代值。 |
-| `callback` | `function` | No | 应用于每项的映射函数，调用形式为 `callback(value, index)`。 |
+| `callback` | `ArrayMapCallback` | No | 应用于每项的映射函数，调用形式为 `callback(value, index)`。 |
 
 **Returns**
 
@@ -455,7 +455,7 @@ return ["a", "b", "c"].join("-"); // a-b-c
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`；首个真值结果选中该项。 |
+| `callback` | `ArrayPredicateCallback` | Yes | 谓词，调用形式为 `callback(value, index)`；首个真值结果选中该项。 |
 
 **Returns**
 
@@ -473,7 +473,7 @@ return [1, 4, 7].find(value => value > 3); // 4
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `ArrayPredicateCallback` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
 **Returns**
 
@@ -491,7 +491,7 @@ return [1, 4, 7].findIndex(value => value > 3); // 1
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `ArrayPredicateCallback` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
 **Returns**
 
@@ -509,7 +509,7 @@ return [1, 4, 7].findLast(value => value > 3); // 7
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `ArrayPredicateCallback` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
 **Returns**
 
@@ -527,7 +527,7 @@ return [1, 4, 7].findLastIndex(value => value > 3); // 2
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | 映射函数，调用形式为 `callback(value, index)`。 |
+| `callback` | `ArrayMapCallback` | Yes | 映射函数，调用形式为 `callback(value, index)`。 |
 
 **Returns**
 
@@ -545,7 +545,7 @@ return [1, 2].map(value => value * 10).join(","); // 10,20
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `ArrayPredicateCallback` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
 **Returns**
 
@@ -563,7 +563,7 @@ return [1, 2, 3].filter(value => value % 2 == 1).join(","); // 1,3
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `ArrayPredicateCallback` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
 **Returns**
 
@@ -581,7 +581,7 @@ return [1, 2, 3].some(value => value > 2); // true
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
+| `callback` | `ArrayPredicateCallback` | Yes | 谓词，调用形式为 `callback(value, index)`。 |
 
 **Returns**
 
@@ -617,7 +617,7 @@ return [1, [2, [3]]].flat(2).join(","); // 1,2,3
 
 | Name | Type | Required | 说明 |
 | --- | --- | --- | --- |
-| `callback` | `function` | Yes | 累加器函数，调用形式为 `callback(accumulator, value, index)`。 |
+| `callback` | `ArrayReduceCallback` | Yes | 累加器函数，调用形式为 `callback(accumulator, value, index)`。 |
 
 **Returns**
 

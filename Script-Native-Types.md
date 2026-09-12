@@ -194,7 +194,7 @@ var options = EngineOptions.Default.WithCompiler(compiler =>
     compiler.AddNativeType<StatsSupport>().AddNativeType<Vec2>());
 ```
 
-`params` 导出、spread 实参、被遮蔽的全局以及未证明的实参类型走生成的 Datum 适配器。`@global()` 中的 `declare type` **不会**驱动编译器推断。
+`params` 导出、spread 实参、被遮蔽的全局以及未证明的实参类型走生成的 Datum 适配器。`@global()` 中成员块形式的 `declare type` **不会**驱动编译器推断（方法类型 `declare type Name(...) ReturnType;` 例外，它是编译期契约）。
 
 ## 引擎内置原始接收者
 

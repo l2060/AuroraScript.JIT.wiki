@@ -85,7 +85,7 @@ export func run(value) {
 }
 ```
 
-`export` 仅在模块作用域使用。支持的导出声明为 `func`/`function`、`var`、`const` 和 `enum`；无 `export` 的辅助声明对模块私有。`export declare` 无效——宿主声明属于 `@global();` 文件。
+`export` 仅在模块作用域使用。支持的导出声明为 `func`、`type`、`var`、`const` 和 `enum`；无 `export` 的辅助声明对模块私有。`export declare` 无效——宿主声明属于 `@global();` 文件。
 
 保持模块初始化轻量。顶层初始化器在模块加载时运行，导出函数在调用时运行。优先提供小型导出 API 和私有辅助函数，而非导出每个中间值。
 
@@ -157,7 +157,7 @@ return [name, age, first, second, rest.join(",")];
 
 ## 函数、方法与闭包
 
-使用 `func` 或 `function` 声明命名函数。普通函数没有返回类型注解；返回值决定运行时结果。模块顶层热路径可写 [`native func`](Native-Functions)，必须带返回契约；无结果的过程写 `void`。声明为宿主 NativeType 的返回值在 `$native` 上就是该 CLR 类型。
+使用 `func` 定义命名函数体。类型可选；参数列表后的类型名声明返回契约。模块顶层热路径可写 [`native func`](Native-Functions)，必须带返回契约；无结果的过程写 `void`。声明为宿主 NativeType 的返回值在 `$native` 上就是该 CLR 类型。
 
 ```aurorascript
 func clamp(value, minimum, maximum) {
@@ -166,12 +166,27 @@ func clamp(value, minimum, maximum) {
     return value;
 }
 
-function label(value = "unknown") {
+func label(value = "unknown") {
     return `value=${value}`;
 }
 
 return label(clamp(42, 0, 10)); // "value=10"
 ```
+
+`type` 后接参数列表时声明编译期方法类型，不创建运行时值；后接成员块时声明对象形状：
+
+```aurorascript
+type Callback();
+export type Predicate(Number value, Array items) Boolean;
+
+func apply(Predicate callback, Number value, Array items) Boolean {
+    return callback(value, items);
+}
+
+return apply((x, items) => items.length > x, 1, [1, 2]);
+```
+
+无参数和返回类型的声明是弱方法类型，调用保持动态行为。完整强签名会验证调用约定和参数，向 lambda 提供上下文类型，并为兼容的非捕获 lambda 或具名函数生成受保护的原生直调入口；捕获闭包或无法证明兼容的调用使用普通动态闭包入口。
 
 参数可有默认表达式。rest 参数以 `...` 开头，必须为最后一个，并收集剩余参数：
 
@@ -390,7 +405,7 @@ func findPositive(values) {
 
 ## 宿主全局变量与声明文件
 
-通过 `ScriptGlobal` 注入的名称可在脚本中直接使用。为编辑器诊断和补全，添加 Resolver 可见的独立 `@global();` 声明文件；使用 `declare const`、`declare var`、`declare func` 或 `declare type`，而非 `export declare`。不要使用 `declare class` 或 `declare module`。`declare type` 成员签名不参与编译器推断。
+通过 `ScriptGlobal` 注入的名称可在脚本中直接使用。为编辑器诊断和补全，添加 Resolver 可见的独立 `@global();` 声明文件；使用 `declare const`、`declare var`、`declare func` 或 `declare type`，而非 `export declare`。不要使用 `declare class` 或 `declare module`。成员块形式的 `declare type` 只描述宿主 Type 形状，其成员签名不参与编译器推断；参数列表形式的 `declare type Name(...) ReturnType;` 声明方法类型，参与编译期强类型检查。
 
 ```aurorascript
 @global();
@@ -407,6 +422,8 @@ declare type Vec2 {
     Number x;
     func length() Number;
 }
+
+declare type Action(Number value) void;
 ```
 
 声明文件仅为编译时元数据；不会创建或初始化宿主值。宿主仍须在 script domain 上定义名称：
@@ -425,7 +442,8 @@ using var domain = engine.CreateDomain(global =>
 - 不能同时包含 `@module`、`import`、`include` 或 `export`。
 - `declare var/const` 接受一个简单名称，无初始化器或解构。
 - `declare func` 描述宿主回调并以 `;` 结尾。
-- `declare type` 描述 `[NativeType]`：仅静态成员且无 `constructor` 的 Type 不可 `new`。
+- `declare type Name { ... }` 描述 `[NativeType]`：仅静态成员且无 `constructor` 的 Type 不可 `new`。
+- `declare type Name(...) ReturnType;` 声明方法类型，对项目内所有模块可见，可直接作为参数或返回类型使用，详见[类型与强类型](Types-and-Strong-Typing#方法类型type-name)。
 - 不要将 `declare` 放在普通模块内。
 
 宿主用户状态通过模块级 [`context`](#执行上下文) 绑定，不再使用 `$state`。可变 arity 使用 rest 参数，而不是 `$args`。

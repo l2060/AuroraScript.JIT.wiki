@@ -16,6 +16,7 @@
 - [运行时类型模型](#运行时类型模型)
 - [自定义类型（`export type`）](#自定义类型export-type)
 - [内置类型注解](#内置类型注解)
+- [方法类型（`type Name(...)`）](#方法类型type-name)
 - [`int32` 约束与整数存储](#int32-约束与整数存储)
 - [`int64` / `uint64` 精确整数](#int64--uint64-精确整数)
 - [强类型路径（流分析）](#强类型路径流分析)
@@ -36,6 +37,7 @@ AuroraScript 在源码层**不要求**每个变量都写类型。编译器通过
 | `Number p`、`Boolean b`、`int32 i` 等参数 | 内置类型或 `int32` 约束的精确参数/返回契约 |
 | `value as Type` | 运行时精确断言（内置类型 / `int32`）或授予形状（自定义类型） |
 | `func f() Number` | 声明返回类型，对动态返回值做精确检查 |
+| `type Handler(Type value) ReturnType;` | 声明方法调用契约、参数推断与原生闭包直调条件 |
 | [`native func`](Native-Functions) | 显式函数 ABI，固定入口/出口 |
 
 三者配合可在不牺牲动态语义的前提下，获得无分配数值循环与更安全的边界。
@@ -145,7 +147,7 @@ export func increment(value) {
 - `Number`、`Boolean`、`String`、通用 `Array`、packed array 等可用于参数与返回声明。
 - 传入不兼容值时，运行时抛出 `AuroraRuntimeException`（精确检查）。
 - 声明返回 `Number` 但返回动态不兼容值时同样失败；裸 `return;` 返回 `null`，与 `Number` 不兼容。
-- `void` 只是 [`native func`](Native-Functions) 的返回契约，不能写在普通 `func`、参数、字段或 `as` 上。
+- `void` 可作为 [`native func`](Native-Functions) 或方法类型的返回契约，不能写在普通 `func`、参数、字段或 `as` 上。
 
 ### `as` 断言
 
@@ -157,6 +159,29 @@ var p = value as Point;  // 授予 shape，非运行时扫描
 
 - 内置类型：`as Number`、`as Int32Array` 等做精确运行时检查。
 - 自定义 shape：`as Point` 授予 compile-time 形状，不验证对象结构。
+
+## 方法类型（`type Name(...)`）
+
+`type` 后接参数列表时声明编译期方法类型；后接成员块时声明对象形状。`func` 仅定义可执行函数体。方法类型不创建模块属性，也不能作为运行时值读取。
+
+```aurorascript
+type Callback();
+export type Predicate(Number value, Array items) Boolean;
+
+func apply(Predicate predicate, Number value, Array items) Boolean {
+    return predicate(value, items);
+}
+
+return apply((x, items) => items.length > x, 1, [1, 2]);
+```
+
+- `type Callback();` 是弱方法类型，保留动态调用与返回行为。
+- 完整强签名在编译期验证参数个数、显式参数/返回声明和调用约定。
+- 强方法类型为 lambda 参数与返回值提供上下文类型推断。
+- 兼容的非捕获 lambda 或具名函数可缓存强类型委托，并在调用点通过类型守卫后直接调用原生入口。
+- 捕获 lambda、弱方法类型或无法证明兼容的实参使用普通 `ScriptDatum` 闭包入口。
+- 只有 `export type` 可通过模块别名在外部签名中引用；未导出方法类型仅限本模块。
+- `@global()` 声明文件使用 `declare type Callback(...);` 声明宿主提供的方法类型。该名称对项目内所有模块可见，无需导入即可作为参数或返回类型使用，并与模块内方法类型享有相同的强类型与直调优化；同名模块内声明优先。
 
 ## `int32` 约束与整数存储
 
