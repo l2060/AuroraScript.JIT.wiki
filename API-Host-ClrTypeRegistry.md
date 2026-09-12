@@ -10,7 +10,7 @@
 
 `ClrTypeRegistry` 将脚本别名映射到 CLR 类型。注册会向脚本授予能力，因此仅注册经过审查的类型，并暴露最小合适的 [TypeAccess](API-Host-TypeAccess)。
 
-一个引擎拥有一个注册表，可通过 `AuroraEngine.ClrRegistry` 访问。`AuroraEngine.RegisterType` 是同一注册表的快捷方式。
+一个引擎拥有一个注册表，可通过 `AuroraEngine.ClrRegistry` 访问。通过 `EngineOptions.WithRuntime` 调用 `RuntimeOptionsBuilder.RegisterCLRType` 配置的类型，会在创建引擎时加入该注册表。
 
 > [!WARNING]
 > 已注册的别名是交给引擎运行的每个脚本的能力。当脚本只需要其中之一时，优先使用 `TypeAccess.Constructor` 或 `TypeAccess.Static`，而非 `TypeAccess.All`。
@@ -132,7 +132,11 @@ engine.ClrRegistry.Dispose();
 | `All` | 构造函数和静态成员。 |
 
 ```csharp
-engine.RegisterType<HostCalculator>("Calculator", TypeAccess.Constructor);
-engine.RegisterType<HostMath>("HostMath", TypeAccess.Static);
-engine.RegisterType<HostCalculator>("Calculator", TypeAccess.All);
+var options = EngineOptions.Default.WithRuntime(runtime =>
+{
+    runtime.RegisterCLRType<HostCalculator>("Calculator", TypeAccess.Constructor);
+    runtime.RegisterCLRType<HostMath>("HostMath", TypeAccess.Static);
+    runtime.RegisterCLRType<HostCalculator>("FullCalculator", TypeAccess.All);
+});
+var engine = new AuroraEngine(options);
 ```

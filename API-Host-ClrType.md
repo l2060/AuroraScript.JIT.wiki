@@ -11,14 +11,18 @@
 `ClrType` 是 CLR 类型在别名下注册后脚本看到的描述符。它携带注册时选择的访问策略，因此构造和静态成员访问遵循宿主提供的 [TypeAccess](API-Host-TypeAccess) 值。
 
 > [!NOTE]
-> 宿主通常通过 `AuroraEngine.RegisterType` 或 [ClrTypeRegistry](API-Host-ClrTypeRegistry).`TryGetClrType` 获得此类型。
+> 宿主通过 `EngineOptions.WithRuntime` 调用 `RuntimeOptionsBuilder.RegisterCLRType` 配置 CLR 类型，然后通过 [ClrTypeRegistry](API-Host-ClrTypeRegistry).`TryGetClrType` 获取描述符。
 
 ## 快速参考
 
 `ClrType` 的最小用法。
 
 ```csharp
-engine.RegisterType<DateTime>("HostDate", TypeAccess.Constructor);
+var options = EngineOptions.Default.WithRuntime(runtime =>
+{
+    runtime.RegisterCLRType<DateTime>("HostDate", TypeAccess.Constructor);
+});
+var engine = new AuroraEngine(options);
 
 if (engine.ClrRegistry.TryGetClrType("HostDate", out var type))
 {
@@ -53,7 +57,11 @@ void Construct(ScriptContext ctx, Span<ScriptDatum> args, ref ScriptDatum result
 构造需要在注册时使用 `TypeAccess.Constructor` 或 `TypeAccess.All`；运行时通常在脚本代码中的 `new` 时调用此方法。
 
 ```csharp
-engine.RegisterType<HostCalculator>("Calculator", TypeAccess.Constructor);
+var options = EngineOptions.Default.WithRuntime(runtime =>
+{
+    runtime.RegisterCLRType<HostCalculator>("Calculator", TypeAccess.Constructor);
+});
+var engine = new AuroraEngine(options);
 
 if (engine.ClrRegistry.TryGetClrType("Calculator", out var descriptor))
 {

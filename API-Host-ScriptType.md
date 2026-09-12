@@ -10,15 +10,18 @@
 
 脚本可见类型构造对象的高级抽象基类。
 
-大多数 host 代码应通过 `AuroraEngine.RegisterType` 暴露 CLR 类型，而不是继承 `ScriptType`。
+大多数 host 代码应通过 `RuntimeOptionsBuilder.RegisterCLRType` 暴露 CLR 类型，而不是继承 `ScriptType`。
 
 ## 快速参考
 
 `ScriptType` 的最小用法。
 
 ```csharp
-// Given a configured AuroraEngine named engine:
-engine.RegisterType<DateTime>("HostDate", TypeAccess.Constructor);
+var options = EngineOptions.Default.WithRuntime(runtime =>
+{
+    runtime.RegisterCLRType<DateTime>("HostDate", TypeAccess.Constructor);
+});
+var engine = new AuroraEngine(options);
 ```
 
 ## 属性

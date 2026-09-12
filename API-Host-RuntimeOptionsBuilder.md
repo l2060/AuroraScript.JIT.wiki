@@ -207,3 +207,37 @@ RuntimeOptionsBuilder WithConsoleErrorOut(TextWriter value)
 **返回值**
 
 返回 `RuntimeOptionsBuilder`。
+
+### `RegisterCLRType`
+
+```csharp
+RuntimeOptionsBuilder RegisterCLRType<T>(string alias = null, TypeAccess access = TypeAccess.All)
+RuntimeOptionsBuilder RegisterCLRType(Type type, string alias = null, TypeAccess access = TypeAccess.All)
+```
+
+通过 `EngineOptions.WithRuntime` 配置脚本可见的 CLR 类型。引擎创建时应用注册，每个引擎拥有独立注册表。省略或传入空白别名时使用类型名，其他别名会去除首尾空白。重复别名抛出 `ArgumentException`，空类型抛出 `ArgumentNullException`。
+
+配置形成独立快照，可在多个引擎间复用。后续 `WithRuntime` 调用会保留已有注册。
+
+**参数**
+
+| 名称 | 类型 | 必需 | 说明 |
+|---|---|---:|---|
+| `T` | type parameter | 是 | 要暴露的 CLR 类型。泛型重载使用。 |
+| `type` | `Type` | 是 | 要暴露的 CLR 类型。非泛型重载使用。 |
+| `alias` | `string` | 否 | 类型的脚本可见名称。 |
+| `access` | `TypeAccess` | 否 | 允许的构造函数与静态成员访问。默认为 `TypeAccess.All`。 |
+
+**返回值**
+
+当前 `RuntimeOptionsBuilder`，可继续链式配置。
+
+**行为**
+
+注册即向脚本授予能力，因此仅注册经过审查的类型，并暴露最小合适的 [TypeAccess](API-Host-TypeAccess)。
+
+```csharp
+var options = EngineOptions.Default.WithRuntime(runtime =>
+    runtime.RegisterCLRType<HostCalculator>("Calculator", TypeAccess.All));
+var engine = new AuroraEngine(options);
+```

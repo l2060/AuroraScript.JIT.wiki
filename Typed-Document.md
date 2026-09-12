@@ -16,7 +16,7 @@ TDoc 是 AuroraScript 的 typed 文本数据格式。它将一个 AuroraScript �
 
 - 持久化必须保留 AuroraScript 类型标识的配置、快照或状态。
 - 在 AuroraScript 宿主之间交换数据，当 packed array 或 `Date` 等类型必须保留时。
-- 将通过 `AuroraEngine.RegisterType` 显式注册的 CLR/CIL 对象写入受控数据契约。
+- 将通过 `RuntimeOptionsBuilder.RegisterCLRType` 显式注册的 CLR/CIL 对象写入受控数据契约。
 
 TDoc 不将运行时行为视为持久数据。写入时，函数、代理、访问器属性、未注册的 CLR/CIL 对象、非有限 Number，以及当前文档中已见过的循环/共享引用，均作为可跳过值处理，而非使整个 `stringify` 失败。
 
@@ -217,7 +217,11 @@ HashMap [["name", "Aurora"], [1, true]]
 文档中的 CLR/CIL 类型名必须是当前引擎上已注册的别名。TDoc 不会从程序集名、.NET 类型名或反射自动加载类型。
 
 ```csharp
-engine.RegisterType<User>("User");
+var options = EngineOptions.Default.WithRuntime(runtime =>
+{
+    runtime.RegisterCLRType<User>("User");
+});
+var engine = new AuroraEngine(options);
 var tdoc = new AuroraTypedDocument(engine);
 var user = tdoc.Deserialize("User { String Name \"Hanks\", Number Age 18 }");
 ```

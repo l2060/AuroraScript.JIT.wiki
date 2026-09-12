@@ -1,6 +1,6 @@
 # AuroraEngine
 
-用于编译脚本、创建域、注册 CLR 类型以及编译轻量级代码块的主要宿主入口点。
+用于编译脚本、创建域以及编译轻量级代码块的主要宿主入口点。
 
 命名空间：`AuroraScript`。类型：class。
 
@@ -8,7 +8,7 @@
 
 ## 概述
 
-`AuroraEngine` 是一套编译配置的核心。构造后，注册脚本所需的 CLR 类型和宿主全局原型，然后调用 `BuildAsync`；同一引擎随后可创建多个相互隔离的域。
+`AuroraEngine` 是一套编译配置的核心。通过 `EngineOptions.WithRuntime` 配置脚本所需的 CLR 类型。构造后，配置宿主全局原型，然后调用 `BuildAsync`；同一引擎随后可创建多个相互隔离的域。
 
 引擎拥有已编译代码和配置；[ScriptDomain](API-Host-ScriptDomain) 拥有执行状态。构建一次，然后为每次隔离执行创建一个域。
 
@@ -102,36 +102,6 @@ engine.ClrRegistry.RegisterType(typeof(DateTime), "HostDate", TypeAccess.Constru
 ```
 
 ## 方法
-
-### `RegisterType`
-
-```csharp
-void RegisterType<T>(string alias = null, TypeAccess access = TypeAccess.All)
-void RegisterType(Type type, string alias = null, TypeAccess access = TypeAccess.All)
-```
-
-在脚本可见别名下注册 CLR 类型。
-
-**参数**
-
-| 名称 | 类型 | 必需 | 说明 |
-|---|---|---:|---|
-| `T` | type parameter | 是 | 要暴露的 CLR 类型。泛型重载使用。 |
-| `type` | `Type` | 是 | 要暴露的 CLR 类型。非泛型重载使用。 |
-| `alias` | `string` | 否 | 类型的脚本可见名称。 |
-| `access` | `TypeAccess` | 否 | 允许的构造函数与静态成员访问。默认为 `TypeAccess.All`。 |
-
-**返回值**
-
-无。
-
-**行为**
-
-注册即向脚本授予能力，因此仅注册经过审查的类型，并暴露最小合适的 [TypeAccess](API-Host-TypeAccess)。
-
-```csharp
-engine.RegisterType<HostCalculator>("Calculator", TypeAccess.All);
-```
 
 ### `BuildAsync`
 

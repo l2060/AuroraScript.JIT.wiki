@@ -47,7 +47,7 @@ func createProfile(user) {
 - `tdoc` 为小写。根值可省略类型名，也可显式声明。
 - 对象成员以空格分隔：可选 `readonly`、可选类型名、属性名，然后是值，例如 `readonly String id "u-1"`。不支持 `id: "u-1"` 形式。
 - 值可以是 `null`、Boolean、Number、`Int64`、`UInt64`、引号字符串、数组、对象，或受支持的显式类型。无类型数值 token 是 `Number`；超过安全整数范围时写 `Int64 9007199254740993` 或 `UInt64 18446744073709551615`。
-- 实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 的宿主 NativeType 可写成 `tdoc Vec2 [3, 4]`、`tdoc Flag false`、`tdoc User "a,b"`。已注册的 CLR/CIL 别名必须通过 `$()` 提供，不能写成 `tdoc User { ... }`（那是 `RegisterType` 路径，不是 NativeType）。
+- 实现 [`INativeTypedDocument`](API-Host-INativeTypedDocument) 的宿主 NativeType 可写成 `tdoc Vec2 [3, 4]`、`tdoc Flag false`、`tdoc User "a,b"`。已注册的 CLR/CIL 别名必须通过 `$()` 提供，不能写成 `tdoc User { ... }`（那是 `RegisterCLRType` 路径，不是 NativeType）。
 - `$()` 仅允许出现在值位置，且包含普通 AuroraScript 表达式。属性名和类型名不能动态计算。
 - 该表达式返回普通 AuroraScript 值；不会生成 TDoc 文本。需要文本时请调用 `TDoc.stringify`。
 

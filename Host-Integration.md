@@ -120,7 +120,11 @@ declare const HOST_NAME;
 仅注册明确打算供脚本使用的 CLR 类型，并使用别名保持脚本契约窄化。不要向不可信脚本暴露具备文件、网络或进程能力的类型。
 
 ```csharp
-engine.RegisterType<HostCalculator>("Calculator", TypeAccess.All);
+var options = EngineOptions.Default.WithRuntime(runtime =>
+{
+    runtime.RegisterCLRType<HostCalculator>("Calculator", TypeAccess.All);
+});
+var engine = new AuroraEngine(options);
 ```
 
 ```aurorascript
