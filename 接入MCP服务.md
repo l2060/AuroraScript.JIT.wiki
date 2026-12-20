@@ -66,6 +66,14 @@ dotnet build language-tools/AuroraScript.Mcp -c Release
 | 按文件检查 | `aurora_check_file`、`aurora_build_workspace` |
 | 执行可信样本 | `aurora_run_script`、`aurora_run_file` |
 
+要查看[按类型分支](类型转换#按类型分支)的完整示例，可以请求以下主题。
+
+```json
+{"name":"aurora_get_guidance","arguments":{"topic":"type-match"}}
+```
+
+响应的 `source` 是可执行模块，`expected` 为 `[7, 7, 0, 0, 7]`。通过 `aurora_list_features` 查找 `expression.is` 可以查看语法。遇到匹配变量作用域错误时，用 `aurora_explain_diagnostic` 查询 [`AS2203`](编译诊断速查)。
+
 执行工具不加载业务宿主包，也不提供热更新环境。原生实例、包权限、定制解析和补丁行为需要在目标宿主复测。服务使用的内置资料随项目单独发布，本套中文 Wiki 可以作为独立阅读与检索材料。
 
 ---
