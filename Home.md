@@ -1,42 +1,38 @@
-# AuroraScript.JIT 文档
+# AuroraScript 中文文档
 
-AuroraScript 是面向 .NET 宿主的轻量级脚本引擎：脚本会编译为 CIL，并由 CLR/JIT 执行。
+在 .NET 应用中编写、编译和执行脚本。用一条计算规则起步，逐步接入业务对象、数据存储和运行时更新。
 
-其表达式、对象、数组、闭包和模块语法受 JavaScript 启发，但 AuroraScript **并非 ECMAScript 实现**，也不承诺与浏览器或 Node.js 兼容。
+**[快速开始](快速开始)　·　[安装运行库](安装运行库)　·　[查询 API](API查询)　·　[运行案例](最佳案例)　·　[文档地图](文档地图)**
 
-适用于 **AuroraScript.JIT 4.0.0** · [GitHub 仓库](https://github.com/l2060/AuroraScript.JIT)
+## 你想先做什么
 
-## 从这里开始
+| 我要做的事 | 从这里开始 | 完成后你能看到 |
+|---|---|---|
+| 在 .NET 项目里跑一段脚本 | [计算运费](快速开始) | 传入 0、1、4 件，分别得到 0、8、14 元 |
+| 学习写脚本 | [准备试验台](运行教程示例) → [基础语法](基础语法) | 可以改动输入并验证返回值 |
+| 把业务对象交给脚本 | [导出类型](原生类型) → [添加脚本属性](动态扩展) | C# 与脚本读写同一实例 |
+| 定位一个方法或错误 | [查询成员](API查询) · [排查故障](问题排查) | 找到签名、调用条件和可验证的例子 |
 
-| 如果你是 | 从这里开始 | 然后阅读 |
-| --- | --- | --- |
-| AuroraScript 新手 | [快速入门](Getting-Started) | [语言指南](Language-Guide) |
-| 编写脚本 | [语言指南](Language-Guide) | [类型与强类型](Types-and-Strong-Typing) · [API 参考](API-Reference) |
-| 优化热路径 | [类型与强类型](Types-and-Strong-Typing) | [Native 函数](Native-Functions) · [性能与基准测试](Performance-and-Benchmarks) |
-| 在 C# 中嵌入引擎 | [宿主集成](Host-Integration) | [脚本原生类型](Script-Native-Types) · [API 参考](API-Reference) |
-| 存储类型化配置或数据 | [Typed Document (TDoc)](Typed-Document) | [TDoc 脚本 API](API-TDoc) |
-| 连接 AI 客户端或编辑器 | [工具](Tooling) | [MCP 服务器](Tooling-MCP) |
-| 升级现有集成 | [迁移至 4.0](Migration-to-4.0) | [故障排查与安全边界](Troubleshooting-and-Security) |
+## 选择一条路线
 
-## 文档地图
+**脚本开发者**　[入门教程](入门教程) → [语言进阶](语言进阶) → [脚本 API 查询](脚本API查询) → [使用技巧](使用技巧)
 
-| 分类 | 页面 |
-| --- | --- |
-| 入门 | [快速入门](Getting-Started) · [语言指南](Language-Guide) · [实用手册](Cookbook) |
-| 语言专题 | [类型与强类型](Types-and-Strong-Typing) · [Native 函数](Native-Functions) |
-| 集成 | [宿主集成](Host-Integration) · [脚本原生类型](Script-Native-Types) · [性能与基准测试](Performance-and-Benchmarks) · [故障排查](Troubleshooting-and-Security) |
-| 参考 | [API 参考](API-Reference) — 脚本 API、宿主 API、TDoc、fs/http |
-| 工具 | [工具](Tooling) — MCP、语言服务器、Visual Studio |
-| 项目 | [开发、测试与贡献](Development-and-Testing) · [迁移至 4.0](Migration-to-4.0) |
+**宿主开发者**　[安装指南](安装指南) → [引擎与运行时](引擎与运行时) → [宿主集成](宿主集成) → [C# 宿主 API 查询](宿主API查询)
 
-## 版本信息
+**项目负责人**　[从需求选择接入方式](选择接入方式) → [脚本域与全局环境](脚本域与环境) → [案例六　试跑、发布与恢复运费规则](运费规则热更新) → [在本地对比临时对象与直接计算](基准测试方法) → [检查脚本到底能访问什么](能力与权限边界)
 
-- 本文档适用于 **AuroraScript.JIT 4.0.0**。
-- 包目标框架为 `net8.0`、`net9.0` 和 `net10.0`。
-- `Dynamic` 与 `OnlyRun` 编译模式在三个目标上均可用；`Persistence` 需要 `net9.0` 或更高版本。
+## 从真实任务学习
 
-```bash
-dotnet add package AuroraScript.JIT --version 4.0.0
-```
+- **游戏战斗**　[案例一　角色属性与临时状态](角色属性系统)与[伤害管线](战斗伤害管线)展示脚本计算和 C# 写入的分工。
+- **业务规则**　用[热更新的运费规则](运费规则热更新)核对同一订单在不同策略下的结果。
+- **结构化配置**　从[类型化关卡配置](类型化关卡配置)追踪数值校验和错误位置。
 
-基于 [MIT License](https://github.com/l2060/AuroraScript.JIT/blob/master/LICENSE) 授权。
+## 常用入口
+
+| 写脚本 | 接入应用 | 维护项目 |
+|---|---|---|
+| [常用语法速查](语法速查) | [选择编译模式](编译模式) | [开发工具](开发工具) |
+| [函数类型与回调契约](函数类型与回调) | [UserState 与 context](上下文状态) | [性能优化](性能优化) |
+| [类型化数组与固定长度存储](类型化数组) | [数据与序列化](数据与序列化) | [先确定失败发生在哪一步](常见问题) |
+
+**适用版本**　[AuroraScript.JIT 5.0.0 源码](https://github.com/l2060/AuroraScript.JIT/tree/d73eaa1a6aac618a84f2d636e2bd9592bf33c92f) · [目标框架](环境要求) · [了解项目](项目介绍)
