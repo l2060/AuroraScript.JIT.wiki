@@ -37,6 +37,6 @@ return restored.route + "-" + restored.stops[1];
 
 ---
 
-**相关内容**　[TDoc 对象、数组与标量](TDoc语法) · [在 TDoc 字面量中插入脚本值](TDoc脚本字面量) · [普通 C# 类的 TDoc 读写契约](原生类型序列化)
+**相关内容**　[TDoc 对象、数组与标量](TDoc语法) · [在 TDoc 字面量中使用表达式](TDoc脚本字面量) · [普通 C# 类的 TDoc 读写契约](原生类型序列化)
 
 上一篇 [读取与构造 XML](处理XML)　·　[章节目录](数据与序列化)　·　下一篇 [TDoc 对象、数组与标量](TDoc语法)
