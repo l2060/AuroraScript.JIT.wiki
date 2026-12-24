@@ -4,7 +4,7 @@
 
 在支持标准输入输出的客户端中运行仓库提供的 MCP 服务，查询签名并验证可信脚本。
 
-**本页**　[构建和连接](#构建和连接) · [用三个请求自检](#用三个请求自检) · [按任务找工具](#按任务找工具)
+**本页**　[构建和连接](#构建和连接) · [用三个请求自检](#用三个请求自检) · [按任务找工具](#按任务找工具) · [按语法查示例](#按语法查示例)
 
 ## 构建和连接
 
@@ -75,6 +75,12 @@ dotnet build language-tools/AuroraScript.Mcp -c Release
 响应的 `source` 是可执行模块，`expected` 为 `[7, 7, 0, 0, 7]`。通过 `aurora_list_features` 查找 `expression.is` 可以查看语法。遇到匹配变量作用域错误时，用 `aurora_explain_diagnostic` 查询 [`AS2203`](编译诊断速查)。
 
 执行工具不加载业务宿主包，也不提供热更新环境。原生实例、包权限、定制解析和补丁行为需要在目标宿主复测。服务使用的内置资料随项目单独发布，本套中文 Wiki 可以作为独立阅读与检索材料。
+
+## 按语法查示例
+
+调用 `aurora_list_features` 核对 `control.switch`、`expression.conditional` 等特性。调用 `aurora_get_document` 时传入 `id=api` 可查主题与特性的对应关系。
+
+用 `aurora_get_guidance` 的 `topic` 选择 `null-operators`、`switch`、`loops`、`destructuring`、`bitwise-assignment` 或 `rethrow`。例如 `destructuring` 演示别名、剩余字段、跳项和交换，预期结果为 95。把可信示例的 `source`、`moduleName`、`methodName`、`arguments` 传给 `aurora_run_script`，核对 `result` 与 `expected`。
 
 ---
 
